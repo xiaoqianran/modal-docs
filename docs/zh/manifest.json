@@ -612,9 +612,9 @@
       "bytes": 1634
     },
     "docs/guide/existing-images.md": {
-      "hash": "ed1394c902eac7a10abaf3264ca0e34b860b5941",
-      "translatedAt": "2026-11-26T16:43:08.934Z",
-      "bytes": 8875
+      "hash": "622d2645c27cb85e3880883f064fc0716eec3bdc",
+      "translatedAt": "2026-11-30T18:55:26.835Z",
+      "bytes": 8954
     },
     "docs/guide/gpu-health.md": {
       "hash": "38025bcc27e0f76d4610b051998ab58ec1922ee5",
@@ -652,9 +652,9 @@
       "bytes": 1742
     },
     "docs/guide/images.md": {
-      "hash": "a081d3c64689195aee986f668595875fa696dbe5",
-      "translatedAt": "2026-09-30T12:21:33.769Z",
-      "bytes": 13195
+      "hash": "26449c1de36dd5a88334cca26f15636c312cb571",
+      "translatedAt": "2026-11-30T18:55:28.173Z",
+      "bytes": 13726
     },
     "docs/guide/local-data.md": {
       "hash": "e28be65e806b94e4dc6d425dbe9233d2efed43a5",
@@ -1578,9 +1578,9 @@
       "bytes": 9667
     },
     "docs/guide/network-egress-billing.md": {
-      "hash": "a46c3be4eb361cf6d4b81fb8956ca665db39db0a",
-      "translatedAt": "2026-10-01T12:56:51.611Z",
-      "bytes": 3537
+      "hash": "3d9f7f9204fa2a32323d12b178e63b75e48d694c",
+      "translatedAt": "2026-11-30T18:55:30.413Z",
+      "bytes": 3758
     },
     "docs/guide/dedicated-endpoints.md": {
       "hash": "d3ff201139fb4bebda13c7aa3d585b73b68bcadc",
@@ -1708,9 +1708,9 @@
       "bytes": 4507
     },
     "docs/guide/sandbox-secret-injection.md": {
-      "hash": "507af106af567d677965d1c42ab5bb739f9e934e",
-      "translatedAt": "2026-10-02T12:19:20.303Z",
-      "bytes": 8678
+      "hash": "16d712e124c4484eedfe38bf070cb9a8bd2651f5",
+      "translatedAt": "2026-11-30T18:55:36.801Z",
+      "bytes": 8755
     },
     "docs/guide/training-quickstart.md": {
       "hash": "85dbe327231bda84b2bc40fddcd6eeb3d1761b23",
@@ -2048,10 +2048,10 @@
       "bytes": 2455
     }
   },
-  "updatedAt": "2026-11-29T15:23:59.855Z",
+  "updatedAt": "2026-11-30T18:55:36.801Z",
   "stats": {
-    "translated": 0,
-    "skipped": 398,
+    "translated": 4,
+    "skipped": 394,
     "failed": 0,
     "total": 398
   }

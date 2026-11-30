@@ -145,7 +145,7 @@ def f():
 模态应用程序，我们不能将 `import pandas` 放在脚本的顶部，因为它会
 导致`ImportError`。
 
-最简单的解决方案是将 `import pandas` 放入函数体中
+最简单的解决方案是将 `import pandas` 放在函数体中
 相反，正如您在上面所看到的。这意味着`pandas`仅在以下情况下导入：
 在安装了 `pandas` 的远程 Modal 容器内运行。
 
@@ -182,7 +182,7 @@ def my_function():
 ## 使用`.apt_install`安装系统包
 
 您可以使用[`apt`包管理器](https://www.debian.org/doc/manuals/apt-guide/index.en.html)安装Linux包
-使用[`Image.apt_install`](/docs/sdk/py/latest/Image#apt_install)：
+使用 [`Image.apt_install`](/docs/sdk/py/latest/Image#apt_install)：
 
 ```python
 image = modal.Image.debian_slim().apt_install("git", "curl")
@@ -248,7 +248,7 @@ image = (
 有关在 Modal 上存储模型权重的详细信息，请参阅
 [本指南](/docs/guide/model-weights)。
 
-本质上，这相当于运行模态函数并拍摄快照
+本质上，这相当于运行一个模态函数并对
 生成的文件系统作为新映像。 [`@app.function`](/docs/sdk/py/latest/App#function) 接受的任何 kwargs
 （[`Volume`s](/docs/guide/volumes)、[`Secret`s](/docs/guide/secrets)，规范
 可以在此处提供诸如 [GPU](/docs/guide/gpu)) 之类的资源。
@@ -272,9 +272,28 @@ image = (
 )
 ```
 
+## 选择图像平台
+
+Modal 默认为 `linux/amd64` 平台构建镜像。为不同的平台，例如 `linux/arm64`，将 `platform` 参数传递给您的 Image
+构造函数。 （`debian_slim`、`micromamba`、`from_registry`、`from_dockerfile`、
+`from_scratch`)
+
+模态目前支持：
+
+* `linux/amd64`（默认）
+* `linux/arm64`
+
+```python
+image = modal.Image.debian_slim(platform="linux/arm64").uv_pip_install("numpy")
+```
+
+后续构建步骤以及从图像开始的函数或沙箱
+在支持给定`platform`的机器上运行。
+
 ## 使用`mamba`代替`pip`和`micromamba_install`
 
-`pip` 安装 Python 包，但某些 Python 工作负载需要还协调了系统软件包的安装。 `mamba` 包管理器
+`pip` 安装 Python 包，但某些 Python 工作负载需要
+还协调了系统软件包的安装。 `mamba` 包管理器
 可以两者都安装。 Modal 提供了一个预构建的
 [微曼巴](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html)
 基础镜像可以让您轻松使用 `micromamba`：
@@ -298,7 +317,6 @@ def sample():
 ```
 
 ## 图像缓存和重建
-
 Modal 使用 Image 的定义来确定是否需要
 重建。如果自上次运行以来定义没有更改或
 部署您的应用程序时，将从缓存中提取以前的版本。
@@ -323,7 +341,7 @@ image = (
 
 与图层定义更改的其他情况一样，`pip_install` 和
 `run_commands` 层将重建，但 `apt_install` 不会。记得
-重建镜像后删除`force_build=True`，否则它会
+重建镜像后删除`force_build=True`，否则会
 每次运行代码时都会重建。
 
 或者，您可以设置 `MODAL_FORCE_BUILD` 环境变量（例如

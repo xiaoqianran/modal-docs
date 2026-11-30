@@ -4,7 +4,7 @@
 
 ## 什么是出口定价？
 
-从 2026 年 10 月 1 日开始，Modal 对网络出口收费。网络出口为
+从 2026 年 10 月 1 日开始，Modal 对网络出站收费。网络出口为
 从模态任务测量的出站网络流量。这包括交通
 通过容器的网络接口发送，发送的专用网络流量
 直接到其他Modal容器，并通过上传
@@ -41,6 +41,11 @@
 在 SDK 中，使用 [`Workspace.billing`](/docs/sdk/py/latest/Workspace#billing)
 和 [`Environment.billing`](/docs/sdk/py/latest/Environment#billing)。
 
+[Datadog](/docs/guide/datadog-integration) 和
+[OpenTelemetry](/docs/guide/otel-integration) 集成还导出
+每个集装箱`modal.network.egress.bytes`和`modal.network.ingress.bytes`，
+来自用于计费的相同柜台。
+
 ## 津贴是否单独应用于每个环境？
 
 不会。该限额一次适用于整个工作空间的总出口量。
@@ -48,7 +53,6 @@
 特定的环境，但他们不提供单独的津贴或
 独立费用估算。要查看估计的工作区费用，请选择全部
 环境。
-
 ## 这些更改的时间表是什么？
 
 从 2026 年 9 月 1 日开始，网络出口使用情况会实时显示在您的使用情况和
@@ -79,6 +83,6 @@
 * Cloud Bucket Mount 上传算作出口。下载主要是入口，
   尽管仍然可以测量出站请求和协议字节。
 * 将生产者和消费者逻辑保持在同一个进程或容器中
-实用，因此中间数据​​不会跨越网络接口。
+  实用，因此中间数据不会跨越网络接口。
 * 避免将中间工件上传到外部服务只是为了另一个服务
   再次下载它们的模态任务。

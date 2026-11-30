@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T15:23:59.776Z",
+  "fetchedAt": "2026-11-30T18:55:16.945Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 374,
   "ok": 374,
@@ -946,7 +946,7 @@
       "source": "https://modal.com/docs/guide/existing-images.md",
       "finalUrl": "https://modal.com/docs/guide/existing-images.md",
       "path": "docs/guide/existing-images.md",
-      "bytes": 9222,
+      "bytes": 9271,
       "stub": false
     },
     {
@@ -1042,7 +1042,7 @@
       "source": "https://modal.com/docs/guide/images.md",
       "finalUrl": "https://modal.com/docs/guide/images.md",
       "path": "docs/guide/images.md",
-      "bytes": 14121,
+      "bytes": 14713,
       "stub": false
     },
     {
@@ -1178,7 +1178,7 @@
       "source": "https://modal.com/docs/guide/network-egress-billing.md",
       "finalUrl": "https://modal.com/docs/guide/network-egress-billing.md",
       "path": "docs/guide/network-egress-billing.md",
-      "bytes": 3861,
+      "bytes": 4103,
       "stub": false
     },
     {
@@ -1346,7 +1346,7 @@
       "source": "https://modal.com/docs/guide/sandbox-secret-injection.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-secret-injection.md",
       "path": "docs/guide/sandbox-secret-injection.md",
-      "bytes": 9502,
+      "bytes": 9571,
       "stub": false
     },
     {

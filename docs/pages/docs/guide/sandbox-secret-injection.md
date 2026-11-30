@@ -242,6 +242,13 @@ Sandbox](#tls-trust-inside-the-sandbox). The proxy injects the configured
 headers and forwards the request to the destination over a separate TLS
 connection.
 
+The proxy speaks HTTP/1.1 or HTTP/2 to the Sandbox, whichever the destination
+chose from the protocols the client offered over
+[ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation).
+gRPC and other HTTP/2-only clients work as long as the destination supports
+HTTP/2. A client and destination that share no protocol fail the TLS
+handshake.
+
 If the domain does not match any rule, the connection is passed through
 untouched.
 
@@ -265,6 +272,7 @@ a CA bundle containing the Sandbox CA certificate:
 * `REQUESTS_CA_BUNDLE`
 * `CURL_CA_BUNDLE`
 * `NODE_EXTRA_CA_CERTS`
+* `GRPC_DEFAULT_SSL_ROOTS_FILE_PATH`
 
 If your chosen HTTP client does not recognize these environment variables, or
 if your system CA bundle is in a location where we don't append the CA
@@ -276,10 +284,6 @@ certificate from `/etc/modal/sandbox-egress-ca.crt`.
 There are some known limitations to this feature. We are working on improving
 this feature, but for now we are aware that the following does not work:
 
-* We only support HTTP/1.1 in both directions. The proxy installed will only
-  advertise HTTP/1.1 over [ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)
-  and will only use HTTP/1.1 when forwarding the connection to the destination.
-  This means that HTTP/2-only traffic, including gRPC, will not work.
 * Only named Secrets will work. Ephemeral Secrets (`Secret.from_dict`) are not
   supported yet.
 * An Outbound Policy cannot be combined with `block_network`,

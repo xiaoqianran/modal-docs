@@ -26,7 +26,7 @@ def fit_knn():
 `from_registry`方法可以从所有公共注册中心加载图像，例如
 [Nvidia的`nvcr.io`](https://catalog.ngc.nvidia.com/containers),
 [AWS ECR](https://aws.amazon.com/ecr/)，以及
-[GitHub 的 `ghcr.io`](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)。
+[GitHub 的`ghcr.io`](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)。
 
 您可以进一步修改图像[就像任何其他模态图像一样](/docs/guide/images)：
 
@@ -34,8 +34,7 @@ def fit_knn():
 data_science_image = sklearn_image.uv_pip_install("polars", "datasette")
 ```您可以使用外部图像，只要
 
-* 该图像是为
-  [`linux/amd64`平台](https://unix.stackexchange.com/questions/53415/why-are-64-bit-distros-often-called-amd64)
+* 外部图像具有与 `from_registry` 中选择的 `platform` 匹配的变体，或默认情况下与 `linux/amd64` 匹配的变体。请参阅[选择图像平台](/docs/guide/images#choose-the-image-platform)。
 * 该图像具有[兼容的`ENTRYPOINT`](#entrypoint)
 
 此外，要与模态函数一起使用，图像需要具有 `python` 和 `pip`
@@ -50,7 +49,6 @@ Python 的：
 ubuntu_image = modal.Image.from_registry("ubuntu:22.04", add_python="3.11")
 valhalla_image = modal.Image.from_registry("gisops/valhalla:latest", add_python="3.12")
 ```
-
 对于旧版本的 Modal 图像生成器还有一些额外的限制。
 图像生成器版本通过设置页面[此处](/settings/image-builder-version) 在工作区级别设置。
 有关图像的任何其他限制的详细信息，请参阅该页面上的迁移指南。
@@ -152,7 +150,7 @@ ECR 上的图像必须是私有的并遵循
 ### Azure 容器注册表 (ACR)
 
 Modal 没有本机 Azure 支持，但您可以使用以下命令从私有 ACR 中提取图像
-ACR 的 [基于令牌的存储库权限](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-token-based-repository-permissions)
+ACR的[基于令牌的存储库权限](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-token-based-repository-permissions)
 生成长期存在的 Docker 凭证。然后可以存储这些凭据（令牌和密码）
 作为模态秘密并与 [`modal.Image.from_registry`](/docs/sdk/py/latest/Image#from_registry) 一起使用
 与 [Docker Hub 私有注册表](#docker-hub-private) 凭据相同。

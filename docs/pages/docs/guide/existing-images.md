@@ -34,8 +34,7 @@ data_science_image = sklearn_image.uv_pip_install("polars", "datasette")
 
 You can use external images so long as
 
-* The image is built for the
-  [`linux/amd64` platform](https://unix.stackexchange.com/questions/53415/why-are-64-bit-distros-often-called-amd64)
+* The external image has a variant matching the `platform` selected in `from_registry`, or `linux/amd64` by default. See [choosing Image platforms](/docs/guide/images#choose-the-image-platform).
 * The image has a [compatible `ENTRYPOINT`](#entrypoint)
 
 Additionally, to be used with a Modal Function, the image needs to have `python` and `pip`

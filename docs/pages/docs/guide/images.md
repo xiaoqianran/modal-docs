@@ -274,6 +274,25 @@ image = (
 )
 ```
 
+## Choose the Image platform
+
+Modal builds Images for `linux/amd64` platform by default. To build an Image for a
+different platform, such as `linux/arm64`, pass a `platform` argument to your Image
+constructor. (`debian_slim`, `micromamba`, `from_registry`, `from_dockerfile`,
+`from_scratch`)
+
+Modal currently supports:
+
+* `linux/amd64` (default)
+* `linux/arm64`
+
+```python
+image = modal.Image.debian_slim(platform="linux/arm64").uv_pip_install("numpy")
+```
+
+Subsequent build steps, as well as Functions or Sandboxes started with the Image
+run on machines which support the given `platform`.
+
 ## Use `mamba` instead of `pip` with `micromamba_install`
 
 `pip` installs Python packages, but some Python workloads require the

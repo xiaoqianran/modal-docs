@@ -170,7 +170,7 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 
 {/片段} </CodeTabs>
 
-此策略在沙盒中是不可见的：任何内容中都没有使用任何秘密
+此策略在沙箱中是不可见的：任何内容中都没有使用任何秘密
 标头替换已添加到沙盒环境中。
 
 ## 更新正在运行的沙箱上的策略您可以在正在运行的沙箱上替换出站策略，而无需重新启动它。
@@ -225,7 +225,7 @@ if err != nil {
 ## 它是如何工作的
 
 当使用出站策略创建沙箱时，Modal 会附加一个小型代理
-位于沙箱的出站网络路径上。
+位于沙盒的出站网络路径上。
 端口 443 上的出站 TCP 流量通过代理重定向，该代理读取
 的目标域
 TLS 中的 [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication)
@@ -238,6 +238,13 @@ TLS 中的 [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication)
 沙箱](#tls-trust-inside-the-sandbox)。代理注入配置的
 标头并通过单独的 TLS 将请求转发到目的地
 连接。
+
+代理与沙箱对话 HTTP/1.1 或 HTTP/2，无论目的地如何
+从客户提供的协议中选择
+[ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)。
+只要目标支持，gRPC 和其他仅 HTTP/2 的客户端就可以工作
+HTTP/2。不共享协议的客户端和目标无法通过 TLS
+握手。
 
 如果域不匹配任何规则，则连接通过
 未受影响。
@@ -262,24 +269,20 @@ Modal 还在沙箱中设置通用环境变量，指向
 * `REQUESTS_CA_BUNDLE`
 * `CURL_CA_BUNDLE`
 * `NODE_EXTRA_CA_CERTS`
-
-如果您选择的 HTTP 客户端无法识别这些环境变量，或者
+* `GRPC_DEFAULT_SSL_ROOTS_FILE_PATH`如果您选择的 HTTP 客户端无法识别这些环境变量，或者
 如果您的系统 CA 捆绑包位于我们不附加 CA 的位置
 证书，您需要手动配置客户端来读取该证书
 `/etc/modal/sandbox-egress-ca.crt` 的证书。
 
 ## 限制
 
-此功能有一些已知的限制。我们正在努力改进此功能，但目前我们知道以下功能不起作用：
+此功能有一些已知的限制。我们正在努力改进
+此功能，但目前我们知道以下功能不起作用：
 
-* 我们仅支持双向 HTTP/1.1。安装的代理只会
-  通过 [ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation) 通告 HTTP/1.1
-  并且仅在将连接转发到目标时使用 HTTP/1.1。
-  这意味着仅 HTTP/2 的流量（包括 gRPC）将不起作用。
 * 只有命名的 Secrets 才有效。短暂的秘密（`Secret.from_dict`）不是
   还支持。
 * 出境保单不能与`block_network`同时使用，
-  `outbound_domain_allowlist`，`outbound_cidr_allowlist`，实验
+  `outbound_domain_allowlist`，`outbound_cidr_allowlist`，实验版
   `proxy_traffic_via_sidecar`选项，或[内存
   快照](/docs/guide/sandbox-snapshots) (`enable_snapshot`)。
 * 出站策略只能应用于主沙盒容器。
