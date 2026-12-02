@@ -134,7 +134,7 @@ func main() {
 ＃＃ 配置
 沙箱是通过参数配置的
 [`Sandbox.create`](/docs/sdk/py/latest/Sandbox#create)。参考`Sandbox.create`
-有关沙箱配置的完整文档，或参见
+有关沙箱配置的完整文档，或参阅
 [JavaScript](/docs/sdk/js/latest/Sandbox) 和 [Go](/docs/sdk/go/latest/Sandbox)
 SDK 参考。
 
@@ -279,15 +279,15 @@ func main() {
 生命周期事件按顺序为：
 
 1. **已创建** — 已向 Modal 请求并注册沙盒。在此
-   指出 Sandbox 对象存在并具有 ID，但尚未使用任何计算资源
+   指出 Sandbox 对象存在并具有 ID，但没有计算资源
    尚未分配。这是调用`Sandbox.create`后的初始状态。
 
-2. **已安排** — 沙箱已安排给特定工作人员。的
+2. **已安排** — 沙盒已安排给特定工作人员。的
    工作人员现在正在配置沙箱所需的资源（CPU、内存、GPU、
    卷等）并准备容器环境。沙盒将
-   容器完全初始化后，转换到 **Started**。
+   容器完全初始化后，过渡到 **Started**。
 
-3. **开始** — 沙盒的容器已在工作人员上启动，并且
+3. **开始** — 沙箱的容器已在工作人员上启动，并且
    入口点进程（如果有）正在运行。此时就可以开始执行了
    沙盒内的命令带有`sandbox.exec(...)`。网络隧道和容量
    坐骑处于活动状态。
@@ -298,7 +298,7 @@ func main() {
    在处理请求之前需要预热时间。如果就绪探针是
    未配置，一旦沙盒启动，就会触发此事件。
 
-5. **完成** — 沙盒已停止运行。这可能会发生在几个人身上
+5. **完成** — 沙箱已停止运行。这可能会发生在几个人身上
    原因：入口点进程自行退出，沙箱被显式地退出
    终止（通过仪表板或`sandbox.terminate()`），超时或空闲超时
    已达到，或发生内存不足的情况。完成后，不再继续
@@ -353,7 +353,7 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 
 ### 空闲超时
 
-沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙盒被视为处于活动状态：
+沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙箱被视为处于活动状态：
 
 1.它有一个正在运行的活动[命令](/docs/guide/sandbox-spawn)（通过[`sb.exec(...)`](/docs/sdk/py/latest/Sandbox#exec)）
 2.它的标准输入正在被写入（通过[`sb.stdin.write()`](/docs/sdk/py/latest/Sandbox#stdin)）
@@ -741,7 +741,7 @@ fmt.Println(returnCodeSb) // 137
 
 沙箱在两个运行时之一上运行：
 
-* [**gVisor**](https://gvisor.dev/)，Google开发的容器运行时，
+* [**gVisor**](https://gvisor.dev/)，Google 开发的容器运行时，
   提供强隔离，适合大多数工作负载。
 * **虚拟机** 在具有自己的 Linux 内核的虚拟机中运行沙箱。使用
   适用于需要完整 Linux 环境的工作负载的 VM 运行时，例如
@@ -794,7 +794,7 @@ fmt.Println(string(stdout)) // Linux modal 7.2.6
 
 使用VM运行时在沙箱中运行Docker。启动 `dockerd` 作为沙箱
 入口点并使用 `sb.exec` 运行容器。 Docker 桥上的容器
-可以互相到达，并且`/var/lib/docker`包含在[文件系统快照](/docs/guide/sandbox-snapshots#filesystem-snapshots)。
+可以互相到达，`/var/lib/docker`包含在[文件系统快照](/docs/guide/sandbox-snapshots#filesystem-snapshots)。
 
 <CodeTabs>
   {#snippet python()}
@@ -1150,7 +1150,9 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 更具体的例子。
 
 ## 从其他代码引用沙箱
-如果您有正在运行的沙箱，则可以使用 `from_id` 方法检索它。
+如果您有正在运行的沙箱，则可以使用 `from_id` 方法引用它。这会返回一个
+惰性句柄，在第一个操作之前不执行任何网络 I/O。在Python中，
+沙箱的`returncode`是`None`，直到调用`.poll()`或`.wait()`。
 
 <CodeTabs>
   {#snippet python()}
@@ -1177,7 +1179,7 @@ sb_id = sb.object_id
 
 # ... later in the program ...
 
-sb2 = await modal.Sandbox.from_id.aio(sb_id)
+sb2 = modal.Sandbox.from_id(sb_id)
 p = await sb2.exec.aio("echo", "hello")
 print(await p.stdout.read.aio())
 await sb2.terminate.aio()
@@ -1218,11 +1220,12 @@ fmt.Println(string(stdout))
 
 {/片段} </CodeTabs>
 
-一个常见的用例是保持沙箱池可用于执行任务
-当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
+一个常见的用例是保持沙箱池可用于执行任务当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
 重用它们，在使用它们的任何函数中关闭`object_id`。
 
-## 命名沙箱您可以在创建沙箱时为其指定名称。每个名称在应用程序中必须是唯一的 -
+## 命名沙箱
+
+您可以在创建沙箱时为其指定名称。每个名称在应用程序中必须是唯一的 -
 一次只有一个“正在运行”的沙箱可以使用给定名称。请注意，关联的应用程序必须是
 已部署的应用程序。一旦沙箱完全停止运行，其名称就可以重复使用。
 一些应用程序发现沙箱名称对于确保不超过一个沙箱是有用的。
@@ -1230,7 +1233,7 @@ fmt.Println(string(stdout))
 会引发错误。
 
 <CodeTabs>
-  {#snippet python()}
+{#snippet python()}
 
 ```python notest
 sb1 = modal.Sandbox.create(app=sb_app, name="my-name")
@@ -1273,6 +1276,7 @@ sb2, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 ```
 
 {/片段} </CodeTabs>
+
 可以使用 `from_name()` *但只能从已部署的应用程序中获取指定的沙箱
 如果沙盒当前正在运行*。如果没有找到正在运行的沙箱，`from_name()`将引发
 一个错误。
@@ -1333,14 +1337,13 @@ sb2, err := mc.Sandboxes.FromName(ctx, "my-app", "my-name", nil)
 fmt.Println(sb1.SandboxID == sb2.SandboxID)
 ```
 
-{/片段} </CodeTabs>
-
-沙箱名称只能包含字母数字字符、短划线、句点和下划线，并且必须
+{/片段} </CodeTabs>沙箱名称只能包含字母数字字符、短划线、句点和下划线，并且必须
 少于 64 个字符。
 
 ## 标记
 
-沙箱还可以用键值对标记。可以使用这些标签过滤 `Sandbox.list` 中的结果并
+沙箱还可以用键值对标记。可以使用这些标签
+过滤 `Sandbox.list` 中的结果并
 [细分沙盒成本](/docs/guide/sandbox-resources#cost-attribution)。标签是
 受这些限制：
 
@@ -1403,7 +1406,6 @@ async for sandbox in modal.Sandbox.list.aio(
 ```
 
 {/片段}
-
 {#snippet javascript()}
 
 ```javascript notest
@@ -1484,6 +1486,7 @@ for sandbox := range it {
 {/片段} </CodeTabs>
 
 ## 清理客户端资源
+
 当您使用 SDK 中的沙箱句柄与沙箱交互时（例如，
 调用`exec()`），它打开与远程沙箱的直接连接并保持
 它为后续命令打开。此连接和相关资源是

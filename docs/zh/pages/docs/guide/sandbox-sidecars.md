@@ -49,20 +49,20 @@ Sidecars 通过 Sandbox 上的 sidecars 界面进行管理
 * 独立于主沙盒容器运行自己的映像。
 * 与主 Sandbox 容器和其他 Sidecar 容器隔离
 与单独沙箱相同的隔离边界：gVisor 或 VM，具体取决于
-  沙箱的[运行时](/docs/guide/sandboxes#runtimes)。
+  沙盒的[运行时](/docs/guide/sandboxes#runtimes)。
 * 可以通过内部桥接网络与主沙箱容器进行通信
   和其他边车容器。在我们的基准测试中，沙箱之间的通信
   它的 Sidecar 比独立沙箱之间的速度至少快 3 倍
   同一地区。
 * 通过Modal SDK创建，而不是从Sandbox内部创建，因此代码运行
   在主沙盒容器中无法创建或修改它。
-* 可以在沙箱的生命周期内动态创建、终止和替换。
+* 可以在沙盒的生命周期内动态创建、终止和替换。
   终止沙盒会停止其所有 Sidecar。
 * 拥有自己的[出站网络策略](#outbound-access-control)，独立于主沙盒容器。
 * 共享Sandbox的CPU和内存，这使得Sidecars更具成本效益
   而不是在多个沙箱中运行相同的进程。参见
   [资源配置](#resource-configuration)。
-* 支持像主沙盒容器一样执行命令。
+* 支持像主沙箱容器一样执行命令。
 
 ## 用法
 
@@ -447,29 +447,23 @@ fmt.Println(string(stdout))
 Sidecar 可以通过创建它时使用的 `name` 访问。这些主机名是
 列于`/etc/hosts`。
 
-同一Sandbox中容器之间的流量不受任何
-容器的出站允许列表，无论是 CIDR 还是域。例如，一个主
-具有 `outbound_domain_allowlist` 的容器可以通过名称连接到 Sidecar，
-而`outbound_cidr_allowlist`为空的Sidecar仍然可以到达`main`。
-这仅适用于同一沙盒中的容器；其他私有IP地址
+`main`沙箱容器和Sidecars之间的流量不受沙箱`OutboundPolicy`的约束，
+同样，Sidecar 的 `outbound_cidr_allowlist` 和 `outbound_domain_allowlist` 不适用于主容器或其他 Sidecar 的流量。其他私有IP地址
 保持封锁状态。
-
 ### 出站访问控制
 
-每个Sidecar都有自己的出站网络策略，独立于主
+每个Sidecar都有自己的出站网络访问控制，独立于主
 容器的并默认打开。 Sidecar 不会继承 Sandbox 的
-`outbound_cidr_allowlist` 或 `outbound_domain_allowlist`，并限制一个
+出站策略或许可名单，并限制其中之一
 Sidecar 不会影响主容器或其他 Sidecar。
 
-在创建 Sidecar 时设置其出站允许列表。这些选项的行为
-就像同名的沙箱选项一样：
+创建 Sidecar 时设置其出站允许列表：
 
-* `outbound_cidr_allowlist` 仅允许流量到达列出的 IP 范围，使用
-  任何协议。
+* `outbound_cidr_allowlist` 仅允许流量到达列出的 IPv4 范围，使用
+  任何协议或端口。
 * `outbound_domain_allowlist` 仅允许端口 443 上的 TLS 流量到达所列的
   域，匹配于
-  [SNI](/docs/guide/sandbox-networking#how-domain-filtering-works)。通配符
-  支持诸如`*.example.com`之类的前缀。
+  [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication)。通配符支持诸如`*.example.com`之类的前缀，并且也匹配`example.com`。
 * 设置两个白名单后，将允许与任一白名单匹配的流量。
 
 <CodeTabs>
@@ -530,22 +524,21 @@ Sidecar 不支持`block_network`，因为完全网络阻塞的 Sidecar
 </Callout>
 
 Sidecar的出站网络策略在Sidecar创建时就固定了。
-在运行时更新沙盒的网络策略
-（Python 中的`_experimental_set_outbound_network_policy`，Python 中的`updateNetworkPolicy`
-JavaScript，Go 中的`UpdateNetworkPolicy`）仅更改主容器的政策并且永远不会影响 Sidecars。要更改 Sidecar 的策略，请将其终止
+在运行时更新沙盒的出站策略只会更改主容器的
+政策，并且永远不会影响 Sidecar。要更改 Sidecar 的策略，请将其终止
 并创建一个替代品。
 
-|选项 |沙箱（主容器）|边车 |
-| ------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
+|选项|沙箱（主容器）|边车 || -------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
 | `block_network` |支持 |不支持。使用空的`outbound_cidr_allowlist`|
-| `outbound_cidr_allowlist` |支持 |支持，按 Sidecar 设置 |
-| `outbound_domain_allowlist` *（测试版）* |支持 |支持，按 Sidecar 设置 |
+| [出站政策](/docs/guide/outbound-policies) (`outbound_policy`) |支持 |不支持。使用下面的许可名单 |
+| `outbound_cidr_allowlist` |已弃用 |支持，按 Sidecar 设置 |
+| `outbound_domain_allowlist` |已弃用 |支持，按 Sidecar 设置 |
 |模态代理 (`proxy`) |支持 |支持，按 Sidecar 设置（不在 GPU 沙箱上）|
-| [出站策略](/docs/guide/sandbox-secret-injection) |支持 |不支持 |
-|在运行时更新策略 |支持（实验性）|不支持；创建替代 Sidecar |
+|在运行时更新策略 |支持 |不支持；创建替代 Sidecar |
 
-### 模态代理您可以指定来自 Sidecar 的流量应通过
-[Proxy](/docs/guide/proxy-ips) 通过在 Sidecar 创建时传递 `proxy` ，就像
+### 模态代理
+
+您可以指定来自 Sidecar 的流量应通过[Proxy](/docs/guide/proxy-ips) 通过在创建 Sidecar 时传递 `proxy` ，就像
 对于沙箱。 Sidecar 的代理是独立于主代理配置的
 容器的，因此其静态出站 IP 可能与主容器的不同。
 GPU 不支持将代理与 Sidecar 一起使用
@@ -557,7 +550,6 @@ Sidecars 可用于检查来自主沙箱的传出 HTTPS 流量
 不同上下文中的容器，例如执行更高级的请求
 过滤、检查日志请求或注入主要的秘密
 沙盒容器不应具有访问权限。
-
 通常，应用程序需要支持显式代理配置，例如
 尊重 `HTTPS_PROXY` 环境变量，通过 Sidecar 路由流量。
 要包含来自**代理不知道**应用程序的 HTTPS 流量（端口 443 上的 TCP），您可以
@@ -624,7 +616,6 @@ Sidecar 接收原始 TLS 流并且必须读取目标主机名
 仅中继从主容器到端口 443 的 TCP 流量。出口从
 代理 Sidecar 本身以及来自任何其他 Sidecar 的代理 Sidecar 不会被中继并遵循
 每个容器自己的[出站访问控制](#outbound-access-control)。
-
 继电器闭合失败。直到具有配置名称的 Sidecar 运行为止，
 退出后，来自主容器的 HTTPS 连接将被拒绝
 而不是直接出去。一个新创建的同名 Sidecar 需要
@@ -632,25 +623,24 @@ Sidecar 接收原始 TLS 流并且必须读取目标主机名
 
 #### 与出口控制的交互
 
-* 沙盒上的 `outbound_cidr_allowlist` 控制除
-  443，但无论白名单是什么，端口 443 上的中继流量都会通过包含。
-* 中继流量由代理 Sidecar 自己的出口控制控制，
-  默认打开。除非您通过`outbound_cidr_allowlist`或
-  `outbound_domain_allowlist` 到代理Sidecar，中继流量可以到达任何
-  代理 Sidecar 连接到的目的地。
+在主容器上，`proxy_traffic_via_sidecar` 与[出站策略](/docs/guide/outbound-policies) 交互：（HTTPS，端口 443）连接首先必须得到 `OutboundPolicy` 的允许，否则它永远不会到达 Sidecar。 `allow_tls_decryption`（HTTPS 路由所需）不能与 `proxy_traffic_via_sidecar` 一起使用。
 
-`proxy_traffic_via_sidecar` 不能与 `block_network` 组合使用，
-`outbound_domain_allowlist`，模态代理（`proxy`），或者
-沙箱上的[出站策略](/docs/guide/sandbox-secret-injection)。一个
-允许沙箱`outbound_cidr_allowlist`。
+它也不能与`block_network`（已弃用的`outbound_domain_allowlist`）组合使用，
+或模态代理（`proxy`）。
 
-对于`proxy_traffic_via_sidecar`，Sidecar 名称不能为空或`main`，必须
+`proxy_traffic_via_sidecar` Sidecar 名称不能为空或`main`，必须
 最多 64 个字符长，并且只能包含字母、数字、短划线、
 和下划线。
+
+在 Sidecar 上，中继流量由代理 Sidecar 自己的出口控制控制，这
+默认打开。除非您通过`outbound_cidr_allowlist`或
+`outbound_domain_allowlist` 到代理Sidecar，中继流量可以到达任意
+代理 Sidecar 连接到的目的地。
 
 ### 连接令牌
 
 <Callout variant="info">
+
 Sidecars可以直接连接到主容器上的每个端口，包括
 [连接令牌](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets) 的端口
 将请求路由到。 Sidecar 发送到该端口的请求不需要令牌，
@@ -679,7 +669,7 @@ Sidecars可以直接连接到主容器上的每个端口，包括
 
 在 VM 运行时上，启动 Sandbox 时需要为任何 Sidecar 预留内存。
 预留空间是从主 VM 的内存中划分出来的：它以 `memory - reserve` 启动，并且如果
-沙盒使用[内存爆发](/docs/guide/sandbox-resources)，永远不会超过`limit - reserve`，
+沙箱使用[内存爆发](/docs/guide/sandbox-resources)，永远不会超过`limit - reserve`，
 留下边车的储备。该请求必须为主虚拟机留下至少 1024 MiB。与每一个Sidecar 启动时，您可以指定用于该 Sidecar 的储备量，或者保留
 选项为空以使用全部剩余储备：
 
@@ -786,8 +776,9 @@ _ = worker
 * **不支持内存快照**：Sidecar的[文件系统](/docs/guide/sandbox-snapshots#filesystem-snapshots)和[单个目录](/docs/guide/sandbox-snapshots#directory-snapshots)可以独立进行快照，但Sidecar内存状态不能用
   [内存快照](/docs/guide/sandbox-snapshots#memory-snapshots)。
 * **Sidecars 绕过 Connect Tokens**：Sidecar 可以直接到达主容器的 Connect Token 端口并设置任何
-  `X-Verified-User-Data` 标头。请参阅[连接令牌](#connect-tokens)。
+  `X-Verified-User-Data` 标题。请参阅[连接令牌](#connect-tokens)。
 * **Sidecar 没有`block_network`**：Sidecar 无法完全网络阻塞，
   并且其出站网络策略创建后无法更改。参见
   [出站访问控制](#outbound-access-control)。
-* **不保留对 /etc/hosts 的更改**：`/etc/hosts` 在 sidecar 创建/终止时重写，并且不保留用户更改。
+* 域允许列表存在 [域前置](https://en.wikipedia.org/wiki/Domain_fronting) 的风险，因为它们是通过查看未加密的 SNI 标头来应用的。
+* **对 /etc/hosts 的更改不会保留**：`/etc/hosts` 在 sidecar 创建/终止时重写，并且不会保留用户更改。

@@ -33,6 +33,7 @@ Examples:
 
 ```
 modal image build -t my-image .
+modal image build -t my-image --platform linux/arm64 .
 modal image build --name my-image:v2 -f docker/Dockerfile .
 modal image build -t my-env/my-image .
 modal image build -t my-image --registry-secret my-registry-creds .
@@ -52,6 +53,7 @@ modal image build [OPTIONS] CONTEXT_DIR
 * `--registry-secret SECRET_NAME`: Name of a Secret with credentials for pulling the base image from a private registry.
 * `--registry-secret-from-env VAR[,VAR...]`: Comma-separated local environment variable names holding registry credentials. Cannot be combined with --registry-secret.
 * `--force-build`: Rebuild every layer of the Image, ignoring cached builds.
+* `--platform OS/ARCH`: Platform of the Image, e.g. `linux/arm64`.
 * `-e, --env TEXT`: Environment to interact with. If unspecified, defers to `MODAL_ENVIRONMENT`, your active local profile, or your workspace default, in that order.
 * `--help`: Show this message and exit.
 
@@ -148,6 +150,7 @@ Examples:
 
 ```bash
 modal image pull docker.io/node:20
+modal image pull docker.io/node:20 --platform linux/arm64
 modal image pull nvcr.io/nvidia/pytorch:25.01-py3 --name pytorch:25
 modal image pull docker.io/node:20 --name prod/node:20
 ```
@@ -184,5 +187,6 @@ modal image pull [OPTIONS] IMAGE_REF
 * `--registry-secret TEXT`: Name of a modal.Secret holding registry credentials.
 * `--registry-secret-from-env VAR[,VAR...]`: Comma-separated local environment variable names holding registry credentials. Cannot be combined with --registry-secret.
 * `--force-build`: Pull the image from the registry again, replacing a cached Image.
+* `--platform OS/ARCH`: Platform of the Image, e.g. `linux/arm64`.
 * `-e, --env TEXT`: Environment to interact with. If unspecified, defers to `MODAL_ENVIRONMENT`, your active local profile, or your workspace default, in that order.
 * `--help`: Show this message and exit.

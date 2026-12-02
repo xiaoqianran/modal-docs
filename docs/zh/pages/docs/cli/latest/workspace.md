@@ -19,16 +19,62 @@ modal workspace [OPTIONS] COMMAND [ARGS]...
 
 **命令**：
 
+* `audit-logs`：将工作区审核日志显示为 JSON（默认）或 CSV。
 * `member-tokens`：管理会员 API 令牌。
 * `members`：查看当前Workspace的成员。
 * `proxy-tokens`：管理当前Workspace的代理代币。
 * `service-users`：管理服务用户。
-* `settings`：管理工作区设置。
+* `settings`：管理工作区设置。## `modal workspace audit-logs`
+
+将当前工作区的审核日志显示为换行符分隔的 JSON（默认）或 CSV。
+
+默认情况下，此命令打印过去 7 天内最新的 100 个事件。有了`--since`，它
+打印范围内的每个事件，最早的事件在前。范围不能超过 7 天。
+
+每行包含一个完整的事件，包括元数据，以及毫秒精度的 UTC 时间戳。
+
+使用`--count`计数需要`--since`指定时间范围的开始。
+
+示例：
+
+```bash
+# Newest 100 events
+modal workspace audit-logs
+
+# Every deploy or stop in the last 2 days
+modal workspace audit-logs -q 'action:(app.deploy OR app.stop)' --since 2d
+
+# Every field of each event, one JSON object per line
+modal workspace audit-logs --since 1d
+
+# Export every event in the last day as CSV
+modal workspace audit-logs --since 1d --csv > audit.csv
+
+# How many secrets were created in the last 7 days
+modal workspace audit-logs -q 'action:secret.create' --since 7d --count
+```
+
+**用法**：
+
+```shell
+modal workspace audit-logs [OPTIONS]
+```
+
+**选项**：
+
+* `-q, --query TEXT`：使用审核日志搜索语法过滤事件。参见https://modal.com/docs/guide/audit-logs#filtering
+* `--since TEXT`：时间范围的开始。接受 ISO 8601 日期时间或相对时间，例如“1d”（1 天前）、“2h”、“30m”。
+* `--until TEXT`：时间范围结束；接受与 --since 相同的参数类型。
+* `-n, --limit INTEGER`：显示范围内最新的N个事件。
+* `--count`：打印匹配事件的数量；需要--since。
+* `--csv`：输出 CSV，而不是换行符分隔的 JSON。
+* `--help`：显示此消息并退出。
 
 ## `modal workspace member-tokens`
 
-管理会员 API 令牌。所有成员令牌都与工作区的唯一成员相关联。任何使用 Modal 的请求
-令牌被验证为关联的成员（因此，受以下权限的约束）
+管理会员 API 令牌。
+
+所有成员令牌都与工作区的唯一成员相关联。任何使用 Modal 的请求令牌被验证为关联的成员（因此，受以下权限的约束）
 已分配给特定成员）。工作区所有者和管理员可以使用 [`modal environment roles update`](https://modal.com/docs/cli/latest/environment#modal-environment-roles-update)
 以编程方式更新这些权限。
 
@@ -47,8 +93,8 @@ modal workspace member-tokens [OPTIONS] COMMAND [ARGS]...
 
 **命令**：
 
-* `delete`：删除此工作空间中的会员令牌。
-* `disable`：禁用此工作空间中的成员令牌。
+* `delete`：删除该工作空间中的成员令牌。
+* `disable`：禁用此工作区中的成员令牌。
 * `enable`：在此工作空间中启用成员令牌。
 * `list`：列出工作区中的成员代币。
 
@@ -56,30 +102,34 @@ modal workspace member-tokens [OPTIONS] COMMAND [ARGS]...
 
 删除此工作区中的成员令牌。
 
-请注意，此操作是不可逆转的。这将立即使目标令牌失效，并将
-使其无法通过 Modal 进行身份验证。
+请注意，此操作是不可逆转的。这将立即使目标代币失效，并将
+使他们无法通过 Modal 进行身份验证。
 
 ```bash
-# Delete the Token with ID `ak-REDACTED`
+# Delete the token with ID `ak-REDACTED`
 modal workspace member-tokens delete ak-REDACTED
+
+# Delete multiple tokens
+modal workspace member-tokens delete ak-REDACTED ak-REDACTED
 ```
 
 **用法**：
 
 ```shell
-modal workspace member-tokens delete [OPTIONS] TOKEN_ID
+modal workspace member-tokens delete [OPTIONS] [TOKEN_IDS]...
 ```
 
 **选项**：
 
-* `--allow-missing`：如果Token不存在，不要报错。
+* `--allow-missing`：如果任何指定的标记不存在，则不会出错。
 * `-y, --yes`：运行时不暂停确认。
 * `--help`：显示此消息并退出。
 
 ### `modal workspace member-tokens disable`
 
-在此工作区中禁用成员令牌。禁用的令牌不能用于通过 Modal 进行身份验证。不过可以重新启用
-在任何时候使用[`modal workspace member-tokens enable`](https://modal.com/docs/cli/latest/workspace#modal-workspace-member-tokens-enable)。
+在此工作区中禁用成员令牌。
+
+禁用的令牌不能用于通过 Modal 进行身份验证。不过可以重新启用在任何时候使用[`modal workspace member-tokens enable`](https://modal.com/docs/cli/latest/workspace#modal-workspace-member-tokens-enable)。
 
 您可以传递 `--all` 选项来禁用您创建的所有令牌。如果您是经理
 或以上，这将禁用您工作区中的所有令牌。
@@ -116,6 +166,7 @@ modal workspace member-tokens disable [OPTIONS] [TOKEN_IDS]...
 ### `modal workspace member-tokens enable`
 
 在此工作区中启用成员令牌。
+
 这是与禁用令牌相反的操作 - 给定禁用令牌，此命令将
 重新启用它，允许它通过 Modal 进行身份验证。
 
@@ -164,7 +215,8 @@ modal workspace member-tokens list [OPTIONS]
 
 **选项**：
 
-* `--json`：输出为 JSON。* `--help`：显示此消息并退出。
+* `--json`：输出为 JSON。
+* `--help`：显示此消息并退出。
 
 ## `modal workspace members`
 
@@ -176,9 +228,7 @@ modal workspace member-tokens list [OPTIONS]
 modal workspace members [OPTIONS] COMMAND [ARGS]...
 ```
 
-**选项**：
-
-* `--help`：显示此消息并退出。
+**选项**：* `--help`：显示此消息并退出。
 
 **命令**：
 
@@ -209,7 +259,6 @@ modal workspace members list [OPTIONS]
 与 API 令牌（使用 `ak-` 和 `as-` 前缀）互换。
 
 代理令牌作为请求标头传递，或者作为密钥/秘密对：
-
 ```
 Modal-Key: wk-123
 Modal-Secret: ws-456
@@ -239,9 +288,9 @@ modal workspace proxy-tokens [OPTIONS] COMMAND [ARGS]...
 **命令**：
 
 * `allow`：允许代理令牌对环境进行身份验证。
-* `create`：在当前工作空间中创建代理令牌。* `delete`：从当前工作空间中删除代理令牌。
-* `list`：列出当前Workspace的代理代币。
-* `revoke`：撤销代理令牌对环境的访问权限。
+* `create`：在当前工作空间中创建代理令牌。
+* `delete`：从当前工作空间中删除代理令牌。
+* `list`：列出当前Workspace的代理代币。* `revoke`：撤销代理令牌对环境的访问权限。
 * `update`：更新当前工作区中的代理令牌。
 
 ### `modal workspace proxy-tokens allow`
@@ -285,12 +334,12 @@ modal workspace proxy-tokens create [OPTIONS]
 ```
 
 **选项**：
+
 * `--name TEXT`：帮助识别令牌的名称。
 * `--json`
 * `--help`：显示此消息并退出。
 
 ### `modal workspace proxy-tokens delete`
-
 从当前工作区中删除代理令牌。
 
 示例：
@@ -307,7 +356,7 @@ modal workspace proxy-tokens delete [OPTIONS] TOKEN_ID
 
 **选项**：
 
-* `-y, --yes`：直接运行，无需暂停确认。
+* `-y, --yes`：运行时不暂停确认。
 * `--help`：显示此消息并退出。
 
 ### `modal workspace proxy-tokens list`
@@ -334,7 +383,9 @@ modal workspace proxy-tokens list [OPTIONS]
 * `--json`
 * `--help`：显示此消息并退出。
 
-### `modal workspace proxy-tokens revoke`撤销代理令牌对环境的访问权限。
+### `modal workspace proxy-tokens revoke`
+
+撤销代理令牌对环境的访问权限。
 
 示例：
 
@@ -348,9 +399,7 @@ modal workspace proxy-tokens revoke wk-123 prod
 modal workspace proxy-tokens revoke [OPTIONS] TOKEN_ID ENVIRONMENT_NAME
 ```
 
-**选项**：
-
-* `--help`：显示此消息并退出。
+**选项**：* `--help`：显示此消息并退出。
 
 ### `modal workspace proxy-tokens update`
 
@@ -382,7 +431,6 @@ modal workspace proxy-tokens update [OPTIONS] TOKEN_ID SETTING VALUE
 
 服务用户是允许自动化系统与 Modal 交互的编程帐户。他们是
 非常适合 CI/CD 管道、自动化部署和其他需要身份验证的工作流程。
-
 服务用户凭据通常作为环境变量提供给进程：
 
 ```
@@ -408,8 +456,9 @@ modal workspace service-users [OPTIONS] COMMAND [ARGS]...
 **命令**：
 
 * `create`：在此工作区中创建服务用户。
-* `delete`：删除此工作空间中的服务用户。* `info`：检查此工作区中的服务用户。
-* `list`：列出此工作区中的所有服务用户。
+* `delete`：删除此工作空间中的服务用户。
+* `info`：检查此工作区中的服务用户。* `list`：列出此工作区中的所有服务用户。
+* `rotate`：轮换指定服务用户的凭据。
 * `set-role`：更新服务用户在特定环境中的角色。
 
 ### `modal workspace service-users create`
@@ -423,11 +472,11 @@ modal workspace service-users [OPTIONS] COMMAND [ARGS]...
 或[`modal environment roles update`](https://modal.com/docs/cli/latest/environment#modal-environment-roles-update)。
 
 或者，您还可以通过传递 `--expires-in` 来指定过期窗口。指定后
-经过一段时间后，该服务用户将被删除，并且与此相关的任何凭据
-该服务用户将停止工作。该选项需要一个正整数值，可选
-后缀为单位 `s`、`m`、`h` 或 `d`，分别表示秒、分钟、小时和天。
-如果未提供后缀，则该值将解释为秒。如果没有提供`--expires-in`，
-新创建的服务用户永远不会过期。
+经过一段时间后，该服务用户的凭据将停止工作。该选项需要一个
+正整数值，可选后缀为单位 `s`、`m`、`h` 或 `d`，表示秒，
+分别为分钟、小时和天。如果未提供后缀，则该值将解释为
+秒。如果未提供 `--expires-in`，则新创建的服务用户的凭据将
+永不过期。过期的凭据可以使用[`modal workspace service-users rotate`](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-rotate)刷新
 
 示例：
 
@@ -474,7 +523,7 @@ modal workspace service-users delete [OPTIONS] NAME
 **选项**：
 
 * `--allow-missing`：如果服务用户不存在，则不会出错。
-* `-y, --yes`：直接运行，无需暂停确认。
+* `-y, --yes`：运行时不暂停确认。
 * `--help`：显示此消息并退出。
 
 ### `modal workspace service-users info`
@@ -482,7 +531,6 @@ modal workspace service-users delete [OPTIONS] NAME
 检查此工作区中的服务用户。
 
 示例：
-
 ```bash
 # Inspect the Service User named `test-service-user`
 modal workspace service-users info test-service-user
@@ -490,6 +538,7 @@ modal workspace service-users info test-service-user
 # Inspect the Service User named `test-service-user-2`, outputting JSON
 modal workspace service-users info test-service-user-2 --json
 ```
+
 **用法**：
 
 ```shell
@@ -526,6 +575,44 @@ modal workspace service-users list [OPTIONS]
 **选项**：
 
 * `--json`：输出为 JSON。
+* `--help`：显示此消息并退出。
+
+### `modal workspace service-users rotate`
+
+轮换指定服务用户的凭据。此操作将创建与服务用户配对的新凭据，同时也会使
+任何现有的凭证。就像[`modal workspace service-users create`](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-create)，
+您可以使用 `--expires-in` 为新凭据提供过期时间。
+
+此外，您可以选择使用 `--grace-period` 提供宽限期。如果指定的话，
+任何以前的凭据将在规定的时间内继续有效。
+
+示例：
+
+```bash
+# Rotate the credentials for `test-1`
+modal workspace service-users rotate test-1
+
+# Two ways of rotating credentials, where both are configured to expire in 1 hour
+modal workspace service-users rotate test-2 --expires-in 3600
+modal workspace service-users rotate test-3 --expires-in 1h
+
+# Rotate credentials, while leaving the existing credentials active for 1 hour, outputting JSON:
+modal workspace service-users rotate test-4 --grace-period 1h --json
+```
+
+**用法**：
+
+```shell
+modal workspace service-users rotate [OPTIONS] [SERVICE_USER_NAMES]...
+```
+
+**选项**：
+
+* `--expires-in TEXT`：新创建的凭据过期之前的时间。接受整数（解释为秒）以及以 `s`、`m`、`h` 或 `d` 为后缀的值。
+* `--grace-period TEXT`：现有凭证被撤销之前的宽限期。接受整数（解释为秒）以及以 `s`、`m`、`h` 或 `d` 为后缀的值。
+* `--allow-missing`：如果指定的服务用户不存在，则不会出错。
+* `--json`：输出为 JSON。
+* `-y, --yes`：直接运行，无需暂停确认。
 * `--help`：显示此消息并退出。
 
 ### `modal workspace service-users set-role`

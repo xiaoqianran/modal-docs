@@ -35,6 +35,7 @@ SandboxCreateParams are options for creating a Modal Sandbox.
 * `MemoryLimitMiB` (`int`): Hard memory limit in MiB. Zero means no limit.
 * `Runtime` (`SandboxRuntime`): Runtime under which the Sandbox executes, or unset to let Modal pick.
 * `GPU` (`string`): GPU reservation for the Sandbox (e.g. "A100", "T4:2", "A100-80GB:4").
+* `GPUs` (`[]string`): GPU reservations for the Sandbox in order of preference. Cannot be used with GPU.
 * `Timeout` (`time.Duration`): Maximum lifetime of the Sandbox. Defaults to 5 minutes. If you pass zero you get the default 5 minutes.
 * `IdleTimeout` (`time.Duration`): The amount of time that a Sandbox can be idle before being terminated.
 * `Workdir` (`string`): Working directory of the Sandbox.
@@ -48,8 +49,8 @@ SandboxCreateParams are options for creating a Modal Sandbox.
 * `H2Ports` (`[]int`): List of encrypted ports to tunnel into the Sandbox, using HTTP/2.
 * `UnencryptedPorts` (`[]int`): List of ports to tunnel into the Sandbox without encryption.
 * `BlockNetwork` (`bool`): Whether to block all network access from the Sandbox.
-* `OutboundCIDRAllowlist` (`*Allowlist`): CIDRs the Sandbox is allowed to access. Non-nil enables allowlist mode; nil means open access. Cannot be used with BlockNetwork.
-* `OutboundDomainAllowlist` (`*Allowlist`): Domain names the Sandbox is allowed to access (supports wildcard prefixes like \*.example.com). Non-nil enables allowlist mode; nil means open access. Cannot be used with BlockNetwork.
+* `OutboundCIDRAllowlist` (`*Allowlist`): CIDRs the Sandbox is allowed to access. Non-nil enables allowlist mode; nil means open access. Cannot be used with BlockNetwork. Deprecated: Use OutboundPolicy with an OutboundRouteIP instead. OutboundCIDRAllowlist will be removed in a future release.
+* `OutboundDomainAllowlist` (`*Allowlist`): Domain names the Sandbox is allowed to access (supports wildcard prefixes like \*.example.com). Non-nil enables allowlist mode; nil means open access. Cannot be used with BlockNetwork. Deprecated: Use OutboundPolicy with an OutboundRouteTLS instead, or an OutboundRouteHTTPS for HTTPS-specific features. OutboundDomainAllowlist will be removed in a future release.
 * `InboundCIDRAllowlist` (`[]string`): List of CIDRs allowed to connect inbound to the Sandbox (encrypted tunnels and connection tokens). If empty, all IPs are allowed.
 * `I6PN` (`bool`): Enable private IPv6 networking (i6pn) so Sandboxes in the same workspace can reach each other at their i6pn.modal.local address. Pin every Sandbox in the group to the same specific region. Cannot be used with BlockNetwork.
 * `Cloud` (`string`): Cloud provider to run the Sandbox on.
@@ -59,78 +60,13 @@ SandboxCreateParams are options for creating a Modal Sandbox.
 * `ReadinessProbe` (`*Probe`): Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts.
 * `Name` (`string`): Optional name for the Sandbox. Unique within an App.
 * `Tags` (`map[string]string`): Tags to attach to the Sandbox. Filterable via SandboxList.
-* `ExperimentalOptions` (`map[string]any`): Experimental options. Values must be bool or string. Set "enable\_exit\_snapshot" to true to capture a filesystem snapshot when the Sandbox exits, retrievable with Sandbox.ExperimentalGetExitSnapshot.
+* `ExperimentalOptions` (`map[string]any`): Experimental options. Values must be bool or string, except as noted. Set "enable\_exit\_snapshot" to true to capture a filesystem snapshot when the Sandbox exits, retrievable with Sandbox.ExperimentalGetExitSnapshot. For persistent Sandboxes, set "drain\_timeout\_secs" to an int to choose how many seconds running exec commands may finish when the Sandbox pauses at its session or idle timeout; new exec commands are refused meanwhile. It defaults to 60.
 * `CustomDomain` (`string`): If non-empty, connections to this Sandbox will be subdomains of this domain rather than the default. This requires prior manual setup by Modal and is only available for Enterprise customers.
 * `IncludeOidcIdentityToken` (`bool`): If true, the sandbox will receive a MODAL\_IDENTITY\_TOKEN env var for OIDC-based auth (e.g. to AWS, GCP).
 * `ExperimentalEnableSnapshot` (`bool`): Enable memory snapshots.
 * `ExperimentalPersistent` (`bool`)
-* `ExperimentalOutboundPolicy` (`*ExperimentalOutboundPolicy`): EXPERIMENTAL: the API is subject to change. Configuration for replacing headers in outbound HTTPS requests from the Sandbox. Secrets referenced by the policy are resolved outside the Sandbox and are never visible to the workload.
-
-## ExperimentalCreate
-
-*Accessed via `client.Sandboxes`*
-
-```go
-ExperimentalCreate(ctx context.Context, app *App, image *Image, params *SandboxCreateParams) (*Sandbox, error)
-```
-
-ExperimentalCreate creates a new Sandbox using the experimental V2 backend.
-
-Supported features include exec, encrypted tunnels, wait/poll/terminate,
-CPU and memory configuration, region placement, volumes, cloud bucket
-mounts (with static credentials via Secret or OidcAuthRoleArn), OIDC identity
-tokens, proxies, filesystem snapshots, and custom domains (CustomDomain
-allows connections to the Sandbox via a subdomain of that parent domain
-rather than a default Modal domain; requires prior setup by Modal).
-
-Set ExperimentalEnableSnapshot to create a Sandbox that can be snapshotted
-with `Sandbox.ExperimentalSnapshot`. Features like network file systems and
-GPUs are not supported.
-
-V2 sandboxes created with this method are not currently returned by List. A
-named Sandbox can be looked up with ExperimentalFromName; otherwise store
-Sandbox.SandboxID and use FromID to reattach.
-
-**Parameters** (`SandboxCreateParams`)
-
-SandboxCreateParams are options for creating a Modal Sandbox.
-
-* `CPU` (`float64`): CPU request in fractional, physical cores. Modal Sandboxes support bursting above the CPU request, so most users don't need to specify a request.
-* `CPULimit` (`float64`): Hard limit in fractional, physical CPU cores. Zero means no limit.
-* `MemoryMiB` (`int`): Memory request in MiB. Modal Sandboxes support bursting above the memory request, so most users don't need to specify a request.
-* `MemoryLimitMiB` (`int`): Hard memory limit in MiB. Zero means no limit.
-* `Runtime` (`SandboxRuntime`): Runtime under which the Sandbox executes, or unset to let Modal pick.
-* `GPU` (`string`): GPU reservation for the Sandbox (e.g. "A100", "T4:2", "A100-80GB:4").
-* `Timeout` (`time.Duration`): Maximum lifetime of the Sandbox. Defaults to 5 minutes. If you pass zero you get the default 5 minutes.
-* `IdleTimeout` (`time.Duration`): The amount of time that a Sandbox can be idle before being terminated.
-* `Workdir` (`string`): Working directory of the Sandbox.
-* `Command` (`[]string`): Command to run in the Sandbox on startup.
-* `Env` (`map[string]string`): Environment variables to set in the Sandbox.
-* `Secrets` (`[]*Secret`): Secrets to inject into the Sandbox as environment variables.
-* `Volumes` (`map[string]*Volume`): Mount points for Volumes.
-* `CloudBucketMounts` (`map[string]*CloudBucketMount`): Mount points for cloud buckets.
-* `PTY` (`bool`): Enable a PTY for the Sandbox entrypoint command. When enabled, all output (stdout and stderr from the process) is multiplexed into stdout, and the stderr stream is effectively empty.
-* `EncryptedPorts` (`[]int`): List of encrypted ports to tunnel into the Sandbox, with TLS encryption.
-* `H2Ports` (`[]int`): List of encrypted ports to tunnel into the Sandbox, using HTTP/2.
-* `UnencryptedPorts` (`[]int`): List of ports to tunnel into the Sandbox without encryption.
-* `BlockNetwork` (`bool`): Whether to block all network access from the Sandbox.
-* `OutboundCIDRAllowlist` (`*Allowlist`): CIDRs the Sandbox is allowed to access. Non-nil enables allowlist mode; nil means open access. Cannot be used with BlockNetwork.
-* `OutboundDomainAllowlist` (`*Allowlist`): Domain names the Sandbox is allowed to access (supports wildcard prefixes like \*.example.com). Non-nil enables allowlist mode; nil means open access. Cannot be used with BlockNetwork.
-* `InboundCIDRAllowlist` (`[]string`): List of CIDRs allowed to connect inbound to the Sandbox (encrypted tunnels and connection tokens). If empty, all IPs are allowed.
-* `I6PN` (`bool`): Enable private IPv6 networking (i6pn) so Sandboxes in the same workspace can reach each other at their i6pn.modal.local address. Pin every Sandbox in the group to the same specific region. Cannot be used with BlockNetwork.
-* `Cloud` (`string`): Cloud provider to run the Sandbox on.
-* `Regions` (`[]string`): Region(s) to run the Sandbox on.
-* `Verbose` (`bool`): Enable verbose logging.
-* `Proxy` (`*Proxy`): Reference to a Modal Proxy to use in front of this Sandbox.
-* `ReadinessProbe` (`*Probe`): Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts.
-* `Name` (`string`): Optional name for the Sandbox. Unique within an App.
-* `Tags` (`map[string]string`): Tags to attach to the Sandbox. Filterable via SandboxList.
-* `ExperimentalOptions` (`map[string]any`): Experimental options. Values must be bool or string. Set "enable\_exit\_snapshot" to true to capture a filesystem snapshot when the Sandbox exits, retrievable with Sandbox.ExperimentalGetExitSnapshot.
-* `CustomDomain` (`string`): If non-empty, connections to this Sandbox will be subdomains of this domain rather than the default. This requires prior manual setup by Modal and is only available for Enterprise customers.
-* `IncludeOidcIdentityToken` (`bool`): If true, the sandbox will receive a MODAL\_IDENTITY\_TOKEN env var for OIDC-based auth (e.g. to AWS, GCP).
-* `ExperimentalEnableSnapshot` (`bool`): Enable memory snapshots.
-* `ExperimentalPersistent` (`bool`)
-* `ExperimentalOutboundPolicy` (`*ExperimentalOutboundPolicy`): EXPERIMENTAL: the API is subject to change. Configuration for replacing headers in outbound HTTPS requests from the Sandbox. Secrets referenced by the policy are resolved outside the Sandbox and are never visible to the workload.
+* `ExperimentalOutboundPolicy` (`*ExperimentalOutboundPolicy`): Configuration for replacing headers in outbound HTTPS requests from the Sandbox. Secrets referenced by the policy are resolved outside the Sandbox and are never visible to the workload. Deprecated: Use OutboundPolicy with OutboundRouteHTTPS routes that set HeaderReplacements instead. ExperimentalOutboundPolicy will be removed in version 0.13.0.
+* `OutboundPolicy` (`*OutboundPolicy`): Route-based outbound network policy. Nil keeps all outbound traffic allowed. Cannot be used with BlockNetwork, OutboundCIDRAllowlist, OutboundDomainAllowlist or ExperimentalOutboundPolicy. Can be replaced later with Sandbox.SetOutboundPolicy.
 
 ## FromID
 
@@ -140,7 +76,7 @@ SandboxCreateParams are options for creating a Modal Sandbox.
 FromID(ctx context.Context, sandboxID string, params *SandboxFromIDParams) (*Sandbox, error)
 ```
 
-FromID returns a running Sandbox object from an ID.
+FromID constructs a Sandbox handle from a Sandbox ID of a previously created Sandbox, as retrieved by `sandbox.SandboxID`
 
 **Parameters** (`SandboxFromIDParams`)
 
@@ -166,26 +102,6 @@ A Sandbox's name is the `Name` argument passed to `App.CreateSandbox`.
 **Parameters** (`SandboxFromNameParams`)
 
 SandboxFromNameParams are options for finding deployed Sandbox objects by name.
-
-* `Environment` (`string`)
-* `IncludeTerminated` (`bool`): If IncludeTerminated is set to true and no Sandbox with the name is currently running, the most recent terminated Sandbox will be returned instead.
-
-## ExperimentalFromName
-
-*Accessed via `client.Sandboxes`*
-
-```go
-ExperimentalFromName(ctx context.Context, appName, name string, params *SandboxExperimentalFromNameParams) (*Sandbox, error)
-```
-
-ExperimentalFromName gets a running V2 Sandbox by name from a deployed App,
-i.e. a Sandbox created via ExperimentalCreate.
-
-EXPERIMENTAL: the API is subject to change.
-
-**Parameters** (`SandboxExperimentalFromNameParams`)
-
-SandboxExperimentalFromNameParams are options for SandboxService.ExperimentalFromName.
 
 * `Environment` (`string`)
 * `IncludeTerminated` (`bool`): If IncludeTerminated is set to true and no Sandbox with the name is currently running, the most recent terminated Sandbox will be returned instead.
@@ -228,29 +144,6 @@ SandboxListParams are options for listing Sandboxes.
 * `AppID` (`string`): Filter by App ID
 * `Tags` (`map[string]string`): Only include Sandboxes that have all these tags
 * `Environment` (`string`): Override environment for this request
-
-## ExperimentalList
-
-*Accessed via `client.Sandboxes`*
-
-```go
-ExperimentalList(ctx context.Context, params *SandboxExperimentalListParams) (iter.Seq2[*Sandbox, error], error)
-```
-
-ExperimentalList lists all sandboxes (v1 and v2).
-Pass AppID to scope to an App; omit it to list across the
-environment (deprecated — prefer scoping by AppID). If Tags are specified,
-only Sandboxes that have all those tags are returned.
-
-EXPERIMENTAL: the API is subject to change.
-
-**Parameters** (`SandboxExperimentalListParams`)
-
-SandboxExperimentalListParams are options for SandboxService.ExperimentalList.
-
-* `AppID` (`string`): The App to list Sandboxes under. Omit to list across the environment (deprecated).
-* `Tags` (`map[string]string`): Only include Sandboxes that have all these tags.
-* `Environment` (`string`): Override environment for this request (used only when AppID is empty).
 
 ## CreateConnectToken
 
@@ -339,7 +232,8 @@ ExperimentalPause(ctx context.Context, params *SandboxExperimentalPauseParams) e
 ```
 
 ExperimentalPause stops the Sandbox's current container, keeping its state so
-it can be resumed.
+it can be resumed. Running commands may finish first, for up to
+params.DrainTimeout.
 
 Only supported for experimental persistent Sandboxes.
 
@@ -349,7 +243,7 @@ EXPERIMENTAL: the API is subject to change.
 
 SandboxExperimentalPauseParams are options for Sandbox.ExperimentalPause.
 
-*No configurable options.*
+* `DrainTimeout` (`time.Duration`): How long running exec commands may finish before the Sandbox pauses. New exec commands are refused meanwhile. Must be a whole number of seconds. Defaults to the Sandbox's own drain timeout: the "drain\_timeout\_secs" experimental option it was created with, or 1 minute.
 
 ## ExperimentalResume
 
@@ -376,9 +270,9 @@ ExperimentalSetName(ctx context.Context, name string, params *SandboxExperimenta
 ```
 
 ExperimentalSetName assigns a name to a running V2 Sandbox that was created
-without one, i.e. a Sandbox created via ExperimentalCreate. A name may only be
-set once, and only on a Sandbox that has never had one; afterwards the Sandbox
-can be looked up with ExperimentalFromName. Names must be unique within an App.
+without one. A name may only be set once, and only on a Sandbox that has
+never had one; afterwards the Sandbox can be looked up with FromName.
+Names must be unique within an App.
 
 EXPERIMENTAL: the API is subject to change.
 
@@ -416,12 +310,14 @@ ExperimentalUpdateOutboundPolicy(ctx context.Context, policy *ExperimentalOutbou
 
 ExperimentalUpdateOutboundPolicy replaces the outbound policy of a running Sandbox.
 
-EXPERIMENTAL: the API is subject to change.
-
 The new policy replaces all existing policy configuration on the Sandbox;
 build a policy including any existing rules you want to keep.
 
 Only Sandboxes created with an ExperimentalOutboundPolicy can be updated this way.
+It also fails once the Sandbox's outbound policy has been set with
+Sandbox.SetOutboundPolicy.
+
+Deprecated: Use Sandbox.SetOutboundPolicy instead. ExperimentalUpdateOutboundPolicy will be removed in version 0.13.0.
 
 ## GetTags
 
@@ -484,6 +380,33 @@ reload may still complete in the background).
 SandboxReloadVolumesParams are options for Sandbox.ReloadVolumes.
 
 * `Timeout` (`time.Duration`): Timeout bounds how long the call waits. Defaults to 55 seconds.
+
+## SetOutboundPolicy
+
+```go
+SetOutboundPolicy(ctx context.Context, policy *OutboundPolicy) error
+```
+
+SetOutboundPolicy replaces the outbound policy of a running Sandbox.
+
+The new policy replaces the Sandbox's whole outbound network configuration:
+the OutboundPolicy it was created or last set with, its OutboundCIDRAllowlist
+and OutboundDomainAllowlist, and its ExperimentalOutboundPolicy. The
+InboundCIDRAllowlist is unchanged. Established connections that the new
+policy doesn't allow are terminated.
+
+AllowTLSDecryption is fixed when the Sandbox is created, so the new policy
+must keep it: true if the Sandbox was created with an OutboundPolicy that
+allows TLS decryption or with an ExperimentalOutboundPolicy, false
+otherwise.
+
+Fails for Sandboxes created with BlockNetwork. Once a Sandbox's outbound
+policy is set this way, its outbound allowlists and experimental outbound
+policy can no longer be updated, and it can no longer be memory-snapshotted.
+
+If the Sandbox is still starting, this waits up to about a minute for it. A
+Sandbox that has finished can't be updated. Updates are rate limited per
+Sandbox.
 
 ## SetTags
 
@@ -592,6 +515,10 @@ UpdateNetworkPolicy(ctx context.Context, params *SandboxUpdateNetworkPolicyParam
 UpdateNetworkPolicy updates the outbound network policy of a running Sandbox.
 
 Established connections that the new policy no longer permits are terminated.
+Fails once the Sandbox's outbound policy has been set with
+Sandbox.SetOutboundPolicy.
+
+Deprecated: Use Sandbox.SetOutboundPolicy instead. UpdateNetworkPolicy will be removed in a future release.
 
 **Parameters** (`SandboxUpdateNetworkPolicyParams`)
 

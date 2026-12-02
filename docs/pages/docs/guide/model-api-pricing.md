@@ -5,7 +5,7 @@ used for Model API usage.
 
 | Model                                                                        | Input Modalities   | Input <span class="text-xs text-secondary">($/Mtok)</span> | Output <span class="text-xs text-secondary">($/Mtok)</span> |
 | ---------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------- | ----------------------------------------------------------- |
-| [GLM 5.3 Flash NVFP4](/library/zai/glm-5-3-flash-nvfp4)                      | Text, Image        | 0.15 / 0.03 cached                                         | 0.50                                                        |
+| [GLM 5.3 Flash (FP4)](/library/zai/glm-5-3-flash-nvfp4)                      | Text, Image        | 0.15 / 0.03 cached                                         | 0.50                                                        |
 | [DeepSeek V4.1 Flash 1017](/library/deepseek/deepseek-v4-1-flash-1017)       | Text, Image        | 0.25 / 0.005 cached                                        | 1.00                                                        |
 | [DeepSeek V4.1 Flash 1017 EU](/library/deepseek/deepseek-v4-1-flash-1017-eu) | Text, Image        | 0.375 / 0.0075 cached                                      | 1.50                                                        |
 | [Inkling 2 Small](/library/thinking-machines/inkling-2-small)                | Text, Image        | 0.30 / 0.03 cached                                         | 1.00                                                        |

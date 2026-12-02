@@ -11,6 +11,9 @@ investigation, and answering questions like *"did anyone delete this Secret
 last Thursday?"* without asking Modal support.
 
 Audit logs are viewable within the <a href="/settings/audit-logs" target="_blank" rel="noopener" class="text-accent hover:underline">settings page</a>.
+You can also read them programmatically with the
+[CLI](/docs/cli/latest/workspace#modal-workspace-audit-logs) or the
+[Python SDK](/docs/sdk/py/latest/Workspace#audit_logs).
 
 <center>
 <video controls autoplay muted playsinline>
@@ -38,17 +41,21 @@ Every audit event captures the same shape alongside the time it occurred:
 Audit events may be queried using the
 [search syntax](/docs/guide/log-search-syntax) with the following keys:
 
-| Key           | Matches                                                             |
-| ------------- | ------------------------------------------------------------------- |
-| `action`      | One of the [actions](#actions) below, e.g. `secret.create`.         |
-| `actor_email` | The email of the user.                                              |
-| `actor_name`  | The name of the user or service user.                               |
-| `actor_type`  | `user`, `service_user`, or `oauth_grant`.                           |
-| `environment` | The environment name.                                               |
-| `ip_address`  | The client IP address.                                              |
-| `source`      | `web` or `sdk`.                                                     |
-| `status`      | `success` or `error`.                                               |
-| `target_id`   | The ID of the object the event acted on, e.g. `sb-123` or `ap-123`. |
+| Key                | Matches                                                             |
+| ------------------ | ------------------------------------------------------------------- |
+| `action`           | One of the [actions](#actions) below, e.g. `secret.create`.         |
+| `actor_email`      | The email of the user.                                              |
+| `actor_id`\*       | The ID of the user, service user, or OAuth grant.                   |
+| `actor_name`       | The name of the user or service user.                               |
+| `actor_type`       | `user`, `service_user`, or `oauth_grant`.                           |
+| `environment`      | The environment name.                                               |
+| `environment_id`\* | The environment ID.                                                 |
+| `ip_address`       | The client IP address.                                              |
+| `source`           | `web` or `sdk`.                                                     |
+| `status`           | `success` or `error`.                                               |
+| `target_id`        | The ID of the object the event acted on, e.g. `sb-123` or `ap-123`. |
+
+\* SDK and CLI only.
 
 For example:
 
@@ -62,6 +69,8 @@ For example:
 
 The table below lists every action currently recorded. New actions will be
 added as additional workspace operations are instrumented.
+Actions may be deprecated and stop being recorded, and an event's metadata
+fields may change. The rest of the event structure is stable.
 
 > Note: **container runtime activity is not audited.** Audit logs record
 > workspace-level actions (deploying an App, creating a Volume, revoking a
@@ -101,6 +110,8 @@ added as additional workspace operations are instrumented.
 | <code>environment.<wbr />update\_group</code>                                                | A user group's per-environment role (Contributor / Viewer / No Access) was changed, or the group's environment-level access was removed.                                                                                                                            | Aug 10, 2026    |
 | <code>environment.<wbr />update\_member</code>                                               | A user or service user's per-environment role (Contributor / Viewer / No Access) was changed, or their environment-level access was removed. Independent of their workspace-level role.                                                                             | Apr 28, 2026    |
 | <code>function.<wbr />update\_body\_collection</code>                                         | A Server or Endpoint's body collection or data retention settings were updated.                                                                                                                                                                                     | Nov 19, 2026    |
+| <code>identity\_domain.<wbr />create</code>                                                  | An email domain was added to the workspace's identity domains, pending DNS verification. The domain is recorded in the event metadata.                                                                                                                              | Nov 23, 2026    |
+| <code>identity\_domain.<wbr />delete</code>                                                  | An email domain was removed from the workspace's identity domains. The domain and whether it had been verified are recorded in the event metadata.                                                                                                                  | Nov 23, 2026    |
 | <code>image.<wbr />delete</code>                                                            | An Image was deleted.                                                                                                                                                                                                                                               | Mar 27, 2026    |
 | <code>integration.<wbr />set\_telemetry\_signals</code>                                       | The telemetry signals forwarded to a customer integration were changed.                                                                                                                                                                                             | Sep 24, 2026    |
 | <code>invite.<wbr />create\_for\_workspace</code>                                             | A workspace-wide invite link was generated by a workspace admin.                                                                                                                                                                                                    | Mar 27, 2026    |
@@ -121,8 +132,10 @@ added as additional workspace operations are instrumented.
 | <code>proxy\_token.<wbr />update</code>                                                      | A Proxy Auth token was updated. Previous and new field values are recorded in the event metadata.                                                                                                                                                                   | Sep 24, 2026    |
 | <code>queue.<wbr />delete</code>                                                            | A Queue was deleted.                                                                                                                                                                                                                                                | Mar 27, 2026    |
 | <code>queue.<wbr />get</code>                                                               | An existing Queue was looked up by ID.                                                                                                                                                                                                                              | May 6, 2026     |
-| <code>sandbox.<wbr />create</code>                                                          | A Sandbox was launched.                                                                                                                                                                                                                                             | Apr 20, 2026    |
-| <code>sandbox.<wbr />terminate</code>                                                       | A Sandbox was explicitly terminated before its natural exit.                                                                                                                                                                                                        | Apr 20, 2026    |
+| <code>sandbox.<wbr />create</code>                                                          | A Sandbox was launched.<br /><br />May stop being recorded in a future update.                                                                                                                                                                                      | Apr 20, 2026    |
+| <code>sandbox.<wbr />terminate</code>                                                       | A Sandbox was explicitly terminated before its natural exit.<br /><br />May stop being recorded in a future update.                                                                                                                                                 | Apr 20, 2026    |
+| <code>scim\_token.<wbr />create</code>                                                       | A SCIM connection token was created for workspace identity provider integration.                                                                                                                                                                                    | Jun 11, 2026    |
+| <code>scim\_token.<wbr />revoke</code>                                                       | A SCIM connection token was revoked.                                                                                                                                                                                                                                | Jun 11, 2026    |
 | <code>secret.<wbr />create</code>                                                           | A Secret was created or its values were overwritten (via `modal secret create` or the dashboard).                                                                                                                                                                   | Apr 20, 2026    |
 | <code>secret.<wbr />delete</code>                                                           | A Secret was deleted.                                                                                                                                                                                                                                               | Sep 25, 2026    |
 | <code>secret.<wbr />get</code>                                                              | A named Secret was resolved to an ID (e.g. at deploy, or when opening a secret in the dashboard). Values are not returned; only the Secret's ID and metadata are.                                                                                                   | Apr 20, 2026    |

@@ -74,8 +74,7 @@ modal.Sandbox.create("echo", "hi", client=client, app=app)
 ## 来自\_oauth\_credentials
 
 ```python
-from_oauth_credentials(cls, refresh_token, *, oauth_client_id,
-    oauth_client_secret=None, oauth_jwt_key=None)
+from_oauth_credentials(cls, refresh_token, *, oauth_client_id, oauth_jwt_key)
 ```
 
 基于 OAuth 凭证的构造函数；对于代表第三方用户管理 Modal 很有用。
@@ -84,8 +83,7 @@ from_oauth_credentials(cls, refresh_token, *, oauth_client_id,
 
 <Parameter name="refresh_token" type="str" description="OAuth refresh token returned by Modal&#x27;s token endpoint." />
 <Parameter name="oauth_client_id" type="str" description="Modal-issued OAuth client ID, with an ⟦T11⟧ prefix." />
-<Parameter name="oauth_client_secret" type="str | None" defaultValue="None" description="Modal-issued OAuth client secret, with an ⟦T12⟧ prefix." />
-<Parameter name="oauth_jwt_key" type="str | None" defaultValue="None" description="Unencrypted RSA private key encoded as PEM, with literal or escaped newlines. Requires ⟦T13⟧." />
+<Parameter name="oauth_jwt_key" type="str" description="Unencrypted RSA private key encoded as PEM, with literal or escaped newlines. Requires ⟦T12⟧." />
 
 **退货**
 经过身份验证的`Client`，其连接已打开。
@@ -96,7 +94,7 @@ from_oauth_credentials(cls, refresh_token, *, oauth_client_id,
 client = modal.Client.from_oauth_credentials(
     refresh_token,
     oauth_client_id=oauth_client_id,
-    oauth_client_secret=oauth_client_secret,
+    oauth_jwt_key=oauth_jwt_key,
 )
 
 modal.Sandbox.create("echo", "hi", client=client, app=app)

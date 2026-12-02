@@ -22,7 +22,8 @@ FromRegistry builds a Modal Image from a public or private image registry withou
 
 ImageFromRegistryParams are options for creating an Image from a registry.
 
-* `Secret` (`*Secret`)
+* `Secret` (`*Secret`): Secret holds registry credentials. Its keys select the auth type: AWS\_\* for AWS ECR, SERVICE\_ACCOUNT\_JSON for GCP, or REGISTRY\_USERNAME and REGISTRY\_PASSWORD.
+* `Platform` (`string`): Platform of the Image as "linux/<arch>", e.g. "linux/arm64".
 
 ## FromAwsEcr
 

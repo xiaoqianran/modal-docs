@@ -21,6 +21,31 @@ def run_untrusted_code(code_input: str):
 * 调用其他函数
 * 访问Modal的内部API
 
+## 阻止 pickled 有效负载
+
+默认情况下，Modal 将 Function 输入和输出序列化为
+[pickle](https://docs.python.org/3/library/pickle.html)，并对输出进行 unpickle不受信任的代码可以在调用者的进程中运行该代码。套装
+`allow_pickle=False` 以便没有腌制数据进入或从函数中出来：
+
+```python
+@app.function(restrict_modal_access=True, allow_pickle=False)
+def run_untrusted_code(code_input: str) -> str:
+    return str(eval(code_input))
+```
+
+参数和返回值必须是基本类型（`None`、`bool`、`int`、
+`float`、`str`、`bytes`、列表和字典），并且在调用者中引发异常
+如`modal.exception.FunctionCallError`（参见[错误处理](#error-handling)）。
+`@app.cls` 也接受 `allow_pickle=False`，并定义了构造函数参数
+通过 [`modal.parameter()`](/docs/guide/parametrized-functions)。网络端点，
+不支持生成器和批处理函数。
+
+为了确保调用进程永远不会取消任何东西，也可以使用以下命令运行它
+`MODAL_ALLOW_PICKLE=0`（或`.modal.toml`中的`allow_pickle = false`）：
+
+```bash
+MODAL_ALLOW_PICKLE=0 modal run restricted_app.py
+```
 ## 沙箱为不受信任的代码提供了替代接口
 
 Modal 提供了两个用于运行不受信任代码的原语：受限函数和[沙箱](/docs/guide/sandboxes)。
@@ -28,20 +53,19 @@ Modal 提供了两个用于运行不受信任代码的原语：受限函数和[�
 沙箱提供进程接口，
 而受限函数提供了函数调用接口。
 进程接口对于有状态的多阶段通信特别有用，
-而函数调用接口对于无状态的输入/输出通信特别有用。
+而函数调用接口对于无状态的输入/输出通信特别有用。下表总结了这些差异。
 
-下表总结了这些差异。
-
-|特色|功能受限|沙盒|
-| ---------| ------------------------------------------ | ---------------------------------------------------------- |
+|特色 |功能受限 |沙盒|
+| ---------| ------------------------------ | ---------------------------------------------------------- |
 |状态|无国籍|有状态 |
-|接口|类似函数 |容器式|
-|设置|简约装饰器|需要显式创建/终止 |
-|使用案例|快速、独立的代码执行 |交互式开发、长时间运行的会话 |
-
+|接口 |类似函数 |容器式|
+|设置 |简约装饰器|需要显式创建/终止 |
+|使用案例 |快速、独立的代码执行 |交互式开发、长时间运行的会话 |
 ## 最佳实践
 
-运行不受信任的代码时，请考虑以下额外的安全措施：1. 使用`single_use_containers=True`保证每个容器只处理一个请求。重复使用的容器可能会导致用户之间的信息泄露。
+运行不受信任的代码时，请考虑以下额外的安全措施：
+
+1. 使用`single_use_containers=True`保证每个容器只处理一个请求。重复使用的容器可能会导致用户之间的信息泄露。
 
 ```python
 @app.function(restrict_modal_access=True, single_use_containers=True)
@@ -76,7 +100,9 @@ def network_isolated_function(input_data):
     return process(input_data)
 ```
 
-4. 最小化容器中包含的应用程序源
+4. 使用`allow_pickle=False`，以便调用者永远不会从函数中取消数据。请参阅[阻止 pickled 有效负载](#block-pickled-payloads)。
+
+5. 最小化容器中包含的应用程序源
 
 受限模态函数将对其源文件具有读取访问权限
 容器，因此您需要避免包含任何有害的内容
@@ -105,7 +131,6 @@ def isolated_function(input_data):
 ```
 
 ## 示例：运行 LLM 生成的代码
-
 下面是运行由语言模型生成的代码的完整示例：
 
 ```python
@@ -114,7 +139,13 @@ import modal
 app = modal.App("restricted-access-example")
 
 
-@app.function(restrict_modal_access=True, single_use_containers=True, timeout=30, block_network=True)
+@app.function(
+    restrict_modal_access=True,
+    allow_pickle=False,
+    single_use_containers=True,
+    timeout=30,
+    block_network=True,
+)
 def run_llm_code(generated_code: str):
     try:
         # Create a restricted environment
@@ -149,6 +180,7 @@ result = calculate_fibonacci(10)
 此示例通过以下方式锁定容器以确保代码可以安全执行：
 
 * 限制模态访问
+* 阻止腌制的有效负载
 * 每次执行都使用新的容器
 * 设置超时时间
 * 阻止网络访问
@@ -169,3 +201,17 @@ def restricted_function(q: modal.Queue):
 ```
 
 该错误消息将指示由于模态访问受限而不允许该操作。
+
+使用`allow_pickle=False`，远程异常会引发为
+`modal.exception.FunctionCallError`，带有 `exception_repr` 和 `remote_traceback`
+属性：
+
+```python
+@app.local_entrypoint()
+def main():
+    try:
+        run_untrusted_code.remote("1 / 0")
+    except modal.exception.FunctionCallError as e:
+        print(f"Remote exception: {e.exception_repr}")
+        print(e.remote_traceback)
+```

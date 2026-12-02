@@ -4,7 +4,7 @@
 
 特定于模态的异常类型。
 
-**关于`grpclib.GRPCError`迁移的注意事项**
+**关于`grpclib.GRPCError`迁移的注释**
 
 从历史上看，Modal SDK 可以传播 `grpclib.GRPCError` 异常
 到用户代码。  从 v1.3 开始，我们正在优雅地迁移到
@@ -138,7 +138,21 @@ class ExecTimeoutError(modal.exception.TimeoutError)
 class ExecutionError(modal.exception.Error)
 ```
 
-当运行时发生意外情况时引发。
+当运行时发生意外情况时引发。## 函数调用错误
+
+```python
+class FunctionCallError(modal.exception.RemoteError)
+```
+
+当函数调用因未在本地取消处理的异常而失败时引发。
+
+当调用者关闭 `allow_pickle` 设置时，或者当函数返回其失败而没有
+腌制数据（例如使用 `allow_pickle=False` 定义的函数）。远程异常描述
+通过其属性而不是重新提出。
+
+属性：
+exception\_repr: 远程异常的`repr()`。
+remote\_traceback：远程异常的格式化回溯。
 
 ## 函数超时错误
 
@@ -153,7 +167,6 @@ class FunctionTimeoutError(modal.exception.TimeoutError)
 ```python
 class ImageBuildError(modal.exception.RemoteError)
 ```
-
 当镜像构建失败时引发。
 
 使用 `image_id` 属性来引用失败的图像，例如获取构建日志。
@@ -175,15 +188,14 @@ class InputCancellation(BaseException)
 ```python
 class InteractiveTimeoutError(modal.exception.TimeoutError)
 ```
+
 当交互式前端尝试连接到容器时超时时引发。
 
 ## 内部API警告
 
 ```python
 class InternalAPIWarning(UserWarning)
-```
-
-当用户代码直接访问 Modal 的内部 gRPC API 时发出警告。
+```当用户代码直接访问 Modal 的内部 gRPC API 时发出警告。
 
 ## 内部错误
 
@@ -229,7 +241,9 @@ class ModuleNotMountable(Exception)
 class MountUploadTimeoutError(modal.exception.TimeoutError)
 ```
 
-当装载上传超时时引发。## 未发现错误
+当装载上传超时时引发。
+
+## 未发现错误
 
 ```python
 class NotFoundError(modal.exception.Error, modal.exception._GRPCErrorWrapper)
@@ -250,7 +264,6 @@ class OutputExpiredError(modal.exception.TimeoutError)
 ```python
 class PermissionDeniedError(modal.exception.Error, modal.exception._GRPCErrorWrapper)
 ```
-
 当用户无权执行请求的操作时引发。
 
 ## 远程错误
@@ -276,6 +289,7 @@ class ResourceExhaustedError(modal.exception.Error, modal.exception._GRPCErrorWr
 ```
 
 当服务器端资源耗尽时引发，例如配额或速率限制。
+
 ## SandboxFilesystemDirectoryNotEmptyError
 
 ```python
@@ -329,7 +343,6 @@ class SandboxFilesystemNotFoundError(modal.exception.SandboxFilesystemError)
 ```python
 class SandboxFilesystemPathAlreadyExistsError(modal.exception.SandboxFilesystemError)
 ```
-
 当路径已存在且操作要求路径不存在时引发。
 
 ## Sandbox文件系统权限错误
@@ -339,6 +352,14 @@ class SandboxFilesystemPermissionError(modal.exception.SandboxFilesystemError)
 ```
 
 当沙箱中的文件操作权限被拒绝时引发。
+
+## 沙盒已暂停
+
+```python
+class SandboxPaused(modal.exception.Error)
+```
+
+当持久沙箱的会话已停止并且沙箱可以恢复时引发。
 
 ## 沙箱终止错误
 
@@ -360,8 +381,7 @@ class SandboxTimeoutError(modal.exception.TimeoutError)
 
 ```python
 class SerializationError(modal.exception.Error)
-```
-当序列化过程中遇到错误时，提出该错误以提供更多上下文。
+```当序列化过程中遇到错误时，提出该错误以提供更多上下文。
 
 ## 服务器警告
 
@@ -377,7 +397,7 @@ class ServerWarning(UserWarning)
 class ServiceError(modal.exception.Error, modal.exception._GRPCErrorWrapper)
 ```
 
-当基本客户端/服务器通信发生错误时引发。
+当基本客户端/服务器通信中发生错误时引发。
 
 ## 快照创建错误
 
@@ -407,8 +427,9 @@ class UnimplementedError(modal.exception.Error, modal.exception._GRPCErrorWrappe
 
 ```python
 class VersionError(modal.exception.Error)
-```当当前的 Modal 客户端版本不受支持时引发。
+```
 
+当当前的 Modal 客户端版本不受支持时引发。
 ## 卷上传超时错误
 
 ```python
@@ -452,5 +473,6 @@ except KeyboardInterrupt:
     print("got preempted") # Handle interrupt
     raise
 ```
+
 有关抢占的更多详细信息，请参阅https://modal.com/docs/guide/preemption
 处理。

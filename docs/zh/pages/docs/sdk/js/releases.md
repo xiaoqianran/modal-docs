@@ -4,10 +4,27 @@
 
 ## 最新
 
+### 0.12.0 (2026-12-01)
+
+* 沙盒现在通过 [`OutboundPolicy`](/docs/sdk/js/latest/OutboundPolicy) 和 [`OutboundRoute`](/docs/sdk/js/latest/OutboundRoute) 对象支持细粒度的[网络出口控制](/docs/guide/sandbox-networking#outbound-access-control)：
+  * 使用 `outboundPolicy` 选项将出站策略传递到 [`client.sandboxes.create()`](/docs/sdk/js/latest/Sandbox#create)（或使用 [`Sandbox.setOutboundPolicy()`](/docs/sdk/js/latest/Sandbox#setoutboundpolicy) 在正在运行的沙箱上更新它），以精确指定来自沙箱内部的请求可以到达的 CIDR 或域的允许列表。
+  * 出站策略还通过出站 HTTPS 请求中的标头替换来支持[秘密注入](/docs/guide/outbound-policies#secret-injection)。这允许您保留沙箱中不受信任进程的敏感 API 凭据。
+  * 当策略通过阻止不匹配的流量而结束时，来自沙箱的 DNS 查找将被[过滤](/docs/guide/outbound-policies#dns-lookups) 到其路由中的域。
+* 这些新 API 替换了 `client.sandboxes.create()` 和 [`Sandbox.updateNetworkPolicy()`](/docs/sdk/js/latest/Sandbox#updatenetworkpolicy) 方法的现有 `outboundCidrAllowlist` 和 `outboundDomainAllowlist` 选项，以及 `experimentalOutboundPolicy` 选项， [`ExperimentalOutboundPolicy`](/docs/sdk/js/latest/ExperimentalOutboundPolicy) 对象和 `Sandbox.experimentalUpdateOutboundPolicy()` 方法，所有这些现已弃用。
+* 模态计算现在可以通过将 `platform: "linux/arm64"` 传递给 [`client.images.fromRegistry()`](/docs/sdk/js/latest/Image#fromregistry) 来定位 ARM 处理器。如果未指定，图像仍默认为 `linux/amd64` [平台](/docs/guide/images#choose-the-image-platform)。
+* [`client.images.fromRegistry()`](/docs/sdk/js/latest/Image#fromregistry) 方法现在可以从 AWS ECR 或 GCP Artifact Registry 中提取，根据提供的 [`Secret`](/docs/sdk/js/latest/Secret) 的密钥选择注册表身份验证类型，与 Python SDK 的行为相匹配。
+* [`client.sandboxes.create()`](/docs/sdk/js/latest/Sandbox#create) 的 `gpu` 选项现在接受按优先顺序排列的 GPU 类型列表，例如`gpu: ["H100", "A100-80GB"]`，允许沙盒创建在首选容量不可用时[回退](/docs/guide/gpu#gpu-fallbacks)，而不是排队。
+
+此版本还包括少量重大更改：
+* 不再支持旧版 [Image Builder 版本](/docs/guide/images#image-builder-updates)（2024.10 或更早版本），因此您必须在 [Workspace](/settings/image-builder-version) 或 [Environment](/settings/workspace-management/environments/all) 级别设置兼容的 Image Builder 版本才能构建映像。已经使用旧版本构建的图像仍然可以通过 [`client.images.fromId()`](/docs/sdk/js/latest/Image#fromid) 或 [`client.images.fromName()`](/docs/sdk/js/latest/Image#fromname) 使用。有关更新的详细信息，请参阅[迁移指南](/docs/guide/migrate-image-builder)。
+* 沙箱的 [OIDC 身份令牌](/docs/guide/oidc-integration) 的 `sub` 声明（`MODAL_IDENTITY_TOKEN`，以及 [`CloudBucketMount`](/docs/sdk/js/latest/CloudBucketMount) 用来承担角色的令牌）现在通过名称而不是 ID 来标识沙箱，因此可以在沙箱存在之前编写信任策略。
+
+## 0.11
+
 ### 0.11.2 (2026-11-16)
 
 * 新的 [`App.stats()`](/docs/sdk/js/latest/App#stats) 方法报告应用程序的高级函数、服务器和沙箱统计信息。
-* 还可以通过新的 [`App.sandboxes.stats()`](/docs/sdk/js/latest/App#appsandboxes) 方法查询沙盒特定的统计信息，包括成本。该方法支持基于Sandbox标签的灵活聚合。
+* 还可以通过新的 [`App.sandboxes.stats()`](/docs/sdk/js/latest/App#appsandboxes) 方法查询沙箱特定的统计信息，包括成本。该方法支持基于Sandbox标签的灵活聚合。
 * 现在可以使用新的 [`App.stop()`](/docs/sdk/js/latest/App#stop) 方法以编程方式停止应用程序。
 * 新的 [`Function_.info()`](/docs/sdk/js/latest/Function#info) 方法报告有关 Function 的基本信息。
 * 新的 [`client.environments.fromContext()`](/docs/sdk/js/latest/Environment#fromcontext) 方法查找本地配置定义的环境，或服务器的默认环境。
@@ -16,7 +33,6 @@
 * 沙盒不再默认设置 `OMP_NUM_THREADS`、`MKL_NUM_THREADS`、`OPENBLAS_NUM_THREADS`、`BLIS_NUM_THREADS`、`ORT_INTRA_OP_NUM_THREADS` 和 `ORT_INTER_OP_NUM_THREADS` 环境变量。在沙箱内，可见的 CPU 计数将对应于 CPU 限制。
 
 ### 0.11.1 (2026-10-15)
-
 此版本引入了许多用于编程可观察性的工具。
 
 * 新的 [`Function_.stats()`](/docs/sdk/js/latest/Function#stats) 方法检索某个时间范围内聚合的 Function 性能和资源统计信息。
@@ -28,19 +44,19 @@
   * 使用新的 [`environment.apps.list()`](/docs/sdk/js/latest/Environment#environmentapps) 方法迭代环境中的应用程序。
 * 新的 [`client.functions.fromId()`](/docs/sdk/js/latest/Function#fromid) 方法通过 ID 查找函数。
 * [`client.volumes.fromName()`](/docs/sdk/js/latest/Volume#fromname) 方法现在接受 `version` 参数，支持 [v2 Volumes](/docs/guide/volumes#volumes-v2)。
-* [`client.sandboxes.fromName()`](/docs/sdk/js/latest/Sandbox#fromname) 方法现在将返回最近终止的使用 `includeTerminated: true` 名称（如果此后未声明）的沙箱。
+* [`client.sandboxes.fromName()`](/docs/sdk/js/latest/Sandbox#fromname) 方法现在将返回最近终止的使用 `includeTerminated: true` 名称（如果此后尚未声明）的沙箱。
 * 通过 [`Sandbox.filesystem`](/docs/sdk/js/latest/Sandbox#sandboxfilesystem) 方法写入现在性能更高。
-* [`FunctionCall.get()`](/docs/sdk/js/latest/FunctionCall#get) 方法现在会在 Function 完成之前经过 `timeoutMs` 时抛出 [`TimeoutError`](/docs/sdk/js/latest/Errors#timeouterror)，以便可以将其与超出自身执行超时的 Function 调用区分开来([`FunctionTimeoutError`](/docs/sdk/js/latest/Errors#functiontimeouterror)):
+* [`FunctionCall.get()`](/docs/sdk/js/latest/FunctionCall#get) 方法现在在 Function 完成之前超过 `timeoutMs` 时会抛出 [`TimeoutError`](/docs/sdk/js/latest/Errors#timeouterror)，以便可以将其与超出其自身执行超时的 Function 调用区分开来([`FunctionTimeoutError`](/docs/sdk/js/latest/Errors#functiontimeouterror)):
   * 为了向后兼容，错误仍然匹配 `instanceof FunctionTimeoutError`，但这样做会记录弃用警告，并将在未来版本中停止工作。首先检查`instanceof TimeoutError`。
   * 检查 `err.name === "FunctionTimeoutError"` 不再匹配这种情况，因为 `err.name` 现在是 `"TimeoutError"`。
 
 ### 0.11.0 (2026-09-28)
 * 沙箱现在使用我们的[下一代后端](/blog/秒内缩放至 100 万并发沙箱)，为 CPU 沙箱提供更高的创建率和并发限制。不需要更改代码，但需要注意一些语义差异：
   * [`Sandbox.create()`](/docs/sdk/js/latest/Sandbox#create) 方法现在会阻塞，直到调度 Sandbox，而不是立即返回。
-  * 如果无法安排沙盒（例如，由于无法满足资源或放置请求），创建将超时并引发 [`ResourceExhaustedError`](/docs/sdk/js/latest/Errors#resourceexhaustederror.)。
+  * 如果无法调度沙箱（例如，由于资源或放置请求无法满足），创建将超时并引发 [`ResourceExhaustedError`](/docs/sdk/js/latest/Errors#resourceexhaustederror.)。
 * 沙箱现在可以使用完整的虚拟机作为运行时，为运行 Docker 等工作流程提供更好的支持：
-  * 在[`Sandbox.create()`](/docs/sdk/js/latest/Sandbox#create)的参数中设置`runtime: "vm"`以启用。
-  * 要强制继续使用 gVisor 运行时，请设置 `runtime="gvisor"`。这是当前的默认行为，但默认行为将来可能会发生变化。
+  * 在 [`Sandbox.create()`](/docs/sdk/js/latest/Sandbox#create) 的参数中设置`runtime: "vm"`以启用。
+  * 要强制继续使用 gVisor 运行时，请设置 `runtime="gvisor"`。这是当前的默认行为，但默认行为将来可能会更改。
 * 我们添加了一个 [`Sandbox.logs`](/docs/sdk/js/latest/Sandbox#sandboxlogs) 命名空间，其中包含从沙箱入口点进程获取日志的方法。
 
 ## 0.10
@@ -49,7 +65,7 @@
 * 现在可以通过在 `.modal.toml` 中设置 `MODAL_SANDBOX_V2=1` 环境变量或 `sandbox_v2 = true` 配置文件配置来选择[性能更佳的沙箱后端](/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds)。然后，沙箱将使用新的后端，无需更改任何代码。这将成为即将发布的版本中的默认行为；设置标志可以让您提前选择加入。
 * 现在，客户端在连接空闲时释放与 Sandbox 主机的连接，并在后续操作时自动重新连接，因此不再需要调用 [`Sandbox.detach()`](/docs/sdk/js/latest/Sandbox#detach) 进行资源清理。
 * 我们修复了调用二进制模式沙箱流的 `readText()` 有时可能返回不正确数据的问题。
-* 映像构建现在遵循 `modal.toml` 配置文件中指定的 `image_builder_version`。
+* 镜像构建现在遵循 `modal.toml` 配置文件中指定的 `image_builder_version`。
 
 ### 0.10.0 (2026-08-27)
 * 添加了 [`Function.logs`](/docs/sdk/js/latest/Function#logs) 和 [`FunctionCall.logs`](/docs/sdk/js/latest/FunctionCall#logs) API，用于获取该对象生成的当前和历史日志。 `Logs`命名空间公开了三种方法：使用[`fetch`](/docs/sdk/js/latest/Function#logsfetch)进行基于时间的查询，使用[`tail`](/docs/sdk/js/latest/Function#logstail)返回最近的条目，或者[`stream`](/docs/sdk/js/latest/Function#logsstream) 用于在条目到达时获取条目。
@@ -62,16 +78,16 @@
 
 * [`client.functions.fromName`](/docs/sdk/js/latest/Function#fromname) 和 [`client.cls.fromName`](/docs/sdk/js/latest/Cls#fromname) 现在接受可选的 `version` 参数来查找版本固定的 Function 或 Cls。
 * [`client.secrets.fromObject`](/docs/sdk/js/latest/Secret#fromobject) 现在是惰性的，因此返回的 `Secret` 在第一次使用之前有一个空的 `secretId`。通过将机密直接发送到沙箱并避免机密创建限制，可以改善 [`Sandbox.experimentalCreate`](/docs/sdk/js/latest/Sandbox#experimentalcreate) 和 [`Sandbox.exec`](/docs/sdk/js/latest/Sandbox#exec) 的延迟。
-* [`Function_.withOptions`](/docs/sdk/js/latest/Function#withoptions) 和 [`Cls.withOptions`](/docs/sdk/js/latest/Cls#withoptions) 现在接受 `routingRegion` 选项来覆盖 Function 或 Cls 的输入和输出路由通过的区域。
+* [`Function_.withOptions`](/docs/sdk/js/latest/Function#withoptions) 和 [`Cls.withOptions`](/docs/sdk/js/latest/Cls#withoptions) 现在接受 `routingRegion` 选项来覆盖 Function 或 Cls 的输入和输出路由经过的区域。
 * 添加了 [`Sandbox.filesystem.watch`](/docs/sdk/js/latest/Sandbox#filesystemwatch) 以监视沙箱中文件系统更改的路径。它生成 [`FileWatchEvent`](/docs/sdk/js/latest/FileWatchEvent) 对象并支持 `recursive`、事件类型 `filter` 和 `timeoutMs` 绑定。
 * **突破：** [`Sandbox.reloadVolumes`](/docs/sdk/js/latest/Sandbox#reloadvolumes) 现在会阻塞，直到重新加载卷为止，并受到可通过 `SandboxReloadVolumesParams.timeoutMs` 配置的新超时（默认为 55 秒）的限制。如果重新加载未在该窗口内完成，则会引发 [`TimeoutError`](/docs/sdk/js/latest/Errors#timeouterror)。
-* **突破：** 将 `VolumeMountOptions` 类型重命名为 `VolumeMountOptionsParams`。相应地更新任何 [`withMountOptions`](/docs/sdk/js/latest/Volume#withmountoptions) 类型注释。
+* **中断：** 将 `VolumeMountOptions` 类型重命名为 `VolumeMountOptionsParams`。相应地更新任何 [`withMountOptions`](/docs/sdk/js/latest/Volume#withmountoptions) 类型注释。
 
 ## 0.8
 
 ### 0.8.2 (2026-06-29)
 
-* 添加了 [`Sandbox.updateNetworkPolicy`](/docs/sdk/js/latest/Sandbox#updatenetworkpolicy) 以更新正在运行的 Sandbox 的出站网络策略。必须同时提供 `outboundCidrAllowlist` 和 `outboundDomainAllowlist`。
+* 添加了 [`Sandbox.updateNetworkPolicy`](/docs/sdk/js/latest/Sandbox#updatenetworkpolicy) 以更新正在运行的 Sandbox 的出站网络策略。 `outboundCidrAllowlist` 和 `outboundDomainAllowlist` 都必须提供。
 
 ### 0.8.1 (2026-06-25)
 
@@ -87,13 +103,13 @@
 * 提高了为函数调用上传或下载大数据负载时的可靠性。
 * 修复了向加载了 [`Image.fromId`](/docs/sdk/js/latest/Image#fromid) 的镜像添加 Dockerfile 命令可能无法使用解析后的镜像作为基础的错误。
 * [`Sandbox.exec`](/docs/sdk/js/latest/Sandbox#exec) 现在使用 [`InvalidError`](/docs/sdk/js/latest/Errors#invaliderror) 拒绝相对的 `workdir` 客户端。空字符串 `workdir` 也会被拒绝（通过 `undefined` 使用图像默认值）。
-* **突破：** JS SDK 现在从您的 [模态工作区设置](https://modal.com/settings/image-config) 读取 [图像生成器版本](https://modal.com/docs/guide/images#image-builder-updates)，就像 Python SDK 一样。此前，JS SDK 被硬编码为使用版本`2024.10`。如果您的工作区配置使用不同的版本，您的图像将重建一次（然后像往常一样缓存），因此请注意升级后的首次运行可能需要比平时更长的时间。请注意，版本 `2025.06` 有许多专门针对沙箱工作流程的改进。因此，固定的 `ModalClient.imageBuilderVersion` 属性已被删除，取而代之的是 [`ModalClient.getImageBuilderVersion`](/docs/sdk/js/latest/ModalClient#getimagebuilderversion)。
+* **突破：** JS SDK 现在从您的 [模态工作区设置](https://modal.com/settings/image-config) 读取 [图像生成器版本](https://modal.com/docs/guide/images#image-builder-updates)，就像 Python SDK 一样。此前，JS SDK 被硬编码为使用版本`2024.10`。如果您的工作区配置使用不同的版本，您的图像将重建一次（然后像往常一样缓存），因此请注意升级后的首次运行可能需要比平时更长的时间。请注意，版本 `2025.06` 有许多专门针对沙盒工作流程的改进。因此，固定的 `ModalClient.imageBuilderVersion` 属性已被删除，取而代之的是 [`ModalClient.getImageBuilderVersion`](/docs/sdk/js/latest/ModalClient#getimagebuilderversion)。
 * **突破：** [`Sandbox.snapshotFilesystem`](/docs/sdk/js/latest/Sandbox#snapshotfilesystem) 不再采用位置 `timeoutMs` 参数。超时现在作为 `timeoutMs?: number` 存在于 params 对象上，使该方法与 [`Sandbox.snapshotDirectory`](/docs/sdk/js/latest/Sandbox#snapshotdirectory) 同等。将 `sb.snapshotFilesystem(30000, params)` 迁移到 `sb.snapshotFilesystem({ timeoutMs: 30000, ...params })`。
 * **突破：** [`Sandbox.snapshotFilesystem`](/docs/sdk/js/latest/Sandbox#snapshotfilesystem) 和 [`Sandbox.snapshotDirectory`](/docs/sdk/js/latest/Sandbox#snapshotdirectory) 现在在其参数对象上接受显式 `ttlMs` 字段（以毫秒为单位），控制生成的图像的长度保留。两种方法均默认为 30 天。这是 `snapshotFilesystem` 的默认更改，之前它无限期地保留图像。通过`ttlMs: null`选择退出到期。* **突破：** [`Sandbox.snapshotDirectory`](/docs/sdk/js/latest/Sandbox#snapshotdirectory) 现在在其 params 对象上也有一个 `timeoutMs` 字段，默认值为 55 秒，这使其与文件系统快照相同。如果快照未在该窗口内返回，则会引发 [`TimeoutError`](/docs/sdk/js/latest/Errors#timeouterror)。超时可以设置为任意高，以保留不超时的旧行为。
 * **中断：** [`Sandbox.fromId`](/docs/sdk/js/latest/Sandbox#fromid) 不再检查沙箱 ID 是否存在。您可以运行 [`poll`](/docs/sdk/js/latest/Sandbox#poll) 来获取沙箱的状态。
-* **重大突破：** 删除了已弃用的低级文件句柄 API：`sandbox.open` 和 `SandboxFile`。请使用 [Sandbox 文件系统 API](/docs/sdk/js/latest/Sandbox#sandboxfilesystem)：`sandbox.filesystem`。
+* **破坏：** 删除了已弃用的低级文件句柄 API：`sandbox.open` 和 `SandboxFile`。请使用 [Sandbox 文件系统 API](/docs/sdk/js/latest/Sandbox#sandboxfilesystem)：`sandbox.filesystem`。
 * **中断：** 删除了已弃用的 `volume.readOnly` 和 `volume.isReadOnly`。请改用 [`withMountOptions({ readOnly: true })`](/docs/sdk/js/latest/Volume#withmountoptions)。
-* **中断：** 从 [`sandboxes.create`](/docs/sdk/js/latest/Sandbox#create) 中删除了已弃用的 `cidrAllowlist` 参数。请使用 `outboundCidrAllowlist` 代替。* **突破：** 删除了整个已弃用的 v0.5.0 向后兼容表面：全局 `initializeClient()` / `close()` 函数和 `ClientOptions` 类型；已弃用的静态工厂 `App.lookup`、`Function_.lookup`、`Cls.lookup`、`Queue.lookup` / `Queue.ephemeral` / `Queue.delete`、`Volume.fromName` / `Volume.ephemeral`、`Secret.fromName` / `Secret.fromObject`、`Sandbox.fromId` / `Sandbox.fromName` / `Sandbox.list`、`Image.fromId` / `Image.fromRegistry` / `Image.fromAwsEcr` / `Image.fromGcpArtifactRegistry` / `Image.delete`、 `Proxy.fromName`、`FunctionCall.fromId`；实例垫片 `app.createSandbox`、`app.imageFromRegistry` / `imageFromAwsEcr` / `imageFromGcpArtifactRegistry`、公共 `CloudBucketMount` 构造函数和弃用
+* **中断：** 从 [`sandboxes.create`](/docs/sdk/js/latest/Sandbox#create) 中删除了已弃用的 `cidrAllowlist` 参数。请使用 `outboundCidrAllowlist` 代替。* **重大突破：** 删除了整个已弃用的 v0.5.0 向后兼容表面：全局 `initializeClient()` / `close()` 函数和 `ClientOptions` 类型；已弃用的静态工厂 `App.lookup`、`Function_.lookup`、`Cls.lookup`、`Queue.lookup` / `Queue.ephemeral` / `Queue.delete`、`Volume.fromName` / `Volume.ephemeral`、`Secret.fromName` / `Secret.fromObject`、`Sandbox.fromId` / `Sandbox.fromName` / `Sandbox.list`、`Image.fromId` / `Image.fromRegistry` / `Image.fromAwsEcr` / `Image.fromGcpArtifactRegistry` / `Image.delete`、 `Proxy.fromName`和`FunctionCall.fromId`；实例垫片 `app.createSandbox`、`app.imageFromRegistry` / `imageFromAwsEcr` / `imageFromGcpArtifactRegistry`、公共 `CloudBucketMount` 构造函数和弃用
 d `LookupOptions` / `DeleteOptions` / `EphemeralOptions` 类型别名。请参阅[`MIGRATION-GUIDE.md`](https://github.com/modal-labs/modal-client/blob/main/MIGRATION-GUIDE.md)。
 
 ## 0.7
@@ -101,8 +117,8 @@ d `LookupOptions` / `DeleteOptions` / `EphemeralOptions` 类型别名。请参�
 ### 0.7.6 (2026-05-21)
 
 * 添加了 [Sandbox 文件系统 API](/docs/sdk/js/latest/Sandbox#sandboxfilesystem)，可通过 `sandbox.filesystem` 获取。文件系统 API 包含方法：
-  * [`fs.writeText`](/docs/sdk/js/latest/Sandbox#filesystemwritetext)：将 UTF-8 写入沙箱中的文件。
-  * [`fs.writeBytes`](/docs/sdk/js/latest/Sandbox#filesystemwritebytes)：将二进制内容写入沙箱中的文件。
+  * [`fs.writeText`](/docs/sdk/js/latest/Sandbox#filesystemwritetext)：将 UTF-8 写入沙盒中的文件。
+  * [`fs.writeBytes`](/docs/sdk/js/latest/Sandbox#filesystemwritebytes): 将二进制内容写入沙箱中的文件。
 * [`fs.readText`](/docs/sdk/js/latest/Sandbox#filesystemreadtext)：从沙箱中读取文件并将其内容作为 UTF-8 字符串返回。
   * [`fs.readBytes`](/docs/sdk/js/latest/Sandbox#filesystemreadbytes): 从沙箱中读取文件并以字节形式返回其内容。
   * [`fs.makeDirectory`](/docs/sdk/js/latest/Sandbox#filesystemmakedirectory): 在沙箱中创建一个新目录。
@@ -127,11 +143,11 @@ d `LookupOptions` / `DeleteOptions` / `EphemeralOptions` 类型别名。请参�
 ### 0.7.4 (2026-04-03)
 
 * [`sandboxes.create`](/docs/sdk/js/latest/Sandbox#create) 现在接受 `includeOidcIdentityToken` 参数。启用后，`MODAL_IDENTITY_TOKEN`环境变量将被注入沙箱中，从而启用基于 OIDC 的身份验证（例如，用于 AWS 联合）。
-* 我们正在为 `Sandbox` 引入“就绪探针”的概念。此功能允许您使用 [`Probe.withTcp`](/docs/sdk/js/latest/Probe#withtcp) 配置 TCP 端口的就绪检查，或使用 [`Probe.withExec`](/docs/sdk/js/latest/Probe#withexec) 执行进程。调用 [`sb.waitUntilReady()`](/docs/sdk/js/latest/Sandbox#waituntilready) 将阻塞，直到探测成功。
+* 我们正在为 `Sandbox` 引入“就绪探针”的概念。此功能允许您使用 [`Probe.withTcp`](/docs/sdk/js/latest/Probe#withtcp) 配置 TCP 端口的就绪检查，或者使用 [`Probe.withExec`](/docs/sdk/js/latest/Probe#withexec) 执行进程。调用 [`sb.waitUntilReady()`](/docs/sdk/js/latest/Sandbox#waituntilready) 将阻塞，直到探测成功。
 
 ### 0.7.3 (2026-03-12)
 
-* 将 SDK 从 `github.com/modal-labs/libmodal` 迁移到 `github.com/modal-labs/modal-client`。
+* 将 SDK 从`github.com/modal-labs/libmodal`迁移到`github.com/modal-labs/modal-client`。
 
 ### 0.7.2 (2026-02-26)
 * 更新了 `Sandbox` 方法以等待新创建的沙箱准备就绪，并且在尚不可用时不会立即出错。
@@ -147,13 +163,13 @@ d `LookupOptions` / `DeleteOptions` / `EphemeralOptions` 类型别名。请参�
 * 添加了 [`Sandbox.mountImage`](/docs/sdk/js/latest/Sandbox#mountimage)，它将 Image 挂载到 Sandbox 文件系统中的路径。
 * 添加了 [`Sandbox.snapshotDirectory`](/docs/sdk/js/latest/Sandbox#snapshotdirectory)，它会对正在运行的沙箱中的目录进行快照并从中创建一个新的 Image。
 * 升级[`Sandbox.exec`](/docs/sdk/js/latest/Sandbox#exec)，带来更高的性能和可靠性。
-* 添加了 [`sandbox.detach`](/docs/sdk/js/latest/Sandbox#detach) 以断开客户端与沙箱的连接并清理与该连接关联的所有资源。我们**强烈建议**在您与沙箱交互完成后致电`detach`。 `detach` 不会关闭来自 `Sandbox.stdout` 的流。这些流应该使用其 `close` 方法关闭。
+* 添加了 [`sandbox.detach`](/docs/sdk/js/latest/Sandbox#detach) 以断开客户端与沙箱的连接并清理与该连接关联的所有资源。我们**强烈建议**在您与沙箱交互完成后调用`detach`。 `detach` 不会关闭来自 `Sandbox.stdout` 的流。这些流应该使用其 `close` 方法关闭。
 * [`Sandbox.terminate`](/docs/sdk/js/latest/Sandbox#terminate) 默认情况下分离。要与正在运行的沙箱交互，请使用 [`sandboxes.fromId`](/docs/sdk/js/latest/Sandbox#fromid) 创建一个新的 Sandbox 对象。
 * [`Sandbox.terminate`](/docs/sdk/js/latest/Sandbox#terminate) 现在接受 `wait` 参数来等待沙箱终止并返回退出代码。
 
 **重大变更：**
 
-* 添加了 `sandbox.detach` 来断开客户端与沙箱的连接并清理与该连接相关的所有资源。我们**强烈建议**在您与沙箱交互完成后调用`detach`。
+* 添加了 `sandbox.detach` 来断开客户端与沙箱的连接并清理与该连接相关的所有资源。我们**强烈建议**在您与沙箱交互完成后致电`detach`。
 
 ## 0.6### 0.6.3 (2026-02-18)
 
@@ -173,8 +189,8 @@ d `LookupOptions` / `DeleteOptions` / `EphemeralOptions` 类型别名。请参�
 
 **重大变更：**
 
-* 更改Sandbox参数默认与Python SDK一致：
-  * 将默认沙盒超时设置为 5 分钟（之前为 10 分钟）。
+* 更改Sandbox参数默认值与Python SDK一致：
+  * 将默认沙箱超时设置为 5 分钟（之前为 10 分钟）。
   * 默认情况下将沙箱入口点参数保留为空（之前是`["sleep", "48h"]`）。
 
 ## 0.5
@@ -267,7 +283,7 @@ Modal SDK for JS 的第一个测试版（从 alpha 版毕业）。有关重大�
   * `cidrAllowlist`：允许沙箱访问的CIDR列表。
   * `gpu`：沙箱的 GPU 预留（例如“A100”、“T4:2”、“A100-80GB:4”）。
   * `cloud`：运行沙箱的云提供商。
-  * `regions`：运行沙盒的区域。
+  * `regions`：运行沙箱的区域。
   * `verbose`：启用详细日志记录。
 * `proxy`：将模态代理连接到沙箱。
   * `workdir`：设置工作目录。
@@ -317,7 +333,7 @@ Modal SDK for JS 的第一个测试版（从 alpha 版毕业）。有关重大�
 
 ### 0.3.9 (2025-06-27)
 
-* 添加了对沙箱文件系统的支持。
+* 添加了对沙盒文件系统的支持。
 
 ### 0.3.8 (2025-06-24)
 
@@ -332,9 +348,9 @@ Modal SDK for JS 的第一个测试版（从 alpha 版毕业）。有关重大�
 ### 0.3.6 (2025-06-09)
 
 * 添加了对 [`Queue`](/docs/sdk/js/latest/Queue) 对象的支持来管理分布式 FIFO 队列。
-  * 队列具有与 Python 类似的接口，其中 [`put()`](/docs/sdk/js/latest/Queue#put) 和 [`get()`](/docs/sdk/js/latest/Queue#get) 是主要方法。
+  * Queues have a similar interface as Python, with [`put()`](/docs/sdk/js/latest/Queue#put) and [`get()`](/docs/sdk/js/latest/Queue#get) being the primary methods.
   * 您可以将结构化对象放入队列，但对 pickle 格式的支持有限。
-* 添加了 [`InvalidError`](/docs/sdk/js/latest/Errors#invaliderror)、[`QueueEmptyError`](/docs/sdk/js/latest/Errors#queueemptyerror) 和 [`QueueFullError`](/docs/sdk/js/latest/Errors#queuefullerror) 以支持队列。
+* Added [`InvalidError`](/docs/sdk/js/latest/Errors#invaliderror), [`QueueEmptyError`](/docs/sdk/js/latest/Errors#queueemptyerror), and [`QueueFullError`](/docs/sdk/js/latest/Errors#queuefullerror) to support Queues.
 * 修复了为字节对象生成错误字节码的错误。
 
 ### 0.3.5 (2025-05-30)

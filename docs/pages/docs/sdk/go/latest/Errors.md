@@ -216,6 +216,17 @@ type SandboxFilesystemPermissionError struct {
 }
 ```
 
+## SandboxPaused
+
+SandboxPaused is returned when a persistent Sandbox's session has stopped
+and the Sandbox can be resumed.
+
+```go
+type SandboxPaused struct {
+	Exception string
+}
+```
+
 ## SandboxTimeoutError
 
 SandboxTimeoutError is returned when Sandbox operations exceed the allowed time limit.

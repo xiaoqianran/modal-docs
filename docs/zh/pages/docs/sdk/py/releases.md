@@ -4,12 +4,45 @@
 
 ## 最新
 
+### 1.7.0 (2026-12-01)
+
+沙盒现在通过 [`OutboundPolicy`](/docs/sdk/py/latest/OutboundPolicy) 和 [`OutboundRoute`](/docs/sdk/py/latest/OutboundRoute) 对象支持细粒度的[网络出口控制](/docs/guide/sandbox-networking#outbound-access-control)：
+
+* 将出站策略传递到 [`Sandbox.create()`](/docs/sdk/py/latest/Sandbox#create)（或使用 [`Sandbox.set_outbound_policy()`](/docs/sdk/py/latest/Sandbox#set_outbound_policy) 在正在运行的沙箱上更新它），以精确指定来自沙箱内部的请求可以到达的 CIDR 或域的允许列表。
+* 出站策略还通过出站 HTTPS 请求中的标头替换来支持[秘密注入](/docs/guide/outbound-policies#secret-injection)。这允许您保留沙箱中不受信任进程的敏感 API 凭据。
+* 当策略通过阻止不匹配的流量而结束时，来自沙箱的 DNS 查找将被[过滤](/docs/guide/outbound-policies#dns-lookups) 到其路由中的域。
+* 这些新 API 替换了 `Sandbox.create()` 中现有的 `outbound_cidr_allowlist=` 和 `outbound_domain_allowlist=` 参数，以及 `_experimental_outbound_policy=` 参数和 `modal.experimental.OutboundPolicy` 对象，所有这些现已弃用。
+我们对使用 [pickle](https://docs.python.org/3/library/pickle.html) 序列化 Function、[Dict](/docs/sdk/py/latest/Dict) 和 [Queue](/docs/sdk/py/latest/Queue) 有效负载添加了更多控制：
+
+* 在 Function 装饰器（[`@app.function()`](/docs/sdk/py/latest/App#function) 或 [`@app.cls()`](/docs/sdk/py/latest/App#cls)）中，设置 `allow_pickle=False` 来限制 Function 输入和输出的序列化格式。通过此配置设置，有效负载将使用 [CBOR](https://cbor.io/) 进行序列化，并且必须符合一组更有限的基本类型。
+* 在本地配置中，设置 `allow_pickle: false` （或 `MODAL_ALLOW_PICKLE=0`）以禁用 pickle 反序列化。通过此配置集，函数有效负载将使用 CBOR 进行序列化（独立于函数的配置）。远程函数调用引发的异常将由将远程异常描述为静态数据的 [`modal.exception.FunctionCallError`](/docs/sdk/py/latest/exception#functioncallerror) 表示。对 Dict 或 Queue 数据的读取将被拒绝（仍然允许写入）。
+* 这些新控件取代了现有的 `payload_format` 本地配置字段和 `_experimental_restrict_output` 功能配置，这些配置现已弃用。
+
+此版本包括其他几个新功能和增强功能：
+* 现在可以使用 [`Workspace.audit_logs`](/docs/sdk/py/latest/Workspace#audit_logs) 命名空间或 [`modal workspace audit-logs`](/docs/cli/latest/workspace#modal-workspace-audit-logs) CLI 命令中的方法以编程方式获取审核日志。有关详细信息，请参阅[审核日志指南](/docs/guide/audit-logs)。
+* 新的 [`Workspace.service_users.rotate()`](/docs/sdk/py/latest/Workspace#service_usersrotate) 方法和 [`modal workspace service-users rotate`](/docs/cli/latest/workspace#modal-workspace-service-users-rotate) CLI 可用于更新身份验证令牌，而无需替换整个 [服务用户](/docs/guide/service-users) 身份。轮换服务用户令牌时，可以在撤销前一个令牌之前设置可选的宽限期，以避​​免停机。
+* [`Workspace.member_tokens.delete()`](/docs/sdk/py/latest/Workspace#member_tokensdelete) 方法和 [`modal workspace member-tokens delete`](/docs/cli/latest/workspace#modal-workspace-member-tokens-delete) CLI 现在接受多个令牌 ID，以便于批量删除。
+* 模态计算现在可以通过在构建映像时指定所需的[平台](/docs/guide/images#choose-the-image-platform)来针对 ARM 处理器。在 [`modal.Image`](/docs/sdk/py/latest/Image) 构造函数中传递 `platform="linux/arm64"`，例如 [`Image.debian_slim()`](/docs/sdk/py/latest/Image#debian_slim) 或 [`Image.from_registry()`](/docs/sdk/py/latest/Image#from_registry)，或者CLI 命令中的 `--platform=linux/arm64`，例如 [`modal image build`](/docs/cli/latest/image#modal-image-build)。未指定时，图像仍默认为 `linux/amd64` 平台。
+* 新的 [`Image.objects.delete()`](/docs/sdk/py/latest/Image#objectsdelete) 方法删除 Image 对象，该对象可能代表配方层或沙箱 [文件系统](/docs/guide/sandbox-snapshots) 或目录快照。
+* [`Sandbox.create()`](/docs/sdk/py/latest/Sandbox#create) 的 `gpu=` 参数现在接受按优先顺序排列的 GPU 类型列表，例如`gpu=["h100", "a100-80gb"]`，允许沙盒创建在首选容量不可用时[回退](/docs/guide/gpu#gpu-fallbacks)，而不是排队。
+* [`Sandbox.wait_until_ready()`](/docs/sdk/py/latest/Sandbox#wait_until_ready) 方法现在可以在没有就绪探针的情况下工作，在沙箱启动时返回。
+* [`Function`](/docs/sdk/py/latest/Function#name) 和 [`Server`](/docs/sdk/py/latest/Server#name) 对象现在具有只读 `name` 属性。
+* 添加大型本地文件时，图像构建现在使用更少的内存。
+
+最后，此版本包含少量重大更改：
+
+* Modal SDK 现在需要 Python 3.11 或更高版本，不再支持使用 Python 3.10 的函数图像。不兼容版本的 Python 仍然可以在直接从命令行部署的沙箱或服务器中使用 ([`modal server deploy`](/docs/cli/latest/server#modal-server-deploy))。此外，支持的最低 protobuf 运行时版本现在为 4.21.3。
+* 不再支持旧版 [Image Builder 版本](/docs/guide/images#image-builder-updates)（2024.10 或更早版本），因此您必须在 [Workspace](/settings/image-builder-version) 或 [Environment](/settings/workspace-management/environments/all) 级别设置兼容的 Image Builder 版本才能构建映像。已经使用旧版本构建的图像仍然可以通过 [`Image.from_id()`](/docs/sdk/py/latest/Image#from_id) 或 [`Image.from_name()`](/docs/sdk/py/latest/Image#from_name) 使用。有关更新的详细信息，请参阅[迁移指南](/docs/guide/migrate-image-builder)。
+* [`Sandbox.from_id()`](/docs/sdk/py/latest/Sandbox#from_id) 方法现在返回一个句柄，而不验证 ID 或检查 Sandbox 的状态。第一次操作时会出现未知 ID 的错误，并且在第一个 [`poll()`](/docs/sdk/py/latest/Sandbox#poll) 或 [`wait()`](/docs/sdk/py/latest/Sandbox#wait) 之前，`returncode` 属性为 `None`，即使 Sandbox 已终止也是如此。通过 `Sandbox.from_id.aio()` 的异步调用已被弃用；直接调用`Sandbox.from_id()`，包括在异步代码中。* 沙箱的 [OIDC 身份令牌](/docs/guide/oidc-integration) 的 `sub` 声明（`MODAL_IDENTITY_TOKEN`，以及 [`CloudBucketMount`](/docs/sdk/py/latest/CloudBucketMount) 用来承担角色的令牌）现在通过名称而不是 ID 来标识沙箱，因此可以在沙箱存在之前编写信任策略。
+* 网络文件系统已退役。我们删除了 `modal.NetworkFileSystem`、`App.function()`、`App.cls()`、`Image.run_function()` 和 `Sandbox.create()` 的 `network_file_systems=` 参数，以及 `modal nfs` CLI。有关迁移到 [卷](/docs/guide/volumes) 的信息，请参阅[迁移指南](/docs/guide/migrate-network-file-systems)。
+
+## 1.6
+
 ### 1.6.4 (2026-11-11)
 
 此版本引入了用于处理外部映像的新 CLI 命令，包括对无代码部署的支持：
-
 * 新的 [`modal server deploy`](/docs/cli/latest/server#modal-server-deploy) CLI 直接从图像引用（即命名的模态图像或第三方注册表 URI）部署带有自动缩放服务器的应用程序。唯一的限制是映像应该启动一个 HTTP 服务器，该服务器将指定端口绑定为其入口点的一部分。
-* 新的 [`modal image build`](/docs/cli/latest/image#modal-image-build) CLI 从本地 Dockerfile 构建图像并将其发布为 [命名模态图像](/docs/guide/named-images) 以供其他模态应用程序参考。请注意，Dockerfile 构建受到[一些限制](/docs/guide/existing-images)。
+* 新的 [`modal image build`](/docs/cli/latest/image#modal-image-build) CLI 从本地 Dockerfile 构建镜像，并将其发布为 [命名模态镜像](/docs/guide/named-images) 以供其他模态应用程序参考。请注意，Dockerfile 构建受到[一些限制](/docs/guide/existing-images)。
 * 新的 [`modal image pull`](/docs/cli/latest/image#modal-image-pull) CLI 从第三方注册表中提取图像并将其发布为命名模态图像。
 * 现在可以使用 [`modal image names delete`](/docs/cli/latest/image#modal-image-names-delete) CLI 删除图像名称。这会删除名称关联，但不会删除底层图像。
 
@@ -29,20 +62,20 @@
 * 新的 [`modal endpoint library`](/docs/cli/latest/endpoint#modal-endpoint-library) CLI 列出了可以使用模态端点提供服务的模型。
 * 现在，当函数从[内存快照](/docs/guide/memory-snapshots)恢复时，会重新加载秘密值。
 * 我们改进了一些图像 API 中对嵌套引号的处理，这以前可能会产生损坏的图像。
-* Sandboxes no longer set the `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `BLIS_NUM_THREADS`, `ORT_INTRA_OP_NUM_THREADS`, and `ORT_INTER_OP_NUM_THREADS` environment variables by default.在沙箱内，可见的 CPU 计数将对应于 CPU 限制。
-* Modal now issues deprecation warnings when specifying an Image with Python 3.10. Python 3.10 已结束生命周期，Modal SDK 将从 1.7.0 起停止支持。
+* 沙箱不再默认设置`OMP_NUM_THREADS`、`MKL_NUM_THREADS`、`OPENBLAS_NUM_THREADS`、`BLIS_NUM_THREADS`、`ORT_INTRA_OP_NUM_THREADS`和`ORT_INTER_OP_NUM_THREADS`环境变量。在沙箱内，可见的 CPU 计数将对应于 CPU 限制。
+* 现在，当使用 Python 3.10 指定图像时，Modal 会发出弃用警告。 Python 3.10 已结束生命周期，Modal SDK 将从 1.7.0 起停止支持。
 
 ### 1.6.3 (2026-10-27)
 
-此版本包括新的 [Image Builder 版本](/docs/guide/images#image-builder-updates)，`2026.10`。升级 SDK 后，在 [Workspace](/settings/image-builder-version) 或 [Environment](/settings/workspace-management/environments/all) 设置中选择使用新的 Image Builder。 We recommend using the latest version for security updates and performance enhancements:
+此版本包括新的 [Image Builder 版本](/docs/guide/images#image-builder-updates)，`2026.10`。升级 SDK 后，在 [Workspace](/settings/image-builder-version) 或 [Environment](/settings/workspace-management/environments/all) 设置中选择使用新的 Image Builder。我们建议使用最新版本进行安全更新和性能增强：
 
 * 新版本包括对基础 Debian 映像、Python 版本以及自动包含在 Function 容器中的 Modal 依赖项的更新。
-* 在 [`Image.from_dockerfile()`](/docs/sdk/py/latest/Image#from_dockerfile) 中，`FROM` 指令将独立缓存在单独的 Modal Image 层中，并重用于共享基础镜像的后续构建。 This optimization only applies when the Dockerfile has a single stage and no instructions or parser directives preceding `FROM`. When caching the `FROM` instruction separately, any comments or whitespace preceding it will also be ignored.
+* 在 [`Image.from_dockerfile()`](/docs/sdk/py/latest/Image#from_dockerfile) 中，`FROM` 指令将独立缓存在单独的 Modal Image 层中，并重用于共享基础镜像的后续构建。此优化仅适用于 Dockerfile 具有单个阶段且`FROM` 之前没有指令或解析器指令的情况。当单独缓存`FROM`指令时，它前面的任何注释或空格也将被忽略。
 * 在 [`Image.from_registry()`](/docs/sdk/py/latest/Image#from_registry) 中，可选的 Python 发行版 (`add_python=`) 将添加到单独的层中，以便可以在不使基础层缓存失效的情况下更改 Python 版本。
 
-This release includes several additional updates, including Image enhancements that apply across Image Builder versions:
+此版本包括几个额外的更新，包括适用于跨 Image Builder 版本的图像增强功能：
 
-* 当 `secret=` 键对应于适当的凭证时，[`Image.from_registry()`](/docs/sdk/py/latest/Image#from_registry) 构造函数现在可用于从 AWS ECR 或 GCP Artifact Registry 提取映像。 We recommend using this instead of the separate `Image.from_aws_ecr()` and `Image.from_gcp_artifact_registry()` constructors.
+* 当 `secret=` 键对应于适当的凭证时，[`Image.from_registry()`](/docs/sdk/py/latest/Image#from_registry) 构造函数现在可用于从 AWS ECR 或 GCP Artifact Registry 提取映像。我们建议使用它而不是单独的 `Image.from_aws_ecr()` 和 `Image.from_gcp_artifact_registry()` 构造函数。
 * 现在可以为 [`Image.from_dockerfile()`](/docs/sdk/py/latest/Image#from_dockerfile) 构造函数提供 `registry_secret=` 来拉取私有基础镜像。目前，此功能仅限于单阶段 Dockerfile 配方。
 * 现在可以使用 [`App.stop()`](/docs/sdk/py/latest/App#stop) 方法以编程方式停止应用程序。
 * [共享端点](/docs/guide/shared-endpoints) 现在可以通过将 `--shared` 传递到 [`modal endpoint create`](/docs/cli/latest/endpoint#modal-endpoint-create) 从 CLI 创建。
@@ -63,7 +96,7 @@ This release includes several additional updates, including Image enhancements t
   * 新的 [`Function.autoscaler.update()`](/docs/sdk/py/latest/Function#autoscalerupdate) / [`Server.autoscaler.update()`](/docs/sdk/py/latest/Server#autoscaler) 方法取代了现有的 `.update_autoscaler()` 方法，这些方法现已弃用。
 * 使用新的 [`modal function autoscaler`](/docs/cli/latest/function#modal-function-autoscaler) / [`modal server autoscaler`](/docs/cli/latest/server#modal-server-autoscaler) 组中的命令从命令行查询或更新自动缩放器配置。
 * [`modal function calls`](/docs/cli/latest/function#modal-function-calls) 和 [`modal server requests`](/docs/cli/latest/server#modal-server-requests) CLI 命令现在支持用于获取历史数据的 `--since` 和 `--until` 过滤器。
-* Modal SDK 现在支持 Python 3.15。值得注意的是，新的 [lazy import](https://peps.python.org/pep-0810/) 语法可以更轻松地使用本地或所有远程映像中不可用的第三方库。
+* Modal SDK 现在支持 Python 3.15。值得注意的是，新的 [lazy import](https://peps.python.org/pep-0810/) 语法使使用本地或所有远程映像中不可用的第三方库变得更加容易。
 * [`Sandbox.from_name()`](/docs/sdk/py/latest/Sandbox#from_name) 方法现在将返回使用 `include_terminated=True` 名称的最近终止的沙箱（如果此后尚未声明）。
 * 当作为 `-` 传递时，[`modal run`](/docs/cli/latest/run) CLI 现在可以从 stdin 读取脚本，例如`modal run - <<'EOF'` 后跟内联脚本。应用程序必须有一个本地入口点，否则必须有一个函数。
 * 通过 [`Sandbox.filesystem`](/docs/sdk/py/latest/Sandbox#filesystem) 方法写入现在性能更高。
@@ -80,7 +113,7 @@ This release includes several additional updates, including Image enhancements t
 
 沙箱现在使用我们的[下一代后端](/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds)，为 CPU 沙箱提供更高的创建速率和并发限制。不需要更改代码，但需要注意一些语义差异：
 * [`modal.Sandbox.create()`](/docs/sdk/py/latest/Sandbox#create) 方法现在会阻塞，直到调度 Sandbox，而不是立即返回。
-* 如果无法安排沙盒（例如，由于资源或放置请求无法满足），创建将超时并引发 [`ResourceExhaustedError`](/docs/sdk/py/latest/exception#resourceexhaustederror)。
+* 如果无法调度沙盒（例如，由于资源或放置请求无法满足），创建将超时并引发 [`ResourceExhaustedError`](/docs/sdk/py/latest/exception#resourceexhaustederror)。
 
 函数和服务器现在可以在[临时多节点集群](/docs/guide/multi-node-clusters)上运行，以进行大规模训练或推理工作负载：
 
@@ -107,18 +140,18 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 
 此版本包括许多其他增强功能：
 
-* 现在可以通过在 [`@app.server()`](/docs/sdk/py/latest/App#server) 装饰器中设置 `max_concurrency=` 来对服务器设置严格的并发限制。当服务器达到限制时，请求将被拒绝并显示 503 状态。* 客户端与沙箱的连接现在会在一段时间不活动后自动断开，如果再次使用沙箱，则会重新连接。这使得 [`Sandbox.detach()`](/docs/sdk/py/latest/Sandbox#detach) 成为可选的。
-* 您现在可以通过 [`modal.Environment.apps.list()`](/docs/sdk/py/latest/Environment#appslist) 方法以编程方式列出应用程序。
-* [`modal token new`](/docs/cli/latest/token#modal-token-new) CLI 现在支持 `--expires-in` 设置令牌的 TTL。
+* 现在可以通过在 [`@app.server()`](/docs/sdk/py/latest/App#server) 装饰器中设置 `max_concurrency=` 来对服务器设置严格的并发限制。当服务器达到限制时，请求将被拒绝并显示 503 状态。* A client's connection to a Sandbox is now dropped automatically after a period of inactivity and reconnected if the Sandbox is used again. This makes [`Sandbox.detach()`](/docs/sdk/py/latest/Sandbox#detach) optional.
+* You can now programmatically list Apps via the [`modal.Environment.apps.list()`](/docs/sdk/py/latest/Environment#appslist) method.
+* The [`modal token new`](/docs/cli/latest/token#modal-token-new) CLI now supports `--expires-in` to set a TTL for the token.
 * 代理令牌现在可以通过 [`modal workspace proxy-tokens`](/docs/cli/latest/workspace#modal-workspace-proxy-tokens) 或 [`modal.Workspace.proxy_tokens`](/docs/sdk/py/latest/Workspace#proxy_tokens) 命名。
-* [`modal app list`](/docs/cli/latest/app#modal-app-list) CLI 现在按新近度对应用程序进行排序，并支持 `--limit` 选项。
+* The [`modal app list`](/docs/cli/latest/app#modal-app-list) CLI now orders Apps by recency and supports a `--limit` option.
 * [`FunctionCall.get_call_graph()`](/docs/sdk/py/latest/FunctionCall#get_call_graph) 方法现在最多返回 5,000 个节点（之前为 100 个）。
 * 通过 [`modal volume`](/docs/cli/latest/volume) CLI 下载大文件现在对瞬态错误的恢复能力更强。
 
 最后，我们做出了一些重大更改：
 
 * 用 [`@app.cls()`](/docs/sdk/py/latest/App#cls) 修饰的类不能再定义自定义 `__init__` 构造函数。使用 [`modal.parameter()`](/docs/sdk/py/latest/parameter) 作为 [parameters](/docs/guide/parametrized-functions) 和 [`@modal.enter()`](/docs/sdk/py/latest/enter) 进行初始化逻辑。
-* 我们删除了与沙箱文件系统交互的旧 API，包括 `Sandbox.open()`、`Sandbox.ls()`、`Sandbox.mkdir()`、`Sandbox.rm()`、`Sandbox.watch()`、`modal.file_io.FileIO` 类型和 `modal.exception.FilesystemExecutionError` 异常。请改用 [`Sandbox.filesystem`](/docs/sdk/py/latest/Sandbox#filesystem) API。
+* 我们删除了与沙盒文件系统交互的旧 API，包括 `Sandbox.open()`、`Sandbox.ls()`、`Sandbox.mkdir()`、`Sandbox.rm()`、`Sandbox.watch()`、`modal.file_io.FileIO` 类型和 `modal.exception.FilesystemExecutionError` 异常。请改用 [`Sandbox.filesystem`](/docs/sdk/py/latest/Sandbox#filesystem) API。
 * 我们删除了实验性的 `modal bootstrap` CLI；使用 [`modal endpoint create`](/docs/cli/latest/endpoint#modal-endpoint-create) 快速建立生产就绪端点。
 * 我们删除了几个未记录的属性和方法，这些属性和方法没有面向用户的功能。
 * 我们对 CLI 中的 JSON 输出进行了细微更改：
@@ -133,14 +166,14 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 * 我们将弃用 Modal SDK 中对象类型上的许多未记录的 API。这些 API 没有面向用户的功能，将在 1.6.0 版本中删除。为了安全起见，请在升级之前检查此版本是否有弃用警告。
 
 ### 1.5.4 (2026-08-12)
-在此版本中，现在可以选择[性能更高的沙箱后端](/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds)，它提供了更高的创建率和并发性。将 `MODAL_SANDBOX_V2=1` 设置为环境变量，您的沙箱将使用这个新系统，而无需更改任何代码。这将成为 Python SDK 1.6.0 版本中的默认行为。请注意，新后端不支持已弃用的基于 FileIO 的 Sandbox 文件系统 API；请在启用功能标志之前[迁移](/docs/guide/migrate-sandbox-filesystem)当前发出弃用警告的任何代码。
+在此版本中，现在可以选择[性能更高的沙箱后端](/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds)，它提供了更高的创建率和并发性。将 `MODAL_SANDBOX_V2=1` 设置为环境变量，您的沙箱将使用这个新系统，无需更改任何代码。这将成为 Python SDK 1.6.0 版本中的默认行为。请注意，新后端不支持已弃用的基于 FileIO 的 Sandbox 文件系统 API；请在启用功能标志之前[迁移](/docs/guide/migrate-sandbox-filesystem)当前发出弃用警告的任何代码。
 
 * 我们向`modal.App`和`modal.Image`对象添加了日志API：
   * [`App.logs`](/docs/sdk/py/latest/App#logs) API 允许您`fetch()`、`tail()` 或`stream()` 来自应用程序的所有日志。
   * [`Image.logs`](/docs/sdk/py/latest/Image#logs) API 支持镜像构建日志上的 `fetch()` 和 `tail()`。目前不支持流式构建日志。
 * 我们还添加了具有同等功能的 [`modal image logs`](/docs/cli/latest/image#modal-image-logs) CLI 命令。
 * 我们现在支持通过 [`Workspace.billing.rates()`](/docs/sdk/py/latest/Workspace#billingrates) A​​PI 和 [`modal billing rates`](/docs/cli/latest/billing#modal-billing-rates) CLI 查询有关您的工作区当前定价结构的基本信息。
-* [`Function.update_autoscaler()`](/docs/sdk/py/latest/Function#update_autoscaler) 和 [`Server.update_autoscaler()`](/docs/sdk/py/latest/Server#update_autoscaler) 方法现在在应用更新后返回自动缩放器配置的完整状态。
+* [`Function.update_autoscaler()`](/docs/sdk/py/latest/Function#update_autoscaler) 和 [`Server.update_autoscaler()`](/docs/sdk/py/latest/Server#update_autoscaler) 方法现在会在应用更新后返回自动缩放器配置的完整状态。
 * [`@app.server()`](/docs/sdk/py/latest/App#server) 和 [`Server.update_autoscaler()`](/docs/sdk/py/latest/Server#update_autoscaler) 中的 `target_concurrency` 参数现在支持小数值，以便对自动缩放行为进行更细粒度的控制。
 
 ### 1.5.3 (2026-07-23)
@@ -178,12 +211,12 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
   * 我们添加了一个新的 [`modal workspace members`](/docs/cli/latest/workspace#modal-workspace-members) CLI，用于查询有关工作区成员身份的信息。
 * 新的 [`modal curl`](/docs/cli/latest/curl) CLI 命令允许您向经过身份验证的端点发出请求，而无需显式传递代理令牌标头。这是一项实验性功能，将来可能会发生变化。
 * [`modal app rollback`](/docs/cli/latest/app#modal-app-rollback) 命令现在接受 `--strategy`（`rolling` 或 `recreate`），如 [`modal deploy`](/docs/cli/latest/deploy) 和[`modal app rollover`](/docs/cli/latest/app#modal-app-rollover)。
-* 沙箱连接令牌现在可以限定为自定义端口 ([`modal.Sandbox.create_connect_token(port=...)`](/docs/sdk/py/latest/Sandbox#create_connect_token))。
+* 沙盒连接令牌现在可以限定为自定义端口 ([`modal.Sandbox.create_connect_token(port=...)`](/docs/sdk/py/latest/Sandbox#create_connect_token))。
 * 现在可以在使用 [`modal.Image.from_id()`](/docs/sdk/py/latest/Image#from_id) 构建的图像上调用 [`image.publish()`](/docs/sdk/py/latest/Image#publish)，而无需先调用 [`image.build()`](/docs/sdk/py/latest/Image#build)。
 * Modal Python 客户端现在支持 HTTP CONNECT 和 SOCKS4/5 代理的标准环境变量（`HTTPS_PROXY` 和 `ALL_PROXY`）。代理支持需要安装额外的依赖项，即使用`uv pip install 'modal[api-proxy-support]'`。要选择退出代理支持，请设置 `MODAL_DISABLE_API_PROXY=1` 或将 `disable_api_proxy = true` 放入您的 `.modal.toml` 配置文件中。
 
 ### 1.5.0 (2026-06-09)
-这是一个主要版本，包括几个新功能（[命名图像](/docs/guide/named-images)、版本固定函数查找、[沙箱域白名单](/docs/guide/sandbox-networking)）、新的 [`modal skills`](/docs/cli/latest/skills) CLI 和少量重大更改。
+这是一个主要版本，包括几个新功能（[命名图像](/docs/guide/named-images)、版本固定函数查找、[沙箱域白名单](/docs/guide/sandbox-networking#outbound-access-control)）、新的 [`modal skills`](/docs/cli/latest/skills) CLI 和少量重大更改。
 
 * 我们引入了“命名图像”概念，类似于模态本机图像注册表。此功能允许您将映像构建与应用程序部署或沙箱创建分离，并且简化了在大量不相关的应用程序之间共享规范映像的过程。
   * 新的 SDK 方法 [`modal.Image.publish()`](/docs/sdk/py/latest/Image#publish) 为现有图像分配名称。名称可以选择包含“标签”后缀（`"{name}:{tag}"`）来指定图像的变体，例如应用版本控制系统。
@@ -197,21 +230,21 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 * 我们向 Sandbox 文件系统 API 添加了新的 [`sandbox.filesystem.watch()`](/docs/sdk/py/latest/Sandbox#filesystemwatch) 方法，并且我们已弃用 alpha [`modal.Sandbox.watch()`](/docs/sdk/py/latest/Sandbox#watch) 方法。新方法具有不同的实现方式，并显着改善了延迟和可靠性。
 * 我们对沙盒快照进行了两项小的重大更改：
 * [`modal.Sandbox.snapshot_filesystem()`](/docs/sdk/py/latest/Sandbox#snapshot_filesystem) 和 [`modal.Sandbox.snapshot_directory()`](/docs/sdk/py/latest/Sandbox#snapshot_directory) 现在接受显式 `ttl=` 关键字参数，该参数为生成的图像配置保留间隔（以秒为单位）。两种方法均默认为 30 天 (`ttl=30 * 24 * 3600`)。 **注意：** 这会改变这些方法的默认行为，因为快照图像以前是无限期保留的。传递显式的 `ttl=None` 来保留之前的行为。
-  * [`modal.Sandbox.snapshot_directory()`](/docs/sdk/py/latest/Sandbox#snapshot_directory) 现在还接受 `timeout=` 关键字参数（默认为 `55` 秒），这使其与[`modal.Sandbox.snapshot_filesystem()`](/docs/sdk/py/latest/Sandbox#snapshot_filesystem)。如果快照在截止日期之前没有返回，则会引发 [`modal.exception.TimeoutError`](/docs/sdk/py/latest/exception#timeouterror)。 **注意：** 这会改变默认行为，以前会无限期等待，但您可以设置任意长的超时。
+  * [`modal.Sandbox.snapshot_directory()`](/docs/sdk/py/latest/Sandbox#snapshot_directory) 现在还接受 `timeout=` 关键字参数（默认为 `55` 秒），这使其与[`modal.Sandbox.snapshot_filesystem()`](/docs/sdk/py/latest/Sandbox#snapshot_filesystem)。如果快照没有在截止日期之前返回，则会引发 [`modal.exception.TimeoutError`](/docs/sdk/py/latest/exception#timeouterror)。 **注意：** 这会改变默认行为，以前会无限期等待，但您可以设置任意长的超时。
 * 我们删除了 Modal 存储对象（[`modal.Volume`](/docs/sdk/py/latest/Volume) 等）上的几个已弃用的静态方法（`.delete()` 和 `.create_deployed()`）。请改用 [`.objects.delete()`](/docs/sdk/py/latest/Volume#objectsdelete) 和 [`.objects.create()`](/docs/sdk/py/latest/Volume#objectscreate) 方法。
 
 ## 1.4
 
-### 1.4.3 (2026-05-18)* 此版本为函数输入引入了新的[“区域路由”](https://modal.com/docs/guide/region-selection#regional-routing)概念，该概念现已处于公共测试版中。通过在 `@app.function()` 或 `@app.cls()` 装饰器中设置 `routing_region="..."`，您可以将 Function 配置为通过 `us-west`、`eu-west` 或 `ap-south` 中的服务器路由其输入，而不是 `us-east`。这可以减少网络延迟并帮助您履行数据驻留义务。在 Beta 版中，此功能有一些限制：
+### 1.4.3 (2026-05-18)* 此版本为函数输入引入了新的[“区域路由”](https://modal.com/docs/guide/region-selection#regional-routing)概念，该概念现已处于公共测试版中。通过在 `@app.function()` 或 `@app.cls()` 装饰器中设置 `routing_region="..."`，您可以将 Function 配置为通过 `us-west`、`eu-west` 或 `ap-south` 中的服务器（而不是 `us-east`）路由其输入。这可以减少网络延迟并帮助您履行数据驻留义务。在 Beta 版中，此功能有一些限制：
   * `routing_region=`只能在功能的初始部署期间设置，并且不能在后续重新部署中更改。
   * 使用`us-east`之外的区域路由的函数只能通过`.remote()`和`.map()`方法调用。
 * 我们添加了一个新的 `modal.Environment` 对象，用于以编程方式管理环境，并且扩展了 `modal environment` CLI 以支持 [RBAC](https://modal.com/docs/guide/rbac) 配置。
 * 现在可以使用 `Function.with_options()`、`Function.with_concurrency()` 和 `Function.with_batching()` 动态配置 `modal.Function` 行为。
 * 新的`modal.Volume.with_mount_options()`方法允许您将卷挂载配置为只读（`read_only=True`）和/或限制挂载到卷的子目录（`sub_path="/some/path"`）。
 * 现在可以使用 `modal run`/`modal serve` 中的 `--name` 选项或通过在 `App.run()` 中设置 `name=` 为临时应用程序传递自定义应用程序名称。
-* 我们在 `modal.Sandbox` [文件系统 API](https://modal.com/docs/guide/sandbox-files) 中添加了两个新方法：* `sandbox.filesystem.list_files(path)` 列出沙箱文件系统上给定目录中的条目（带有元数据）。这取代了 alpha `modal.Sandbox.ls` 方法。
-  * `sandbox.filesystem.stat(path)` 返回沙箱文件系统上特定文件/符号链接/目录的元数据。
-* 现在可以通过在`modal.Sandbox.create()`中设置`inbound_cidr_allowlist=[...]`来限制*入站*沙箱连接。我们还添加了一个新的 `outbound_cidr_allowlist=[...]` 参数并弃用现有的 `cidr_allowlist=[...]` 以避免混淆。
+* 我们在 `modal.Sandbox` [文件系统 API](https://modal.com/docs/guide/sandbox-files) 中添加了两个新方法：* `sandbox.filesystem.list_files(path)` 列出沙盒文件系统上给定目录中的条目（带有元数据）。这取代了 alpha `modal.Sandbox.ls` 方法。
+  * `sandbox.filesystem.stat(path)` 返回沙盒文件系统上特定文件/符号链接/目录的元数据。
+* 现在可以通过在 `modal.Sandbox.create()` 中设置 `inbound_cidr_allowlist=[...]` 来限制*入站*沙箱连接。我们还添加了新的 `outbound_cidr_allowlist=[...]` 参数并弃用现有的 `cidr_allowlist=[...]` 以避免混淆。
 * 我们提高了`modal.Sandbox.snapshot_filesystem()`操作的可靠性，特别是对于大型快照，我们现在支持在必要时设置大于55秒的`timeout=`。
 * `modal.Sandbox.snapshot_directory()` 返回的图像现在可以传递到 `modal.Sandbox.create()` 用作新沙箱的根文件系统。
 * 我们添加了一个 `modal.Image.pipe()` 方法，让您定义可与流畅的图像生成器界面完美组合的可重用图像配方。
@@ -220,7 +253,7 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 * 我们改进了 `modal shell` 和 `modal container exec` CLI 命令的可靠性和延迟。
 
 ### 1.4.2 (2026-04-16)* 我们添加了一个新的 `modal app rollover` CLI 命令，用于触发应用程序的重新部署，而无需进行任何代码或配置更改。翻转会用新容器替换现有容器。与`modal deploy`一样，有两种部署切换策略：
-  * `--strategy=rolling`（默认）将流量从旧容器平滑迁移到新容器
+  * `--strategy=rolling`（默认）会将流量从旧容器平滑迁移到新容器
   * `--strategy=recreate` 将终止所有正在运行的容器，以便任何后续输入都将转到新容器
 * 我们添加了一个新的 `modal bootstrap` CLI 命令，该命令可为常见 AI 应用程序（例如文本生成、文本到图像、语音到文本）获取可部署的入门代码。这是一个实验：尝试一下并向我们提供反馈！
 * 我们在新的 Sandbox 文件系统 API 中添加了两种方法：
@@ -261,19 +294,19 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 我们正在发布一个新的[沙盒文件系统 API](https://modal.com/docs/guide/sandbox-files)（目前处于测试阶段），其可靠性和人体工程学性能显着提高：
 
 * 使用`sb.filesystem.copy_from_local` / `sb.filesystem.copy_to_local` 在本地文件系统和沙箱文件系统之间传输文件内容。
-* 使用`sb.filesystem.write_text` / `sb.filesystem.read_text` 或`sb.filesystem.write_bytes` / `sb.filesystem.read_bytes` 在本地内存和沙盒文件系统之间传输文件内容。
+* 使用`sb.filesystem.write_text` / `sb.filesystem.read_text` 或`sb.filesystem.write_bytes` / `sb.filesystem.read_bytes` 在本地内存和沙箱文件系统之间传输文件内容。
 * 这些新 API 替换了 `modal.Sandbox.open` 方法及其返回的 `modal.file_io.FileIO` 类型；旧的 API 现已弃用。
 
 我们引入“部署策略”的概念，以便您在重新部署应用程序时能够更加灵活地处理发生的情况：
 
-* 通过传递`modal deploy --strategy recreate`（或SDK中的`app.deploy(strategy="recreate")`），您可以在部署完成后立即终止正在运行的任何容器。这对于开发工作流程最有用，因为它保证任何后续输入都将由运行新版本应用程序的容器处理。这会牺牲一些停机时间来换取新版本何时使用的确定性。
-* 当您的应用程序以其 `max_containers` 限制运行时，破坏性的“重新创建”策略也很有用，否则我们无法提高替换容量。
+* 通过传递`modal deploy --strategy recreate`（或SDK中的`app.deploy(strategy="recreate")`），您可以在部署完成时立即终止正在运行的任何容器。这对于开发工作流程最有用，因为它保证任何后续输入都将由运行新版本应用程序的容器处理。这会牺牲一些停机时间来换取新版本何时使用的确定性。
+* 当您的应用程序以其 `max_containers` 限制运行时，破坏性的“重新创建”策略也很有用，否则我们无法提供替换容量。
 * `modal serve` 命令现在在代码更新期间使用“重新创建”策略。
 * 默认的“滚动”策略不变。此策略优先考虑正常运行时间，但这意味着旧容器可能仍会继续处理输入一段时间。
 
 我们还添加了一些较小的新功能和改进：
 
-* 沙盒现在接受 `modal.Sandbox.create` 中的 `include_oidc_identity_token` 参数。当设置为 `True` 时，`MODAL_IDENTITY_TOKEN` 环境变量将被注入到沙箱中，从而启用基于 OIDC 的身份验证（例如，用于 AWS 联合）。更多详情请参见【OIDC集成指南】(https://modal.com/docs/guide/oidc-integration)。
+* 沙箱现在接受 `modal.Sandbox.create` 中的 `include_oidc_identity_token` 参数。当设置为 `True` 时，`MODAL_IDENTITY_TOKEN` 环境变量将被注入到沙箱中，从而启用基于 OIDC 的身份验证（例如，用于 AWS 联合）。更多详情请参见【OIDC集成指南】(https://modal.com/docs/guide/oidc-integration)。
 * 新的`modal.Image.from_scratch()`构造函数创建一个空Image，相当于Docker中的`FROM scratch`。这主要用作轻量级文件系统，通过 `modal.Sandbox.mount_image` 安装到沙箱中。
 * `modal container list` 命令现在接受 `--app-id` 过滤器以返回特定应用程序的容器。
 * 我们解决了如果沙箱在创建后立即终止，`modal.Sandbox.exec` 可能会挂起的问题。
@@ -286,13 +319,13 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 * 我们从许多 API 中删除了未使用的 `namespace` 参数。
 * 现在，当使用函数引用的模块路径拼写时，需要在 CLI 上传递 `-m`（例如 `modal deploy -m project.app`）
 * 我们删除了旧自动缩放器配置的向后兼容性（`keep_warm`、`concurrency_limit` 等）。
-* 不再可能使用 `modal.Function.from_name` 在 Cls 上查找特定方法；请使用 `modal.Cls.from_name` 代替。
+* 不再可能使用 `modal.Function.from_name` 在 Cls 上查找特定方法；使用 `modal.Cls.from_name` 代替。
 
 ## 1.3
 
 ### 1.3.5 (2026-03-03)
 
-* 我们添加了 `modal changelog` CLI，用于通过灵活的查询接口检索变更日志条目（例如 `modal changelog --since=1.2`、`modal changelog --since=2025-12-01`、`modal changelog --newer`）。我们希望这将成为向编码代理展示有关新功能的信息的有用方法。
+* 我们添加了 `modal changelog` CLI，用于通过灵活的查询界面检索变更日志条目（例如 `modal changelog --since=1.2`、`modal changelog --since=2025-12-01`、`modal changelog --newer`）。我们希望这将成为向编码代理展示有关新功能的信息的有用方法。
 * 我们添加了一个新的 `modal.Secret.update` 方法，它允许您以编程方式修改 Secret 中的环境变量。该方法具有Python的`dict.update`的语义：使用时可以覆盖或扩展秘密内容。请注意，Secret 更新仅对修改后启动的容器生效。
 * `modal.Function.get_current_stats()` 返回的数据类现在包含一个 `num_running_inputs` 字段，用于报告函数当前正在处理的输入数量。
 
@@ -307,20 +340,20 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
   sb2.mount_image("/project", snapshot)
   ```
   此功能可用于将沙箱主映像中的应用程序代码的生命周期与每个沙箱会话中更改的项目代码分开。已装载快照中的文件还受益于多项优化，可以更快地读取它们。更多信息请参见【沙盒快照指南】(https://modal.com/docs/guide/sandbox-snapshots)。
-* We've added a new `modal.Sandbox.detach()` method that we recommend calling after you are done interacting with a Sandbox.此方法会断开本地客户端与沙箱的连接，并清理与该连接关联的资源。调用 `detach` 后，沙箱对象上的操作可能会引发，否则不保证正常工作。
-* The `modal.Sandbox.terminate()` method now accepts a `wait` parameter.使用`wait=True`，`terminate`将阻塞，直到沙箱完成并返回退出代码。 The default `wait=False` maintains the previous behavior.
-* Throughput for writing to the `stdin` of a `modal.Sandbox.exec` process has been increased by 8x.
-* We've added a new `modal.Volume.from_id()` method for referencing a Volume by its object id.
+* 我们添加了一个新的 `modal.Sandbox.detach()` 方法，我们建议您在与沙箱交互完成后调用该方法。此方法会断开本地客户端与沙箱的连接，并清理与该连接关联的资源。调用 `detach` 后，沙箱对象上的操作可能会引发，否则不保证正常工作。
+* `modal.Sandbox.terminate()` 方法现在接受 `wait` 参数。使用`wait=True`，`terminate`将阻塞，直到沙箱完成并返回退出代码。默认的 `wait=False` 保持以前的行为。
+* 写入 `modal.Sandbox.exec` 进程的 `stdin` 的吞吐量已增加 8 倍。
+* 我们添加了一个新的 `modal.Volume.from_id()` 方法，用于通过对象 ID 引用卷。
 
 ### 1.3.3 (2026-02-12)
 
-* We've added a new `modal billing report` CLI and promoted the `modal.billing.workspace_billing_report` API to General Availability for all Team and Enterprise plan workspaces.
-* We've added `modal.Queue.from_id()` and `modal.Dict.from_id()` methods to support referencing a Queue or Dict by its object id.
-* Modal 的异步使用警告现在默认启用。在异步上下文中使用 [Modal 对象上的阻塞接口](https://modal.com/docs/guide/async) 时，将触发这些警告。我们的目标是为如何修改代码提供详细且可操作的建议，这使得警告变得冗长。虽然我们建议解决弹出的任何警告，因为它们可能指出重大性能问题或错误，但我们还提供了一个配置选项来禁用它们（`MODAL_ASYNC_WARNINGS=0`或`.modal.toml`中的`async_warnings = false`）。请报告任何明显的误报或不正确的建议修复。* We've fixed a bug where the ASGI scope's `state` contents could leak between requests when using `@modal.asgi_app`.
+* 我们添加了新的 `modal billing report` CLI，并将 `modal.billing.workspace_billing_report` API 提升为所有团队和企业计划工作区的通用可用性。
+* 我们添加了 `modal.Queue.from_id()` 和 `modal.Dict.from_id()` 方法来支持通过对象 ID 引用队列或字典。
+* Modal 的异步使用警告现在默认启用。在异步上下文中使用 [Modal 对象上的阻塞接口](https://modal.com/docs/guide/async) 时，将触发这些警告。我们的目标是为如何修改代码提供详细且可操作的建议，这使得警告变得冗长。虽然我们建议解决弹出的任何警告，因为它们可能指出重大性能问题或错误，但我们还提供了一个配置选项来禁用它们（`MODAL_ASYNC_WARNINGS=0`或`.modal.toml`中的`async_warnings = false`）。请报告任何明显的误报或不正确的修复建议。* 我们修复了使用 `@modal.asgi_app` 时 ASGI 范围的 `state` 内容可能在请求之间泄漏的错误。
 
 ### 1.3.2 (2026-01-30)
 
-* 模态对象现在有一个 `.get_dashboard_url()` 方法。 This method will return a URL for viewing that object on the Modal dashboard:
+* 模态对象现在有一个 `.get_dashboard_url()` 方法。此方法将返回一个 URL，用于在模态仪表板上查看该对象：
   ```python
   fc = f.spawn()
   print(fc.get_dashboard_url())  # Easy access to logs, etc.
@@ -333,8 +366,8 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
   modal volume dashboard <volume-name>  # Opens up the file browser for this persistent Volume
   ```
 * 您现在可以将沙盒 ID (`sb-xxxxx`) 直接传递到 `modal container logs` CLI。
-* The `modal token info` CLI will now include the token name, if provided at token creation.
-* 我们修复了 `modal.Cls.with_options()` （或 `with_concurrency()` / `with_batching()` 方法）在重复调用时有时可能使用过时的参数值的问题。
+* 如果在创建令牌时提供了令牌名称，`modal token info` CLI 现在将包含令牌名称。
+* 我们修复了以下问题：`modal.Cls.with_options()`（或`with_concurrency()` / `with_batching()` 方法）在重复调用时有时可能会使用过时的参数值。
 ### 1.3.1 (2026-01-22)
 
 * 我们改进了 Modal 容器内对 Python 3.14t（自由线程 Python）的实验性支持。
@@ -353,7 +386,7 @@ CLI 和 SDK 具有许多新功能来支持编程可观察性，面向编码代�
 * 我们添加了一个新的 `modal token info` CLI 命令来检索有关当前正在使用的凭据的信息。
 * 我们向多个 CLI 入口点（`modal run`、`modal serve`、`modal deploy` 和 `modal container logs`）添加了 `--timestamps` 标志，以在日志记录输出中显示时间戳。
 * `modal run` 入口点的自动 CLI 创建现在支持 `Literal` 类型注释，前提是文字类型包含所有 `str` 或所有 `int` 值。
-* 我们修复了一个错误，当应用程序配置错误时，该错误可能会导致应用程序构建失败，并显示无信息的`CancelledError`。
+* 我们修复了一个错误，当应用程序配置错误时，该错误可能会导致应用程序构建失败并显示无信息的`CancelledError`。
 * 我们改进了运行`modal.Sandbox.exec`时的客户端资源管理，这避免了罕见的线程竞争情况。
 
 ### 1.3.0 (2025-12-19)
@@ -378,7 +411,7 @@ Modal 现在支持 Python 3.14。 Python 3.14t（自由线程构建）支持目�
 
 * 现在可以在不使用 `serialized=True` 的情况下为函数设置自定义 `name=`。这在多次修饰一个函数时很有用，例如将多个模态配置应用于同一实现。
 * 现在可以使用模态图像 ID (`modal shell im-abc123`) 启动 `modal shell`。此外，如果您传递无效的参数组合（例如 `--cpu` 以及已运行的沙箱的 ID 等），`modal shell` 现在将发出警告。
-* 修复了`modal shell`中的一个错误，该错误导致例如`vi` 因 unicode 解码错误而失败。
+*修复了`modal shell`中的一个错误，该错误导致例如`vi` 因 unicode 解码错误而失败。
 * 修复了`modal.Sandbox`资源清理中的线程安全问题。
 * 改进了向图像添加大型本地目录时的性能。
 * 从 `stdout` 或 `stderr` 读取时不阻塞事件循环，从而提高了异步沙箱性能。
@@ -394,7 +427,7 @@ Modal 现在支持 Python 3.14。 Python 3.14t（自由线程构建）支持目�
 * Modal 客户端现在可以通过后退和自动重试来更优雅地响应服务器限制（例如，速率限制）。可以使用新的 `MODAL_MAX_THROTTLE_WAIT` 配置变量来控制此行为。将配置设置为`0`将保留以前的行为并将速率限制视为例外；将其设置为非零数字（单位为秒）将允许有限的重试持续时间。
 * `modal.Sandbox.exec` 实现已被重写，更加可靠和高效。
 * 为 `modal shell` 添加了新的 `--add-local` 标志，允许本地文件和目录包含在 shell 的容器中。
-* 修复了 v1.2.2 中引入的错误，其中某些模态对象（例如`modal.FunctionCall`）在内存快照中捕获后不可用。当使用该对象时，该错误会导致`has no loader function`错误。
+* 修复了 v1.2.2 中引入的错误，其中某些模态对象（例如，`modal.FunctionCall`）在内存快照中捕获后不可用。当使用该对象时，该错误会导致`has no loader function`错误。
 
 ### 1.2.2 (2025-11-10)
 
@@ -469,15 +502,15 @@ app = modal.App("llm-inference-server", tags={"team": "genai-platform"})
 * 我们在许多配置 Function、Sandbox 或 Image 执行的方法中添加了 `env` 参数。此参数接受字典并将内容作为环境变量添加到相关的 Modal 容器中。与使用`modal.Secret`相比，这可以更简单地包含非敏感信息。
 * 现在可以将 `modal.CloudBucketMount` 实例传递给 `modal.Cls.with_options` 的 `volumes=` 参数（之前仅支持动态添加 `modal.Volume` 挂载点）。
 
-* 新的`modal.Sandbox.get_tags()`方法将获取沙箱当前正在使用的标签（即，在调用`modal.Sandbox.set_tags()`之后）。请注意，沙盒标签与应用程序标签的新概念不同。
+* 新的`modal.Sandbox.get_tags()`方法将获取沙箱当前使用的标签（即调用`modal.Sandbox.set_tags()`之后）。请注意，沙盒标签与应用程序标签的新概念不同。
 
 * `modal.Dict.pop()` 现在接受可选的 `default` 参数，类似于 Python 的 `dict.pop()`。
 
 * 现在可以通过传递沙盒 ID (`modal shell sb-123`) 来将 `modal shell` 放入正在运行的沙盒中。* 现在可以将沙箱配置为通过 `Sandbox.create(..., pty=True)` 和 `Sandbox.exec(..., pty=True)` 公开 PTY 设备。这为 Claude Code 提供了更好的支持。
 
-* 新的 `modal.experimental.image_delete()` 函数可用于删除给定 ID 的图像的最后一层，这对于清理沙箱文件系统快照特别有用。
+* 新的`modal.experimental.image_delete()`函数可用于根据给定的ID删除图像的最后一层，这对于清理沙箱文件系统快照特别有用。
 
-* 使用 `modal run --interactive` （或 `-i`）现在将抑制 Modal 的状态微调器，以避免干扰本地入口点函数中的断点。我们还改进了对附加到调试器时打印大型对象的支持。
+* 使用`modal run --interactive`（或`-i`）现在将抑制 Modal 的状态微调器，以避免干扰本地入口点函数中的断点。我们还改进了对附加到调试器时打印大型对象的支持。
 
 * 使用 Protobuf 运行时的 Python 实现时，我们改进了对 Protobuf 5+ 的支持。
 
@@ -493,13 +526,13 @@ app = modal.App("llm-inference-server", tags={"team": "genai-platform"})
 * `modal.mount.Mount`对象上的公共构造函数已被删除；现在这完全是一个内部类。
 * `context_mount=` 参数已相应地从面向 Docker 的 `modal.Image` 方法中删除。
 * 未使用的 `allow_cross_region_volumes` 参数已从函数装饰器中删除。
-* 删除了`modal.experimental.update_autoscaler()`功能；该功能现在有一个稳定的 API，即 `modal.Function.update_autoscaler()`。
+* `modal.experimental.update_autoscaler()`功能已移除；该功能现在有一个稳定的 API，即 `modal.Function.update_autoscaler()`。
 
 ## 1.1
 
 ### 1.1.4 (2025-09-03)
 
-* 为 `@app.function()` 和 `@app.cls()` 装饰器添加了 `startup_timeout` 参数。使用时，这将配置应用于每个容器启动周期的超时，与输入`timeout`分开。为了向后兼容，当`startup_timeout`未设置时，`timeout`仍然适用于启动阶段。
+* 为 `@app.function()` 和 `@app.cls()` 装饰器添加了 `startup_timeout` 参数。使用时，它会根据输入`timeout`单独配置应用于每个容器启动周期的超时。为了向后兼容，当`startup_timeout`未设置时，`timeout`仍然适用于启动阶段。
 * 为`modal.Sandbox.create()`添加了可选的`idle_timeout`参数。提供后，沙箱将在空闲 `idle_timeout` 秒后终止。* `modal.experimental.get_cluster_info()` 返回的数据类现在包含一个 `cluster_id` 字段来标识容器的集群集。
 * 当在 `modal.Sandbox.create()` 中设置 `block_network=True` 时，如果还设置了 `encrypted_ports`、`h2_ports` 或 `unencrypted_ports` 中的任何一个，我们现在会引发错误。
 * 用 `@modal.asgi_app()` 修饰的函数现在在输入无法到达容器的极少数情况下返回 HTTP 408（请求超时）错误代码，而不是 502（网关超时）由于取消。
@@ -507,7 +540,7 @@ app = modal.App("llm-inference-server", tags={"team": "genai-platform"})
 
 ### 1.1.3 (2025-08-19)
 * 修复了`v1.1.2`中引入的错误，该错误会导致通过`modal.FunctionCall.from_id`检索`FunctionCall`对象时调用`modal.FunctionCall.get`、`modal.FunctionCall.get_call_graph`、`modal.FunctionCall.cancel`和`modal.FunctionCall.gather`失败。
-* 增加重试，提高`modal volume get`的鲁棒性
+* 添加重试，提高`modal volume get`的鲁棒性
 
 ### 1.1.2 (2025-08-14)
 
@@ -528,28 +561,28 @@ app = modal.App("llm-inference-server", tags={"team": "genai-platform"})
 
 随着这些 API 的引入，我们将用类似的功能替换一些旧方法：
 
-* 资源类型本身的静态 `.delete()` 方法已被弃用，因为它们太容易与资源*内容*上的操作混淆（即，调用 `modal.Dict.delete(key_name)` 是一个容易出错的错误，可能会产生严重的不良后果）。
-* `modal.Volume` 和 `modal.Secret` 未记录的 `.create_deployed()` 方法已被弃用，取而代之的是用于命令式管理的一致 API。
+* 资源类型本身的静态 `.delete()` 方法已被弃用，因为它们太容易与资源*内容*上的操作混淆（即，调用 `modal.Dict.delete(key_name)` 是一个容易犯的错误，可能会产生严重的不良后果）。
+* `modal.Volume` 和 `modal.Secret` 未记录的 `.create_deployed()` 方法已被弃用，以支持这种用于命令式管理的一致 API。
 
 其他变化：
 
-* `modal.Cls.with_options` 现在支持 `region` 和 `cloud` 关键字参数以支持调度的运行时约束。
-* 修复了使用 `modal.FilePatternMatcher.from_file` 忽略模式时可能导致图像构建失败并出现 `'FilePatternMatcher' object has no attribute 'patterns'` 的错误。
-* 修复了将 `@modal.experimental.clustered()` 与 `modal.Cls` 一起使用时忽略 `rdma=True` 的错误。
+* `modal.Cls.with_options` now supports `region` and `cloud` keyword arguments to support runtime constraints on scheduling.
+* Fixed a bug that could cause Image builds to fail with `'FilePatternMatcher' object has no attribute 'patterns'` when using a `modal.FilePatternMatcher.from_file` ignore pattern.
+* Fixed a bug where `rdma=True` was ignored when using `@modal.experimental.clustered()` with a `modal.Cls`.
 
 ### 1.1.1 (2025-08-01)
 
-我们针对沙箱需要对资源拥有唯一所有权的用例引入“命名沙箱”的概念。可以通过将 `name=` 传递给 `modal.Sandbox.create()` 来创建命名沙箱，并且可以使用新的 `modal.Sandbox.from_name()` 构造函数来检索它。任何时候只有一个正在运行的沙箱可以使用给定名称（范围在管理沙箱的应用程序内），因此尝试使用已使用的名称创建沙箱将会失败。沙箱终止时会释放其名称。有关使用此新功能的更多信息，请参阅[指南](https://modal.com/docs/guide/sandbox#named-sandboxes)。
+We're introducing the concept of "named Sandboxes" for usecases where Sandboxes need to have unique ownership over a resource. A named Sandbox can be created by passing `name=` to `modal.Sandbox.create()`, and it can be retrieved with the new `modal.Sandbox.from_name()` constructor.任何时候只有一个正在运行的沙箱可以使用给定名称（范围在管理沙箱的应用程序内），因此尝试使用已使用的名称创建沙箱将会失败。 Sandboxes release their name when they terminate. See the [guide](https://modal.com/docs/guide/sandbox#named-sandboxes) for more information about using this new feature.
 
 其他变化：
 * 我们对 `modal.Image.uv_pip_install` 方法进行了内部更改，以使其在不同的基础映像之间更加可移植。因此，在 1.1.0 上使用此方法构建的图像在下次使用时需要重建。
 * 我们为 `modal.Dict`、`modal.Queue`、`modal.Volume` 和 `modal.Secret` 对象添加了 `.name` 属性和 `.info()` 方法。
-* 沙盒现在支持`experimental_options` 配置以启用预览功能。
+* Sandboxes now support `experimental_options` configuration for enabling preview functionality.
 * 我们改进了 Modal 在 Jupyter 笔记本中使用时的丰富输出。
 
 ### 1.1.0 (2025-07-17)
 
-此版本引入了对 `2025.06` [Image Builder 版本](https://modal.com/docs/guide/images#image-builder-updates) 的支持，该版本处于“预览”状态。新的图像生成器对模态客户端依赖项如何包含在模态图像中进行了几项重大更改。这些改进应该会大大降低与用户代码依赖项发生冲突的风险。它们还允许 Modal 沙箱轻松地与本身与 Modal 客户端库不兼容的现有图像或 Dockerfile 一起使用。您可以在[图像配置](https://modal.com/settings/image-config)页面查看更多详细信息并更新您的工作区。请分享您在我们努力使版本稳定时遇到的任何问题。
+此版本引入了对 `2025.06` [Image Builder 版本](https://modal.com/docs/guide/images#image-builder-updates) 的支持，该版本处于“预览”状态。新的图像生成器对模态客户端依赖项如何包含在模态图像中进行了几项重大更改。这些改进应该会大大降低与用户代码依赖项发生冲突的风险。它们还允许 Modal 沙箱轻松地与本身与 Modal 客户端库不兼容的现有图像或 Dockerfile 一起使用。 You can see more details and update your Workspace on its [Image Config](https://modal.com/settings/image-config) page.请分享您在我们努力使版本稳定时遇到的任何问题。
 我们还通过新的 [`modal.Image.uv_pip_install`](https://modal.com/docs/sdk/py/latest/Image#uv_pip_install) 和 [`modal.Image.uv_sync`](https://modal.com/docs/sdk/py/latest/Image#uv_sync) 方法引入了对使用 [uv 包管理器](https://docs.astral.sh/uv/) 构建模态图像的一流支持：
 
 ```python
@@ -569,9 +602,9 @@ image = modal.Image.debian_slim().uv_sync()
 * `modal.Image.poetry_install_from_file`新增`poetry_version`参数，支持安装特定版本的`poetry`。还可以设置 `poetry_version=None` 跳过安装步骤，即当图像中已经有诗歌时。
 * 添加了 [`modal.Sandbox.reload_volumes`](https://modal.com/docs/sdk/py/latest/Sandbox#reload_volumes) 方法，该方法会触发当前安装在正在运行的沙箱中的所有卷的重新加载。
 * 在 `modal.Image.from_dockerfile` 中添加了 `build_args` 参数，用于将参数传递给 Dockerfile 中的 `ARG` 指令。
-* 现在可以使用`@modal.experimental.clustered`和`i6pn`与`modal.Cls`联网。
+* 现在可以将`@modal.experimental.clustered`和`i6pn`与`modal.Cls`联网。
 * 修复了当提供已经水合的 `modal.Secret` 物体时 `Cls.with_options` 会失败的错误。
-* 修复了 `modal.Sandbox.exec()` 中指定的超时未被 `ContainerProcess.wait()` 或 `ContainerProcess.poll()` 遵守的错误。
+* 修复了`modal.Sandbox.exec()`中指定的超时未被`ContainerProcess.wait()`或`ContainerProcess.poll()`遵守的错误。
 * 修复了直接针对远程函数使用 `modal run --detach` 时的重试处理。
 
 最后，此版本引入了少量弃用和潜在的破坏性更改：
@@ -652,7 +685,7 @@ image = modal.Image.debian_slim().uv_sync()
 
 ### 1.0.2 (2025-05-26)
 
-* 修复了与 `aiohttp` v3.12.0 中的重大更改不兼容的问题，该更改会导致音量和大输入上传问题。这些问题通常表现为 `Local data and remote data checksum mismatch` 或 `'_io.BufferedReader' object has no attribute 'getbuffer'` 错误。
+* 修复了与 `aiohttp` v3.12.0 中的重大更改不兼容的问题，该更改导致体积和大输入上传问题。这些问题通常表现为 `Local data and remote data checksum mismatch` 或 `'_io.BufferedReader' object has no attribute 'getbuffer'` 错误。
 
 ### 1.0.1 (2025-05-19)
 

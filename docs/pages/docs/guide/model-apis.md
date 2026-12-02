@@ -45,15 +45,33 @@ curl "<your-model-api-url>/v1/chat/completions" \
 
 To use your Model API with a coding agent, see [agent integrations](/docs/guide/endpoint-integrations).
 
-## Concurrency limits
+## Model limits
+
+Each model has limits that all Model APIs for that model in your Workspace
+share. You can find them under **Model API limits** in
+[Settings → Resource limits](/settings/limits).
+
+### Concurrency limits
 
 Each model has a limit on how many requests your Workspace can have in progress
 at once. Requests to any Model API for that model count toward the same limit.
 When you reach it, new requests to that model return HTTP `429`. Retry them
 with exponential backoff and jitter.
 
-You can find each model's limit under **Shared Endpoint concurrency limits** in
-[Settings → Limits](/settings/limits).
+### Uncached input token rate limits
+
+Some models also have a limit on uncached input tokens (tokens the model processes
+during prefill). Cached input tokens and output tokens don't count toward this
+limit. All Model APIs for the same model in your Workspace share the limit. You can find these limits in the **Uncached input tokens** column.
+
+The rate in tokens per minute is how quickly your token budget refills. Burst
+tokens are the maximum credit you can save for bursts of traffic, not a
+maximum prompt size. A request can use more than the available credit;
+subsequent requests may have to wait for the budget to refill.
+
+If your token budget hasn't recovered, the API returns HTTP `429` with
+`error.code` set to `uncached_input_token_limit`. Wait at least the number of
+seconds in the `Retry-After` header before retrying.
 
 ## Request routing
 

@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-11-30T18:55:16.945Z",
+  "fetchedAt": "2026-12-02T01:56:13.743Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 374,
-  "ok": 374,
+  "totalUrls": 389,
+  "ok": 389,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 30558,
+      "bytes": 31804,
       "stub": false
     },
     {
@@ -122,7 +122,7 @@
       "source": "https://modal.com/docs/cli/latest/image.md",
       "finalUrl": "https://modal.com/docs/cli/latest/image.md",
       "path": "docs/cli/latest/image.md",
-      "bytes": 5944,
+      "bytes": 6191,
       "stub": false
     },
     {
@@ -194,7 +194,7 @@
       "source": "https://modal.com/docs/cli/latest/shell.md",
       "finalUrl": "https://modal.com/docs/cli/latest/shell.md",
       "path": "docs/cli/latest/shell.md",
-      "bytes": 2506,
+      "bytes": 2758,
       "stub": false
     },
     {
@@ -218,7 +218,7 @@
       "source": "https://modal.com/docs/cli/latest/volume.md",
       "finalUrl": "https://modal.com/docs/cli/latest/volume.md",
       "path": "docs/cli/latest/volume.md",
-      "bytes": 5485,
+      "bytes": 5399,
       "stub": false
     },
     {
@@ -226,7 +226,7 @@
       "source": "https://modal.com/docs/cli/latest/workspace.md",
       "finalUrl": "https://modal.com/docs/cli/latest/workspace.md",
       "path": "docs/cli/latest/workspace.md",
-      "bytes": 15514,
+      "bytes": 19261,
       "stub": false
     },
     {
@@ -754,7 +754,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 35298,
+      "bytes": 37379,
       "stub": false
     },
     {
@@ -878,6 +878,14 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/guide/domain-verification.md",
+      "source": "https://modal.com/docs/guide/domain-verification.md",
+      "finalUrl": "https://modal.com/docs/guide/domain-verification.md",
+      "path": "docs/guide/domain-verification.md",
+      "bytes": 3353,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/guide/dynamic-batching.md",
       "source": "https://modal.com/docs/guide/dynamic-batching.md",
       "finalUrl": "https://modal.com/docs/guide/dynamic-batching.md",
@@ -922,7 +930,7 @@
       "source": "https://modal.com/docs/guide/entra-sso.md",
       "finalUrl": "https://modal.com/docs/guide/entra-sso.md",
       "path": "docs/guide/entra-sso.md",
-      "bytes": 5460,
+      "bytes": 5666,
       "stub": false
     },
     {
@@ -1002,7 +1010,7 @@
       "source": "https://modal.com/docs/guide/google-sso.md",
       "finalUrl": "https://modal.com/docs/guide/google-sso.md",
       "path": "docs/guide/google-sso.md",
-      "bytes": 5447,
+      "bytes": 5652,
       "stub": false
     },
     {
@@ -1138,7 +1146,7 @@
       "source": "https://modal.com/docs/guide/model-apis.md",
       "finalUrl": "https://modal.com/docs/guide/model-apis.md",
       "path": "docs/guide/model-apis.md",
-      "bytes": 2535,
+      "bytes": 3444,
       "stub": false
     },
     {
@@ -1194,7 +1202,7 @@
       "source": "https://modal.com/docs/guide/okta-sso.md",
       "finalUrl": "https://modal.com/docs/guide/okta-sso.md",
       "path": "docs/guide/okta-sso.md",
-      "bytes": 3096,
+      "bytes": 3302,
       "stub": false
     },
     {
@@ -1203,6 +1211,14 @@
       "finalUrl": "https://modal.com/docs/guide/otel-integration.md",
       "path": "docs/guide/otel-integration.md",
       "bytes": 5137,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/guide/outbound-policies.md",
+      "source": "https://modal.com/docs/guide/outbound-policies.md",
+      "finalUrl": "https://modal.com/docs/guide/outbound-policies.md",
+      "path": "docs/guide/outbound-policies.md",
+      "bytes": 24258,
       "stub": false
     },
     {
@@ -1274,7 +1290,7 @@
       "source": "https://modal.com/docs/guide/region-selection.md",
       "finalUrl": "https://modal.com/docs/guide/region-selection.md",
       "path": "docs/guide/region-selection.md",
-      "bytes": 6181,
+      "bytes": 6193,
       "stub": false
     },
     {
@@ -1290,7 +1306,7 @@
       "source": "https://modal.com/docs/guide/restricted-access.md",
       "finalUrl": "https://modal.com/docs/guide/restricted-access.md",
       "path": "docs/guide/restricted-access.md",
-      "bytes": 5560,
+      "bytes": 7305,
       "stub": false
     },
     {
@@ -1306,7 +1322,7 @@
       "source": "https://modal.com/docs/guide/saml-sso.md",
       "finalUrl": "https://modal.com/docs/guide/saml-sso.md",
       "path": "docs/guide/saml-sso.md",
-      "bytes": 3050,
+      "bytes": 3256,
       "stub": false
     },
     {
@@ -1330,7 +1346,7 @@
       "source": "https://modal.com/docs/guide/sandbox-networking.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-networking.md",
       "path": "docs/guide/sandbox-networking.md",
-      "bytes": 23019,
+      "bytes": 16486,
       "stub": false
     },
     {
@@ -1342,19 +1358,11 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/guide/sandbox-secret-injection.md",
-      "source": "https://modal.com/docs/guide/sandbox-secret-injection.md",
-      "finalUrl": "https://modal.com/docs/guide/sandbox-secret-injection.md",
-      "path": "docs/guide/sandbox-secret-injection.md",
-      "bytes": 9571,
-      "stub": false
-    },
-    {
       "url": "https://modal.com/docs/guide/sandbox-sidecars.md",
       "source": "https://modal.com/docs/guide/sandbox-sidecars.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-sidecars.md",
       "path": "docs/guide/sandbox-sidecars.md",
-      "bytes": 29095,
+      "bytes": 29130,
       "stub": false
     },
     {
@@ -1378,7 +1386,7 @@
       "source": "https://modal.com/docs/guide/sandboxes.md",
       "finalUrl": "https://modal.com/docs/guide/sandboxes.md",
       "path": "docs/guide/sandboxes.md",
-      "bytes": 42915,
+      "bytes": 43091,
       "stub": false
     },
     {
@@ -1394,7 +1402,7 @@
       "source": "https://modal.com/docs/guide/scim.md",
       "finalUrl": "https://modal.com/docs/guide/scim.md",
       "path": "docs/guide/scim.md",
-      "bytes": 10286,
+      "bytes": 10489,
       "stub": false
     },
     {
@@ -1410,7 +1418,7 @@
       "source": "https://modal.com/docs/guide/secrets.md",
       "finalUrl": "https://modal.com/docs/guide/secrets.md",
       "path": "docs/guide/secrets.md",
-      "bytes": 4073,
+      "bytes": 4166,
       "stub": false
     },
     {
@@ -1706,7 +1714,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Client.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Client.md",
       "path": "docs/sdk/go/latest/Client.md",
-      "bytes": 2847,
+      "bytes": 2815,
       "stub": false
     },
     {
@@ -1754,7 +1762,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Errors.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Errors.md",
       "path": "docs/sdk/go/latest/Errors.md",
-      "bytes": 4709,
+      "bytes": 4893,
       "stub": false
     },
     {
@@ -1858,7 +1866,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Image.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Image.md",
       "path": "docs/sdk/go/latest/Image.md",
-      "bytes": 4024,
+      "bytes": 4276,
       "stub": false
     },
     {
@@ -1918,6 +1926,78 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundBlock.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundBlock.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundBlock.md",
+      "path": "docs/sdk/go/latest/OutboundBlock.md",
+      "bytes": 92,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundHeaderReplacement.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundHeaderReplacement.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundHeaderReplacement.md",
+      "path": "docs/sdk/go/latest/OutboundHeaderReplacement.md",
+      "bytes": 791,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundPolicy.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundPolicy.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundPolicy.md",
+      "path": "docs/sdk/go/latest/OutboundPolicy.md",
+      "bytes": 1372,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundRoute.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundRoute.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundRoute.md",
+      "path": "docs/sdk/go/latest/OutboundRoute.md",
+      "bytes": 203,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundRouteAny.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundRouteAny.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundRouteAny.md",
+      "path": "docs/sdk/go/latest/OutboundRouteAny.md",
+      "bytes": 312,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundRouteAnyRedirect.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundRouteAnyRedirect.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundRouteAnyRedirect.md",
+      "path": "docs/sdk/go/latest/OutboundRouteAnyRedirect.md",
+      "bytes": 179,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundRouteHTTPS.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundRouteHTTPS.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundRouteHTTPS.md",
+      "path": "docs/sdk/go/latest/OutboundRouteHTTPS.md",
+      "bytes": 751,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundRouteIP.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundRouteIP.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundRouteIP.md",
+      "path": "docs/sdk/go/latest/OutboundRouteIP.md",
+      "bytes": 172,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/OutboundRouteTLS.md",
+      "source": "https://modal.com/docs/sdk/go/latest/OutboundRouteTLS.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundRouteTLS.md",
+      "path": "docs/sdk/go/latest/OutboundRouteTLS.md",
+      "bytes": 538,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/sdk/go/latest/Probe.md",
       "source": "https://modal.com/docs/sdk/go/latest/Probe.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Probe.md",
@@ -1930,7 +2010,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Profile.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Profile.md",
       "path": "docs/sdk/go/latest/Profile.md",
-      "bytes": 1095,
+      "bytes": 1061,
       "stub": false
     },
     {
@@ -1962,7 +2042,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Sandbox.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Sandbox.md",
       "path": "docs/sdk/go/latest/Sandbox.md",
-      "bytes": 43428,
+      "bytes": 39271,
       "stub": false
     },
     {
@@ -1994,7 +2074,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/SandboxSnapshot.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxSnapshot.md",
       "path": "docs/sdk/go/latest/SandboxSnapshot.md",
-      "bytes": 699,
+      "bytes": 1358,
       "stub": false
     },
     {
@@ -2066,7 +2146,7 @@
       "source": "https://modal.com/docs/sdk/go/releases.md",
       "finalUrl": "https://modal.com/docs/sdk/go/releases.md",
       "path": "docs/sdk/go/releases.md",
-      "bytes": 32890,
+      "bytes": 36454,
       "stub": false
     },
     {
@@ -2234,7 +2314,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Errors.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Errors.md",
       "path": "docs/sdk/js/latest/Errors.md",
-      "bytes": 3610,
+      "bytes": 3757,
       "stub": false
     },
     {
@@ -2330,7 +2410,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Image.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Image.md",
       "path": "docs/sdk/js/latest/Image.md",
-      "bytes": 3915,
+      "bytes": 4118,
       "stub": false
     },
     {
@@ -2402,7 +2482,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/ModalClient.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/ModalClient.md",
       "path": "docs/sdk/js/latest/ModalClient.md",
-      "bytes": 2875,
+      "bytes": 2784,
       "stub": false
     },
     {
@@ -2430,6 +2510,30 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/sdk/js/latest/OutboundHeaderReplacement.md",
+      "source": "https://modal.com/docs/sdk/js/latest/OutboundHeaderReplacement.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/OutboundHeaderReplacement.md",
+      "path": "docs/sdk/js/latest/OutboundHeaderReplacement.md",
+      "bytes": 638,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/OutboundPolicy.md",
+      "source": "https://modal.com/docs/sdk/js/latest/OutboundPolicy.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/OutboundPolicy.md",
+      "path": "docs/sdk/js/latest/OutboundPolicy.md",
+      "bytes": 1596,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/OutboundRoute.md",
+      "source": "https://modal.com/docs/sdk/js/latest/OutboundRoute.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/OutboundRoute.md",
+      "path": "docs/sdk/js/latest/OutboundRoute.md",
+      "bytes": 2643,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/sdk/js/latest/Probe.md",
       "source": "https://modal.com/docs/sdk/js/latest/Probe.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Probe.md",
@@ -2442,7 +2546,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Profile.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Profile.md",
       "path": "docs/sdk/js/latest/Profile.md",
-      "bytes": 902,
+      "bytes": 872,
       "stub": false
     },
     {
@@ -2474,7 +2578,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Sandbox.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Sandbox.md",
       "path": "docs/sdk/js/latest/Sandbox.md",
-      "bytes": 41328,
+      "bytes": 36411,
       "stub": false
     },
     {
@@ -2514,7 +2618,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Secret.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Secret.md",
       "path": "docs/sdk/js/latest/Secret.md",
-      "bytes": 1644,
+      "bytes": 1661,
       "stub": false
     },
     {
@@ -2586,7 +2690,7 @@
       "source": "https://modal.com/docs/sdk/js/releases.md",
       "finalUrl": "https://modal.com/docs/sdk/js/releases.md",
       "path": "docs/sdk/js/releases.md",
-      "bytes": 30855,
+      "bytes": 34261,
       "stub": false
     },
     {
@@ -2594,7 +2698,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/App.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/App.md",
       "path": "docs/sdk/py/latest/App.md",
-      "bytes": 38159,
+      "bytes": 39308,
       "stub": false
     },
     {
@@ -2626,7 +2730,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/Client.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/Client.md",
       "path": "docs/sdk/py/latest/Client.md",
-      "bytes": 2973,
+      "bytes": 2750,
       "stub": false
     },
     {
@@ -2674,7 +2778,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/config.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/config.md",
       "path": "docs/sdk/py/latest/config.md",
-      "bytes": 5870,
+      "bytes": 6684,
       "stub": false
     },
     {
@@ -2754,7 +2858,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/exception.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/exception.md",
       "path": "docs/sdk/py/latest/exception.md",
-      "bytes": 10207,
+      "bytes": 10934,
       "stub": false
     },
     {
@@ -2794,7 +2898,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/Function.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/Function.md",
       "path": "docs/sdk/py/latest/Function.md",
-      "bytes": 22044,
+      "bytes": 22310,
       "stub": false
     },
     {
@@ -2810,7 +2914,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/Image.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/Image.md",
       "path": "docs/sdk/py/latest/Image.md",
-      "bytes": 47187,
+      "bytes": 48765,
       "stub": false
     },
     {
@@ -2851,6 +2955,22 @@
       "finalUrl": "https://modal.com/docs/sdk/py/latest/method.md",
       "path": "docs/sdk/py/latest/method.md",
       "bytes": 267,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/py/latest/OutboundPolicy.md",
+      "source": "https://modal.com/docs/sdk/py/latest/OutboundPolicy.md",
+      "finalUrl": "https://modal.com/docs/sdk/py/latest/OutboundPolicy.md",
+      "path": "docs/sdk/py/latest/OutboundPolicy.md",
+      "bytes": 1970,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/py/latest/OutboundRoute.md",
+      "source": "https://modal.com/docs/sdk/py/latest/OutboundRoute.md",
+      "finalUrl": "https://modal.com/docs/sdk/py/latest/OutboundRoute.md",
+      "path": "docs/sdk/py/latest/OutboundRoute.md",
+      "bytes": 4006,
       "stub": false
     },
     {
@@ -2906,7 +3026,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/Sandbox.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/Sandbox.md",
       "path": "docs/sdk/py/latest/Sandbox.md",
-      "bytes": 37504,
+      "bytes": 39452,
       "stub": false
     },
     {
@@ -2930,7 +3050,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/Server.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/Server.md",
       "path": "docs/sdk/py/latest/Server.md",
-      "bytes": 11296,
+      "bytes": 11557,
       "stub": false
     },
     {
@@ -2954,7 +3074,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/types.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/types.md",
       "path": "docs/sdk/py/latest/types.md",
-      "bytes": 27051,
+      "bytes": 28271,
       "stub": false
     },
     {
@@ -2978,7 +3098,7 @@
       "source": "https://modal.com/docs/sdk/py/latest/Workspace.md",
       "finalUrl": "https://modal.com/docs/sdk/py/latest/Workspace.md",
       "path": "docs/sdk/py/latest/Workspace.md",
-      "bytes": 16173,
+      "bytes": 22764,
       "stub": false
     },
     {
@@ -2994,7 +3114,7 @@
       "source": "https://modal.com/docs/sdk/py/releases.md",
       "finalUrl": "https://modal.com/docs/sdk/py/releases.md",
       "path": "docs/sdk/py/releases.md",
-      "bytes": 81238,
+      "bytes": 88647,
       "stub": false
     }
   ],

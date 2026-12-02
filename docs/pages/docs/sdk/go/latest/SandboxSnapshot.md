@@ -25,3 +25,25 @@ FromID constructs a SandboxSnapshot for an existing snapshot ID.
 SandboxSnapshotFromIDParams are options for SandboxSnapshotService.FromID.
 
 *No configurable options.*
+
+## ExperimentalDelete
+
+*Accessed via `client.SandboxSnapshots`*
+
+```go
+ExperimentalDelete(ctx context.Context, snapshotID string, params *SandboxSnapshotExperimentalDeleteParams) error
+```
+
+ExperimentalDelete permanently deletes a Sandbox memory snapshot by ID.
+
+The snapshot's contents become unrecoverable, and Sandboxes can no longer be
+restored from it. Deleting a snapshot that is still being uploaded returns an
+error.
+
+EXPERIMENTAL: the API is subject to change.
+
+**Parameters** (`SandboxSnapshotExperimentalDeleteParams`)
+
+SandboxSnapshotExperimentalDeleteParams are options for SandboxSnapshotService.ExperimentalDelete.
+
+*No configurable options.*

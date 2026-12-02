@@ -164,9 +164,17 @@ class SandboxFilesystemPathAlreadyExistsError extends SandboxFilesystemError
 class SandboxFilesystemPermissionError extends SandboxFilesystemError
 ```
 
+## 沙盒已暂停
+
+持久沙箱的会话已停止，沙箱可以恢复。
+
+```typescript
+class SandboxPaused extends Error
+```
+
 ## 沙箱超时错误
 
-超过允许时间限制的沙箱操作。
+超过允许时间限制的沙盒操作。
 
 ```typescript
 class SandboxTimeoutError extends Error

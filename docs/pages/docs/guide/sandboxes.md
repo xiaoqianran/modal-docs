@@ -1164,7 +1164,9 @@ for a more concrete example of this.
 
 ## Referencing Sandboxes from other code
 
-If you have a running Sandbox, you can retrieve it using the `from_id` method.
+If you have a running Sandbox, you can reference it using the `from_id` method. This returns a
+lazy handle that doesn't perform any network I/O until the first operation. In Python,
+the `returncode` of the Sandbox is `None` until `.poll()` or `.wait()` are called.
 
 <CodeTabs>
   {#snippet python()}
@@ -1191,7 +1193,7 @@ sb_id = sb.object_id
 
 # ... later in the program ...
 
-sb2 = await modal.Sandbox.from_id.aio(sb_id)
+sb2 = modal.Sandbox.from_id(sb_id)
 p = await sb2.exec.aio("echo", "hello")
 print(await p.stdout.read.aio())
 await sb2.terminate.aio()

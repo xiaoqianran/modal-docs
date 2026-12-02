@@ -19,6 +19,23 @@ class MyServer:
         self.process = subprocess.Popen(["python3", "-m", "http.server", "8080"])
 ```
 
+## name
+
+```python
+name(self)
+```
+
+Name of the Server object.
+
+For Servers referenced with `Server.from_id()`, this is None until the Server is hydrated.
+
+**Usage**
+
+```python notest
+server = modal.Server.from_name("my-app", "MyServer")
+print(server.name)
+```
+
 ## object\_id
 
 ```python

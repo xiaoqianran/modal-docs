@@ -9,7 +9,6 @@ interface Profile {
   tokenSecret?: string;
   oauthRefreshToken?: string;
   oauthClientId?: string;
-  oauthClientSecret?: string;
   oauthJwtKey?: string;
   environment?: string;
   imageBuilderVersion?: string;

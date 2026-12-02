@@ -37,7 +37,7 @@ Optional parameters for `client.sandboxes.create()`.
 * `memoryMiB?` (`number`): Reservation of memory in MiB. Modal Sandboxes support bursting above the memory request, so most users don't need to specify a request.
 * `memoryLimitMiB?` (`number`): Hard limit of memory in MiB.
 * `runtime?` (`SandboxRuntime`): Runtime under which the Sandbox executes, or undefined to let Modal pick.
-* `gpu?` (`string`): GPU reservation for the Sandbox (e.g. "A100", "T4:2", "A100-80GB:4").
+* `gpu?` (`string | string[]`): GPU reservation for the Sandbox (e.g. "A100", "T4:2", "A100-80GB:4"), or a list of them in order of preference.
 * `timeoutMs?` (`number`): Maximum lifetime of the Sandbox in milliseconds. Defaults to 5 minutes.
 * `idleTimeoutMs?` (`number`): The amount of time in milliseconds that a Sandbox can be idle before being terminated.
 * `workdir?` (`string`): Working directory of the Sandbox.
@@ -53,7 +53,8 @@ Optional parameters for `client.sandboxes.create()`.
 * `blockNetwork?` (`boolean`): Whether to block all network access from the Sandbox.
 * `outboundCidrAllowlist?` (`string[]`): List of CIDRs the Sandbox is allowed to access. If not set, all CIDRs are allowed. Cannot be used with blockNetwork.
 * `outboundDomainAllowlist?` (`string[]`): List of domain names the Sandbox is allowed to access. Supports wildcard prefixes (`*.example.com`). Cannot be used with blockNetwork.
-* `experimentalOutboundPolicy?` (`ExperimentalOutboundPolicy`): Configuration for replacing headers in outbound HTTPS requests from the Sandbox. Secrets referenced by the policy are resolved outside the Sandbox and are never visible to the workload. See `ExperimentalOutboundPolicy`. EXPERIMENTAL: the API is subject to change.
+* `experimentalOutboundPolicy?` (`ExperimentalOutboundPolicy`): Configuration for replacing headers in outbound HTTPS requests from the Sandbox. Secrets referenced by the policy are resolved outside the Sandbox and are never visible to the workload. See `ExperimentalOutboundPolicy`.
+* `outboundPolicy?` (`OutboundPolicy`): Ordered routing rules for the Sandbox's outbound traffic. See `OutboundPolicy`. Cannot be used with blockNetwork, outboundCidrAllowlist, outboundDomainAllowlist or experimentalOutboundPolicy. Can be replaced later with `Sandbox.setOutboundPolicy()`.
 * `inboundCidrAllowlist?` (`string[]`): List of CIDRs allowed to connect inbound to the Sandbox (encrypted tunnels and connection tokens). If not set, all IPs are allowed. Cannot be used with blockNetwork.
 * `i6pn?` (`boolean`): Enable private IPv6 networking (i6pn) so Sandboxes in the same workspace can address each other directly at their `i6pn.modal.local` address. Pin every Sandbox in the group to the same specific region (e.g. `regions: ["us-east-1"]`). Cannot be used with blockNetwork.
 * `cloud?` (`string`): Cloud provider to run the Sandbox on.
@@ -63,81 +64,7 @@ Optional parameters for `client.sandboxes.create()`.
 * `readinessProbe?` (`Probe`): Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts.
 * `name?` (`string`): Optional name for the Sandbox. Unique within an App.
 * `tags?` (`Record<string, string>`): Tags to attach to the Sandbox. Filterable via `client.sandboxes.list`.
-* `experimentalOptions?` (`Record<string, any>`): Optional experimental options. Values must be booleans or strings.
-* `customDomain?` (`string`): If set, connections to this Sandbox will be subdomains of this domain rather than the default. This requires prior manual setup by Modal and is only available for Enterprise customers.
-* `includeOidcIdentityToken?` (`boolean`): If true, the sandbox will receive a MODAL\_IDENTITY\_TOKEN env var for OIDC-based auth (e.g. to AWS, GCP).
-* `experimentalEnableSnapshot?` (`boolean`): Enable memory snapshots.
-* `experimentalPersistent?` (`boolean`)
-
-## experimentalCreate
-
-*Accessed via `modal.sandboxes`*
-
-```typescript
-async experimentalCreate(
-  app: App,
-  image: Image,
-  params: SandboxCreateParams = {},
-): Promise<Sandbox>
-```
-
-Create a new `Sandbox` using the experimental V2 backend.
-
-Supported features include exec, encrypted tunnels, wait/poll/terminate,
-CPU and memory configuration, region placement, volumes, cloud bucket
-mounts (with static credentials via `Secret` or `oidcAuthRoleArn`),
-OIDC identity tokens, `proxies`, filesystem snapshots, and
-custom domains (`customDomain` allows connections to the Sandbox via a
-subdomain of that parent domain rather than a default Modal domain;
-requires prior setup by Modal).
-
-Pass `experimentalEnableSnapshot: true` to create a sandbox that can be
-snapshotted with `Sandbox.experimentalSnapshot`. Features like network
-file systems and GPUs are not supported.
-
-V2 sandboxes created with this method are not currently returned by
-`client.sandboxes.list()`. A named Sandbox can be
-looked up with
-`client.sandboxes.experimentalFromName()`;
-otherwise store `sandbox.sandboxId` and use
-`client.sandboxes.fromId()` to reattach.
-
-**Parameters** (`SandboxCreateParams`)
-
-Optional parameters for `client.sandboxes.create()`.
-
-* `cpu?` (`number`): Reservation of physical CPU cores for the Sandbox, can be fractional. Modal Sandboxes support bursting above the CPU request, so most users don't need to specify a request.
-* `cpuLimit?` (`number`): Hard limit of physical CPU cores for the Sandbox, can be fractional.
-* `memoryMiB?` (`number`): Reservation of memory in MiB. Modal Sandboxes support bursting above the memory request, so most users don't need to specify a request.
-* `memoryLimitMiB?` (`number`): Hard limit of memory in MiB.
-* `runtime?` (`SandboxRuntime`): Runtime under which the Sandbox executes, or undefined to let Modal pick.
-* `gpu?` (`string`): GPU reservation for the Sandbox (e.g. "A100", "T4:2", "A100-80GB:4").
-* `timeoutMs?` (`number`): Maximum lifetime of the Sandbox in milliseconds. Defaults to 5 minutes.
-* `idleTimeoutMs?` (`number`): The amount of time in milliseconds that a Sandbox can be idle before being terminated.
-* `workdir?` (`string`): Working directory of the Sandbox.
-* `command?` (`string[]`): Sequence of program arguments for the main process. Default behavior is to sleep indefinitely until timeout or termination.
-* `env?` (`Record<string, string>`): Environment variables to set in the Sandbox.
-* `secrets?` (`Secret[]`): `Secret`s to inject into the Sandbox as environment variables.
-* `volumes?` (`Record<string, Volume>`): Mount points for Modal `Volume`s.
-* `cloudBucketMounts?` (`Record<string, CloudBucketMount>`): Mount points for `CloudBucketMount`s.
-* `pty?` (`boolean`): Enable a PTY for the Sandbox entrypoint command. When enabled, all output (stdout and stderr from the process) is multiplexed into stdout, and the stderr stream is effectively empty.
-* `encryptedPorts?` (`number[]`): List of ports to tunnel into the Sandbox. Encrypted ports are tunneled with TLS.
-* `h2Ports?` (`number[]`): List of encrypted ports to tunnel into the Sandbox, using HTTP/2.
-* `unencryptedPorts?` (`number[]`): List of ports to tunnel into the Sandbox without encryption.
-* `blockNetwork?` (`boolean`): Whether to block all network access from the Sandbox.
-* `outboundCidrAllowlist?` (`string[]`): List of CIDRs the Sandbox is allowed to access. If not set, all CIDRs are allowed. Cannot be used with blockNetwork.
-* `outboundDomainAllowlist?` (`string[]`): List of domain names the Sandbox is allowed to access. Supports wildcard prefixes (`*.example.com`). Cannot be used with blockNetwork.
-* `experimentalOutboundPolicy?` (`ExperimentalOutboundPolicy`): Configuration for replacing headers in outbound HTTPS requests from the Sandbox. Secrets referenced by the policy are resolved outside the Sandbox and are never visible to the workload. See `ExperimentalOutboundPolicy`. EXPERIMENTAL: the API is subject to change.
-* `inboundCidrAllowlist?` (`string[]`): List of CIDRs allowed to connect inbound to the Sandbox (encrypted tunnels and connection tokens). If not set, all IPs are allowed. Cannot be used with blockNetwork.
-* `i6pn?` (`boolean`): Enable private IPv6 networking (i6pn) so Sandboxes in the same workspace can address each other directly at their `i6pn.modal.local` address. Pin every Sandbox in the group to the same specific region (e.g. `regions: ["us-east-1"]`). Cannot be used with blockNetwork.
-* `cloud?` (`string`): Cloud provider to run the Sandbox on.
-* `regions?` (`string[]`): Region(s) to run the Sandbox on.
-* `verbose?` (`boolean`): Enable verbose logging.
-* `proxy?` (`Proxy`): Reference to a Modal `Proxy` to use in front of this Sandbox.
-* `readinessProbe?` (`Probe`): Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts.
-* `name?` (`string`): Optional name for the Sandbox. Unique within an App.
-* `tags?` (`Record<string, string>`): Tags to attach to the Sandbox. Filterable via `client.sandboxes.list`.
-* `experimentalOptions?` (`Record<string, any>`): Optional experimental options. Values must be booleans or strings.
+* `experimentalOptions?` (`Record<string, any>`): Optional experimental options. Values must be booleans or strings, except as noted. For persistent Sandboxes, set `drain_timeout_secs` to a whole number to choose how many seconds running exec commands may finish when the Sandbox pauses at its session or idle timeout. New exec commands are refused meanwhile. It defaults to 60.
 * `customDomain?` (`string`): If set, connections to this Sandbox will be subdomains of this domain rather than the default. This requires prior manual setup by Modal and is only available for Enterprise customers.
 * `includeOidcIdentityToken?` (`boolean`): If true, the sandbox will receive a MODAL\_IDENTITY\_TOKEN env var for OIDC-based auth (e.g. to AWS, GCP).
 * `experimentalEnableSnapshot?` (`boolean`): Enable memory snapshots.
@@ -151,7 +78,8 @@ Optional parameters for `client.sandboxes.create()`.
 async fromId(sandboxId: string): Promise<Sandbox>
 ```
 
-Returns a running `Sandbox` object from an ID.
+Constructs a `Sandbox` handle from a Sandbox ID of a previously created
+Sandbox, as retrieved by `sandbox.sandboxId`.
 
 **Returns:** Sandbox with ID
 
@@ -180,37 +108,6 @@ A Sandbox's name is the `name` argument passed to `sandboxes.create()`.
 **Parameters** (`SandboxFromNameParams`)
 
 Optional parameters for `client.sandboxes.fromName()`.
-
-* `environment?` (`string`)
-* `includeTerminated?` (`boolean`): If `includeTerminated` is set to `true` and no Sandbox with the name is currently running, the most recent terminated Sandbox will be returned instead.
-
-**Returns:** Promise that resolves to a Sandbox
-
-## experimentalFromName
-
-*Accessed via `modal.sandboxes`*
-
-```typescript
-async experimentalFromName(
-  appName: string,
-  name: string,
-  params?: SandboxExperimentalFromNameParams,
-): Promise<Sandbox>
-```
-
-Get a running V2 `Sandbox` by name from a deployed `App`.
-
-This looks up V2 Sandboxes, i.e. Sandboxes created via
-`client.sandboxes.experimentalCreate()`.
-
-EXPERIMENTAL: the API is subject to change.
-
-* `appName`: Name of the deployed App
-* `name`: Name of the Sandbox
-
-**Parameters** (`SandboxExperimentalFromNameParams`)
-
-Optional parameters for `client.sandboxes.experimentalFromName()`.
 
 * `environment?` (`string`)
 * `includeTerminated?` (`boolean`): If `includeTerminated` is set to `true` and no Sandbox with the name is currently running, the most recent terminated Sandbox will be returned instead.
@@ -259,35 +156,6 @@ If tags are specified, only Sandboxes that have at least those tags are returned
 Optional parameters for `client.sandboxes.list()`.
 
 * `appId?` (`string`): Filter Sandboxes for a specific `App`.
-* `tags?` (`Record<string, string>`): Only return Sandboxes that include all specified tags.
-* `environment?` (`string`): Override environment for the request; defaults to current profile.
-
-## experimentalList
-
-*Accessed via `modal.sandboxes`*
-
-```typescript
-async *experimentalList(
-  params: SandboxExperimentalListParams = {},
-): AsyncGenerator<Sandbox, void, unknown>
-```
-
-List V2 `Sandbox`es.
-
-This lists all Sandboxes (both v1 and v2).
-Pass `appId` to scope to an App; omit it to list across the current
-environment (deprecated — prefer scoping by `appId`). If tags are specified,
-only Sandboxes that have at least those tags are returned.
-
-Yields `Sandbox` objects that are currently running.
-
-EXPERIMENTAL: the API is subject to change.
-
-**Parameters** (`SandboxExperimentalListParams`)
-
-Parameters for `client.sandboxes.experimentalList()`.
-
-* `appId?` (`string`): The App to list Sandboxes under. Omit to list across the environment (deprecated).
 * `tags?` (`Record<string, string>`): Only return Sandboxes that include all specified tags.
 * `environment?` (`string`): Override environment for the request; defaults to current profile.
 
@@ -397,15 +265,24 @@ EXPERIMENTAL: the API is subject to change.
 ## experimentalPause
 
 ```typescript
-async experimentalPause(): Promise<void>
+async experimentalPause(
+  params: SandboxExperimentalPauseParams = {},
+): Promise<void>
 ```
 
 Stop the Sandbox's current container, keeping its state so it can be
-resumed.
+resumed. Running commands may finish first, for up to
+`params.drainTimeoutMs`.
 
 Only supported for experimental persistent Sandboxes.
 
 EXPERIMENTAL: the API is subject to change.
+
+**Parameters** (`SandboxExperimentalPauseParams`)
+
+Optional parameters for `Sandbox.experimentalPause()`.
+
+* `drainTimeoutMs?` (`number`): How long running exec commands may finish before the Sandbox pauses. New exec commands are refused meanwhile. Must be a multiple of 1000ms. Defaults to the Sandbox's own drain timeout: the `drain_timeout_secs` experimental option it was created with, or 60 seconds.
 
 ## experimentalResume
 
@@ -427,11 +304,10 @@ async experimentalSetName(name: string): Promise<void>
 
 Assign a name to a running V2 `Sandbox` that was created without one.
 
-This is only supported for V2 Sandboxes, i.e. Sandboxes created via
-`client.sandboxes.experimentalCreate()`.
+This is only supported for V2 Sandboxes.
 A name may only be set once, and only on a Sandbox that has never had one;
 afterwards the Sandbox can be looked up with
-`client.sandboxes.experimentalFromName()`.
+`client.sandboxes.fromName()`.
 
 EXPERIMENTAL: the API is subject to change.
 
@@ -466,16 +342,9 @@ async experimentalUpdateOutboundPolicy(
 ): Promise<void>
 ```
 
+**Deprecated.** Use `Sandbox.setOutboundPolicy()` instead. Will be removed in version 0.13.0. The new policy replaces all existing policy configuration on the Sandbox; build a policy including any existing rules you want to keep. Only Sandboxes created with an `experimentalOutboundPolicy` can be updated this way; for Sandboxes created without one this fails, since header replacement is only set up at creation time. It also fails once the Sandbox's outbound policy has been set with `Sandbox.setOutboundPolicy()`.
+
 Replace the outbound policy of a running Sandbox.
-
-EXPERIMENTAL: the API is subject to change.
-
-The new policy replaces all existing policy configuration on the
-Sandbox; build a policy including any existing rules you want to keep.
-
-Only Sandboxes created with an `experimentalOutboundPolicy` can be updated this
-way; for Sandboxes created without one this fails, since header
-replacement is only set up at creation time.
 
 ## getTags
 
@@ -532,6 +401,35 @@ Blocks until the reload completes, or throws a `TimeoutError` on timeout
 Optional parameters for `Sandbox.reloadVolumes()`.
 
 * `timeoutMs?` (`number`): Overall budget in milliseconds. Defaults to 55000.
+
+## setOutboundPolicy
+
+```typescript
+async setOutboundPolicy(outboundPolicy: OutboundPolicy): Promise<void>
+```
+
+Replace the outbound policy of a running Sandbox.
+
+The new policy replaces the Sandbox's whole outbound network
+configuration: the `outboundPolicy` it was created or last set with, its
+`outboundCidrAllowlist` and `outboundDomainAllowlist`, and its
+`experimentalOutboundPolicy`. The `inboundCidrAllowlist` is unchanged.
+Established connections that the new policy doesn't allow are
+terminated.
+
+`allowTlsDecryption` is fixed when the Sandbox is created, so the new
+policy must keep it: `true` if the Sandbox was created with an
+`outboundPolicy` that allows TLS decryption or with an
+`experimentalOutboundPolicy`, `false` otherwise.
+
+Fails for Sandboxes created with `blockNetwork: true`. Once a Sandbox's
+outbound policy is set this way, its outbound allowlists and
+experimental outbound policy can no longer be updated, and it can no
+longer be memory-snapshotted.
+
+If the Sandbox is still starting, this waits up to about a minute for it.
+A Sandbox that has finished can't be updated. Updates are rate limited
+per Sandbox.
 
 ## setTags
 
@@ -642,9 +540,13 @@ async updateNetworkPolicy(
 ): Promise<void>
 ```
 
+**Deprecated.** Use `Sandbox.setOutboundPolicy()` instead. Will be removed in a future release.
+
 Updates the outbound network policy of a running Sandbox.
 
 Established connections that the new policy no longer permits are terminated.
+Fails once the Sandbox's outbound policy has been set with
+`Sandbox.setOutboundPolicy()`.
 
 **Parameters** (`SandboxUpdateNetworkPolicyParams`)
 

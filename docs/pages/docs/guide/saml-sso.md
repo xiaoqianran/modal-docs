@@ -14,6 +14,7 @@ For provider-specific setup, see our [Okta SSO documentation](/docs/guide/okta-s
 
 * A Workspace that's on an [Enterprise](/pricing) plan
 * Admin access to the Workspace you want to configure with SSO
+* [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Admin privileges for your identity provider
 
 ## Supported features
@@ -58,6 +59,9 @@ Your IdP must send the following SAML attributes:
 5. Ensure your IdP signs SAML assertions
 
 #### Step 2: Link your Workspace to your IdP
+
+If you haven't already, [verify a domain](/docs/guide/domain-verification)
+before you link your Workspace.
 
 1. Obtain the SAML Metadata URL from your IdP
 2. Sign in to https://modal.com and visit your [Workspace Management](/settings/workspace-management/identity-and-provisioning) page's `Identity and Provisioning` tab

@@ -36,6 +36,12 @@ Run a command with your function's spec and pipe the output to a file:
 modal shell hello_world.py -c 'uv pip list' > env.txt
 ```
 
+Start a shell inside an arm64 image:
+
+```
+modal shell --platform linux/arm64
+```
+
 Start a shell inside a virtual machine:
 
 ```
@@ -60,11 +66,12 @@ modal shell [OPTIONS] [REF]
 * `-e, --env TEXT`: Environment to interact with. If unspecified, defers to `MODAL_ENVIRONMENT`, your active local profile, or your workspace default, in that order.
 * `--image TEXT`: Container image tag for inside the shell (if not using REF).
 * `--add-python TEXT`: Add Python to the image (if not using REF).
+* `--platform OS/ARCH`: Platform of the image, e.g. `linux/arm64` (if not using REF).
 * `--volume TEXT`: Name of a modal.Volume to mount inside the shell at /mnt/`{name}` (if not using REF). Can be used multiple times.
 * `--add-local TEXT`: Local file or directory to mount inside the shell at /mnt/`{basename}` (if not using REF). Can be used multiple times.
 * `--secret TEXT`: Name of a modal.Secret to mount inside the shell (if not using REF). Can be used multiple times.
-* `--cpu INTEGER`: Number of CPUs to allocate to the shell (if not using REF).
-* `--memory INTEGER`: Memory to allocate for the shell, in MiB (if not using REF).
+* `--cpu INTEGER`: Number of CPU cores to request for the shell (if not using REF). The shell can burst above this request.
+* `--memory INTEGER`: Memory to request for the shell, in MiB (if not using REF). The shell can burst above this request.
 * `--gpu TEXT`: GPUs to request for the shell, if any. Examples are `any`, `a10g`, `a100:4` (if not using REF).
 * `--cloud TEXT`: Cloud provider to run the shell on. Possible values are `aws`, `gcp`, `oci`, `auto` (if not using REF).
 * `--region TEXT`: Region(s) to run the container on. Can be a single region or a comma-separated list to choose from (if not using REF).

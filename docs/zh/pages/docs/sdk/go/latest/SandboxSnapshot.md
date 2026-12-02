@@ -1,10 +1,10 @@
-<!-- modal-docs: translation failed; English fallback -->
+<!-- modal-docs: machine-translated zh-CN from English source -->
 
-# SandboxSnapshot
+# 沙箱快照
 
-SandboxSnapshot is a stored Sandbox memory snapshot created by calling
-ExperimentalSnapshot on a Sandbox instance. This includes both the filesystem
-and memory state of the original Sandbox at the time the snapshot was taken.
+SandboxSnapshot是通过调用创建的存储Sandbox内存快照
+沙盒实例上的实验快照。这包括文件系统
+以及拍摄快照时原始沙箱的内存状态。
 
 ```go
 type SandboxSnapshot struct {
@@ -12,18 +12,40 @@ type SandboxSnapshot struct {
 }
 ```
 
-## FromID
+## 来自ID
 
-*Accessed via `client.SandboxSnapshots`*
+*通过`client.SandboxSnapshots`访问*
 
 ```go
 FromID(ctx context.Context, snapshotID string, params *SandboxSnapshotFromIDParams) (*SandboxSnapshot, error)
 ```
 
-FromID constructs a SandboxSnapshot for an existing snapshot ID.
+FromID 为现有快照 ID 构造 SandboxSnapshot。
 
-**Parameters** (`SandboxSnapshotFromIDParams`)
+**参数** (`SandboxSnapshotFromIDParams`)
 
-SandboxSnapshotFromIDParams are options for SandboxSnapshotService.FromID.
+SandboxSnapshotFromIDParams 是 SandboxSnapshotService.FromID 的选项。
 
-*No configurable options.*
+*没有可配置选项。*
+
+## 实验删除
+
+*通过`client.SandboxSnapshots`访问*
+
+```go
+ExperimentalDelete(ctx context.Context, snapshotID string, params *SandboxSnapshotExperimentalDeleteParams) error
+```
+
+ExperimentalDelete 根据 ID 永久删除 Sandbox 内存快照。
+
+快照的内容变得不可恢复，并且沙箱不再能够
+从中恢复。删除仍在上传的快照会返回
+错误。
+
+实验性：API 可能会发生变化。
+
+**参数** (`SandboxSnapshotExperimentalDeleteParams`)
+
+SandboxSnapshotExperimentalDeleteParams 是 SandboxSnapshotService.ExperimentalDelete 的选项。
+
+*没有可配置选项。*

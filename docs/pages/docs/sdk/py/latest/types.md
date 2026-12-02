@@ -67,38 +67,6 @@ Totals across current Functions, with individual Function stats keyed by name.
 <Parameter name="total" type="AppStats.FunctionCounts" description="" />
 <Parameter name="by_name" type="dict[str, AppStats.FunctionStats]" description="" />
 
-#### get
-
-```python
-get(self, key, default=None)
-```
-
-D.get(k\[,d]) -> D\[k] if k in D, else d.  d defaults to None.
-
-#### keys
-
-```python
-keys(self)
-```
-
-D.keys() -> a set-like object providing a view on D's keys
-
-#### items
-
-```python
-items(self)
-```
-
-D.items() -> a set-like object providing a view on D's items
-
-#### values
-
-```python
-values(self)
-```
-
-D.values() -> an object providing a view on D's values
-
 </Parameter>
 <Parameter name="servers" type="ServerStatsGroup" description="">
 
@@ -106,38 +74,6 @@ Totals across current Servers, with individual Server stats keyed by name.
 
 <Parameter name="total" type="AppStats.ServerCounts" description="" />
 <Parameter name="by_name" type="dict[str, AppStats.ServerStats]" description="" />
-
-#### get
-
-```python
-get(self, key, default=None)
-```
-
-D.get(k\[,d]) -> D\[k] if k in D, else d.  d defaults to None.
-
-#### keys
-
-```python
-keys(self)
-```
-
-D.keys() -> a set-like object providing a view on D's keys
-
-#### items
-
-```python
-items(self)
-```
-
-D.items() -> a set-like object providing a view on D's items
-
-#### values
-
-```python
-values(self)
-```
-
-D.values() -> an object providing a view on D's values
 
 </Parameter>
 <Parameter name="sandboxes" type="SandboxCounts" description="">
@@ -232,6 +168,47 @@ Object ID and counts for a Server.
 <Parameter name="counts" type="AppStats.ServerCounts" description="" />
 
 </Collapsible>
+
+## AuditEvent
+
+An audit event. Metadata is the decoded JSON object, or the original text if it cannot be decoded.
+
+**Attributes**
+
+<Parameter name="id" type="str" description="" />
+<Parameter name="timestamp" type="datetime" description="" />
+<Parameter name="action" type="str" description="" />
+<Parameter name="status" type="str" description="" />
+<Parameter name="actor" type="Actor" description="">
+
+The actor responsible for an audit log event.
+
+<Parameter name="type" type="str" description="" />
+<Parameter name="id" type="str" description="" />
+<Parameter name="name" type="str" description="" />
+<Parameter name="email" type="str" description="" />
+
+</Parameter>
+<Parameter name="targets" type="list[Target]" description="">
+
+An object affected by an audit log event.
+
+<Parameter name="type" type="str" description="" />
+<Parameter name="id" type="str" description="" />
+
+</Parameter>
+<Parameter name="context" type="Context" description="">
+
+The workspace and request context of an audit log event.
+
+<Parameter name="workspace_id" type="str" description="" />
+<Parameter name="environment_id" type="str" description="" />
+<Parameter name="source" type="str" description="" />
+<Parameter name="ip_address" type="ipaddress.IPv4Address | ipaddress.IPv6Address | None" description="" />
+<Parameter name="environment_name" type="str" description="" />
+
+</Parameter>
+<Parameter name="metadata" type="dict[str, Any] | str" description="" />
 
 ## BillingReportItem
 
@@ -599,6 +576,18 @@ Exported metrics over the effective, UTC-aligned \[since, until) range.
 <Parameter name="point_count" type="int" description="" />
 <Parameter name="series" type="dict[str, MetricSeries]" description="" />
 
+## OutboundHeaderReplacement
+
+```python
+class OutboundHeaderReplacement(dict)
+```
+
+Headers to set on requests matched by an HTTPS route of an `OutboundPolicy`.
+
+Header values support templating with keys in `secret`: a `$`-prefixed key
+name in the secret is replaced with the secret value. Literal `$`
+characters are written `$$`.
+
 ## ProxyTokenInfo
 
 Metadata about a proxy token, not including the token secret.
@@ -773,12 +762,23 @@ A lightweight dataclass containing metadata about a Modal Service User.
 
 <Parameter name="service_user_id" type="str" description="" />
 <Parameter name="name" type="str" description="" />
-<Parameter name="token_id" type="str" description="" />
 <Parameter name="created_by" type="str" description="" />
 <Parameter name="created_at" type="datetime" description="" />
 <Parameter name="last_used_at" type="datetime | None" description="" />
 <Parameter name="expires_at" type="datetime | None" description="" />
 <Parameter name="environment_roles" type="dict[str, str]" description="" />
+<Parameter name="tokens" type="list[TokenMetadata]" description="">
+
+<Parameter name="token_id" type="str" description="" />
+<Parameter name="expires_at" type="datetime | None" description="" />
+
+</Parameter>
+
+### token\_id
+
+```python
+token_id(self)
+```
 
 ## StatsPercentile
 
@@ -813,6 +813,7 @@ A token ID / secret pair.
 
 <Parameter name="token_id" type="str" description="" />
 <Parameter name="token_secret" type="str" description="" />
+<Parameter name="expires_at" type="datetime | None" description="" />
 
 ## VolumeCreateOptions
 

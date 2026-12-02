@@ -2,7 +2,7 @@
 
 # 秘密
 
-Secrets 为 `Image` 提供环境变量字典。
+Secrets 为 `Image` 提供了环境变量字典。
 
 ```typescript
 class Secret {
@@ -44,7 +44,7 @@ async fromObject(
 返回的 Secret 是惰性的：没有创建服务器端 Secret（并且
 `secretId` 保持为空）直到第一次使用。当
 与 `Sandbox.exec()` 或
-`client.sandboxes.experimentalCreate()`,
+`client.sandboxes.create()` 在较新的沙箱后端，
 这些值作为环境变量直接发送给工作人员，
 完全避免`SecretGetOrCreate`往返。
 

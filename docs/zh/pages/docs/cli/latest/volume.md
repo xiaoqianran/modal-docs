@@ -4,8 +4,6 @@
 
 阅读和编辑`modal.Volume`卷。
 
-注意：`modal.NetworkFileSystem`的用户应使用`modal nfs`命令。
-
 **用法**：
 
 ```shell
@@ -21,7 +19,7 @@ modal volume [OPTIONS] COMMAND [ARGS]...
 * `cp`：在模态中复制。体积。
 * `create`：创建一个命名的、持久的modal.Volume。
 * `dashboard`：在网络浏览器中打开卷的仪表板页面。
-* `delete`：删除指定的Volume及其所有数据。
+* `delete`：删除指定卷及其所有数据。
 * `get`：从 modal.Volume 对象下载文件。
 * `list`：列出环境中所有 modal.Volume 体积的详细信息。
 * `ls`：以modal.Volume卷的形式列出文件和目录。* `put`：上传文件或目录到modal.Volume。
@@ -57,7 +55,7 @@ modal volume create [OPTIONS] NAME
 ```
 
 **选项**：
-* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或工作区默认值的顺序。
+* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--version INTEGER`：VolumeFS 版本。 （实验性）
 * `--help`：显示此消息并退出。
 
@@ -167,7 +165,7 @@ modal volume put [OPTIONS] VOLUME_NAME LOCAL_PATH [REMOTE_PATH]
 **选项**：
 
 * `-f, --force`：覆盖现有文件。
-* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或工作区默认值的顺序。
+* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。
 
 ## `modal volume rename`
@@ -199,5 +197,5 @@ modal volume rm [OPTIONS] VOLUME_NAME REMOTE_PATH
 **选项**：
 
 * `-r, --recursive`: 递归删除目录
-* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或工作区默认值的顺序。
+* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。

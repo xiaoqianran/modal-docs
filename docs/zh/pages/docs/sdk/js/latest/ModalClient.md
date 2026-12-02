@@ -49,8 +49,7 @@ new ModalClient(params?: ModalClientParams)
 * `tokenId?` (`string`)
 * `tokenSecret?` (`string`)
 * `oauthRefreshToken?` (`string`)：Modal 令牌端点返回的 OAuth 刷新令牌。
-* `oauthClientId?` (`string`)：模态颁发的 OAuth 客户端 ID，带有 `oc-` 前缀。
-* `oauthClientSecret?` (`string`)：模态颁发的 OAuth 客户端密钥，带有 `ov-` 前缀。* `oauthJwtKey?` (`string`)：未加密的 RSA 私钥编码为 PEM，带有文字或转义换行符。
+* `oauthClientId?` (`string`)：模态颁发的 OAuth 客户端 ID，带有 `oc-` 前缀。* `oauthJwtKey?` (`string`)：编码为 PEM 的未加密 RSA 私钥，带有文字或转义换行符。
 * `environment?` (`string`)
 * `endpoint?` (`string`)
 * `timeoutMs?` (`number`)
@@ -71,12 +70,12 @@ close(): void
 ```typescript
 environmentName(environment?: string): string
 ```
+
 ## 获取ImageBuilder版本
 
 ```typescript
 async getImageBuilderVersion(environmentName?: string): Promise<string>
 ```
-
 通过查询本地配置文件所在的服务器返回镜像生成器版本
 优先。
 

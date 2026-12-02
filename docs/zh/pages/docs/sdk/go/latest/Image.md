@@ -24,7 +24,7 @@ FromRegistry 从公共或私有映像注册表构建模态映像，无需任何�
 
 ImageFromRegistryParams 是用于从注册表创建映像的选项。
 
-* `Secret` (`*Secret`)
+* `Secret` (`*Secret`)：Secret 保存注册表凭据。它的键选择身份验证类型：AWS ECR 的 AWS\_\*、GCP 的 SERVICE\_ACCOUNT\_JSON 或 REGISTRY\_USERNAME 和 REGISTRY\_PASSWORD。* `Platform` (`string`): 镜像平台为“linux/<arch>”，例如“linux/arm64”。
 
 ## 来自AwsEcr
 
@@ -42,7 +42,9 @@ ImageFromAwsEcrParams 是 ImageService.FromAwsEcr 的选项。
 
 *没有可配置选项。*
 
-## 来自GcpArtifactRegistry*通过`client.Images`访问*
+## 来自GcpArtifactRegistry
+
+*通过`client.Images`访问*
 
 ```go
 FromGcpArtifactRegistry(tag string, secret *Secret, params *ImageFromGcpArtifactRegistryParams) *Image
@@ -56,7 +58,7 @@ ImageFromGcpArtifactRegistryParams 是 ImageService.FromGcpArtifactRegistry 的�
 
 *没有可配置选项。*
 
-## 来自 ID
+## 来自ID
 
 *通过`client.Images`访问*
 
@@ -67,7 +69,6 @@ FromID(ctx context.Context, imageID string, params *ImageFromIDParams) (*Image, 
 FromID 根据 ID 查找图像
 
 **参数** (`ImageFromIDParams`)
-
 ImageFromIDParams 是 ImageService.FromID 的选项。
 
 *没有可配置选项。*
@@ -82,6 +83,7 @@ FromName(ctx context.Context, name string, params *ImageFromNameParams) (*Image,
 
 FromName 引用先前发布的命名图像。
 名称可以包含一个标签，如 name:tag;如果不包含标签，则使用 :latest。
+
 **参数** (`ImageFromNameParams`)
 
 ImageFromNameParams 是 ImageService.FromName 的选项。
@@ -143,7 +145,7 @@ ImageDockerfileCommandsParams 是 Image.DockerfileCommands() 的选项。
 * `Env` (`map[string]string`): 在构建环境中设置的环境变量。
 * `Secrets` (`[]*Secret`)：将作为环境变量提供给该层的构建环境的秘密。
 * `GPU` (`string`)：该层构建环境的 GPU 预留（例如“A100”、“T4:2”、“A100-80GB:4”）。
-* `ForceBuild` (`bool`): 忽略该层的缓存构建，类似于“docker build --no-cache”。
+* `ForceBuild` (`bool`)：忽略该层的缓存构建，类似于“docker build --no-cache”。
 
 ## 发布
 

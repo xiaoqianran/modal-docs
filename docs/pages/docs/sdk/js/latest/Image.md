@@ -46,13 +46,16 @@ Optional parameters for `client.images.fromName()`.
 *Accessed via `modal.images`*
 
 ```typescript
-fromRegistry(tag: string, secret?: Secret): Image
+fromRegistry(tag: string, params?: Secret | ImageFromRegistryParams): Image
 ```
 
 Creates an `Image` from a raw registry tag, optionally using a `Secret` for authentication.
 
+The keys of the Secret select the auth type: `AWS_*` for AWS ECR, `SERVICE_ACCOUNT_JSON`
+for GCP, or `REGISTRY_USERNAME` and `REGISTRY_PASSWORD`.
+
 * `tag`: The registry tag for the Image.
-* `secret`: Optional. A Secret containing credentials for registry authentication.
+* `params`: Optional. A Secret containing credentials for registry authentication, or `ImageFromRegistryParams`.
 
 ## fromAwsEcr
 

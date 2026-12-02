@@ -34,6 +34,7 @@ NAME 默认为 `latest` 标签。 `--env` 设置构建运行的环境以及位�
 
 ```
 modal image build -t my-image .
+modal image build -t my-image --platform linux/arm64 .
 modal image build --name my-image:v2 -f docker/Dockerfile .
 modal image build -t my-env/my-image .
 modal image build -t my-image --registry-secret my-registry-creds .
@@ -53,6 +54,7 @@ modal image build [OPTIONS] CONTEXT_DIR
 * `--registry-secret SECRET_NAME`：包含用于从私有注册表中提取基础映像的凭证的 Secret 名称。
 * `--registry-secret-from-env VAR[,VAR...]`：以逗号分隔的本地环境变量名称，保存注册表凭据。不能与 --registry-secret 结合使用。
 * `--force-build`：重建图像的每一层，忽略缓存的构建。
+* `--platform OS/ARCH`：图像的平台，例如`linux/arm64`。
 * `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。
 
@@ -145,6 +147,7 @@ modal image names list [OPTIONS]
 
 ```bash
 modal image pull docker.io/node:20
+modal image pull docker.io/node:20 --platform linux/arm64
 modal image pull nvcr.io/nvidia/pytorch:25.01-py3 --name pytorch:25
 modal image pull docker.io/node:20 --name prod/node:20
 ```
@@ -180,5 +183,6 @@ modal image pull [OPTIONS] IMAGE_REF
 * `--registry-secret TEXT`：模态名称。保存注册表凭据的秘密。
 * `--registry-secret-from-env VAR[,VAR...]`：以逗号分隔的本地环境变量名称，保存注册表凭据。不能与 --registry-secret 结合使用。
 * `--force-build`：再次从注册表中拉取镜像，替换缓存的镜像。
-* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
+* `--platform OS/ARCH`：图像的平台，例如`linux/arm64`。
+* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或工作区默认值的顺序。
 * `--help`：显示此消息并退出。

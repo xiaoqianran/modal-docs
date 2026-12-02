@@ -16,6 +16,7 @@ Modal supports SCIM for automatic provisioning and deprovisioning of users and
 * A Workspace that's on an [Enterprise](/pricing) plan, with SCIM enabled
 * The Workspace Owner or Workspace Manager Role in the Workspace you want to
   configure with SCIM
+* [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Admin privileges for your IdP
 
 ## Connecting an IdP
@@ -27,7 +28,8 @@ Modal supports SCIM for automatic provisioning and deprovisioning of users and
    If SCIM is enabled for your Workspace, a **SCIM Tokens** section appears
    below the **Single Sign-On (SSO)** section. If you don't see it, contact
    <support@modal.com> to enable SCIM for your
-   Workspace.
+   Workspace. If the section asks you to verify a domain,
+   [verify a domain](/docs/guide/domain-verification) first.
 2. Click **New SCIM Token**, then click **Create Token**.
 3. Copy the value from the **Token Secret** box and store it somewhere secure.
    The dialog also shows the **SCIM Endpoint** URL for your Workspace, which

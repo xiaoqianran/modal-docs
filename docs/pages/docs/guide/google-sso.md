@@ -13,6 +13,7 @@ Google".
 * A Workspace that's on an [Enterprise](/pricing) plan
 * Admin access to the Workspace you want to configure with Google Workspace
   Single-Sign-On (SSO)
+* [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Super administrator privileges for your Google Workspace organization
 
 ## Supported features
@@ -87,7 +88,9 @@ Click "Finish" to create the application.
 #### Step 4: Link your Workspace to Google Workspace Modal application
 
 Google Workspace doesn't publish a metadata URL, so you upload the metadata
-file from Step 1 instead.
+file from Step 1 instead. If you haven't already,
+[verify a domain](/docs/guide/domain-verification) before you link your
+Workspace.
 
 1. Sign in to https://modal.com and visit your [Workspace Management](/settings/workspace-management/identity-and-provisioning) page's "Identity and Provisioning" tab.
 2. Click "Upload XML file" and select the metadata file you downloaded in

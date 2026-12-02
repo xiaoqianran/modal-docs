@@ -48,11 +48,14 @@ async fromName(
 *通过`modal.images`访问*
 
 ```typescript
-fromRegistry(tag: string, secret?: Secret): Image
+fromRegistry(tag: string, params?: Secret | ImageFromRegistryParams): Image
 ```从原始注册表标签创建 `Image`，可以选择使用 `Secret` 进行身份验证。
 
+Secret 的密钥选择身份验证类型：AWS ECR 的`AWS_*`，`SERVICE_ACCOUNT_JSON`
+对于 GCP，或 `REGISTRY_USERNAME` 和 `REGISTRY_PASSWORD`。
+
 * `tag`：镜像的注册表标签。
-* `secret`：可选。包含注册表身份验证凭据的 Secret。
+* `params`：可选。包含注册表身份验证凭据的 Secret，或`ImageFromRegistryParams`。
 
 ## 来自AwsEcr
 
@@ -74,7 +77,6 @@ fromAwsEcr(tag: string, secret: Secret): Image
 ```typescript
 fromGcpArtifactRegistry(tag: string, secret: Secret): Image
 ```
-
 从原始注册表标签创建 `Image`，可以选择使用 `Secret` 进行身份验证。
 
 * `tag`：镜像的注册表标签。
@@ -94,8 +96,7 @@ async delete(imageId: string, _: ImageDeleteParams = {}): Promise<void>
 
 注意：构建图像时，每个链式方法调用都会创建一个
 中间Image层，每个层都有自己的ID。删除图像不会
-删除其任何中间层，仅删除由
-提供的身份证件。
+删除其任何中间层，仅删除由提供的身份证件。
 
 **参数** (`ImageDeleteParams`)
 
@@ -107,7 +108,9 @@ async delete(imageId: string, _: ImageDeleteParams = {}): Promise<void>
 
 ```typescript
 async build(app: App): Promise<Image>
-```急切地在 Modal 上构建图像。
+```
+
+急切地在 Modal 上构建图像。
 
 * `app`：用于构建图像的应用程序。
 
@@ -146,7 +149,7 @@ async publish(name: string, params: ImagePublishParams = {}): Promise<void>
 
 以稳定的名称和标签发布此构建的图像。
 
-* `name`：发布图像的名称，可以选择包含一个标签：`name:tag`。如果不包含标签，则使用`:latest`。
+* `name`：发布图像的名称，可以选择包含标签`name:tag`。如果不包含标签，则使用`:latest`。
 
 **参数** (`ImagePublishParams`)
 

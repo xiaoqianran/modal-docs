@@ -8,6 +8,7 @@ Okta SSO is available on the <a href="/pricing">Enterprise plan</a>. Contact <a 
 
 * A Workspace that's on an [Enterprise](/pricing) plan
 * Admin access to the Workspace you want to configure with Okta Single-Sign-On (SSO)
+* [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Admin privileges for your Okta Organization
 
 ## Supported features
@@ -49,6 +50,9 @@ enabling.
    ![Okta add workspace](../../assets/docs/okta-add-workspace-username.png)
 
 #### Step 2: Link your Workspace to Okta Modal application
+
+If you haven't already, [verify a domain](/docs/guide/domain-verification)
+before you link your Workspace.
 
 1. Navigate to your application on the Okta Admin page.
 

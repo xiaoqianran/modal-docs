@@ -44,8 +44,7 @@ NewClientWithOptions 生成新客户端并允许覆盖默认配置文件配置�
 ClientParams 定义用于初始化 Modal 客户端的凭据和选项。
 
 * `TokenID` (`string`)
-* `TokenSecret` (`string`)
-* `OAuthCredentials` (`*OAuthCredentialsParams`)：OAuthCredentials 当非零时覆盖配置文件凭据。它必须包含刷新令牌、客户端 ID 以及客户端密钥或 JWT 密钥之一。
+* `TokenSecret` (`string`)* `OAuthCredentials` (`*OAuthCredentialsParams`)：OAuthCredentials 当非零时覆盖配置文件凭据。它必须包含刷新令牌、客户端 ID 和 JWT 密钥。
 * `Environment` (`string`)
 * `Config` (`*config`)
 * `Logger` (`*slog.Logger`)

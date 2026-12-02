@@ -351,15 +351,15 @@ Use `modal run app_module.py --help` for more information on usage.
 
 ```python
 function(self, *, image=None, schedule=None, env=None, secrets=None, gpu=None,
-    serialized=False, network_file_systems={}, volumes={}, cpu=None,
-    memory=None, ephemeral_disk=None, min_containers=None, max_containers=None,
-    buffer_containers=None, scaledown_window=None, proxy=None, retries=None,
-    timeout=300, startup_timeout=None, name=None, is_generator=None, cloud=None,
-    region=None, routing_region=None, nonpreemptible=False,
-    enable_memory_snapshot=False, block_network=False,
-    restrict_modal_access=False, single_use_containers=False, i6pn=None,
-    include_source=None, experimental_options=None,
-    _experimental_restrict_output=False, max_inputs=None)
+    serialized=False, volumes={}, cpu=None, memory=None, ephemeral_disk=None,
+    min_containers=None, max_containers=None, buffer_containers=None,
+    scaledown_window=None, proxy=None, retries=None, timeout=300,
+    startup_timeout=None, name=None, is_generator=None, cloud=None, region=None,
+    routing_region=None, nonpreemptible=False, enable_memory_snapshot=False,
+    block_network=False, restrict_modal_access=False, allow_pickle=True,
+    single_use_containers=False, i6pn=None, include_source=None,
+    experimental_options=None, _experimental_restrict_output=False,
+    max_inputs=None)
 ```
 
 Decorator to register a new Modal Function with this App.
@@ -372,7 +372,6 @@ Decorator to register a new Modal Function with this App.
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets to inject into the container as environment variables." />
 <Parameter name="gpu" type="str | list[str] | None" defaultValue="None" description="GPU request; either a single GPU type or a list of types." />
 <Parameter name="serialized" type="bool" defaultValue="False" description="Whether to send the function over using cloudpickle." />
-<Parameter name="network_file_systems" type="dict[str | PurePosixPath, _NetworkFileSystem]" defaultValue="&#123;&#125;" description="Mountpoints for Modal NetworkFileSystems." />
 <Parameter name="volumes" type="dict[str | PurePosixPath, _Volume | _CloudBucketMount]" defaultValue="&#123;&#125;" description="Mount points for Modal Volumes &amp; CloudBucketMounts." />
 <Parameter name="cpu" type="float | tuple[float, float] | None" defaultValue="None" description="Specify, in fractional CPU cores, how many CPU cores to request. Or, pass (request, limit) to additionally specify a hard limit in fractional CPU cores. CPU throttling will prevent a container from exceeding its specified limit." />
 <Parameter name="memory" type="int | tuple[int, int] | None" defaultValue="None" description="Specify, in MiB, a memory request which is the minimum memory required. Or, pass (request, limit) to additionally specify a hard limit in MiB." />
@@ -394,11 +393,12 @@ Decorator to register a new Modal Function with this App.
 <Parameter name="enable_memory_snapshot" type="bool" defaultValue="False" description="Enable memory checkpointing for faster cold starts." />
 <Parameter name="block_network" type="bool" defaultValue="False" description="Whether to block network access." />
 <Parameter name="restrict_modal_access" type="bool" defaultValue="False" description="Whether to allow this function access to other Modal resources." />
+<Parameter name="allow_pickle" type="bool" defaultValue="True" description="When False, the Function never accepts or returns pickled payloads. Inputs sent as pickle are rejected, return values are never pickled, and exceptions are returned as their string representation and traceback. Arguments and return values must be basic types such as `None`, `bool`, `int`, `float`, `str`, `bytes`, lists and dicts. The Function&#x27;s containers also turn off the `allow_pickle` setting, so Function calls its code makes don&#x27;t serialize their inputs with pickle. Not supported for web functions, generators or batched functions. The Function&#x27;s own code is still pickled when `serialized=True` or when it&#x27;s defined in a Jupyter notebook." />
 <Parameter name="single_use_containers" type="bool" defaultValue="False" description="When True, containers will shut down after handling a single input." />
 <Parameter name="i6pn" type="bool | None" defaultValue="None" description="Whether to enable IPv6 container networking within the region." />
 <Parameter name="include_source" type="bool | None" defaultValue="None" description="Whether the file or directory containing the Function&#x27;s source should automatically be included in the container. When unset, falls back to the App-level configuration, or is otherwise True by default." />
 <Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options for the function." />
-<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Experimental; do not use pickle for return values." />
+<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Deprecated; replaced with `allow_pickle=False`." />
 <Parameter name="max_inputs" type="int | None" defaultValue="None" description="Deprecated; replaced with `single_use_containers`." />
 
 **Returns**
@@ -409,15 +409,14 @@ A decorator that registers the wrapped callable or partial as a Modal `Function`
 
 ```python
 cls(self, *, image=None, env=None, secrets=None, gpu=None, serialized=False,
-    network_file_systems={}, volumes={}, cpu=None, memory=None,
-    ephemeral_disk=None, min_containers=None, max_containers=None,
-    buffer_containers=None, scaledown_window=None, proxy=None, retries=None,
-    timeout=300, startup_timeout=None, cloud=None, region=None,
-    routing_region=None, nonpreemptible=False, enable_memory_snapshot=False,
-    block_network=False, restrict_modal_access=False,
-    single_use_containers=False, i6pn=None, include_source=None,
-    experimental_options=None, _experimental_restrict_output=False,
-    max_inputs=None)
+    volumes={}, cpu=None, memory=None, ephemeral_disk=None, min_containers=None,
+    max_containers=None, buffer_containers=None, scaledown_window=None,
+    proxy=None, retries=None, timeout=300, startup_timeout=None, cloud=None,
+    region=None, routing_region=None, nonpreemptible=False,
+    enable_memory_snapshot=False, block_network=False,
+    restrict_modal_access=False, single_use_containers=False, i6pn=None,
+    include_source=None, experimental_options=None,
+    _experimental_restrict_output=False, allow_pickle=True, max_inputs=None)
 ```
 
 Decorator to register a new Modal [Cls](https://modal.com/docs/sdk/py/latest/Cls) with this App.
@@ -429,7 +428,6 @@ Decorator to register a new Modal [Cls](https://modal.com/docs/sdk/py/latest/Cls
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets to inject into the container as environment variables." />
 <Parameter name="gpu" type="str | list[str] | None" defaultValue="None" description="GPU request; either a single GPU type or a list of types." />
 <Parameter name="serialized" type="bool" defaultValue="False" description="Whether to send the class over using cloudpickle." />
-<Parameter name="network_file_systems" type="dict[str | PurePosixPath, _NetworkFileSystem]" defaultValue="&#123;&#125;" description="Mountpoints for Modal NetworkFileSystems." />
 <Parameter name="volumes" type="dict[str | PurePosixPath, _Volume | _CloudBucketMount]" defaultValue="&#123;&#125;" description="Mount points for Modal Volumes &amp; CloudBucketMounts." />
 <Parameter name="cpu" type="float | tuple[float, float] | None" defaultValue="None" description="Specify, in fractional CPU cores, how many CPU cores to request. Or, pass (request, limit) to additionally specify a hard limit in fractional CPU cores. CPU throttling will prevent a container from exceeding its specified limit." />
 <Parameter name="memory" type="int | tuple[int, int] | None" defaultValue="None" description="Specify, in MiB, a memory request which is the minimum memory required. Or, pass (request, limit) to additionally specify a hard limit in MiB." />
@@ -453,7 +451,8 @@ Decorator to register a new Modal [Cls](https://modal.com/docs/sdk/py/latest/Cls
 <Parameter name="i6pn" type="bool | None" defaultValue="None" description="Whether to enable IPv6 container networking within the region." />
 <Parameter name="include_source" type="bool | None" defaultValue="None" description="When ``False``, don&#x27;t automatically add the App source to the container." />
 <Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options for the class service." />
-<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Experimental; do not use pickle for return values." />
+<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Deprecated; replaced with `allow_pickle=False`." />
+<Parameter name="allow_pickle" type="bool" defaultValue="True" description="When False, no method accepts or returns pickled payloads, and constructor parameters are never pickled. Inputs sent as pickle are rejected, return values are never pickled, and exceptions are returned as their string representation and traceback. Arguments and return values must be basic types such as `None`, `bool`, `int`, `float`, `str`, `bytes`, lists and dicts. The class&#x27;s containers also turn off the `allow_pickle` setting, so Function calls its code makes don&#x27;t serialize their inputs with pickle. Not supported for classes with web, generator or batched methods. The class&#x27;s own code is still pickled when `serialized=True` or when it&#x27;s defined in a Jupyter notebook." />
 <Parameter name="max_inputs" type="int | None" defaultValue="None" description="Deprecated; replaced with `single_use_containers`." />
 
 **Returns**

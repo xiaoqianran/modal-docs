@@ -9,6 +9,7 @@ Microsoft Entra SSO is available on the <a href="/pricing">Enterprise plan</a>. 
 * A Workspace that's on an [Enterprise](/pricing) plan
 * Admin access to the Workspace you want to configure with
   Microsoft Entra Single-Sign-On (SSO)
+* [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Admin privileges for your Microsoft Entra organization, such as the Cloud
   Application Administrator or Application Administrator role
 
@@ -78,6 +79,9 @@ See Microsoft's documentation on
 for details about configuring attributes and claims.
 
 #### Step 4: Link your Workspace to Microsoft Entra Modal application
+
+If you haven't already, [verify a domain](/docs/guide/domain-verification)
+before you link your Workspace.
 
 1. Navigate back to your Modal application in the Microsoft Entra admin center.
 2. In the application's SAML configuration, find "SAML

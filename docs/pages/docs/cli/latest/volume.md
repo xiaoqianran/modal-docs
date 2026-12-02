@@ -2,8 +2,6 @@
 
 Read and edit `modal.Volume` volumes.
 
-Note: users of `modal.NetworkFileSystem` should use the `modal nfs` command instead.
-
 **Usage**:
 
 ```shell

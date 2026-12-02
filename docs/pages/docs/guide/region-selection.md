@@ -57,10 +57,10 @@ Modal offers different levels of granularity for container regions. Use broader 
                  "ap-northeast"
                  "ap-southeast"
                  "ap-south"
-                 "ap-melbourne"
                  "jp"                 Japan
                  "kr"                 South Korea
                  "au"                 Australia
+                 "in"                 India
 ------------------------------------------------------------
                  "uk"                 United Kingdom
 ------------------------------------------------------------

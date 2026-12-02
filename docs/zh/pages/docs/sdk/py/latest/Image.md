@@ -11,19 +11,44 @@ class Image(modal.object.Object)
 不要直接构造这个类；而是使用其静态工厂方法之一，
 例如 `modal.Image.debian_slim`、`modal.Image.from_registry` 或 `modal.Image.micromamba`。
 
+## 对象
+
+```python
+objects: ImageManager
+```
+
+具有管理 Image 对象的方法的命名空间。
+
+### 对象.删除
+
+```python
+delete(self, image_id, *, client=None)
+```
+
+通过 ID 删除图像。
+
+删除是不可逆的，并且会阻止函数和沙箱使用
+这个图像。只删除指定的Image；中间层
+由链式 Image 方法创建的不会被删除。
+
+**参数**
+
+<Parameter name="image_id" type="str" description="Image object ID to delete." />
+<Parameter name="client" type="_Client | None" defaultValue="None" description="Modal client to use; defaults to ⟦T63⟧ when omitted." />
+
 ## 添加\_local\_文件
 
 ```python
 add_local_file(self, local_path, remote_path, *, copy=False)
-```
-
-将本地文件添加到容器内`remote_path`的图像中。
+```将本地文件添加到容器内`remote_path`的图像中。
 
 默认情况下（`copy=False`），文件在启动时添加到容器中，并且不会内置到实际的镜像中，
 这加快了部署速度。
 
 设置 `copy=True` 在构建时将文件复制到 Image 层，类似于
-[`COPY`](https://docs.docker.com/engine/reference/builder/#copy) 在 `Dockerfile` 中工作。copy=True 会减慢迭代速度，因为它需要重建图像和任何后续的
+[`COPY`](https://docs.docker.com/engine/reference/builder/#copy) 在`Dockerfile` 中工作。
+
+copy=True 会减慢迭代速度，因为它需要重建图像和任何后续的
 每当包含的文件发生更改时，都会执行构建步骤，但如果您想运行额外的文件，则需要执行此步骤
 在这一步之后构建步骤。
 
@@ -45,15 +70,15 @@ add_local_file(self, local_path, remote_path, *, copy=False)
 add_local_dir(self, local_path, remote_path, *, copy=False, ignore=[])
 ```
 
-将本地目录的内容添加到容器内`remote_path`的图像中。
+将本地目录的内容添加到容器内`remote_path`处的图像中。
 
 默认情况下（`copy=False`），文件在启动时添加到容器中，并且不会内置到实际的镜像中，
 这加快了部署速度。
-设置 `copy=True` 在构建时将文件复制到图像层，类似于
-[`COPY`](https://docs.docker.com/engine/reference/builder/#copy) 在`Dockerfile` 中工作。
 
-copy=True 会减慢迭代速度，因为它需要重建图像和任何后续的
-每当包含的文件发生更改时，都会执行构建步骤，但如果您想运行额外的文件，则需要执行此步骤
+设置 `copy=True` 在构建时将文件复制到图像层，类似于
+[`COPY`](https://docs.docker.com/engine/reference/builder/#copy) 在 `Dockerfile` 中工作。
+
+copy=True 会减慢迭代速度，因为它需要重建图像和任何后续的每当包含的文件发生更改时，都会执行构建步骤，但如果您想运行额外的文件，则需要执行此步骤
 在这一步之后构建步骤。
 
 *在 v0.66.40 中添加*：此方法取代了已弃用的 `modal.Image.copy_local_dir` 方法。
@@ -105,7 +130,9 @@ image = modal.Image.debian_slim().add_local_dir(
     remote_path="/assets",
     ignore=FilePatternMatcher.from_file("/path/to/ignorefile"),
 )
-```## 添加\_local\_python\_source
+```
+
+## 添加\_local\_python\_source
 
 ```python
 add_local_python_source(self, *modules, copy=False, ignore=NON_PYTHON_FILES)
@@ -125,12 +152,13 @@ add_local_python_source(self, *modules, copy=False, ignore=NON_PYTHON_FILES)
 每当包含的文件发生更改时，它都需要重建映像以及任何后续的构建步骤，但它是
 如果您想在此之后运行其他构建步骤，则需要此选项。
 
-**注意：** 这不包括所有以点为前缀的子目录或文件以及所有 `.pyc`/`__pycache__` 文件。
-要添加具有更精细控制的完整目录，请改用 `.add_local_dir()` 并将 `/root` 指定为
+**注意：** 这不包括所有以点为前缀的子目录或文件以及所有 `.pyc`/`__pycache__` 文件。要添加具有更精细控制的完整目录，请改用 `.add_local_dir()` 并将 `/root` 指定为
 目标目录。
 
 默认情况下，源模块中仅包含 `.py` 文件。将 `ignore` 参数设置为模式列表
-或可调用来覆盖此行为。*在 v0.67.28 中添加*：此方法替换了已弃用的 `modal.Mount.from_local_python_packages` 模式。
+或可调用来覆盖此行为。
+
+*在 v0.67.28 中添加*：此方法替换了已弃用的 `modal.Mount.from_local_python_packages` 模式。
 
 **参数**
 
@@ -166,7 +194,6 @@ from_id(cls, image_id, client=None)
 可以使用`.object_id`访问图像对象的ID。
 
 **参数**
-
 <Parameter name="image_id" type="str" description="Image object ID to load." />
 <Parameter name="client" type="&quot;modal.client.Client | None&quot;" defaultValue="None" description="Optional Modal client; uses the default synchronizer client when omitted." />
 
@@ -184,6 +211,7 @@ build(self, app=None)
 
 如果您的映像之前已构建，那么此方法将不会重建您的映像
 并且返回您的缓存图像。
+
 为了定义模态函数，在部署或运行​​应用程序时自动构建图像。
 在这种情况下，您不需要显式构建图像。
 
@@ -232,9 +260,7 @@ image = modal.Image.debian_slim()
 @app.function(image=image)
 def f():
     ...
-```
-
-## pip\_install
+```## pip\_install
 
 ```python
 pip_install(self, *packages, find_links=None, index_url=None,
@@ -246,18 +272,20 @@ pip_install(self, *packages, find_links=None, index_url=None,
 
 **参数**
 
-<Parameter name="*packages" type="str | list[str]" description="Python packages to install, e.g. `⟦T89⟧⟦T90⟧⟦T91⟧`." />
-<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T92⟧` to pip." />
-<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T93⟧` to pip." />
-<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T94⟧` to pip." />
-<Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-release versions (`⟦T95⟧`)." />
-<Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options for pip, e.g. `⟦T96⟧`." />
-<Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds (similar to `⟦T97⟧`)." />
+<Parameter name="*packages" type="str | list[str]" description="Python packages to install, e.g. `⟦T92⟧⟦T93⟧⟦T94⟧`." />
+<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T95⟧` to pip." />
+<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T96⟧` to pip." />
+<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T97⟧` to pip." />
+<Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-release versions (`⟦T98⟧`)." />
+<Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options for pip, e.g. `⟦T99⟧`." />
+<Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds (similar to `⟦T100⟧`)." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
 <Parameter name="gpu" type="str | None" defaultValue="None" description="GPU type to attach to the builder container." />
 
-**退货**应用了 pip install 层的新 `Image`。
+**退货**
+
+应用了 pip install 层的新 `Image`。
 
 **使用**
 
@@ -300,7 +328,6 @@ pip_install_private_repos(self, *repositories, git_user, find_links=None,
 
 * **Github:** 提供一个包含`GITHUB_TOKEN`键值对的`modal.Secret`
 * **Gitlab:** 提供一个包含`GITLAB_TOKEN`键值对的`modal.Secret`
-
 这些 API 令牌应该有权读取作为参数提供的私有存储库列表。
 
 我们建议使用 Github 的[“细粒度”访问令牌](https://github.blog/2022-10-18-introducing-fine-grained-personal-access-tokens-for-github/)。
@@ -308,16 +335,16 @@ pip_install_private_repos(self, *repositories, git_user, find_links=None,
 
 **参数**
 
-<Parameter name="*repositories" type="str" description="Git URLs without scheme, e.g. `⟦T103⟧⟦T104⟧⟦T105⟧`." />
+<Parameter name="*repositories" type="str" description="Git URLs without scheme, e.g. `⟦T106⟧⟦T107⟧⟦T108⟧`." />
 <Parameter name="git_user" type="str" description="Username embedded in HTTPS git URLs for authentication." />
-<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T106⟧` to pip." />
-<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T107⟧` to pip." />
-<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T108⟧` to pip." />
+<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T109⟧` to pip." />
+<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T110⟧` to pip." />
+<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T111⟧` to pip." />
 <Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-release versions." />
 <Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options for pip." />
 <Parameter name="gpu" type="str | None" defaultValue="None" description="GPU type to attach to the builder container." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
-<Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets that supply `⟦T109⟧⟦T110⟧⟦T111⟧` as required." />
+<Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets that supply `⟦T112⟧⟦T113⟧⟦T114⟧` as required." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
 
 **退货**
@@ -354,10 +381,9 @@ pip_install_from_requirements(self, requirements_txt, find_links=None, *,
 
 **参数**
 
-<Parameter name="requirements_txt" type="str" description="Path to a `⟦T114⟧` file on the local machine." />
-<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T115⟧` to pip." />
-<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T116⟧` to pip." />
-<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T117⟧` to pip." />
+<Parameter name="requirements_txt" type="str" description="Path to a `⟦T117⟧` file on the local machine." />
+<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T118⟧` to pip." /><Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T119⟧` to pip." />
+<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T120⟧` to pip." />
 <Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-release versions." />
 <Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options for pip." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
@@ -375,7 +401,9 @@ pip_install_from_requirements(self, requirements_txt, find_links=None, *,
 pip_install_from_pyproject(self, pyproject_toml, optional_dependencies=[], *,
     find_links=None, index_url=None, extra_index_url=None, pre=False,
     extra_options="", force_build=False, env=None, secrets=None, gpu=None)
-```安装本地 `pyproject.toml` 文件指定的依赖项。
+```
+
+安装本地 `pyproject.toml` 文件指定的依赖项。
 
 `optional_dependencies` 是按键列表
 `pyproject.toml` 文件的可选依赖项部分
@@ -384,11 +412,11 @@ pip_install_from_pyproject(self, pyproject_toml, optional_dependencies=[], *,
 
 **参数**
 
-<Parameter name="pyproject_toml" type="str" description="Path to a `⟦T122⟧⟦T123⟧⟦T124⟧`." />
-<Parameter name="optional_dependencies" type="list[str]" defaultValue="[]" description="Keys under `⟦T125⟧` to install additionally." />
-<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T126⟧` to pip." />
-<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T127⟧` to pip." />
-<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T128⟧` to pip." />
+<Parameter name="pyproject_toml" type="str" description="Path to a `⟦T125⟧⟦T126⟧⟦T127⟧`." />
+<Parameter name="optional_dependencies" type="list[str]" defaultValue="[]" description="Keys under `⟦T128⟧` to install additionally." />
+<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T129⟧` to pip." />
+<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T130⟧` to pip." />
+<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T131⟧` to pip." />
 <Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-release versions." />
 <Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options for pip." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
@@ -407,7 +435,6 @@ uv_pip_install(self, *packages, requirements=None, find_links=None,
     index_url=None, extra_index_url=None, pre=False, extra_options="",
     force_build=False, uv_version=None, env=None, secrets=None, gpu=None)
 ```
-
 使用 uv pip install 安装 Python 包列表。
 
 该方法假设：
@@ -420,15 +447,15 @@ v1.1.0 中添加。
 
 **参数**
 
-<Parameter name="*packages" type="str | list[str]" description="Python packages to pass to `⟦T135⟧`." />
-<Parameter name="requirements" type="list[str] | None" defaultValue="None" description="Optional list of requirement file paths (passed as `⟦T136⟧`)." />
-<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T137⟧⟦T138⟧⟦T139⟧`." />
-<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T140⟧⟦T141⟧⟦T142⟧`." />
-<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T143⟧⟦T144⟧⟦T145⟧`." />
-<Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-releases (`⟦T146⟧`)." />
-<Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options appended to the `⟦T147⟧` invocation." />
+<Parameter name="*packages" type="str | list[str]" description="Python packages to pass to `⟦T138⟧`." />
+<Parameter name="requirements" type="list[str] | None" defaultValue="None" description="Optional list of requirement file paths (passed as `⟦T139⟧`)." />
+<Parameter name="find_links" type="str | None" defaultValue="None" description="Passed as `⟦T140⟧⟦T141⟧⟦T142⟧`." />
+<Parameter name="index_url" type="str | None" defaultValue="None" description="Passed as `⟦T143⟧⟦T144⟧⟦T145⟧`." />
+<Parameter name="extra_index_url" type="str | None" defaultValue="None" description="Passed as `⟦T146⟧⟦T147⟧⟦T148⟧`." />
+<Parameter name="pre" type="bool" defaultValue="False" description="If True, allow pre-releases (`⟦T149⟧`)." />
+<Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options appended to the `⟦T150⟧` invocation." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
-<Parameter name="uv_version" type="str | None" defaultValue="None" description="Pin the uv binary version copied from `⟦T148⟧`." />
+<Parameter name="uv_version" type="str | None" defaultValue="None" description="Pin the uv binary version copied from `⟦T151⟧`." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
 <Parameter name="gpu" type="str | None" defaultValue="None" description="GPU type to attach to the builder container." />
@@ -450,11 +477,10 @@ poetry_install_from_file(self, poetry_pyproject_toml, poetry_lockfile=None, *,
     ignore_lockfile=False, force_build=False, with_=[], without=[], only=[],
     poetry_version="latest", old_installer=False, env=None, secrets=None,
     gpu=None)
-```
+```安装本地 `pyproject.toml` 文件指定的诗歌*依赖项*。
 
-安装本地 `pyproject.toml` 文件指定的诗歌*依赖项*。
-
-如果未作为参数提供，则会推断锁定文件的路径。然而，文件必须存在，除非 `ignore_lockfile` 设置为 `True`。
+如果未作为参数提供，则会推断锁定文件的路径。然而，
+文件必须存在，除非 `ignore_lockfile` 设置为 `True`。
 
 注意，poetry项目的根项目没有安装，只安装了依赖项。
 要包含本地 python 源文件，请参阅`add_local_python_source`
@@ -465,14 +491,14 @@ poetry_install_from_file(self, poetry_pyproject_toml, poetry_lockfile=None, *,
 
 **参数**
 
-<Parameter name="poetry_pyproject_toml" type="str" description="Path to a Poetry `⟦T156⟧` file." />
-<Parameter name="poetry_lockfile" type="str | None" defaultValue="None" description="Path to `⟦T157⟧`; if omitted, inferred next to the pyproject." />
+<Parameter name="poetry_pyproject_toml" type="str" description="Path to a Poetry `⟦T159⟧` file." />
+<Parameter name="poetry_lockfile" type="str | None" defaultValue="None" description="Path to `⟦T160⟧`; if omitted, inferred next to the pyproject." />
 <Parameter name="ignore_lockfile" type="bool" defaultValue="False" description="If True, do not copy or use a lockfile even when present." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
-<Parameter name="with_" type="list[str]" defaultValue="[]" description="Optional dependency groups to include (`⟦T158⟧`)." />
-<Parameter name="without" type="list[str]" defaultValue="[]" description="Optional dependency groups to exclude (`⟦T159⟧`)." />
-<Parameter name="only" type="list[str]" defaultValue="[]" description="Only install dependency groups in this list (`⟦T160⟧`)." />
-<Parameter name="poetry_version" type="str | None" defaultValue="&quot;latest&quot;" description="Poetry version specifier to `⟦T161⟧`, or None to skip installing Poetry." />
+<Parameter name="with_" type="list[str]" defaultValue="[]" description="Optional dependency groups to include (`⟦T161⟧`)." />
+<Parameter name="without" type="list[str]" defaultValue="[]" description="Optional dependency groups to exclude (`⟦T162⟧`)." />
+<Parameter name="only" type="list[str]" defaultValue="[]" description="Only install dependency groups in this list (`⟦T163⟧`)." />
+<Parameter name="poetry_version" type="str | None" defaultValue="&quot;latest&quot;" description="Poetry version specifier to `⟦T164⟧`, or None to skip installing Poetry." />
 <Parameter name="old_installer" type="bool" defaultValue="False" description="If True, use Poetry&#x27;s legacy installer." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
@@ -489,16 +515,16 @@ uv_sync(self, uv_project_dir="./", *, force_build=False, groups=None,
     extras=None, frozen=True, extra_options="", uv_version=None, env=None,
     secrets=None, gpu=None)
 ```
-使用 `uv sync` 创建一个具有 uv 管理项目中的依赖项的虚拟环境。
+
+使用 `uv sync` 创建一个具有 uv 管理项目中依赖项的虚拟环境。
 
 `uv_project_dir`中的`pyproject.toml`和`uv.lock`会自动添加到构建上下文中。的
 `uv_project_dir` 相对于调用`modal` 的当前工作目录。
 
-注意：这*不会*将项目本身安装到环境中（这相当于
+注意：这不会*将项目本身安装到环境中（这相当于
 `uv sync` 命令中的 `--no-install-project` 标志），并且您需要添加任何本地 python 源
-在此调用后使用 `Image.add_local_python_source` 或类似方法处理文件。
-
-这确保了项目代码的更新不需要重新安装第三方依赖项每次改变之后。
+在此调用后使用 `Image.add_local_python_source` 或类似方法处理文件。这确保了项目代码的更新不需要重新安装第三方依赖项
+每次改变之后。
 
 目前不支持 uv 工作区。
 
@@ -506,13 +532,13 @@ v1.1.0 中添加。
 
 **参数**
 
-<Parameter name="uv_project_dir" type="str" defaultValue="&quot;./&quot;" description="Path to the local uv project directory (contains `⟦T172⟧`)." />
+<Parameter name="uv_project_dir" type="str" defaultValue="&quot;./&quot;" description="Path to the local uv project directory (contains `⟦T175⟧`)." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
-<Parameter name="groups" type="list[str] | None" defaultValue="None" description="Dependency groups passed as `⟦T173⟧`." />
-<Parameter name="extras" type="list[str] | None" defaultValue="None" description="Optional extras passed as `⟦T174⟧`." />
-<Parameter name="frozen" type="bool" defaultValue="True" description="If True and a `⟦T175⟧⟦T176⟧⟦T177⟧` so the lock is not updated at build time." />
-<Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options appended to `⟦T178⟧`." />
-<Parameter name="uv_version" type="str | None" defaultValue="None" description="Pin the uv binary version copied from `⟦T179⟧`." />
+<Parameter name="groups" type="list[str] | None" defaultValue="None" description="Dependency groups passed as `⟦T176⟧`." />
+<Parameter name="extras" type="list[str] | None" defaultValue="None" description="Optional extras passed as `⟦T177⟧`." />
+<Parameter name="frozen" type="bool" defaultValue="True" description="If True and a `⟦T178⟧⟦T179⟧⟦T180⟧` so the lock is not updated at build time." />
+<Parameter name="extra_options" type="str" defaultValue="&quot;&quot;" description="Additional raw options appended to `⟦T181⟧`." />
+<Parameter name="uv_version" type="str | None" defaultValue="None" description="Pin the uv binary version copied from `⟦T182⟧`." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
 <Parameter name="gpu" type="str | None" defaultValue="None" description="GPU type to attach to the builder container." />
@@ -539,15 +565,15 @@ dockerfile_commands(self, *dockerfile_commands, context_files={}, env=None,
 
 **参数**
 
-<Parameter name="*dockerfile_commands" type="str | list[str]" description="Dockerfile lines to append after `⟦T181⟧` (strings or nested lists)." />
+<Parameter name="*dockerfile_commands" type="str | list[str]" description="Dockerfile lines to append after `⟦T184⟧` (strings or nested lists)." />
 <Parameter name="context_files" type="dict[str, str]" defaultValue="&#123;&#125;" description="Map of container paths to local files to include in the build context." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
 <Parameter name="gpu" type="str | None" defaultValue="None" description="GPU type to attach to the builder container." />
 <Parameter name="context_dir" type="Path | str | None" defaultValue="None" description="Root directory for resolving relative COPY paths in implicit context mounts." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
-<Parameter name="ignore" type="Sequence[str] | Callable[[Path], bool]" defaultValue="AUTO_DOCKERIGNORE" description="Ignore rules for the implicit context mount (defaults to auto `⟦T182⟧` behavior)." />
-<Parameter name="build_args" type="dict[str, str]" defaultValue="&#123;&#125;" description="Dockerfile `⟦T183⟧` values forwarded to the build." />
+<Parameter name="ignore" type="Sequence[str] | Callable[[Path], bool]" defaultValue="AUTO_DOCKERIGNORE" description="Ignore rules for the implicit context mount (defaults to auto `⟦T185⟧` behavior)." />
+<Parameter name="build_args" type="dict[str, str]" defaultValue="&#123;&#125;" description="Dockerfile `⟦T186⟧` values forwarded to the build." />
 
 **退货**
 
@@ -590,7 +616,6 @@ image = modal.Image.debian_slim().dockerfile_commands(
     ignore=FilePatternMatcher.from_file("/path/to/dockerignore"),
 )
 ```
-
 ## 入口点
 
 ```python
@@ -601,9 +626,10 @@ entrypoint(self, entrypoint_commands)
 
 **参数**
 
-<Parameter name="entrypoint_commands" type="list[str]" description="argv tokens for the `⟦T185⟧` JSON array form." />
+<Parameter name="entrypoint_commands" type="list[str]" description="argv tokens for the `⟦T188⟧` JSON array form." />
 
 **退货**
+
 应用了入口点 Dockerfile 指令的新 `Image`。
 
 ## 外壳
@@ -616,7 +642,7 @@ shell(self, shell_commands)
 
 **参数**
 
-<Parameter name="shell_commands" type="list[str]" description="argv tokens for the `⟦T187⟧` JSON array form." />
+<Parameter name="shell_commands" type="list[str]" description="argv tokens for the `⟦T190⟧` JSON array form." />
 
 **退货**
 
@@ -629,11 +655,11 @@ run_commands(self, *commands, env=None, secrets=None, volumes=None, gpu=None,
     force_build=False)
 ```
 
-使用要运行的 shell 命令列表扩展映像。
+使用要运行的 shell 命令列表来扩展映像。
 
 **参数**
 
-<Parameter name="*commands" type="str | list[str]" description="Shell commands to run as separate `⟦T189⟧` lines (strings or nested lists)." />
+<Parameter name="*commands" type="str | list[str]" description="Shell commands to run as separate `⟦T192⟧` lines (strings or nested lists)." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
 <Parameter name="volumes" type="dict[str | PurePosixPath, _Volume] | None" defaultValue="None" description="Modal volumes to attach during the build step." />
@@ -647,15 +673,16 @@ run_commands(self, *commands, env=None, secrets=None, volumes=None, gpu=None,
 ## 微曼巴蛇
 
 ```python
-micromamba(python_version=None, force_build=False)
-```
-
-Micromamba 基础镜像。 Micromamba 允许快速构建基于 Conda 的小型容器。
+micromamba(python_version=None, force_build=False, *, platform=None)
+```Micromamba 基础镜像。 Micromamba 允许快速构建基于 Conda 的小型容器。
 
 **参数**
 
 <Parameter name="python_version" type="str | None" defaultValue="None" description="Python series or full version to install in the base conda environment." />
-<Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />**退货**
+<Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
+<Parameter name="platform" type="str | None" defaultValue="None" description="Platform of the Image as ⟦T194⟧, e.g. ⟦T195⟧. Defaults to ⟦T196⟧." />
+
+**退货**
 
 基于 Micromamba 的`Image`。
 
@@ -670,9 +697,9 @@ micromamba_install(self, *packages, spec_file=None, channels=[],
 
 **参数**
 
-<Parameter name="*packages" type="str | list[str]" description="Conda packages to install, e.g. `⟦T192⟧` or version constraints." />
-<Parameter name="spec_file" type="str | None" defaultValue="None" description="Optional local path to a conda spec file to pass with `⟦T193⟧`." />
-<Parameter name="channels" type="list[str]" defaultValue="[]" description="Conda channels to pass with repeated `⟦T194⟧` flags." />
+<Parameter name="*packages" type="str | list[str]" description="Conda packages to install, e.g. `⟦T198⟧` or version constraints." />
+<Parameter name="spec_file" type="str | None" defaultValue="None" description="Optional local path to a conda spec file to pass with `⟦T199⟧`." />
+<Parameter name="channels" type="list[str]" defaultValue="[]" description="Conda channels to pass with repeated `⟦T200⟧` flags." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
@@ -686,27 +713,26 @@ micromamba_install(self, *packages, spec_file=None, channels=[],
 
 ```python
 from_registry(tag, secret=None, *, setup_dockerfile_commands=[],
-    force_build=False, add_python=None, **kwargs)
+    force_build=False, add_python=None, platform=None, **kwargs)
 ```
 
 从公共或私有映像注册表（例如 Docker Hub）构建模态映像。
 
-镜像必须是针对`linux/amd64`平台构建的。
+注册表映像必须具有 `platform` 的变体（如果已设置）。
 
 如果您的镜像未安装Python，您可以使用 `add_python` 参数
 指定要添加到图像的 Python 版本。否则，图像预计会
-PATH 上的 Python 为 `python`，以及 `pip`。
+PATH 中的 Python 为 `python`，以及 `pip`。
 
 您还可以在执行之前使用 `setup_dockerfile_commands` 运行 Dockerfile 命令
 其余命令运行。如果您想要自定义 Python 安装或
 设置`SHELL`。如果可能的话，更喜欢`run_commands()`。
 
 要从私有注册表中提取，请将 `secret` 参数设置为 `modal.Secret` 持有
-注册表凭据。身份验证的类型来自 Secret 中的密钥：
-
-* AWS ECR：`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和 `AWS_REGION`（可选 `AWS_SESSION_TOKEN`），
+注册表凭据。身份验证的类型来自 Secret 中的密钥：* AWS ECR：`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和 `AWS_REGION`（可选 `AWS_SESSION_TOKEN`），
   或 `AWS_ROLE_ARN` 和 `AWS_REGION` 承担 [OIDC](https://modal.com/docs/guide/oidc-integration) 的角色。
-  详情请参阅`Image.from_aws_ecr()`。* GCP Artifact Registry：`SERVICE_ACCOUNT_JSON`，保存服务帐户密钥的 JSON。
+  详情请参阅`Image.from_aws_ecr()`。
+* GCP Artifact Registry：`SERVICE_ACCOUNT_JSON`，保存服务帐户密钥的 JSON。
   详情请参阅`Image.from_gcp_artifact_registry()`。
 * 其他注册表：用户名 (`REGISTRY_USERNAME`) 和访问令牌或密码 (`REGISTRY_PASSWORD`)。
 
@@ -714,11 +740,12 @@ Secret 必须恰好拥有其中之一的密钥；否则会引发错误。
 
 **参数**
 
-<Parameter name="tag" type="str" description="Registry image reference (e.g. `⟦T216⟧`)." />
+<Parameter name="tag" type="str" description="Registry image reference (e.g. `⟦T222⟧`)." />
 <Parameter name="secret" type="_Secret | None" defaultValue="None" description="Optional Secret with registry credentials; its keys determine the kind of authentication." />
-<Parameter name="setup_dockerfile_commands" type="list[str]" defaultValue="[]" description="Extra Dockerfile lines run after `⟦T217⟧` during base setup." />
+<Parameter name="setup_dockerfile_commands" type="list[str]" defaultValue="[]" description="Extra Dockerfile lines run after `⟦T223⟧` during base setup." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
 <Parameter name="add_python" type="str | None" defaultValue="None" description="Optional standalone Python series to inject when the base image lacks Python." />
+<Parameter name="platform" type="str | None" defaultValue="None" description="Platform of the Image as ⟦T224⟧, e.g. ⟦T225⟧." />
 <Parameter name="**kwargs" type="" description="Additional arguments forwarded to the internal image constructor (e.g. registry config)." />
 
 **退货**
@@ -731,6 +758,7 @@ Secret 必须恰好拥有其中之一的密钥；否则会引发错误。
 modal.Image.from_registry("python:3.11-slim-bookworm")
 modal.Image.from_registry("ubuntu:22.04", add_python="3.11")
 modal.Image.from_registry("nvcr.io/nvidia/pytorch:22.12-py3")
+modal.Image.from_registry("python:3.12-slim", platform="linux/arm64")
 modal.Image.from_registry(
     "ghcr.io/my-org/my-image:latest",
     secret=modal.Secret.from_name("my-registry-secret"),
@@ -742,13 +770,13 @@ modal.Image.from_registry(
 ```python
 from_dockerfile(path, *, force_build=False, context_dir=None,
     ignore=AUTO_DOCKERIGNORE, build_args={}, registry_secret=None, secrets=None,
-    env=None, gpu=None, add_python=None)
+    env=None, gpu=None, add_python=None, platform=None)
 ```
 
 从本地 Dockerfile 构建 Modal 映像。
-
 如果你的 Dockerfile 没有安装 Python，你可以使用 `add_python` 参数
 指定要添加到图像的 Python 版本。
+
 可以提供`registry_secret`来从私有注册表中提取基础镜像。
 目前，仅单阶段 Dockerfile 支持此功能。
 
@@ -757,13 +785,14 @@ from_dockerfile(path, *, force_build=False, context_dir=None,
 <Parameter name="path" type="str | Path" description="Path to the Dockerfile on the local machine." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
 <Parameter name="context_dir" type="Path | str | None" defaultValue="None" description="Build context directory for resolving relative COPY paths." />
-<Parameter name="ignore" type="Sequence[str] | Callable[[Path], bool]" defaultValue="AUTO_DOCKERIGNORE" description="Ignore rules for the implicit context mount (defaults to auto `⟦T221⟧` behavior)." />
-<Parameter name="build_args" type="dict[str, str]" defaultValue="&#123;&#125;" description="Dockerfile `⟦T222⟧` values forwarded to the build." />
+<Parameter name="ignore" type="Sequence[str] | Callable[[Path], bool]" defaultValue="AUTO_DOCKERIGNORE" description="Ignore rules for the implicit context mount (defaults to auto `⟦T229⟧` behavior)." />
+<Parameter name="build_args" type="dict[str, str]" defaultValue="&#123;&#125;" description="Dockerfile `⟦T230⟧` values forwarded to the build." />
 <Parameter name="registry_secret" type="_Secret | None" defaultValue="None" description="Optional Secret with credentials for pulling the base image from a private registry." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables in the build container." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="gpu" type="str | None" defaultValue="None" description="GPU type to attach to the build container." />
 <Parameter name="add_python" type="str | None" defaultValue="None" description="Standalone Python version to add when the Dockerfile does not install Python." />
+<Parameter name="platform" type="str | None" defaultValue="None" description="Platform of the Image as ⟦T231⟧, e.g. ⟦T232⟧." />
 
 **退货**
 
@@ -822,20 +851,21 @@ image = modal.Image.from_dockerfile(
 ## 从头开始
 
 ```python
-from_scratch(force_build=False)
+from_scratch(force_build=False, *, platform=None)
 ```
 
-创建一个空的Image，相当于Docker中的`FROM scratch`。
-
-生成的镜像没有操作系统、shell 或包管理器。它是
+创建一个空的Image，相当于Docker中的`FROM scratch`。生成的镜像没有操作系统、shell 或包管理器。它是
 主要用作轻量级文件系统，通过以下方式挂载到沙箱中
-`Sandbox.mount_image`。请注意，由于此映像不包含 Python 或其他标准操作系统实用程序，
+`Sandbox.mount_image`。
+
+请注意，由于此映像不包含 Python 或其他标准操作系统实用程序，
 像`pip_install`这样的更高级别的图像构建步骤不能链接到它上面。它还
 不能用于`modal.Function`执行，这需要Python解释器。
 
 **参数**
 
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
+<Parameter name="platform" type="str | None" defaultValue="None" description="Platform of the Image as ⟦T238⟧, e.g. ⟦T239⟧. Defaults to ⟦T240⟧." />
 
 **退货**
 
@@ -850,7 +880,7 @@ image = modal.Image.from_scratch().add_local_file(local_path, "/bin/my_binary", 
 ## debian\_slim
 
 ```python
-debian_slim(python_version=None, force_build=False)
+debian_slim(python_version=None, force_build=False, *, platform=None)
 ```
 
 默认镜像，基于官方 `python` Docker 镜像。
@@ -859,9 +889,9 @@ debian_slim(python_version=None, force_build=False)
 
 <Parameter name="python_version" type="str | None" defaultValue="None" description="Python series or full version to use from the Debian slim images." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
+<Parameter name="platform" type="str | None" defaultValue="None" description="Platform of the Image as ⟦T243⟧, e.g. ⟦T244⟧. Defaults to ⟦T245⟧." />
 
 **退货**
-
 标准 Debian slim Python `Image` 用作 Modal 的默认基础。
 
 ## apt_install
@@ -874,7 +904,8 @@ apt_install(self, *packages, force_build=False, env=None, secrets=None,
 使用 `apt` 安装 Debian 软件包列表。
 
 **参数**
-<Parameter name="*packages" type="str | list[str]" description="Apt package names to install, e.g. `⟦T232⟧⟦T233⟧⟦T234⟧`." />
+
+<Parameter name="*packages" type="str | list[str]" description="Apt package names to install, e.g. `⟦T248⟧⟦T249⟧⟦T250⟧`." />
 <Parameter name="force_build" type="bool" defaultValue="False" description="If True, skip cached image builds." />
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the build container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets injected as environment variables during the build." />
@@ -882,7 +913,7 @@ apt_install(self, *packages, force_build=False, env=None, secrets=None,
 
 **退货**
 
-A new `Image` with `apt-get install` layers applied.
+应用了 `apt-get install` 图层的新 `Image`。
 
 **使用**
 
@@ -890,22 +921,21 @@ A new `Image` with `apt-get install` layers applied.
 image = modal.Image.debian_slim().apt_install("git")
 ```
 
-## run\_function
+## 运行\_函数
 
 ```python
-run_function(self, raw_f, *, env=None, secrets=None, volumes={},
-    network_file_systems={}, gpu=None, cpu=None, memory=None, timeout=60 * 60,
-    cloud=None, region=None, force_build=False, args=(), kwargs={},
-    include_source=True)
+run_function(self, raw_f, *, env=None, secrets=None, volumes={}, gpu=None,
+    cpu=None, memory=None, timeout=60 * 60, cloud=None, region=None,
+    force_build=False, args=(), kwargs={}, include_source=True)
 ```
 
-运行用户定义的函数 `raw_f` 作为映像构建步骤。
+运行用户定义的函数`raw_f`作为映像构建步骤。
 
 该函数的运行方式与普通模态函数类似，接受资源配置并集成
-with Modal features like Secrets and Volumes.与普通模态函数不同，对
-文件系统状态将在容器退出时捕获并保存为新映像。
+具有诸如 Secrets 和 Volumes 之类的模态功能。与普通模态函数不同，对文件系统状态将在容器退出时捕获并保存为新映像。
 
-仅`raw_f`的源代码、`**kwargs`的内容以及任何引用的*全局*变量用于确定映像是否已更改并需要重建。
+仅`raw_f`的源代码、`**kwargs`的内容以及任何引用的*全局*变量
+用于确定映像是否已更改并需要重建。
 如果此函数引用其他函数或变量，则图像将不会被重建
 对它们进行更改。您可以通过更改函数的源代码本身来强制重建。
 
@@ -915,7 +945,6 @@ with Modal features like Secrets and Volumes.与普通模态函数不同，对
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables set in the builder container." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets available to the builder function." />
 <Parameter name="volumes" type="dict[str | PurePosixPath, _Volume | _CloudBucketMount]" defaultValue="&#123;&#125;" description="Volume and bucket mounts attached for the build." />
-<Parameter name="network_file_systems" type="dict[str | PurePosixPath, _NetworkFileSystem]" defaultValue="&#123;&#125;" description="Network file systems attached for the build." />
 <Parameter name="gpu" type="str | list[str] | None" defaultValue="None" description="GPU type or list of types for the builder container." />
 <Parameter name="cpu" type="float | None" defaultValue="None" description="CPU cores to request." />
 <Parameter name="memory" type="int | None" defaultValue="None" description="Memory to request in MiB." />
@@ -945,7 +974,6 @@ image = (
         .run_function(my_build_function, secrets=[...], volumes={...})
 )
 ```
-
 ## 环境
 
 ```python
@@ -962,7 +990,8 @@ env(self, vars)
 
 应用了 `ENV` 指令的新 `Image`。
 
-**用法**
+**使用**
+
 ```python
 image = (
     modal.Image.debian_slim()
@@ -1021,9 +1050,7 @@ cmd(self, cmd)
 image = (
     modal.Image.debian_slim().cmd(["python", "app.py"])
 )
-```
-
-## 管道
+```## 管道
 
 ```python
 pipe(self, func, *args, **kwargs)
@@ -1031,7 +1058,8 @@ pipe(self, func, *args, **kwargs)
 
 应用局部函数来扩展图像配方。
 
-此方法对于定义可重用的图像构建非常有用与流畅的图像生成器界面完美结合的食谱。
+此方法对于定义可重用的图像构建非常有用
+与流畅的图像生成器界面完美结合的食谱。
 
 **示例**
 
@@ -1073,7 +1101,6 @@ with image.imports():
 ```python
 from_name(name, *, environment_name=None, client=None)
 ```
-
 引用之前使用 `.publish()` 发布的命名图像。
 
 名称可以包含可选的 `:tag` 部分。如果不包含标签部分，则使用`":latest"`，匹配
@@ -1087,6 +1114,7 @@ image_v1 = modal.Image.from_name("my-image:v1")
 def run():
     ...
 ```
+
 ## 发布
 
 ```python

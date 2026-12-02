@@ -42,7 +42,7 @@ Create a `Secret` from a plain object of key-value pairs.
 The returned Secret is lazy: no server-side Secret is created (and
 `secretId` stays empty) until it is first used. When
 used with `Sandbox.exec()` or
-`client.sandboxes.experimentalCreate()`,
+`client.sandboxes.create()` on the newer Sandbox backend,
 the values are sent directly to the worker as environment variables,
 avoiding a `SecretGetOrCreate` round-trip entirely.
 

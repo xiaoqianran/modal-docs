@@ -21,6 +21,23 @@ class MyServer:
         self.process = subprocess.Popen(["python3", "-m", "http.server", "8080"])
 ```
 
+## 姓名
+
+```python
+name(self)
+```
+
+服务器对象的名称。
+
+对于使用 `Server.from_id()` 引用的服务器，在服务器水合之前这是 None 。
+
+**使用**
+
+```python notest
+server = modal.Server.from_name("my-app", "MyServer")
+print(server.name)
+```
+
 ## 对象\_id
 
 ```python
@@ -41,12 +58,12 @@ metrics: ServerMetricsManager
 
 ```python
 schema(self, groups=None)
-```
-
-返回按组名称键入的指标定义，而不获取样本。
+```返回按组名称键入的指标定义，而不获取样本。
 
 省略 `groups` 以列出所有组。每个组都包含其确切的个体
-系列定义。### 指标.导出
+系列定义。
+
+### 指标.导出
 
 ```python
 export(self, *, since=None, until=None, bucket_size=None, groups=None)
@@ -57,7 +74,7 @@ export(self, *, since=None, until=None, bucket_size=None, groups=None)
 默认为过去一小时内的所有组。 `since` 默认一小时
 `until`之前；天真的日期时间使用当地时间。最大范围为 31
 天，每个系列最多 500 分。自动时省略 `bucket_size`
-尺码。边界向下舍入到 UTC 存储桶边界；部分桶
+sizing.边界向下舍入到 UTC 存储桶边界；部分桶
 `until` 被排除在外。缺失的观察值没有价值。
 
 使用 `schema()` 无需获取样本即可发现组和系列。
@@ -67,7 +84,6 @@ export(self, *, since=None, until=None, bucket_size=None, groups=None)
 ```python
 logs: ServerLogsManager
 ```
-
 `Server` 的访问日志。
 
 使用[`fetch()`](#logsfetch)
@@ -97,7 +113,7 @@ fetch(self, *, since, until=None, source=None, search_text="")
 
 **产量**
 
-`LogEntry` 按时间顺序排列的对象。
+`LogEntry` objects in chronological order.
 
 **使用**
 
@@ -124,9 +140,7 @@ tail(self, entries=100, *, source=None)
 <Parameter name="entries" type="int" defaultValue="100" description="The number of log entries to return." />
 <Parameter name="source" type="LogSource | None" defaultValue="None" description="Filter by source: &#x27;stdout&#x27;, &#x27;stderr&#x27;, or &#x27;system&#x27;." />
 
-**产量**
-
-`LogEntry` 按时间顺序排列的对象。
+**产量**`LogEntry` 按时间顺序排列的对象。
 
 **使用**
 
@@ -143,7 +157,9 @@ for entry in server.logs.tail(20):
 stream(self, timeout=None)
 ```
 
-流式传输新的服务器日志，直到达到超时。**参数**
+流式传输新的服务器日志，直到达到超时。
+
+**参数**
 
 <Parameter name="timeout" type="float | None" defaultValue="None" description="Number of seconds to wait between log entries before terminating the stream. By default, this will block until it is interrupted." />
 
@@ -179,8 +195,7 @@ start(self, idle_timeout=600)
 对携带返回令牌的服务器 URL 的请求将被路由到同一个容器，直到
 会话在 `idle_timeout` 秒内没有连接或已终止。容器不会缩小
 只要它举行现场会议。
-
-如果没有容器有空间容纳会话，则调用将等待额外的容量。它将阻止
+如果没有容器有空间用于会话，则调用将等待额外的容量。它将阻止
 放弃前最多 25 分钟。要控制每次调用的等待时间，请使用 HTTP API 并应用您自己的重试
 政策。
 
@@ -213,7 +228,7 @@ terminate(self, token)
 
 **参数**
 
-<Parameter name="token" type="str" description="The ⟦T48⟧ of the ⟦T49⟧ to terminate." />
+<Parameter name="token" type="str" description="The ⟦T51⟧ of the ⟦T52⟧ to terminate." />
 
 **使用**
 
@@ -238,17 +253,19 @@ autoscaler(self)
 info(self, *, refresh=False)
 ```
 
-获取服务器资源请求、关联安装、http 配置等的概述。如果服务器句柄是，则此方法执行网络请求来填充此信息
-尚未获取其信息的远程查找（例如来自`Server.from_name(...)`），
+获取服务器资源请求、关联安装、http 配置等的概述。
+
+如果服务器句柄是，则此方法执行网络请求来填充此信息
+尚未获取信息的远程查找（例如来自`Server.from_name(...)`），
 或者如果`refresh=True`。
 
 **参数**
 
-<Parameter name="refresh" type="bool" defaultValue="False" description="Always perform a network request. Pass ⟦T52⟧ to ensure that this method returns the most up to date information." />
+<Parameter name="refresh" type="bool" defaultValue="False" description="Always perform a network request. Pass ⟦T55⟧ to ensure that this method returns the most up to date information." />
 
 **退货**
 
-这将返回 [`modal.types.ServerInfo`](https://modal.com/docs/sdk/py/latest/types#ServerInfo)
+这将返回一个 [`modal.types.ServerInfo`](https://modal.com/docs/sdk/py/latest/types#ServerInfo)
 数据类。
 
 ## 获取\_url
@@ -319,10 +336,9 @@ server.update_autoscaler(target_concurrency=0)
 hydrate(self, client=None)
 ```
 
-将本地对象与其在 Modal 服务器上的身份同步。
+将本地对象与其在 Modal 服务器上的标识同步。
 
-很少需要显式调用此方法，因为大多数操作都会
-需要时懒洋洋地补充水分。主要用例是当您需要访问对象时
+很少需要显式调用此方法，因为大多数操作都会需要时懒洋洋地补充水分。主要用例是当您需要访问对象时
 元数据，例如其 ID。
 
 ## 来自\_name
@@ -331,7 +347,9 @@ hydrate(self, client=None)
 from_name(cls, app_name, name, *, environment_name=None, client=None)
 ```
 
-通过名称从已部署的应用程序引用服务器。这是一种延迟给局部补水的惰性方法
+通过名称从已部署的应用程序引用服务器。
+
+这是一种延迟对局部进行补水的惰性方法
 具有来自 Modal 服务器的元数据的对象，直到第一个
 实际使用的时间。
 
@@ -343,7 +361,7 @@ from_id(cls, server_id, *, client=None)
 
 通过 ID 从已部署或正在运行的应用程序引用服务器。
 
-这是一种延迟给局部补水的惰性方法
+这是一种延迟对局部进行补水的惰性方法
 具有来自 Modal 服务器的元数据的对象，直到第一个
 实际使用的时间。
 
@@ -365,12 +383,11 @@ stats(self, *, since=None, until=None, container=None)
 ```
 
 返回模式服务器的统计信息。
-
 默认时间范围是最近一小时。最大时间范围为 7 天。
 
 **参数**
 
-<Parameter name="since" type="datetime | None" defaultValue="None" description="The beginning of the time range, inclusive. If omitted, this defaults to an hour before ⟦T56⟧. Values without a timezone are interpeted as local time." />
+<Parameter name="since" type="datetime | None" defaultValue="None" description="The beginning of the time range, inclusive. If omitted, this defaults to an hour before ⟦T59⟧. Values without a timezone are interpeted as local time." />
 <Parameter name="until" type="datetime | None" defaultValue="None" description="The end of the time range, exclusive. If omitted, this defaults to current time. Values without a timezone are interpeted as local time." />
 <Parameter name="container" type="str | None" defaultValue="None" description="If passed in, the stats are computed for only this container. Default None." />
 

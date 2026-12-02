@@ -11,7 +11,6 @@ type Profile struct {
 	TokenSecret               string
 	OAuthRefreshToken         string
 	OAuthClientID             string
-	OAuthClientSecret         string
 	OAuthJWTKey               string
 	Environment               string
 	ImageBuilderVersion       string

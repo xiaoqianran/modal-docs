@@ -107,7 +107,7 @@ lookup(name, *, client=None, environment_name=None, create_if_missing=False)
 但它们不会有任何关联的函数或类。这个方法
 主要用于创建与沙箱关联的应用程序。
 
-传递应用程序 ID (`ap-...`) 而不是名称来查找该特定应用程序，
+传递应用程序 ID (`ap-...`) 而不是名称来查找特定应用程序，
 这也适用于以 `app.run()` 开头的临时应用程序和停止的应用程序应用程序。按 ID 查找会忽略 `environment_name` 并且不能与
 `create_if_missing`。
 
@@ -343,15 +343,15 @@ def main(foo: int, bar: str):
 
 ```python
 function(self, *, image=None, schedule=None, env=None, secrets=None, gpu=None,
-    serialized=False, network_file_systems={}, volumes={}, cpu=None,
-    memory=None, ephemeral_disk=None, min_containers=None, max_containers=None,
-    buffer_containers=None, scaledown_window=None, proxy=None, retries=None,
-    timeout=300, startup_timeout=None, name=None, is_generator=None, cloud=None,
-    region=None, routing_region=None, nonpreemptible=False,
-    enable_memory_snapshot=False, block_network=False,
-    restrict_modal_access=False, single_use_containers=False, i6pn=None,
-    include_source=None, experimental_options=None,
-    _experimental_restrict_output=False, max_inputs=None)
+    serialized=False, volumes={}, cpu=None, memory=None, ephemeral_disk=None,
+    min_containers=None, max_containers=None, buffer_containers=None,
+    scaledown_window=None, proxy=None, retries=None, timeout=300,
+    startup_timeout=None, name=None, is_generator=None, cloud=None, region=None,
+    routing_region=None, nonpreemptible=False, enable_memory_snapshot=False,
+    block_network=False, restrict_modal_access=False, allow_pickle=True,
+    single_use_containers=False, i6pn=None, include_source=None,
+    experimental_options=None, _experimental_restrict_output=False,
+    max_inputs=None)
 ```
 
 装饰器用这个应用程序注册一个新的模态函数。
@@ -364,7 +364,6 @@ function(self, *, image=None, schedule=None, env=None, secrets=None, gpu=None,
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets to inject into the container as environment variables." />
 <Parameter name="gpu" type="str | list[str] | None" defaultValue="None" description="GPU request; either a single GPU type or a list of types." />
 <Parameter name="serialized" type="bool" defaultValue="False" description="Whether to send the function over using cloudpickle." />
-<Parameter name="network_file_systems" type="dict[str | PurePosixPath, _NetworkFileSystem]" defaultValue="&#123;&#125;" description="Mountpoints for Modal NetworkFileSystems." />
 <Parameter name="volumes" type="dict[str | PurePosixPath, _Volume | _CloudBucketMount]" defaultValue="&#123;&#125;" description="Mount points for Modal Volumes &amp; CloudBucketMounts." />
 <Parameter name="cpu" type="float | tuple[float, float] | None" defaultValue="None" description="Specify, in fractional CPU cores, how many CPU cores to request. Or, pass (request, limit) to additionally specify a hard limit in fractional CPU cores. CPU throttling will prevent a container from exceeding its specified limit." />
 <Parameter name="memory" type="int | tuple[int, int] | None" defaultValue="None" description="Specify, in MiB, a memory request which is the minimum memory required. Or, pass (request, limit) to additionally specify a hard limit in MiB." />
@@ -386,12 +385,13 @@ function(self, *, image=None, schedule=None, env=None, secrets=None, gpu=None,
 <Parameter name="enable_memory_snapshot" type="bool" defaultValue="False" description="Enable memory checkpointing for faster cold starts." />
 <Parameter name="block_network" type="bool" defaultValue="False" description="Whether to block network access." />
 <Parameter name="restrict_modal_access" type="bool" defaultValue="False" description="Whether to allow this function access to other Modal resources." />
+<Parameter name="allow_pickle" type="bool" defaultValue="True" description="When False, the Function never accepts or returns pickled payloads. Inputs sent as pickle are rejected, return values are never pickled, and exceptions are returned as their string representation and traceback. Arguments and return values must be basic types such as ⟦T85⟧, ⟦T86⟧, ⟦T87⟧, ⟦T88⟧, ⟦T89⟧, ⟦T90⟧, lists and dicts. The Function&#x27;s containers also turn off the ⟦T91⟧ setting, so Function calls its code makes don&#x27;t serialize their inputs with pickle. Not supported for web functions, generators or batched functions. The Function&#x27;s own code is still pickled when ⟦T92⟧ or when it&#x27;s defined in a Jupyter notebook." />
 <Parameter name="single_use_containers" type="bool" defaultValue="False" description="When True, containers will shut down after handling a single input." />
 <Parameter name="i6pn" type="bool | None" defaultValue="None" description="Whether to enable IPv6 container networking within the region." />
 <Parameter name="include_source" type="bool | None" defaultValue="None" description="Whether the file or directory containing the Function&#x27;s source should automatically be included in the container. When unset, falls back to the App-level configuration, or is otherwise True by default." />
 <Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options for the function." />
-<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Experimental; do not use pickle for return values." />
-<Parameter name="max_inputs" type="int | None" defaultValue="None" description="Deprecated; replaced with ⟦T85⟧." />
+<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Deprecated; replaced with ⟦T93⟧." />
+<Parameter name="max_inputs" type="int | None" defaultValue="None" description="Deprecated; replaced with ⟦T94⟧." />
 
 **退货**
 
@@ -401,15 +401,14 @@ function(self, *, image=None, schedule=None, env=None, secrets=None, gpu=None,
 
 ```python
 cls(self, *, image=None, env=None, secrets=None, gpu=None, serialized=False,
-    network_file_systems={}, volumes={}, cpu=None, memory=None,
-    ephemeral_disk=None, min_containers=None, max_containers=None,
-    buffer_containers=None, scaledown_window=None, proxy=None, retries=None,
-    timeout=300, startup_timeout=None, cloud=None, region=None,
-    routing_region=None, nonpreemptible=False, enable_memory_snapshot=False,
-    block_network=False, restrict_modal_access=False,
-    single_use_containers=False, i6pn=None, include_source=None,
-    experimental_options=None, _experimental_restrict_output=False,
-    max_inputs=None)
+    volumes={}, cpu=None, memory=None, ephemeral_disk=None, min_containers=None,
+    max_containers=None, buffer_containers=None, scaledown_window=None,
+    proxy=None, retries=None, timeout=300, startup_timeout=None, cloud=None,
+    region=None, routing_region=None, nonpreemptible=False,
+    enable_memory_snapshot=False, block_network=False,
+    restrict_modal_access=False, single_use_containers=False, i6pn=None,
+    include_source=None, experimental_options=None,
+    _experimental_restrict_output=False, allow_pickle=True, max_inputs=None)
 ```
 
 装饰器用这个应用程序注册一个新的模态[Cls](https://modal.com/docs/sdk/py/latest/Cls)。
@@ -421,7 +420,6 @@ cls(self, *, image=None, env=None, secrets=None, gpu=None, serialized=False,
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets to inject into the container as environment variables." />
 <Parameter name="gpu" type="str | list[str] | None" defaultValue="None" description="GPU request; either a single GPU type or a list of types." />
 <Parameter name="serialized" type="bool" defaultValue="False" description="Whether to send the class over using cloudpickle." />
-<Parameter name="network_file_systems" type="dict[str | PurePosixPath, _NetworkFileSystem]" defaultValue="&#123;&#125;" description="Mountpoints for Modal NetworkFileSystems." />
 <Parameter name="volumes" type="dict[str | PurePosixPath, _Volume | _CloudBucketMount]" defaultValue="&#123;&#125;" description="Mount points for Modal Volumes &amp; CloudBucketMounts." />
 <Parameter name="cpu" type="float | tuple[float, float] | None" defaultValue="None" description="Specify, in fractional CPU cores, how many CPU cores to request. Or, pass (request, limit) to additionally specify a hard limit in fractional CPU cores. CPU throttling will prevent a container from exceeding its specified limit." />
 <Parameter name="memory" type="int | tuple[int, int] | None" defaultValue="None" description="Specify, in MiB, a memory request which is the minimum memory required. Or, pass (request, limit) to additionally specify a hard limit in MiB." />
@@ -433,7 +431,7 @@ cls(self, *, image=None, env=None, secrets=None, gpu=None, serialized=False,
 <Parameter name="proxy" type="_Proxy | None" defaultValue="None" description="Reference to a Modal Proxy to use in front of this function." />
 <Parameter name="retries" type="int | Retries | None" defaultValue="None" description="Number of times to retry each input in case of failure." />
 <Parameter name="timeout" type="int" defaultValue="300" description="Maximum execution time for inputs and startup time in seconds." />
-<Parameter name="startup_timeout" type="int | None" defaultValue="None" description="Maximum startup time in seconds with higher precedence than ⟦T87⟧." />
+<Parameter name="startup_timeout" type="int | None" defaultValue="None" description="Maximum startup time in seconds with higher precedence than ⟦T96⟧." />
 <Parameter name="cloud" type="str | None" defaultValue="None" description="Cloud provider to run the function on. Possible values are aws, gcp, oci, auto." />
 <Parameter name="region" type="str | Sequence[str] | None" defaultValue="None" description="Region or regions to run the function on." />
 <Parameter name="routing_region" type="str | None" defaultValue="None" description="Region to route inputs to the function through." />
@@ -443,10 +441,11 @@ cls(self, *, image=None, env=None, secrets=None, gpu=None, serialized=False,
 <Parameter name="restrict_modal_access" type="bool" defaultValue="False" description="Whether to allow this class access to other Modal resources." />
 <Parameter name="single_use_containers" type="bool" defaultValue="False" description="When True, containers will shut down after handling a single input." />
 <Parameter name="i6pn" type="bool | None" defaultValue="None" description="Whether to enable IPv6 container networking within the region." />
-<Parameter name="include_source" type="bool | None" defaultValue="None" description="When `⟦T88⟧`, don&#x27;t automatically add the App source to the container." />
+<Parameter name="include_source" type="bool | None" defaultValue="None" description="When `⟦T97⟧`, don&#x27;t automatically add the App source to the container." />
 <Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options for the class service." />
-<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Experimental; do not use pickle for return values." />
-<Parameter name="max_inputs" type="int | None" defaultValue="None" description="Deprecated; replaced with ⟦T89⟧." />
+<Parameter name="_experimental_restrict_output" type="bool" defaultValue="False" description="Deprecated; replaced with ⟦T98⟧." />
+<Parameter name="allow_pickle" type="bool" defaultValue="True" description="When False, no method accepts or returns pickled payloads, and constructor parameters are never pickled. Inputs sent as pickle are rejected, return values are never pickled, and exceptions are returned as their string representation and traceback. Arguments and return values must be basic types such as ⟦T99⟧, ⟦T100⟧, ⟦T101⟧, ⟦T102⟧, ⟦T103⟧, ⟦T104⟧, lists and dicts. The class&#x27;s containers also turn off the ⟦T105⟧ setting, so Function calls its code makes don&#x27;t serialize their inputs with pickle. Not supported for classes with web, generator or batched methods. The class&#x27;s own code is still pickled when ⟦T106⟧ or when it&#x27;s defined in a Jupyter notebook." />
+<Parameter name="max_inputs" type="int | None" defaultValue="None" description="Deprecated; replaced with ⟦T107⟧." />
 
 **退货**将包装类或部分注册为 Modal `Cls` 的装饰器。
 
@@ -538,7 +537,7 @@ include(self, /, other_app, inherit_tags=True)
 **参数**
 
 <Parameter name="other_app" type="&quot;_App&quot;" description="App whose registered functions and classes are merged into this app." />
-<Parameter name="inherit_tags" type="bool" defaultValue="True" description="If True, merge tags from ⟦T95⟧ into this app (this app wins on conflicts)." />
+<Parameter name="inherit_tags" type="bool" defaultValue="True" description="If True, merge tags from ⟦T113⟧ into this app (this app wins on conflicts)." />
 
 **退货**
 
@@ -739,15 +738,15 @@ stats(self, *, since, until=None, group_by_tags=None, tags=None)
 
 <Parameter name="since" type="datetime" description="The beginning of the time range, inclusive, on a UTC hour boundary. Values without a timezone are interpreted as local time." />
 <Parameter name="until" type="datetime | None" defaultValue="None" description="The end of the time range, exclusive, on a UTC hour boundary. If omitted, this defaults to the current time. Values without a timezone are interpreted as local time." />
-<Parameter name="group_by_tags" type="Sequence[str] | None" defaultValue="None" description="Tag names to group by. Sandboxes with the same values for these names form one group; a name not present on a Sandbox counts as ⟦T105⟧. If omitted, all matching Sandboxes are returned as a single group." />
+<Parameter name="group_by_tags" type="Sequence[str] | None" defaultValue="None" description="Tag names to group by. Sandboxes with the same values for these names form one group; a name not present on a Sandbox counts as ⟦T123⟧. If omitted, all matching Sandboxes are returned as a single group." />
 <Parameter name="tags" type="dict[str, str] | None" defaultValue="None" description="Only include Sandboxes that have at least these tags." />
 
 **产量**
 
 `SandboxGroupStats` 对象，每个标签值组合一个，具有以下字段：
 
-* `tags`：组沙箱中`group_by_tags`中每个名称的值，`None`不存在的情况。
-* `cost`：以美元计算的总成本为 `decimal.Decimal`，`cost_by_resource` 之和。
+* `tags`：`group_by_tags` 中组沙箱的每个名称的值，`None` 如果不存在。
+* `cost`：以美元计算的总成本为 `decimal.Decimal`，`cost_by_resource` 的总和。
 * `cost_by_resource`：美元成本为 `decimal.Decimal`s，按计费资源：`CPU`、`Memory` 和 GPU
   类型如`H100`。随着 Modal 计费模型的发展，资源名称可能会发生变化。
 
@@ -781,7 +780,7 @@ stats(self, *, since=None, until=None)
 在尽最大努力的基础上。它们可能会延迟或不完整。
 **参数**
 
-<Parameter name="since" type="datetime | None" defaultValue="None" description="The beginning of the time range, inclusive. If omitted, this defaults to an hour before ⟦T119⟧. Values without a timezone are interpeted as local time." />
+<Parameter name="since" type="datetime | None" defaultValue="None" description="The beginning of the time range, inclusive. If omitted, this defaults to an hour before ⟦T137⟧. Values without a timezone are interpeted as local time." />
 <Parameter name="until" type="datetime | None" defaultValue="None" description="The end of the time range, exclusive. If omitted, this defaults to current time. Values without a timezone are interpeted as local time." />
 
 **使用**

@@ -10,6 +10,7 @@ Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="
 
 * 采用 [企业](/定价) 计划的工作区
 * 对要使用 Okta 单点登录 (SSO) 配置的工作区的管理员访问权限
+* [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
 * Okta 组织的管理员权限
 
 ## 支持的功能
@@ -39,9 +40,9 @@ Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="
    ![Okta 浏览应用程序](../../assets/docs/okta-browse-applications.png)
 
 3. 选择“模态”并单击“完成”。
-
 4. 选择“登录”选项卡并单击“编辑”。
    ![Okta 登录编辑](../../assets/docs/okta-sign-on-edit.png)
+
 5. 填写工作区字段以配置您的特定模态工作区。参见
    [步骤 2](/docs/guide/okta-sso#step-2-link-your-workspace-to-okta-modal-application)
    如果您不确定这是什么。如果你以后
@@ -50,6 +51,9 @@ Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="
    ![Okta 添加工作区](../../assets/docs/okta-add-workspace-username.png)
 
 #### 步骤 2：将您的工作区链接到 Okta Modal 应用程序
+
+如果您还没有，请[验证域名](/docs/guide/domain-verification)
+在链接您的工作区之前。
 
 1. 在 Okta 管理页面上导航到您的应用程序。
 
@@ -61,11 +65,11 @@ Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="
 4. 将元数据 URL 粘贴到输入中，然后单击“保存更改”
 
 #### 步骤 3：分配用户/组并测试集成
-
 1. 在 Okta 管理仪表板上导航回您的 Okta 应用程序。
 2. 单击“分配”选项卡并添加适当的人员或组。
 
 ![Okta 分配用户](../../assets/docs/okta-assign-people.png)
+
 3. 要测试集成，请以您在上一步中分配的用户之一的身份登录。
 4. 单击 Okta 仪表板上的模态应用程序以启动单点登录。
 
@@ -74,7 +78,7 @@ Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="
 集成使用以下 SAML 属性：
 
 |名称 |价值|
-| --------- | -------------- |
+| ---------| -------------- |
 |电子邮件 |用户.电子邮件 |
 |名字 |用户.名字 |
 |姓氏 |用户.姓氏 |

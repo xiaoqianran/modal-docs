@@ -15,6 +15,7 @@
 ## 先决条件
 
 * 采用 [企业](/定价) 计划的工作区* 对要使用 SSO 配置的工作区的管理员访问权限
+* [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
 * 您的身份提供商的管理员权限
 
 ## 支持的功能
@@ -33,7 +34,6 @@
 | ---------| ------------------------------------------------- |
 |实体 ID | `https://www.modal.com` |
 | ACS 网址 | `https://modal.com/api/okta/saml/sso/<workspace>` |
-
 将 `<workspace>` 替换为您的模态工作区名称。如果你以后
 [重命名您的工作空间](/docs/guide/workspaces#renaming-a-workspace)，更新
 将下面的 ACS URL 和登录 URL 更改为新名称。
@@ -60,10 +60,12 @@
 
 #### 第 2 步：将您的工作区链接到您的 IdP
 
+如果您还没有，请[验证域名](/docs/guide/domain-verification)
+在链接您的工作区之前。
+
 1. 从您的 IdP 获取 SAML 元数据 URL
 2. 登录https://modal.com并访问[工作空间管理](/settings/workspace-management/identity-and-provisioning)页面的`Identity and Provisioning`选项卡
 3. 将元数据 URL 粘贴到输入中，然后单击“保存更改”
-
 #### 步骤 3：测试集成
 
 1. 在 IdP 中分配用户

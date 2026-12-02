@@ -165,6 +165,14 @@ Permission is denied for a file operation.
 class SandboxFilesystemPermissionError extends SandboxFilesystemError
 ```
 
+## SandboxPaused
+
+A persistent Sandbox's session has stopped and the Sandbox can be resumed.
+
+```typescript
+class SandboxPaused extends Error
+```
+
 ## SandboxTimeoutError
 
 Sandbox operations that exceed the allowed time limit.

@@ -107,6 +107,7 @@ https://modal.com/docs/guide/datadog-integration.md
 https://modal.com/docs/guide/dataset-ingestion.md
 https://modal.com/docs/guide/developing-debugging.md
 https://modal.com/docs/guide/dicts.md
+https://modal.com/docs/guide/domain-verification.md
 https://modal.com/docs/guide/dynamic-batching.md
 https://modal.com/docs/guide/dynamic-function-config.md
 https://modal.com/docs/guide/endpoint-candidates.md
@@ -148,6 +149,7 @@ https://modal.com/docs/guide/network-egress-billing.md
 https://modal.com/docs/guide/oidc-integration.md
 https://modal.com/docs/guide/okta-sso.md
 https://modal.com/docs/guide/otel-integration.md
+https://modal.com/docs/guide/outbound-policies.md
 https://modal.com/docs/guide/parametrized-functions.md
 https://modal.com/docs/guide/preemption.md
 https://modal.com/docs/guide/private-networking.md
@@ -165,7 +167,6 @@ https://modal.com/docs/guide/sandbox-exit-snapshots.md
 https://modal.com/docs/guide/sandbox-files.md
 https://modal.com/docs/guide/sandbox-networking.md
 https://modal.com/docs/guide/sandbox-resources.md
-https://modal.com/docs/guide/sandbox-secret-injection.md
 https://modal.com/docs/guide/sandbox-sidecars.md
 https://modal.com/docs/guide/sandbox-snapshots.md
 https://modal.com/docs/guide/sandbox-spawn.md
@@ -236,6 +237,15 @@ https://modal.com/docs/sdk/go/latest/MetricDefinition.md
 https://modal.com/docs/sdk/go/latest/MetricSeries.md
 https://modal.com/docs/sdk/go/latest/MetricsSchema.md
 https://modal.com/docs/sdk/go/latest/ObjectMetrics.md
+https://modal.com/docs/sdk/go/latest/OutboundBlock.md
+https://modal.com/docs/sdk/go/latest/OutboundHeaderReplacement.md
+https://modal.com/docs/sdk/go/latest/OutboundPolicy.md
+https://modal.com/docs/sdk/go/latest/OutboundRoute.md
+https://modal.com/docs/sdk/go/latest/OutboundRouteAny.md
+https://modal.com/docs/sdk/go/latest/OutboundRouteAnyRedirect.md
+https://modal.com/docs/sdk/go/latest/OutboundRouteHTTPS.md
+https://modal.com/docs/sdk/go/latest/OutboundRouteIP.md
+https://modal.com/docs/sdk/go/latest/OutboundRouteTLS.md
 https://modal.com/docs/sdk/go/latest/Probe.md
 https://modal.com/docs/sdk/go/latest/Profile.md
 https://modal.com/docs/sdk/go/latest/Proxy.md
@@ -300,6 +310,9 @@ https://modal.com/docs/sdk/js/latest/ModalClient.md
 https://modal.com/docs/sdk/js/latest/ModalReadStream.md
 https://modal.com/docs/sdk/js/latest/ModalWriteStream.md
 https://modal.com/docs/sdk/js/latest/ObjectMetrics.md
+https://modal.com/docs/sdk/js/latest/OutboundHeaderReplacement.md
+https://modal.com/docs/sdk/js/latest/OutboundPolicy.md
+https://modal.com/docs/sdk/js/latest/OutboundRoute.md
 https://modal.com/docs/sdk/js/latest/Probe.md
 https://modal.com/docs/sdk/js/latest/Profile.md
 https://modal.com/docs/sdk/js/latest/Proxy.md
@@ -334,6 +347,8 @@ https://modal.com/docs/sdk/py/latest/FilePatternMatcher.md
 https://modal.com/docs/sdk/py/latest/Function.md
 https://modal.com/docs/sdk/py/latest/FunctionCall.md
 https://modal.com/docs/sdk/py/latest/Image.md
+https://modal.com/docs/sdk/py/latest/OutboundPolicy.md
+https://modal.com/docs/sdk/py/latest/OutboundRoute.md
 https://modal.com/docs/sdk/py/latest/Period.md
 https://modal.com/docs/sdk/py/latest/Probe.md
 https://modal.com/docs/sdk/py/latest/Proxy.md

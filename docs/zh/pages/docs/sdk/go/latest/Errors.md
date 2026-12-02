@@ -59,7 +59,7 @@ type ExecutionError struct {
 
 当 FunctionCall.Get 的超时时间在
 函数结束。不推荐将这种情况匹配为 FunctionTimeoutError：未来版本
-将在那里返回一个普通的 TimeoutError，因此请使用Errors.As(err, \&TimeoutError{}) 检查它。
+会返回一个普通的 TimeoutError ，所以用Errors.As(err, \&TimeoutError{}) 检查它。
 
 ```go
 type FunctionTimeoutError struct {
@@ -212,6 +212,17 @@ type SandboxFilesystemPathAlreadyExistsError struct {
 
 ```go
 type SandboxFilesystemPermissionError struct {
+	Exception string
+}
+```
+
+## 沙盒已暂停
+
+当持久沙箱的会话停止时返回 SandboxPaused
+并且沙盒可以恢复。
+
+```go
+type SandboxPaused struct {
 	Exception string
 }
 ```
