@@ -2,10 +2,6 @@
 
 # 服务用户
 
-<Callout variant="gated-feature">
-服务用户可以使用<a href="/pricing">团队和企业计划</a>。访问<a href="/settings/plans">工作空间设置</a>进行升级。
-</Callout>
-
 服务用户是允许自动化系统与 Modal 交互的编程帐户。它们非常适合 CI/CD 管道、自动化部署和其他需要身份验证的工作流程。
 
 为了增强安全性，默认情况下服务用户无权访问工作区中的任何环境。请注意，这与工作空间成员不同，工作空间成员在所有环境中默认为 **贡献者**。
@@ -16,9 +12,10 @@
 
 ### 使用仪表板
 
-服务用户仅可用于共享工作区。您将需要工作区所有者或管理员权限才能创建服务用户。
+您将需要工作区所有者或管理员权限才能创建服务用户。
 
 要在仪表板中创建服务用户：
+
 1. 进入您的工作空间[服务用户设置页面](/settings/workspace-management/service-users)
 2. 单击**创建服务用户**
 3. 输入服务用户的名称（必须是小写字母数字，可以包含连字符或下划线）
@@ -32,9 +29,7 @@
 
 ```sh
 modal workspace service-users create test-service-user-cli
-```
-
-与之前一样，服务用户的名称必须由小写字母数字、`-` 和 `_` 字符组成。您可以选择通过使用 `--expires-in` 选项传递值来提供过期时间（以秒为单位）。有关更多信息，请参阅[参考文档](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-create)。
+```与之前一样，服务用户的名称必须由小写字母数字、`-` 和 `_` 字符组成。您可以选择通过使用 `--expires-in` 选项传递值来提供过期时间（以秒为单位）。有关更多信息，请参阅[参考文档](https://modal.com/docs/cli/latest/workspace#modal-workspace-service-users-create)。
 
 运行此命令会将新服务用户的 `MODAL_TOKEN_ID` 和 `MODAL_TOKEN_SECRET` 值打印到标准输出。同样，出于安全原因，这是您唯一可以查看令牌秘密的时间。
 
@@ -43,6 +38,7 @@ modal workspace service-users create test-service-user-cli
 ```sh
 modal workspace service-users set-role test-service-user-cli dev contributor
 ```
+
 有效角色包括`viewer`和`contributor`。此外，您可以通过 `no-access` 撤销对特定环境的访问。
 
 ### 直接从 Python 创建服务用户
@@ -59,7 +55,6 @@ token_data = ws.service_users.create("test-service-user-sdk", expires_in=None)
 ```python notest
 ws.service_users.set_role("test-service-user-sdk", "prod", role="viewer")
 ```
-
 同样，`role`可以是`"viewer"`、`"contributor"`或`"no-access"`。
 
 ## 使用服务用户令牌
@@ -77,7 +72,9 @@ export MODAL_TOKEN_SECRET=your-token-secret
 modal deploy your_app.py
 ```
 
-## 删除服务用户删除服务用户将立即撤销与该服务用户关联的凭据。这意味着任何使用这些凭据的程序将无法再使用 Modal 进行身份验证。删除是不可逆的。
+## 删除服务用户
+
+删除服务用户将立即撤销与该服务用户关联的凭据。这意味着任何使用这些凭据的程序将无法再使用 Modal 进行身份验证。删除是不可逆的。
 
 要在仪表板中删除服务用户：
 
@@ -98,6 +95,7 @@ ws.service_users.delete("test-service-user-sdk")
 ```
 
 ## 保护服务用户的安全
+
 由于服务用户令牌的寿命很长并且在自动化环境中使用，因此将他们的访问权限限制为仅必要的内容非常重要：
 
 * **安全地存储令牌。** 使用机密管理器或 CI/CD 平台的内置机密存储，而不是在源代码或配置文件中硬编码令牌。

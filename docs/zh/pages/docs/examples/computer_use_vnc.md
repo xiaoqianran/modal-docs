@@ -14,10 +14,13 @@
 而小型 Web UI 嵌入了 noVNC 桌面，因此您可以实时观看它的工作情况。
 
 ## 运行示例模型端点需要[代理令牌](https://modal.com/docs/guide/webhook-proxy-auth)。
-创建一个并将其存储在模态 [Secret](https://modal.com/docs/guide/secrets) 中：
+在启用 RBAC 的工作区中创建作用域令牌，授予其访问权限
+您将运行此示例并将其存储在模态中的环境
+[秘密](https://modal.com/docs/guide/secrets):
 
 ```bash
 modal workspace proxy-tokens create
+modal workspace proxy-tokens allow wk-... <environment-name>
 modal secret create example-proxy-token \
   MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-...
 ```
@@ -59,7 +62,7 @@ MINUTES = 60
 您的 API 密钥。然而，出于我们的目的，我们提供开放权重模型
 我们自己通过模态[端点](https://modal.com/docs/guide/endpoints)。
 只需一条命令即可为代理创建兼容 OpenAI 的服务器
-打电话。代理使用您的代理令牌而不是外部 API 进行身份验证
+称呼。代理使用您的代理令牌而不是外部 API 进行身份验证
 键，整个演示在 Modal 上运行。
 
 ```python
@@ -83,6 +86,7 @@ RESULT_PREFIX = "__BROWSER_USE_RESULT__="
 DESKTOP_READY_PATH = "/tmp/desktop_ready"
 
 ```
+
 ## 设置可共享的虚拟桌面
 
 默认情况下，浏览器使用会启动 Chromium headless。不过，我们想看的是
@@ -119,7 +123,7 @@ SANDBOX_COMMAND = textwrap.dedent(
 
 代理循环是代理的核心。在每一步中，它都会查看当前
 页面，选择一个操作，例如单击、键入或导航，并使用
-浏览器使用。循环重复，直到模型决定任务完成。
+浏览器使用。循环重复直到模型决定任务完成。
 
 ```python
 AGENT_SCRIPT = textwrap.dedent(
@@ -262,6 +266,7 @@ def is_server_up(url: str) -> bool:
 虚拟桌面，绘制 Chromium，然后运行浏览器使用。 `start_session`
 等待桌面就绪标记存在并且 noVNC 页面响应，然后
 返回沙箱 ID 和观看 URL。
+
 浏览器嵌入该 URL 并使用 ID 轮询状态路由。当
 代理退出，沙箱终止，状态路由返回其最终状态
 结果。启动失败会在返回错误之前终止沙箱。

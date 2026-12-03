@@ -13,7 +13,8 @@
 | [DeepSeek V4.1 Flash](/library/deepseek/deepseek-v4-1-flash) |文字、图像| 0.30 / 0.03 缓存 | 1.20 | 1.20| [GLM 5.3 Flash](/library/zai/glm-5-3-flash) |文字、图像| 0.45 / 0.09 缓存 | 1.50 | 1.50
 | [Muse Spark 开放](/library/meta/muse-spark-open) |文本、图像、音频 | 1.25 / 0.15 缓存 | 4.25 | 4.25
 | [GLM 5.3](/library/zai/glm-5-3) |文字| 1.40 / 0.26 缓存 | 4.40 | 4.40
-| [Inkling NVFP4](/library/thinking-machines/inkling) |文本、图像、音频 | 1.20 / 0.27 缓存 | 5.00 |
-| [Qwen3.8-Max](/library/qwen/qwen3-8-max) |文字| 2.00 / 0.25 缓存 | 6.00 || [Qwen3.8-Max VL](/library/qwen/qwen3-8-max-vl) |文字、图像| 2.00 / 0.25 缓存 | 6.00 |
+| [GLM 5.4](/library/zai/glm-5-4) |文字、图像、视频 | 1.40 / 0.26 缓存 | 4.40 | 4.40
+| [Inkling NVFP4](/library/thinking-machines/inkling) |文本、图像、音频 | 1.20 / 0.27 缓存 | 5.00 || [Qwen3.8-Max](/library/qwen/qwen3-8-max) |文字| 2.00 / 0.25 缓存 | 6.00 |
+| [Qwen3.8-Max VL](/library/qwen/qwen3-8-max-vl) |文字、图像| 2.00 / 0.25 缓存 | 6.00 |
 | [Kimi K3.1 Pro](/library/moonshot/kimi-k3-1-pro) |文字、图像| 2.00 / 0.20 缓存 | 10.00 |
 | [Kimi K3](/library/moonshot/kimi-k3) |文字、图像| 3.00 / 0.30 缓存 | 15:00 |

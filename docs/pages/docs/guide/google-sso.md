@@ -11,8 +11,8 @@ Google".
 ## Prerequisites
 
 * A Workspace that's on an [Enterprise](/pricing) plan
-* Admin access to the Workspace you want to configure with Google Workspace
-  Single-Sign-On (SSO)
+* The Workspace Owner or Workspace Manager Role in the Workspace you want to
+  configure with Google Workspace Single-Sign-On (SSO)
 * [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Super administrator privileges for your Google Workspace organization
 
@@ -26,9 +26,13 @@ Google".
 
 ### Read this before you enable "Require SSO"
 
-Enabling "Require SSO" will force all users to sign in via Google Workspace.
-Ensure that you have admin access to your Modal Workspace through a Google
-Workspace account before enabling.
+Sign in to Modal through Google Workspace first. Modal won't let you enable
+"Require SSO" until you have.
+
+Enabling "Require SSO" signs out all members, and only members who sign in
+through Google Workspace can then access the Workspace. Existing API tokens keep
+working until you revoke them on the
+[Member API tokens](/settings/tokens/member-tokens) page.
 
 ### Configuration steps
 
@@ -61,7 +65,7 @@ On the "Service provider details" page, enter the following values. Replace
 | Name ID         | Basic Information > Primary email                 |
 
 <Callout variant="warning">
-Sign-in fails if "Start URL" has a value or "Signed response" is checked.
+Sign-in fails if "Start URL" has a value. Leave "Signed response" unchecked so that Google signs the assertion, which Modal requires.
 </Callout>
 
 The Entity ID must match exactly, including `https://` and `www`, with no
@@ -92,13 +96,12 @@ file from Step 1 instead. If you haven't already,
 [verify a domain](/docs/guide/domain-verification) before you link your
 Workspace.
 
-1. Sign in to https://modal.com and visit your [Workspace Management](/settings/workspace-management/identity-and-provisioning) page's "Identity and Provisioning" tab.
+1. Sign in to https://modal.com and open the [Identity & provisioning](/settings/workspace-management/identity-and-provisioning) page in your Workspace settings.
 2. Click "Upload XML file" and select the metadata file you downloaded in
    Step 1.
 
-If you didn't download the file in Step 1,
-open the Modal application in the Google Admin console and click "Download
-Metadata" on its details page.
+If you didn't download the file in Step 1, open the Modal application in the
+Google Admin console and click "Download Metadata" on its details page.
 
 #### Step 5: Assign users / groups and test the integration
 
@@ -114,6 +117,9 @@ Metadata" on its details page.
    application's page in the Google Admin console.
 5. Confirm that the user is added to the expected Modal Workspace before
    enabling "Require SSO".
+
+Users who already have a Modal account with the same email address get an email
+to connect it. Connecting removes them from their other Workspaces.
 
 ## SP-initiated SSO
 

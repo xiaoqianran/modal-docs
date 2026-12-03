@@ -1,9 +1,5 @@
 # Service Users
 
-<Callout variant="gated-feature">
-Service users are available on the <a href="/pricing">Team and Enterprise plans</a>. Visit <a href="/settings/plans">Workspace settings</a> to upgrade.
-</Callout>
-
 Service users are programmatic accounts that allow automated systems to interact with Modal. They're ideal for CI/CD pipelines, automated deployments, and other workflows that need to authenticate.
 
 For enhanced security, by default a Service User has no access to any of the Environments in the Workspace. Note that this differs from Workspace Members, who default to **Contributor** in all Environments.
@@ -14,7 +10,7 @@ All Service Users must be explicitly granted access to any Environments that the
 
 ### Using the Dashboard
 
-Service users are only available for shared workspaces. You will need workspace owner or manager privileges to create service users.
+You will need workspace owner or manager privileges to create service users.
 
 To create a service user in the Dashboard:
 

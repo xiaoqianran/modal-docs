@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T01:56:13.743Z",
+  "fetchedAt": "2026-12-03T06:52:19.763Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 389,
   "ok": 389,
@@ -330,7 +330,7 @@
       "source": "https://modal.com/docs/examples/computer_use_vnc.md",
       "finalUrl": "https://modal.com/docs/examples/computer_use_vnc.md",
       "path": "docs/examples/computer_use_vnc.md",
-      "bytes": 14503,
+      "bytes": 14671,
       "stub": false
     },
     {
@@ -882,7 +882,7 @@
       "source": "https://modal.com/docs/guide/domain-verification.md",
       "finalUrl": "https://modal.com/docs/guide/domain-verification.md",
       "path": "docs/guide/domain-verification.md",
-      "bytes": 3353,
+      "bytes": 3490,
       "stub": false
     },
     {
@@ -930,7 +930,7 @@
       "source": "https://modal.com/docs/guide/entra-sso.md",
       "finalUrl": "https://modal.com/docs/guide/entra-sso.md",
       "path": "docs/guide/entra-sso.md",
-      "bytes": 5666,
+      "bytes": 6118,
       "stub": false
     },
     {
@@ -1010,7 +1010,7 @@
       "source": "https://modal.com/docs/guide/google-sso.md",
       "finalUrl": "https://modal.com/docs/guide/google-sso.md",
       "path": "docs/guide/google-sso.md",
-      "bytes": 5652,
+      "bytes": 6059,
       "stub": false
     },
     {
@@ -1138,7 +1138,7 @@
       "source": "https://modal.com/docs/guide/model-api-pricing.md",
       "finalUrl": "https://modal.com/docs/guide/model-api-pricing.md",
       "path": "docs/guide/model-api-pricing.md",
-      "bytes": 3503,
+      "bytes": 3728,
       "stub": false
     },
     {
@@ -1202,7 +1202,7 @@
       "source": "https://modal.com/docs/guide/okta-sso.md",
       "finalUrl": "https://modal.com/docs/guide/okta-sso.md",
       "path": "docs/guide/okta-sso.md",
-      "bytes": 3302,
+      "bytes": 3724,
       "stub": false
     },
     {
@@ -1282,7 +1282,7 @@
       "source": "https://modal.com/docs/guide/rbac.md",
       "finalUrl": "https://modal.com/docs/guide/rbac.md",
       "path": "docs/guide/rbac.md",
-      "bytes": 15243,
+      "bytes": 15087,
       "stub": false
     },
     {
@@ -1322,7 +1322,7 @@
       "source": "https://modal.com/docs/guide/saml-sso.md",
       "finalUrl": "https://modal.com/docs/guide/saml-sso.md",
       "path": "docs/guide/saml-sso.md",
-      "bytes": 3256,
+      "bytes": 4098,
       "stub": false
     },
     {
@@ -1402,7 +1402,7 @@
       "source": "https://modal.com/docs/guide/scim.md",
       "finalUrl": "https://modal.com/docs/guide/scim.md",
       "path": "docs/guide/scim.md",
-      "bytes": 10489,
+      "bytes": 10797,
       "stub": false
     },
     {
@@ -1442,7 +1442,7 @@
       "source": "https://modal.com/docs/guide/service-users.md",
       "finalUrl": "https://modal.com/docs/guide/service-users.md",
       "path": "docs/guide/service-users.md",
-      "bytes": 4884,
+      "bytes": 4630,
       "stub": false
     },
     {
@@ -1530,7 +1530,7 @@
       "source": "https://modal.com/docs/guide/user-groups.md",
       "finalUrl": "https://modal.com/docs/guide/user-groups.md",
       "path": "docs/guide/user-groups.md",
-      "bytes": 6185,
+      "bytes": 6075,
       "stub": false
     },
     {

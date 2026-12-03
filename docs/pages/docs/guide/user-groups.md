@@ -2,10 +2,8 @@
 
 <Callout variant="gated-feature">
 User groups require <a href="/docs/guide/rbac">Role-Based Access Control
-(RBAC)</a>, which is available on the <a href="/pricing">Team and Enterprise
-plans</a>. Creating and managing groups requires the Workspace Owner or
-Workspace Manager Role. Visit <a href="/settings/plans">Workspace settings</a>
-to upgrade.
+(RBAC)</a>, which is available on all plans. Creating and managing groups
+requires the Workspace Owner or Workspace Manager Role.
 </Callout>
 
 User groups let you manage access for multiple Workspace Members at once. Add

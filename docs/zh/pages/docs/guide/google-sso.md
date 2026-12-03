@@ -13,8 +13,8 @@ Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <
 ## 先决条件
 
 * 采用 [企业](/定价) 计划的工作区
-* 对您要使用 Google Workspace 配置的工作区的管理员访问权限
-  单点登录 (SSO)
+* 您想要的工作空间中的工作空间所有者或工作空间管理员角色
+  配置 Google Workspace 单点登录 (SSO)
 * [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
 * 您的 Google Workspace 组织的超级管理员权限
 
@@ -28,30 +28,34 @@ Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <
 
 ### 在启用“需要 SSO”之前阅读此内容
 
-启用“需要 SSO”将强制所有用户通过 Google Workspace 登录。
-确保您拥有通过 Google 访问模态工作区的管理员权限
-启用之前的工作区帐户。
+首先通过 Google Workspace 登录 Modal。模式不会让你启用
+“需要 SSO”，直到满足为止。
+
+启用“需要 SSO”注销所有成员，并且仅注销登录的成员
+然后就可以通过 Google Workspace 访问 Workspace。现有 API 令牌保留
+一直工作，直到您撤销它们为止
+[会员 API 令牌](/settings/tokens/member-tokens) 页面。
 
 ### 配置步骤
 
 #### 第 1 步：将模态应用添加到 Google Workspace
 
 1. 以超级用户身份登录 [Google 管理控制台](https://admin.google.com/)
-行政人员。
+   管理员。
 2. 导航至“应用程序 > Web 和移动应用程序”。
 3. 选择“添加应用程序 > 添加自定义 SAML 应用程序”。
 4. 将应用程序命名为`Modal`，然后单击“继续”。
 5. 在“Google 身份提供商详细信息”页面上，点击“下载元数据”
    保存 IdP 元数据 XML 文件，然后单击“继续”。您将上传这个
-   在步骤 4 中将文件保存到 Modal。
-
-有关详细信息，请参阅 Google 的指南
+   在步骤 4 中将文件保存到 Modal。有关详细信息，请参阅 Google 的指南
 [设置自定义 SAML 应用程序](https://support.google.com/a/answer/6087519)。
 
 #### 步骤 2：配置模态 SAML 设置
 
 在“服务提供商详细信息”页面上，输入以下值。更换
-`<workspace>` 与您的模态工作区名称。|设置|价值|
+`<workspace>` 与您的模态工作区名称。
+
+|设置|价值|
 | ---------------- | ------------------------------------------------- |
 | ACS 网址 | `https://modal.com/api/okta/saml/sso/<workspace>` |
 |实体 ID | `https://www.modal.com` |
@@ -61,8 +65,9 @@ Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <
 |姓名 ID |基本信息 > 主要电子邮件 |
 
 <Callout variant="warning">
-如果“起始 URL”有值或选中“签名响应”，则登录失败。
+如果“起始 URL”有值，则登录失败。不选中“签名响应”，以便 Google 签署 Modal 要求的断言。
 </Callout>
+
 实体ID必须完全匹配，包括`https://`和`www`，不能有
 尾部斜杠。如果你以后
 [重命名您的工作空间](/docs/guide/workspaces#renaming-a-workspace)，更新
@@ -70,9 +75,7 @@ Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <
 
 单击“继续”。
 
-#### 步骤 3：配置 SAML 属性映射
-
-在“属性映射”页面上，为下面的每一行单击“添加映射”。
+#### 步骤 3：配置 SAML 属性映射在“属性映射”页面上，为下面的每一行单击“添加映射”。
 选择值作为 Google Directory 属性，然后输入名称作为
 app 属性完全如图所示。
 
@@ -91,13 +94,12 @@ Google Workspace 不会发布元数据网址，因此您需要上传元数据
 在链接您的域名之前，请[验证域名](/docs/guide/domain-verification)
 工作区。
 
-1.登录https://modal.com并访问[工作区管理](/settings/workspace-management/identity-and-provisioning)页面的“身份和配置”选项卡。
+1.登录https://modal.com并打开工作区设置中的[身份和配置](/settings/workspace-management/identity-and-provisioning)页面。
 2. 点击“上传XML文件”并选择您下载的元数据文件
    步骤1。
 
-如果您没有在步骤 1 中下载文件，
-在 Google 管理控制台中打开 Modal 应用程序，然后点击“下载
-其详细信息页面上的“元数据”。
+如果您没有在步骤 1 中下载文件，请在
+Google 管理控制台，然后点击其详细信息页面上的“下载元数据”。
 
 #### 步骤 5：分配用户/组并测试集成
 
@@ -114,6 +116,9 @@ Google Workspace 不会发布元数据网址，因此您需要上传元数据
 5. 确认之前用户已添加到预期的模态工作区中
    启用“需要 SSO”。
 
+已经拥有具有相同电子邮件地址的 Modal 帐户的用户会收到一封电子邮件
+连接它。连接会将他们从其他工作区中删除。
+
 ## SP 发起的 SSO
 
 登录过程从https://modal.com/login/sso开始
@@ -122,6 +127,7 @@ Google Workspace 不会发布元数据网址，因此您需要上传元数据
 2. 点击“继续使用 SSO”以通过 Google Workspace 进行身份验证
 
 ## 故障排除
+
 ### Google 验证用户身份后登录失败
 
 确认属性映射包含`email`、`firstName`和

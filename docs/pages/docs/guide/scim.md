@@ -23,15 +23,15 @@ Modal supports SCIM for automatic provisioning and deprovisioning of users and
 
 ### Step 1: Generate a SCIM token
 
-1. Open the **Identity and Provisioning** tab on the
-   [Workspace Management settings page](/settings/workspace-management/identity-and-provisioning).
-   If SCIM is enabled for your Workspace, a **SCIM Tokens** section appears
-   below the **Single Sign-On (SSO)** section. If you don't see it, contact
+1. Open the
+   [Identity & provisioning](/settings/workspace-management/identity-and-provisioning)
+   page in your Workspace settings and find the **SCIM tokens** section. If it
+   shows an upgrade prompt, contact
    <support@modal.com> to enable SCIM for your
-   Workspace. If the section asks you to verify a domain,
+   Workspace. If it asks you to verify a domain,
    [verify a domain](/docs/guide/domain-verification) first.
-2. Click **New SCIM Token**, then click **Create Token**.
-3. Copy the value from the **Token Secret** box and store it somewhere secure.
+2. Click **New SCIM token**, then click **Create token**.
+3. Copy the value under **Token secret** and store it somewhere secure.
    The dialog also shows the **SCIM Endpoint** URL for your Workspace, which
    some IdPs require.
 
@@ -81,9 +81,9 @@ how to resolve this.
    2. Select **Modal** and click **Done**.
    3. Select the **Sign On** tab and click **Edit**.
    4. Enter your Modal Workspace name in the **Workspace** field and click
-      **Save**. Your Workspace name is shown under **Workspace Name** on the
-      **Identity and Provisioning** tab of the
-      [Workspace Management settings page](/settings/workspace-management/identity-and-provisioning).
+      **Save**. Your Workspace name is shown under **Workspace name** on the
+      [Identity & provisioning](/settings/workspace-management/identity-and-provisioning)
+      page in your Workspace settings.
 
 2. Configure the app with your Modal SCIM credentials.
 
@@ -177,6 +177,19 @@ how to resolve this.
    provisioning. Test the connection, assign the users and groups that your IdP
    should provision, and start provisioning.
 
+   If your IdP doesn't have a connection test, send a request yourself:
+
+   ```bash
+   curl https://modal.com/api/<workspace>/scim/v2/ServiceProviderConfig \
+     -H "Authorization: Bearer <token>"
+   ```
+
+   A `200` response confirms that the base URL and token are correct.
+
+   Modal doesn't have a tested SCIM integration for Google Workspace.
+   [Google Workspace SSO](/docs/guide/google-sso) adds users when they first
+   sign in instead.
+
 Modal supports the following SCIM capabilities:
 
 | Capability                         | Supported | Notes                         |
@@ -190,17 +203,17 @@ Modal supports the following SCIM capabilities:
 
 Your IdP may also ask which user attributes Modal supports:
 
-| SCIM user attribute | Modal support | Notes                                           |
-| ------------------- | ------------- | ----------------------------------------------- |
-| externalId          | Yes           |                                                 |
-| userName            | Yes           | Required; must contain the user's email address |
-| displayName         | Yes           | Not displayed in the UI                         |
-| name.familyName     | Yes           | Not displayed in the UI                         |
-| name.givenName      | Yes           | Not displayed in the UI                         |
-| emails              | Read-only     | The primary email is derived from `userName`    |
-| active              | Yes           |                                                 |
-| addresses           | No            |                                                 |
-| profileUrl          | No            |                                                 |
+| SCIM user attribute | Modal support | Notes                                          |
+| ------------------- | ------------- | ---------------------------------------------- |
+| externalId          | Yes           |                                                |
+| userName            | Yes           | Required; the user's email. Can't be changed   |
+| displayName         | Yes           | Not displayed in the UI                        |
+| name.familyName     | Yes           | Not displayed in the UI                        |
+| name.givenName      | Yes           | Not displayed in the UI                        |
+| emails              | Read-only     | The primary email is derived from `userName`   |
+| active              | Yes           | Ignored on create; new users are always active |
+| addresses           | No            |                                                |
+| profileUrl          | No            |                                                |
 
 ## Managing tokens
 

@@ -9,8 +9,8 @@ Microsoft Entra SSO 在 <a href="/pricing">企业计划</a> 上可用。请联�
 ## 先决条件
 
 * 采用 [企业](/定价) 计划的工作区
-* 对您要配置的工作区的管理员访问权限
-  Microsoft Entra 单点登录 (SSO)
+* 您想要的工作空间中的工作空间所有者或工作空间管理员角色
+  使用 Microsoft Entra 单点登录 (SSO) 进行配置
 * [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
 * Microsoft Entra 组织（例如云）的管理员权限
   应用程序管理员或应用程序管理员角色
@@ -25,12 +25,15 @@ Microsoft Entra SSO 在 <a href="/pricing">企业计划</a> 上可用。请联�
 
 ### 在启用“需要 SSO”之前阅读此内容
 
-启用“需要 SSO”将强制所有用户通过 Microsoft Entra 登录。
-确保您具有通过管理员访问模态工作区的权限
-启用前的 Microsoft Entra 帐户。
+首先通过 Microsoft Entra 登录 Modal。模式不会让你启用
+“需要 SSO”，直到满足为止。
+
+启用“需要 SSO”注销所有成员，并且仅注销登录的成员
+然后可以通过 Microsoft Entra 访问 Workspace。现有 API 令牌保留
+一直工作，直到您撤销它们为止
+[会员 API 令牌](/settings/tokens/member-tokens) 页面。
 
 ### 配置步骤
-
 #### 步骤 1：将 Modal 应用添加到 Microsoft Entra 应用程序
 
 1. 登录【Microsoft Entra 管理中心】(https://entra.microsoft.com/)。
@@ -44,17 +47,17 @@ Microsoft Entra SSO 在 <a href="/pricing">企业计划</a> 上可用。请联�
 有关详细信息，请参阅 Microsoft 的指南
 [添加企业应用](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal)
 和
-[启用 SAML SSO](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso)。
-
-#### 步骤 2：配置模态 SAML 设置
+[启用 SAML SSO](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso)。#### 步骤 2：配置模态 SAML 设置
 
 在“基本 SAML 配置”中，输入以下值。更换
-`<workspace>` 与您的模态工作区名称。|设置|价值|
+`<workspace>` 与您的模态工作区名称。
+
+|设置|价值|
 | ---------------------------------- | --------------------------------------------------- |
 |标识符（实体 ID）| `https://www.modal.com` |
 |回复 URL（断言消费者 URL）| `https://modal.com/api/okta/saml/sso/<workspace>` |
 |登录网址 | `https://modal.com/login/sso?workspace=<workspace>` |
-
+|继电器状态 |留空 |
 保存配置。登录 URL 为用户提供 SP 发起的登录路径
 对于配置的工作区。
 
@@ -85,11 +88,12 @@ Entra 属性包含您的用户在 Modal 中使用的电子邮件地址。对于
 
 1. 导航回 Microsoft Entra 管理中心中的 Modal 应用程序。
 2. 在应用程序的 SAML 配置中，找到“SAML
-   证书”并复制“应用程序联合元数据 URL”。
-3.登录https://modal.com并访问[工作区管理](/settings/workspace-management/identity-and-provisioning)页面的“身份和配置”选项卡。
-4. 在输入中粘贴应用程序联合元数据 URL，然后单击“保存更改”。
+证书”并复制“应用程序联合元数据 URL”。
+3.登录https://modal.com并打开工作区设置中的[身份和配置](/settings/workspace-management/identity-and-provisioning)页面。
+4. 将应用程序联合元数据 URL 粘贴到输入中，然后单击“保存”。
 
 #### 步骤 5：分配用户/组并测试集成
+
 1. 导航回 Microsoft Entra 管理中心中的 Modal 应用程序。
 2. 打开“用户和组”并分配适当的人员或组。参见
    微软的指南
@@ -102,16 +106,18 @@ Entra 属性包含您的用户在 Modal 中使用的电子邮件地址。对于
 5. 确认之前用户已添加到预期的模态工作区中
    启用“需要 SSO”。
 
+已经拥有具有相同电子邮件地址的 Modal 帐户的用户会收到一封电子邮件
+连接它。连接会将他们从其他工作区中删除。
+
 ## SP 发起的 SSO
 
 登录过程从https://modal.com/login/sso开始
 
 1. 在输入框中输入您的工作区名称
 2. 单击“继续使用 SSO”以通过 Microsoft Entra 进行身份验证
-
 ## 故障排除
 
-### Modal 报告缺少 SAML 属性
+### Microsoft Entra 对用户进行身份验证后登录失败
 
 确认断言包含 `email`、`firstName` 和 `lastName`
 上面显示的确切大小写。每个声明必须有一个空的命名空间，

@@ -14,8 +14,9 @@ configuring SSO or [SCIM](/docs/guide/scim) for your Workspace.
 Verify each email domain your users sign in with. A verified domain doesn't
 cover its subdomains, so verify `eu.example.com` separately from `example.com`.
 
-1. Open the **Identity and Provisioning** tab on the
-   [Workspace Management settings page](/settings/workspace-management/identity-and-provisioning).
+1. Open the
+   [Identity & provisioning](/settings/workspace-management/identity-and-provisioning)
+   page in your Workspace settings.
 
 2. In the **Verified domains** section, click **Add domain** and enter the
    domain.
@@ -29,7 +30,11 @@ cover its subdomains, so verify `eu.example.com` separately from `example.com`.
    The dialog shows the exact name and value for your Workspace.
 
 4. Click **Verify domain**. DNS changes usually take a few minutes to
-   propagate, but can take longer based on your DNS provider.
+   propagate, but can take up to 48 hours.
+
+If Modal can't find the record yet, click **Verify later**. The domain stays in
+the list as **Pending verification**. Expand its row to see the TXT record, and
+click **Refresh DNS record** to check again.
 
 Once Modal finds the record, the domain's status changes to **Verified**.
 Verification is a one-time check: Modal doesn't look up the record again, so you
@@ -39,8 +44,8 @@ can delete the TXT record after the domain is verified.
 
 You need at least one verified domain before you can link your Workspace to an
 identity provider (IdP) for SSO or generate a SCIM token. Until then, the
-**Single Sign-On (SSO)** and **SCIM tokens** sections on the Identity and
-Provisioning tab ask you to verify a domain.
+**Single Sign-On (SSO)** and **SCIM tokens** sections on the Identity &
+provisioning page ask you to verify a domain.
 
 ## Provisioning users
 
@@ -65,8 +70,7 @@ SSO. To add the domain back, you need to verify it again.
 
 ### Modal can't find the TXT record
 
-* Wait a few minutes and try again. DNS changes typically take a few minutes to
-  a few hours to propagate.
+* Wait a few minutes, then click **Refresh DNS record** next to the domain.
 * Some DNS providers add your domain to the record name automatically. If yours
   does, enter only `_modal-identity-challenge` as the name. Otherwise, the
   record is published at `_modal-identity-challenge.example.com.example.com`.

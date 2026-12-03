@@ -187,9 +187,9 @@
       "bytes": 16281
     },
     "docs/examples/computer_use_vnc.md": {
-      "hash": "6e0c431dc4d63fb0a1c0de96e9bd002432ce5de9",
-      "translatedAt": "2026-11-26T16:42:54.866Z",
-      "bytes": 14336
+      "hash": "9c93beb36312bba61a2a5e0f4a981a3374e6dc5a",
+      "translatedAt": "2026-12-03T06:52:29.388Z",
+      "bytes": 14484
     },
     "docs/cli/changelog.md": {
       "hash": "98b30dd4a33c8356e1486e5a47d99d0f7e3e5dd7",
@@ -547,9 +547,9 @@
       "bytes": 5178
     },
     "docs/guide/audit-logs.md": {
-      "hash": "51343b0178c93595899dbcd5a8b2e1af76c1c5d5",
-      "translatedAt": "2026-12-02T01:58:07.689Z",
-      "bytes": 31902
+      "hash": "c95f5b8f7d5f3d2a419fc2ce8bf2fc94496af129",
+      "translatedAt": "2026-12-03T06:53:18.754Z",
+      "bytes": 31830
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -707,9 +707,9 @@
       "bytes": 11144
     },
     "docs/guide/okta-sso.md": {
-      "hash": "9c588ea424e88244ad677b6f2ad57d2d7ad34593",
-      "translatedAt": "2026-12-02T01:57:13.398Z",
-      "bytes": 3234
+      "hash": "98ab97c6770afb91b688c83e1a4936c75f0e904f",
+      "translatedAt": "2026-12-03T06:52:53.658Z",
+      "bytes": 3657
     },
     "docs/guide/otel-integration.md": {
       "hash": "9d18baf6ef5208a739c503907780819a7f299e07",
@@ -777,9 +777,9 @@
       "bytes": 1259
     },
     "docs/guide/saml-sso.md": {
-      "hash": "be209cb7e01e8d51021e4628aeb82d940c3b48c9",
-      "translatedAt": "2026-12-02T01:57:42.378Z",
-      "bytes": 3113
+      "hash": "206f2c00c94bdf1950019fc0b7351aafb6fce6c9",
+      "translatedAt": "2026-12-03T06:53:17.130Z",
+      "bytes": 3847
     },
     "docs/guide/sandbox-files.md": {
       "hash": "8cb82ab208f8c3f332c7a40fd62dd555d59aa9a5",
@@ -792,9 +792,9 @@
       "bytes": 8710
     },
     "docs/guide/rbac.md": {
-      "hash": "d2916251513417d224ad179f210417e7042c9c72",
-      "translatedAt": "2026-11-26T16:43:27.419Z",
-      "bytes": 12322
+      "hash": "bbc60f3ada17f430067d06b84d99d82f1cbbc9bb",
+      "translatedAt": "2026-12-03T06:53:11.811Z",
+      "bytes": 12168
     },
     "docs/guide/sandbox-spawn.md": {
       "hash": "ed3a2a1bfaacaad910a68c533a2af0e7e39bb000",
@@ -827,9 +827,9 @@
       "bytes": 3928
     },
     "docs/guide/scim.md": {
-      "hash": "edd46d88e46ecf84f22a19b8f7023a19d78e946a",
-      "translatedAt": "2026-12-02T01:58:25.880Z",
-      "bytes": 9548
+      "hash": "b807bbcdd20c0847f6b96b3100202cd27bf09327",
+      "translatedAt": "2026-12-03T06:53:30.090Z",
+      "bytes": 9866
     },
     "docs/guide/sandboxes.md": {
       "hash": "84b53db0e0b7aee56ef8683dc293c2461ebce356",
@@ -837,9 +837,9 @@
       "bytes": 41791
     },
     "docs/guide/service-users.md": {
-      "hash": "ffa551879d951668603cac71439f7ed839daea7b",
-      "translatedAt": "2026-11-10T14:42:28.947Z",
-      "bytes": 4609
+      "hash": "cd32541709c05efb066488d61d6af1c2cce95e8f",
+      "translatedAt": "2026-12-03T06:53:22.775Z",
+      "bytes": 4382
     },
     "docs/guide/slack-notifications.md": {
       "hash": "3ab96311fbc0c0111222de73112ec3ae24a65ff0",
@@ -1566,9 +1566,9 @@
       "bytes": 32631
     },
     "docs/guide/entra-sso.md": {
-      "hash": "9824aaaeadcec345ad917c0fdf8c6cef22e9566d",
-      "translatedAt": "2026-12-02T01:56:57.784Z",
-      "bytes": 5185
+      "hash": "5912469d4f58aa043147ebc8efec8ddb2e6064cd",
+      "translatedAt": "2026-12-03T06:52:39.417Z",
+      "bytes": 5620
     },
     "docs/examples/cursor.md": {
       "hash": "713a1f986b0574c37823251ad655dcfd5c181469",
@@ -1591,9 +1591,9 @@
       "bytes": 2182
     },
     "docs/guide/user-groups.md": {
-      "hash": "fe788bab707ff0f74025320c31ceff142408cb0d",
-      "translatedAt": "2026-11-26T16:43:23.449Z",
-      "bytes": 5724
+      "hash": "289043c959a47853da37928a60a93be63bf7da1e",
+      "translatedAt": "2026-12-03T06:53:31.130Z",
+      "bytes": 5617
     },
     "docs/guide/getting-started.md": {
       "hash": "e609bcf69c16d4e0c279138f715763f36e43865b",
@@ -1886,9 +1886,9 @@
       "bytes": 4567
     },
     "docs/guide/google-sso.md": {
-      "hash": "650c2c23c078ffd760db5bea2d483b677e21a8e1",
-      "translatedAt": "2026-12-02T01:57:03.071Z",
-      "bytes": 5310
+      "hash": "9e864ef75a0fcb372fff231529502e2fc6e88ebe",
+      "translatedAt": "2026-12-03T06:52:47.282Z",
+      "bytes": 5696
     },
     "docs/guide/programmatic-observability.md": {
       "hash": "59d42845cfa2b8beb8fe47f49dfbdede6086f189",
@@ -2026,9 +2026,9 @@
       "bytes": 589
     },
     "docs/guide/model-api-pricing.md": {
-      "hash": "9131047ed089730be2eb0880806a275109e91384",
-      "translatedAt": "2026-12-02T01:57:07.281Z",
-      "bytes": 1892
+      "hash": "bd5b5c860264f33d1b09c582ac025da08854078a",
+      "translatedAt": "2026-12-03T06:52:51.188Z",
+      "bytes": 1987
     },
     "brand.md": {
       "hash": "4ebc254c32ae4a21c10e99b3dd3ee9f59589beeb",
@@ -2046,9 +2046,9 @@
       "bytes": 3321
     },
     "docs/guide/domain-verification.md": {
-      "hash": "00e2987f173bb7dcbd2055241a25f2e689455748",
-      "translatedAt": "2026-12-02T01:56:52.815Z",
-      "bytes": 3160
+      "hash": "7c867b274602850a6d3eadfacb97cf4449c231e3",
+      "translatedAt": "2026-12-03T06:52:33.374Z",
+      "bytes": 3286
     },
     "docs/guide/outbound-policies.md": {
       "hash": "2b06d159f35dce38d8707f09a572aabaee8a6c54",
@@ -2126,10 +2126,10 @@
       "bytes": 3757
     }
   },
-  "updatedAt": "2026-12-02T02:02:28.952Z",
+  "updatedAt": "2026-12-03T06:53:31.130Z",
   "stats": {
-    "translated": 60,
-    "skipped": 354,
+    "translated": 12,
+    "skipped": 402,
     "failed": 0,
     "total": 414
   }

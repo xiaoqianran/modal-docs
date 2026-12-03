@@ -1,10 +1,6 @@
 # Role-Based Access Control (RBAC)
 
-<Callout variant="gated-feature">
-RBAC is available on the <a href="/pricing">Team and Enterprise plans</a>. Visit <a href="/settings/plans">Workspace settings</a> to upgrade.
-</Callout>
-
-Role-Based Access Control (RBAC) gives Workspace administrators more granular control over who can access and modify resources.
+Role-Based Access Control (RBAC) gives Workspace administrators more granular control over who can access and modify resources. RBAC is available on all plans.
 
 This is especially useful for protecting production while allowing broader access to development and staging.
 
