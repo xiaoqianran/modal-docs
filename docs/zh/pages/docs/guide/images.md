@@ -182,7 +182,7 @@ def my_function():
 ## 使用`.apt_install`安装系统包
 
 您可以使用[`apt`包管理器](https://www.debian.org/doc/manuals/apt-guide/index.en.html)安装Linux包
-使用 [`Image.apt_install`](/docs/sdk/py/latest/Image#apt_install)：
+使用[`Image.apt_install`](/docs/sdk/py/latest/Image#apt_install)：
 
 ```python
 image = modal.Image.debian_slim().apt_install("git", "curl")
@@ -248,7 +248,7 @@ image = (
 有关在 Modal 上存储模型权重的详细信息，请参阅
 [本指南](/docs/guide/model-weights)。
 
-本质上，这相当于运行一个模态函数并对
+本质上，这相当于运行模态函数并拍摄快照
 生成的文件系统作为新映像。 [`@app.function`](/docs/sdk/py/latest/App#function) 接受的任何 kwargs
 （[`Volume`s](/docs/guide/volumes)、[`Secret`s](/docs/guide/secrets)，规范
 可以在此处提供诸如 [GPU](/docs/guide/gpu)) 之类的资源。
@@ -360,8 +360,8 @@ top 不会破坏图像缓存或影响后续构建。
 操作系统、包含的 Python 和 Modal 客户端依赖项。
 
 我们提供了一个单独的机制来保持基础镜像最新，而无需
-导致不可预测的重建：“Image Builder Version”。这是一个工作区
-将用于工作区中构建的每个图像的级别配置。
+导致不可预测的重建：“Image Builder Version”。工作区集
+默认值，您可以在[环境设置](/settings/workspace-management/environments/all) 中覆盖该默认值。
 我们每隔几个月发布一个新的 Image Builder 版本，但允许您更新
 方便时您的工作区配置。更新后，您的下一个
 部署将需要更长的时间，因为您的映像将重建。您还可以

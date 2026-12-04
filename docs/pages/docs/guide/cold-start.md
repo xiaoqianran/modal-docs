@@ -92,11 +92,11 @@ and so introduce a trade-off between cold start latencies and cost.
 
 #### Keep containers warm for longer with `scaledown_window`
 
-Modal containers will remain idle for a short period before shutting down. By
-default, the maximum idle time is 60 seconds. You can configure this by setting
-the `scaledown_window` on the [`@function`](/docs/sdk/py/latest/App#function)
-decorator. The value is measured in seconds, and it can be set anywhere between
-two seconds and twenty minutes.
+Modal considers recent demand when deciding whether to scale down containers,
+so containers stay running for a short period after demand drops. The
+`scaledown_window` on the [`@function`](/docs/sdk/py/latest/App#function)
+decorator sets how many seconds of recent demand are considered. It defaults to
+60 seconds and can be set anywhere between two seconds and sixty minutes.
 
 ```python
 import modal

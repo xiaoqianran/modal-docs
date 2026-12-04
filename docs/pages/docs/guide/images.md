@@ -364,8 +364,8 @@ things are baked into these definitions, like the specific versions of the Image
 OS, the included Python, and the Modal client dependencies.
 
 We provide a separate mechanism for keeping base images up-to-date without
-causing unpredictable rebuilds: the "Image Builder Version". This is a workspace
-level-configuration that will be used for every Image built in your workspace.
+causing unpredictable rebuilds: the "Image Builder Version". The Workspace sets
+the default, which you can override in an [Environment's settings](/settings/workspace-management/environments/all).
 We release a new Image Builder Version every few months but allow you to update
 your workspace's configuration when convenient. After updating, your next
 deployment will take longer, because your Images will rebuild. You may also

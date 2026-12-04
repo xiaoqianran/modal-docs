@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "4eb210ba65b03868b2245991365f1247a29c2f66",
-      "translatedAt": "2026-12-02T01:56:42.183Z",
-      "bytes": 31245
+      "hash": "a622a41fd344fe1ed962ff94d8dfb80f4255b84b",
+      "translatedAt": "2026-12-04T14:38:11.232Z",
+      "bytes": 31251
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -132,9 +132,9 @@
       "bytes": 18575
     },
     "docs/examples.md": {
-      "hash": "99ea2028532f0a8dd61031cd1c27e5841b0d42a4",
-      "translatedAt": "2026-08-08T18:27:52.518Z",
-      "bytes": 160
+      "hash": "62e05df592ea2ec3c4643ef26158f99d1a935b40",
+      "translatedAt": "2026-12-04T14:37:45.424Z",
+      "bytes": 10855
     },
     "docs/examples/agent.md": {
       "hash": "9b7f8ccff0ec933b94adde43400b59293f5d98dc",
@@ -487,9 +487,9 @@
       "bytes": 3283
     },
     "docs/guide/apps.md": {
-      "hash": "e4f33b7571d049c61541ea9d6cf267aef7c4aaa6",
-      "translatedAt": "2026-08-08T18:28:55.313Z",
-      "bytes": 4911
+      "hash": "5085d14a849fb117df3d68f9bc7482477d0ebf8d",
+      "translatedAt": "2026-12-04T14:37:47.802Z",
+      "bytes": 4690
     },
     "docs/guide/budgets.md": {
       "hash": "7d82a5802394f6c16c1ec6881687b0b9c9348faf",
@@ -507,9 +507,9 @@
       "bytes": 10477
     },
     "docs/guide/cold-start.md": {
-      "hash": "b0c4935b9c4b3255299b62acbd494b0dbe19f18e",
-      "translatedAt": "2026-11-26T16:43:00.743Z",
-      "bytes": 10069
+      "hash": "b0590e73bcc485bc583a201274c86be6ac003733",
+      "translatedAt": "2026-12-04T14:38:17.098Z",
+      "bytes": 10114
     },
     "docs/guide/continuous-deployment.md": {
       "hash": "2653747e82ebbdf64825b1bac09a3d89e072f34a",
@@ -547,9 +547,9 @@
       "bytes": 5178
     },
     "docs/guide/audit-logs.md": {
-      "hash": "c95f5b8f7d5f3d2a419fc2ce8bf2fc94496af129",
-      "translatedAt": "2026-12-03T06:53:18.754Z",
-      "bytes": 31830
+      "hash": "9c3cbb0ac3a7e16d8bd6e3e3cb66b78d1b6e0201",
+      "translatedAt": "2026-12-04T14:39:17.628Z",
+      "bytes": 32234
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -652,9 +652,9 @@
       "bytes": 1742
     },
     "docs/guide/images.md": {
-      "hash": "26449c1de36dd5a88334cca26f15636c312cb571",
-      "translatedAt": "2026-11-30T18:55:28.173Z",
-      "bytes": 13726
+      "hash": "18efae91f4f96445b4a05b76a351913d5f462127",
+      "translatedAt": "2026-12-04T14:38:46.474Z",
+      "bytes": 13771
     },
     "docs/guide/local-data.md": {
       "hash": "e28be65e806b94e4dc6d425dbe9233d2efed43a5",
@@ -707,9 +707,9 @@
       "bytes": 11144
     },
     "docs/guide/okta-sso.md": {
-      "hash": "98ab97c6770afb91b688c83e1a4936c75f0e904f",
-      "translatedAt": "2026-12-03T06:52:53.658Z",
-      "bytes": 3657
+      "hash": "560135416ac12b46dbb92923bf2c5b4c9ecb55ec",
+      "translatedAt": "2026-12-04T14:38:56.356Z",
+      "bytes": 3654
     },
     "docs/guide/otel-integration.md": {
       "hash": "9d18baf6ef5208a739c503907780819a7f299e07",
@@ -777,9 +777,9 @@
       "bytes": 1259
     },
     "docs/guide/saml-sso.md": {
-      "hash": "206f2c00c94bdf1950019fc0b7351aafb6fce6c9",
-      "translatedAt": "2026-12-03T06:53:17.130Z",
-      "bytes": 3847
+      "hash": "94277fd63e81b1caba2ac6e4d1bb66fa6421d23e",
+      "translatedAt": "2026-12-04T14:39:00.809Z",
+      "bytes": 3844
     },
     "docs/guide/sandbox-files.md": {
       "hash": "8cb82ab208f8c3f332c7a40fd62dd555d59aa9a5",
@@ -812,9 +812,9 @@
       "bytes": 27172
     },
     "docs/guide/scale.md": {
-      "hash": "9ea9d4b810fc1033c28c1ef99a0c09c0c31fdbd0",
-      "translatedAt": "2026-10-17T10:30:14.939Z",
-      "bytes": 7288
+      "hash": "6451dfbb9f77c97756aae9d7ff56d1eb42385176",
+      "translatedAt": "2026-12-04T14:39:05.131Z",
+      "bytes": 7289
     },
     "docs/guide/sdk-javascript-go.md": {
       "hash": "490407ef33b40c21016bb5146ee373fbf847773c",
@@ -827,9 +827,9 @@
       "bytes": 3928
     },
     "docs/guide/scim.md": {
-      "hash": "b807bbcdd20c0847f6b96b3100202cd27bf09327",
-      "translatedAt": "2026-12-03T06:53:30.090Z",
-      "bytes": 9866
+      "hash": "822ed2d77de1c4cd8284d2529c13934d48f2c4de",
+      "translatedAt": "2026-12-04T14:39:14.446Z",
+      "bytes": 9848
     },
     "docs/guide/sandboxes.md": {
       "hash": "84b53db0e0b7aee56ef8683dc293c2461ebce356",
@@ -1482,9 +1482,9 @@
       "bytes": 8367
     },
     "docs/guide/functions.md": {
-      "hash": "6f74b5c524187ab93367b3da2d229f1486bf2d98",
-      "translatedAt": "2026-10-17T10:29:54.253Z",
-      "bytes": 16718
+      "hash": "235a0d63da71da9075aca151d4ee3d69cc83bd4c",
+      "translatedAt": "2026-12-04T14:38:32.989Z",
+      "bytes": 16862
     },
     "docs/sdk/py/releases.md": {
       "hash": "3612522758e3cd4fb756686053b73d16e840e93d",
@@ -1566,9 +1566,9 @@
       "bytes": 32631
     },
     "docs/guide/entra-sso.md": {
-      "hash": "5912469d4f58aa043147ebc8efec8ddb2e6064cd",
-      "translatedAt": "2026-12-03T06:52:39.417Z",
-      "bytes": 5620
+      "hash": "48d4354505882102b16c97c84c2a4f36d826092f",
+      "translatedAt": "2026-12-04T14:38:22.701Z",
+      "bytes": 5616
     },
     "docs/examples/cursor.md": {
       "hash": "713a1f986b0574c37823251ad655dcfd5c181469",
@@ -1886,9 +1886,9 @@
       "bytes": 4567
     },
     "docs/guide/google-sso.md": {
-      "hash": "9e864ef75a0fcb372fff231529502e2fc6e88ebe",
-      "translatedAt": "2026-12-03T06:52:47.282Z",
-      "bytes": 5696
+      "hash": "9c4b2e2952685e66408edecdd73934cc4543e0a5",
+      "translatedAt": "2026-12-04T14:38:37.415Z",
+      "bytes": 5649
     },
     "docs/guide/programmatic-observability.md": {
       "hash": "59d42845cfa2b8beb8fe47f49dfbdede6086f189",
@@ -2026,9 +2026,9 @@
       "bytes": 589
     },
     "docs/guide/model-api-pricing.md": {
-      "hash": "bd5b5c860264f33d1b09c582ac025da08854078a",
-      "translatedAt": "2026-12-03T06:52:51.188Z",
-      "bytes": 1987
+      "hash": "706024c14cdf3f430fe9dcff2dcc361000286a9f",
+      "translatedAt": "2026-12-04T14:38:54.600Z",
+      "bytes": 2105
     },
     "brand.md": {
       "hash": "4ebc254c32ae4a21c10e99b3dd3ee9f59589beeb",
@@ -2036,9 +2036,9 @@
       "bytes": 2194
     },
     "docs/guide/localized.md": {
-      "hash": "126ad5ec9097b45799c09cf1f4747497044f7f95",
-      "translatedAt": "2026-11-26T16:43:12.717Z",
-      "bytes": 3514
+      "hash": "df9ce25cf9179e3e30d23cce3f0795cda8e89015",
+      "translatedAt": "2026-12-04T14:38:49.807Z",
+      "bytes": 3605
     },
     "docs/guide/model-apis.md": {
       "hash": "e9f15ce7f41c270abbd98c652d0f3c604bbd51b5",
@@ -2126,10 +2126,10 @@
       "bytes": 3757
     }
   },
-  "updatedAt": "2026-12-03T06:53:31.130Z",
+  "updatedAt": "2026-12-04T14:39:17.628Z",
   "stats": {
-    "translated": 12,
-    "skipped": 402,
+    "translated": 15,
+    "skipped": 399,
     "failed": 0,
     "total": 414
   }

@@ -1,12 +1,12 @@
 # Microsoft Entra SSO
 
 <Callout variant="gated-feature">
-Microsoft Entra SSO is available on the <a href="/pricing">Enterprise plan</a>. Contact <a href="mailto:sales@modal.com">sales@modal.com</a> for more information.
+Microsoft Entra SSO is available on the <a href="/pricing">Team and Enterprise plans</a>. Visit <a href="/settings/plans">workspace settings</a> to upgrade.
 </Callout>
 
 ## Prerequisites
 
-* A Workspace that's on an [Enterprise](/pricing) plan
+* A Workspace that's on a [Team or Enterprise](/pricing) plan
 * The Workspace Owner or Workspace Manager Role in the Workspace you want to
   configure with Microsoft Entra Single-Sign-On (SSO)
 * [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision

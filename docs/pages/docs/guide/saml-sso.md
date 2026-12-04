@@ -1,7 +1,7 @@
 # Custom SAML SSO
 
 <Callout variant="gated-feature">
-Custom SAML SSO is available on the <a href="/pricing">Enterprise plan</a>. Contact <a href="mailto:sales@modal.com">sales@modal.com</a> for more information.
+Custom SAML SSO is available on the <a href="/pricing">Team and Enterprise plans</a>. Visit <a href="/settings/plans">workspace settings</a> to upgrade.
 </Callout>
 
 You can configure custom SAML SSO for your Modal Workspace with any SAML 2.0 identity provider (IdP).
@@ -12,7 +12,7 @@ For provider-specific setup, see our [Okta SSO documentation](/docs/guide/okta-s
 
 ## Prerequisites
 
-* A Workspace that's on an [Enterprise](/pricing) plan
+* A Workspace that's on a [Team or Enterprise](/pricing) plan
 * The Workspace Owner or Workspace Manager Role in the Workspace you want to configure with SSO
 * [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision
 * Admin privileges for your identity provider

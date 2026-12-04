@@ -3,12 +3,12 @@
 # 奥克塔单点登录
 
 <Callout variant="gated-feature">
-Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="mailto:sales@modal.com">sales@modal.com</a> 了解更多信息。
+Okta SSO 在<a href="/pricing">团队和企业计划</a>上可用。访问<a href="/settings/plans">工作空间设置</a>进行升级。
 </Callout>
 
 ## 先决条件
 
-* 采用 [企业](/定价) 计划的工作区
+* [团队或企业](/定价) 计划中的工作区
 * 您想要使用 Okta 单点登录 (SSO) 配置的工作区中的工作区所有者或工作区管理员角色
 * [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
 * Okta 组织的管理员权限
@@ -37,8 +37,8 @@ Okta SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="
 ### 配置步骤
 
 #### 第 1 步：将 Modal 应用添加到 Okta 应用程序
-
 1. 登录您的 Okta 管理仪表板
+
 2. 导航至“应用程序”选项卡，然后单击“浏览应用程序目录”。
    ![Okta 浏览应用程序](../../assets/docs/okta-browse-applications.png)
 

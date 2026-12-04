@@ -27,6 +27,7 @@ https://modal.com/docs/cli/latest/token.md
 https://modal.com/docs/cli/latest/volume.md
 https://modal.com/docs/cli/latest/workspace.md
 https://modal.com/docs/examples
+https://modal.com/docs/examples.md
 https://modal.com/docs/examples/agent.md
 https://modal.com/docs/examples/algolia_indexer.md
 https://modal.com/docs/examples/amazon_embeddings.md
@@ -67,7 +68,7 @@ https://modal.com/docs/examples/ltx.md
 https://modal.com/docs/examples/mcp_server_stateless.md
 https://modal.com/docs/examples/miles_grpo.md
 https://modal.com/docs/examples/ministral3_inference.md
-https://modal.com/docs/examples/miscellaneous
+https://modal.com/docs/examples/miscellaneous.md
 https://modal.com/docs/examples/modal-vibe.md
 https://modal.com/docs/examples/modal_tailscale.md
 https://modal.com/docs/examples/music-video-gen.md

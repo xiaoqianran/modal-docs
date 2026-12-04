@@ -3,7 +3,7 @@
 # 自定义 SAML SSO
 
 <Callout variant="gated-feature">
-自定义 SAML SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="mailto:sales@modal.com">sales@modal.com</a> 了解更多信息。
+自定义 SAML SSO 在<a href="/pricing">团队和企业计划</a>上可用。访问<a href="/settings/plans">工作空间设置</a>进行升级。
 </Callout>
 
 您可以使用任何 SAML 2.0 身份提供商 (IdP) 为您的模态工作区配置自定义 SAML SSO。
@@ -14,7 +14,7 @@
 
 ## 先决条件
 
-* 采用 [企业](/定价) 计划的工作区* 您想要使用 SSO 配置的工作区中的工作区所有者或工作区管理员角色
+* [团队或企业](/定价) 计划中的工作区* 您想要使用 SSO 配置的工作区中的工作区所有者或工作区管理员角色
 * [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
 * 您的身份提供商的管理员权限
 

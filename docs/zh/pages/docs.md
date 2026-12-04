@@ -153,7 +153,7 @@
 
 ## 示例
 
-- [精选](https://modal.com/docs/examples)
+- [精选](https://modal.com/docs/examples.md)
 - 开始使用
   - [你好，世界](https://modal.com/docs/examples/hello_world.md)
   - [简单的网页抓取工具](https://modal.com/docs/examples/webscraper.md)
@@ -225,7 +225,7 @@
 - 管理数据
   - [在模态应用程序中挂载 S3 存储桶](https://modal.com/docs/examples/s3_bucket_mount.md)
   - [使用 DuckDB、dbt 和 Modal 构建自己的数据仓库](https://modal.com/docs/examples/dbt_duckdb.md)
-- [其他](https://modal.com/docs/examples/miscellaneous)
+- [其他](https://modal.com/docs/examples/miscellaneous.md)
 
 ## 参考
 

@@ -94,5 +94,6 @@ More locations will be added over time. Let us know if you need a location which
 
 ## Limitations
 
-Localized placement is not supported for Sandboxes, or for Functions or Servers with
-the `modal.clustered` decorator.
+* Localized placement is not supported for Sandboxes, or for Functions or Servers
+  with the `modal.clustered` decorator.
+* Localized placement for CPU-only workloads may experience extended scheduling delays.

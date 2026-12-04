@@ -3,12 +3,12 @@
 # 微软 Entra SSO
 
 <Callout variant="gated-feature">
-Microsoft Entra SSO 在 <a href="/pricing">企业计划</a> 上可用。请联系 <a href="mailto:sales@modal.com">sales@modal.com</a> 了解更多信息。
+Microsoft Entra SSO 在<a href="/pricing">团队和企业计划</a>上可用。访问<a href="/settings/plans">工作空间设置</a>进行升级。
 </Callout>
 
 ## 先决条件
 
-* 采用 [企业](/定价) 计划的工作区
+* [团队或企业](/定价) 计划中的工作区
 * 您想要的工作空间中的工作空间所有者或工作空间管理员角色
   使用 Microsoft Entra 单点登录 (SSO) 进行配置
 * [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
@@ -40,7 +40,7 @@ Microsoft Entra SSO 在 <a href="/pricing">企业计划</a> 上可用。请联�
 2. 导航至“Entra ID > 企业应用程序 > 所有应用程序”并选择
    “新应用程序”。
 3. 选择“创建您自己的应用程序”。
-4. 将应用程序命名为`Modal`，选择“集成您选择的任何其他应用程序”
+4. 将应用程序命名为 `Modal`，选择“集成您选择的任何其他应用程序”
    在图库中找不到（非图库）”，并创建应用程序。
 5. 打开应用程序的“单点登录”并选择“SAML”。
 
@@ -57,7 +57,7 @@ Microsoft Entra SSO 在 <a href="/pricing">企业计划</a> 上可用。请联�
 |标识符（实体 ID）| `https://www.modal.com` |
 |回复 URL（断言消费者 URL）| `https://modal.com/api/okta/saml/sso/<workspace>` |
 |登录网址 | `https://modal.com/login/sso?workspace=<workspace>` |
-|继电器状态 |留空 |
+|继电器状态|留空|
 保存配置。登录 URL 为用户提供 SP 发起的登录路径
 对于配置的工作区。
 

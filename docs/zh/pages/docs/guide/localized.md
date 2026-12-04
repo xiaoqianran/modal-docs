@@ -93,5 +93,6 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 
 ## 限制
 
-沙箱、函数或服务器不支持本地化放置
-`modal.clustered` 装饰器。
+* 沙箱、函数或服务器不支持本地化放置
+  使用 `modal.clustered` 装饰器。
+* 仅 CPU 工作负载的本地化放置可能会遇到较长的调度延迟。

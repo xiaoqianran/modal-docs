@@ -154,7 +154,7 @@ The docs are organized into three main sections:
 
 ## Examples
 
-- [Featured](https://modal.com/docs/examples)
+- [Featured](https://modal.com/docs/examples.md)
 - Getting started
   - [Hello, world](https://modal.com/docs/examples/hello_world.md)
   - [Simple web scraper](https://modal.com/docs/examples/webscraper.md)
@@ -229,7 +229,7 @@ The docs are organized into three main sections:
 - Managing data
   - [Mount S3 buckets in Modal Apps](https://modal.com/docs/examples/s3_bucket_mount.md)
   - [Build your own data warehouse with DuckDB, dbt, and Modal](https://modal.com/docs/examples/dbt_duckdb.md)
-- [Miscellaneous](https://modal.com/docs/examples/miscellaneous)
+- [Miscellaneous](https://modal.com/docs/examples/miscellaneous.md)
 
 ## Reference
 

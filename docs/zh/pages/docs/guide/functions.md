@@ -148,7 +148,7 @@ def f():
 ## 执行语义
 模态函数抽象了可靠的云计算编排的几个原则，以呈现一个看起来像本地 Python 函数调用的输入/输出接口。
 
-函数调用会通过您的 Modal 令牌/秘密凭证自动进行身份验证，并根据您的 [RBAC](/docs/guide/rbac) 配置进行授权。 Function 实现不需要执行访问控制。
+函数调用会通过您的 Modal 令牌/秘密凭证自动进行身份验证，并根据您的 [RBAC](/docs/guide/rbac) 配置进行授权。 Function实现不需要进行访问控制。
 
 Modal 负责调度容器并将输入路由到它们。默认情况下，函数容器可以在我们的全球队列中的任何位置启动，从而最大限度地提高可用性并最大限度地减少调度延迟。限制容器调度，例如为了合规性，[配置计算和路由区域](/docs/guide/region-selection)：
 
@@ -159,7 +159,7 @@ def f():
 ```
 
 请注意，计算区域选择会产生[定价乘数](/docs/guide/region-selection#pricing)；路由区域选择则不然。区域选择还限制了计算池，尤其是与特定 GPU 或大型资源请求结合使用时，这可能会影响调度延迟。
-由于容器调度会对输入负载做出反应，因此容器在调用时可能不可用。输入将在 Modal 的 I/O 系统中排队，直到可以分发到可用容器。如果输入入队太快或队列已满，它们将被拒绝并显示 [`ResourceExhaustedError`](/docs/sdk/py/latest/exception#resourceexhaustederror)。对于批处理工作负载，更喜欢持久的 [`f.spawn()`](/docs/sdk/py/latest/Function#spawn) 方法，它支持更高的调用率和更深的输入队列。
+由于容器调度会对输入负载做出反应，因此容器在调用时可能不可用。输入将在 Modal 的 I/O 系统中排队，直到它们可以分发到可用容器。如果输入入队太快或队列已满，它们将被拒绝并显示 [`ResourceExhaustedError`](/docs/sdk/py/latest/exception#resourceexhaustederror)。对于批处理工作负载，更喜欢持久的 [`f.spawn()`](/docs/sdk/py/latest/Function#spawn) 方法，它支持更高的调用率和更深的输入队列。
 
 Modal 对每次调用应用输入超时；不需要在调用上下文中设置超时。默认情况下超时很短（5 分钟），但对于模型训练等长时间运行的流程，超时可以延长至 24 小时：
 
@@ -195,10 +195,10 @@ def f():
 def f():
     ...
 ```
-容器处理完输入后，就可以重用。容器重用减少了平均延迟，因为后续输入将立即处理，而不是等待新容器启动。随着负载的减少，Modal 将逐渐缩小空闲容器的规模，如果输入完全停止，Functions 最终将缩小到零。 `scaledown_window` 控制这种行为的攻击性：
+容器处理完输入后，就可以重用。容器重用减少了平均延迟，因为后续输入将立即处理，而不是等待新容器启动。随着负载的减少，Modal 将逐渐缩小容器的规模，如果输入完全停止，Functions 最终将缩小到零。较长的 `scaledown_window` 可以让 Modal 在负载下降后保持更长时间的容量，尽管它可能会更快缩小：
 
 ```python
-@app.function(scaledown_window=600)  # Idle for longer to better handle sporadic load patterns
+@app.function(scaledown_window=600)  # Hold capacity for up to 10 minutes after load drops, for sporadic load patterns
 def f():
     ...
 ```
@@ -305,7 +305,7 @@ result = PartitionedInferenceEngine(customer_id="c-024").predict.remote(text)
 请注意，每个函数可以拥有的不同实例的数量是有限的，因此这种方法仅适用于基数相对较低的分区方案。当参数值不会频繁重复并从容器重用中受益时，首选使用 `single_use_containers=` 进行容器隔离。
 
 ## 动态配置
-更新 [`@app.function()`](/docs/sdk/py/latest/App#function) 装饰器中的配置值需要 [重新部署](/docs/guide/managing-deployments)，但也可以使用以下命令从调用站点[动态配置](/docs/guide/dynamic-function-config) 函数[`f.with_options()`](/docs/sdk/py/latest/Function#with_options)。这在特定输入或参数值需要不同资源（例如不同 GPU）的情况下非常有用：
+更新 [`@app.function()`](/docs/sdk/py/latest/App#function) 装饰器中的配置值需要 [重新部署](/docs/guide/managing-deployments)，但也可以使用以下命令从调用站点[动态配置](/docs/guide/dynamic-function-config) 函数[`f.with_options()`](/docs/sdk/py/latest/Function#with_options)。 This is useful in cases where specific inputs or parameter values require different resources, such as different GPUs:
 
 ```python notest
 result = InferenceEngine(model_name="tts-large").predict.remote(text)
@@ -316,7 +316,7 @@ result = InferenceEngineH200(model_name="tts-xlarge").predict.remote(text)
 
 与参数化函数一样（但与自动缩放器配置的更新不同），每组不同的动态选项对应一个独立的容器池。如果动态配置 CPU 或内存，请使用一组粗略的值来从容器重用中受益。
 
-## 并发和批处理
+## Concurrency and batching
 
 默认情况下，每个函数容器一次处理一个输入。函数支持两种不同的模式来处理多个输入。
 
@@ -350,4 +350,4 @@ def f(x: list[int], y: list[int]) -> list[int]:
 xy_sum = f.remote(2, 6)
 ```
 
-当您可以通过张量或数组框架（如 torch 或 numpy）利用矢量化时，动态批处理特别有用。
+Dynamic batching is especially useful in cases where you can leverage vectorization via tensor or array frameworks like torch or numpy.

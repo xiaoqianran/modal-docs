@@ -3,7 +3,7 @@
 # Google Workspace 单点登录
 
 <Callout variant="gated-feature">
-Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <a href="mailto:sales@modal.com">sales@modal.com</a> 了解更多信息。
+Google Workspace SSO 适用于<a href="/pricing">团队和企业套餐</a>。访问<a href="/settings/plans">工作空间设置</a>进行升级。
 </Callout>
 
 本指南将 Google Workspace 配置为您的 SAML 身份提供商
@@ -12,7 +12,7 @@ Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <
 
 ## 先决条件
 
-* 采用 [企业](/定价) 计划的工作区
+* [团队或企业](/定价) 计划中的工作区
 * 您想要的工作空间中的工作空间所有者或工作空间管理员角色
   配置 Google Workspace 单点登录 (SSO)
 * [已验证的电子邮件域](/docs/guide/domain-verification) 适用于您的 IdP 将配置的用户
@@ -40,14 +40,14 @@ Google Workspace SSO 适用于 <a href="/pricing">企业套餐</a>。请联系 <
 
 #### 第 1 步：将模态应用添加到 Google Workspace
 
-1. 以超级用户身份登录 [Google 管理控制台](https://admin.google.com/)
+1. Sign in to the [Google Admin console](https://admin.google.com/) as a super
    管理员。
 2. 导航至“应用程序 > Web 和移动应用程序”。
 3. 选择“添加应用程序 > 添加自定义 SAML 应用程序”。
-4. 将应用程序命名为`Modal`，然后单击“继续”。
-5. 在“Google 身份提供商详细信息”页面上，点击“下载元数据”
-   保存 IdP 元数据 XML 文件，然后单击“继续”。您将上传这个
-   在步骤 4 中将文件保存到 Modal。有关详细信息，请参阅 Google 的指南
+4. Name the application `Modal` and click "Continue".
+5. On the "Google Identity Provider details" page, click "Download Metadata"
+   to save the IdP metadata XML file, then click "Continue". You'll upload this
+   file to Modal in Step 4.有关详细信息，请参阅 Google 的指南
 [设置自定义 SAML 应用程序](https://support.google.com/a/answer/6087519)。
 
 #### 步骤 2：配置模态 SAML 设置

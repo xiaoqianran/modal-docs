@@ -5,7 +5,7 @@
 [`App`](/docs/sdk/py/latest/App) 表示在 Modal 上运行的应用程序。它将一个或多个函数分组以进行原子部署，并充当共享命名空间。所有函数和Clses都与一个相关联
 应用程序。
 
-[`Function`](/docs/sdk/py/latest/Function) 一旦部署，就会充当一个独立的单元，并且独立于其他函数[向上和向下扩展](/docs/guide/scale)。如果该函数没有实时输入，则默认情况下，不会运行任何容器，并且您的帐户不会为计算资源付费，即使它所属的应用程序已部署。
+[`Function`](/docs/sdk/py/latest/Function) 一旦部署，就会充当一个独立的单元，并且独立于其他函数[缩放](/docs/guide/scale)。如果该函数没有实时输入，则默认情况下，不会运行任何容器，并且您的帐户不会为计算资源付费，即使它所属的应用程序已部署。
 
 应用程序可以是临时的，也可以是部署的。您可以在[`apps`](/apps)页面查看当前正在运行的所有应用程序的列表。
 
@@ -142,9 +142,3 @@ def main():
 本地函数，这将远程调用`f`函数。不过你可以
 而是运行 `modal run script.py::app.f` 或 `modal run script.py::app.g`
 直接执行`f`或`g`。
-
-## 应用程序曾经是存根
-
-客户端中的`modal.App`类以前称为`modal.Stub`。的
-旧名称作为别名保留了一段时间，但从 Modal 1.0.0 开始，
-使用 `modal.Stub` 会导致错误。

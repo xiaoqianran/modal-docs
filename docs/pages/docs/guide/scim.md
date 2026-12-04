@@ -1,7 +1,7 @@
 # SCIM Integration
 
 <Callout variant="gated-feature">
-SCIM support is available on the <a href="/pricing">Enterprise plan</a>. Contact <a href="mailto:sales@modal.com">sales@modal.com</a> for more information.
+SCIM support is available on the <a href="/pricing">Team and Enterprise plans</a>. Visit <a href="/settings/plans">workspace settings</a> to upgrade.
 </Callout>
 
 [SCIM (System for Cross-domain Identity Management)](https://datatracker.ietf.org/doc/html/rfc7643)
@@ -13,7 +13,7 @@ Modal supports SCIM for automatic provisioning and deprovisioning of users and
 
 ## Prerequisites
 
-* A Workspace that's on an [Enterprise](/pricing) plan, with SCIM enabled
+* A Workspace that's on a [Team or Enterprise](/pricing) plan
 * The Workspace Owner or Workspace Manager Role in the Workspace you want to
   configure with SCIM
 * [Verified email domains](/docs/guide/domain-verification) for the users your IdP will provision

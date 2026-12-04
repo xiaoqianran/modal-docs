@@ -91,11 +91,11 @@ Modal 目前公开了[三个参数](/docs/guide/scale) 来控制如何
 
 #### 使用 `scaledown_window` 使容器保温更长时间
 
-模态容器在关闭之前将保持短暂空闲状态。由
-默认情况下，最大空闲时间为 60 秒。您可以通过设置来配置它
-[`@function`](/docs/sdk/py/latest/App#function) 上的 `scaledown_window`
-装饰师。该值以秒为单位，可以设置为
-两秒二十分钟。
+Modal 在决定是否缩小容器规模时会考虑近期的需求，
+因此，在需求下降后，容器仍会在短时间内保持运行。的
+[`@function`](/docs/sdk/py/latest/App#function) 上的`scaledown_window`
+装饰器设置考虑最近需求的秒数。它默认为
+60 秒，可设置为 2 秒到 60 分钟之间的任意值。
 
 ```python
 import modal
@@ -118,12 +118,11 @@ def my_idle_greeting():
 
 如果没有温暖的容器，将已经温暖的容器保存更长时间也无济于事
 首先是容器，就像函数从零开始缩放一样。
-
 要使某些容器始终保持温暖并运行，请设置 `min_containers`
 [`@function`](/docs/sdk/py/latest/App#function) 装饰器上的值。这个
 对容器数量设置下限，以便函数不会扩展
 为零。 Modal 仍将扩展并缩减更多容器，因为
-与往常一样，您的函数的需求波动在 `min_containers` 值之上。
+像往常一样，对您的函数的需求波动在 `min_containers` 值之上。
 
 当 `min_containers` 在函数空闲时过度配置容器时，
 `buffer_containers` 在功能激活时提供额外的容器。
@@ -152,8 +151,7 @@ def my_warm_greeting():
 
 例如，您可能正在使用大型预训练模型
 第一次使用时需要将其权重从磁盘加载到内存中。
-
-这会导致第一次调用热容器的延迟更长，
+这会导致首次调用热容器的延迟更长，
 这在应用程序中显示为偶尔缓慢的调用：高尾部延迟或升高的 p9X。
 
 ### 将初始化工作移出第一次调用
