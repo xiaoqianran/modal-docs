@@ -10,8 +10,7 @@
 请参阅[此示例](https://modal.com/docs/examples/webrtc_yolo)。
 
 在此示例中，我们将网络摄像头视频从浏览器流式传输到 Modal 上的容器，
-视频被翻转、注释并以不到 100 毫秒的延迟发送回来。你可以尝试一下[这里](https://modal-examples--example-fastrtc-flip-webcam-ui.modal.run/)
-或者直接深入代码并自行运行。
+视频被翻转、注释并以不到 100 毫秒的延迟发送回来。
 
 ## 在 Modal 上设置 FastRTC
 
@@ -49,7 +48,6 @@ WebRTC 提供低延迟（“实时”）点对点通信
 考虑到Web最初设计时是一个平台
 用于文本和图像的高延迟、客户端-服务器通信，
 这绝非易事！
-
 除了实现这种通信的协议之外，
 WebRTC 包括用于描述和操作音频/视频流的 API。
 在这个演示中，我们设置了一些简单的参数，例如网络摄像头的方向
@@ -78,7 +76,7 @@ TRACK_CONSTRAINTS = {
 
 因此建立点对点连接可能会非常复杂。
 执行此操作的协议称为交互式连接建立 (ICE)。
-[本 RFC](https://datatracker.ietf.org/doc/html/rfc8445#section-2) 中对其进行了描述。
+它在[本 RFC](https://datatracker.ietf.org/doc/html/rfc8445#section-2) 中进行了描述。
 
 ICE 涉及对等方交换可能使用的连接列表。
 我们在这里使用一个相当简单的设置，我们在 Modal 上的同行使用
@@ -99,9 +97,9 @@ RTC_CONFIG = {"iceServers": [{"url": "stun:stun.l.google.com:19302"}]}
 
 FastRTC 建立在 [Gradio](https://www.gradio.app/docs) 之上
 用于在 Python 中定义 Web UI 的库。
-反过来，Gradio 兼容[异步服务器网关接口 (ASGI)](https://asgi.readthedocs.io/en/latest/)
-异步 Python Web 服务器的协议，例如
-[FastAPI](https://fastrtc.org/userguide/streams/),
+反过来，Gradio 兼容
+[异步服务器网关接口 (ASGI)](https://asgi.readthedocs.io/en/latest/)
+异步 Python Web 服务器的协议，例如[FastAPI](https://fastrtc.org/userguide/streams/),
 所以我们可以使用Modal的云平台托管它
 [`modal.asgi_app`装饰器](https://modal.com/docs/guide/webhooks#serving-asgi-and-wsgi-apps)
 与[模态函数](https://modal.com/docs/guide/apps)。
@@ -164,18 +162,19 @@ def ui():
 ```bash
 modal serve 07_web/fastrtc_flip_webcam.py
 ```
+
 并前往终端中显示的 `modal.run` URL。
 您还可以查看应用程序的仪表板
 通过出现在其下方的 `modal.com` URL。
 
-`modal serve` 命令生成一个热重载开发服务器 --
+`modal serve`命令生成一个热重载开发服务器——
 尝试编辑上面的`ui_args`中的`title`并观察服务器重新部署。
 
 此临时部署与您的终端会话相关联。
 要永久部署，请运行
 
 ```bash
-modal deploy 07_web_endponts/fastrtc_flip_webcam.py
+modal deploy 07_web/fastrtc_flip_webcam.py
 ```
 
 请注意，Modal 是一个无服务器平台，具有[基于使用的定价](https://modal.com/pricing)，
@@ -184,7 +183,7 @@ modal deploy 07_web_endponts/fastrtc_flip_webcam.py
 ## 附录
 
 这个 FastRTC 应用程序非常类似于“hello world”或“echo server”
-FastRTC 的：它只是翻转传入的网络摄像头流并添加一条“hello”消息。
+FastRTC 的功能：它只是翻转传入的网络摄像头流并添加一条“hello”消息。
 该逻辑如下所示。
 
 ```python

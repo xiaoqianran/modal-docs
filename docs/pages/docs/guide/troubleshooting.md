@@ -79,7 +79,7 @@ Certain software libraries will detect this and report a warning. These warnings
 actually implements Linux kernel features from versions 5.15+.
 
 If the outdated kernel version reporting creates errors in your application please contact us [in our Slack](https://modal.com/slack).
-Alternatively, the [VM runtime](/docs/guide/sandboxes#runtimes) runs a real, up-to-date Linux kernel.
+Alternatively, the [VM runtime](/docs/guide/runtime-and-platform#runtime) runs a real, up-to-date Linux kernel.
 
 ## CUDA driver initialization failed on L4 GPU type
 

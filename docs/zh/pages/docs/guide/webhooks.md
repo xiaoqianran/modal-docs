@@ -309,9 +309,6 @@ def my_file_server():
 外部网络接口，而不仅仅是本地主机。这通常意味着绑定
 到`0.0.0.0`而不是`127.0.0.1`。
 
-例如，请参阅我们如何提供服务 [Streamlit](/docs/examples/serve_streamlit) 的示例以及
-模态上的 [vLLM](/docs/examples/vllm_inference)。
-
 ## 通过参数化函数提供多种配置
 
 在 Modal 上启动 ASGI/WSGI 应用程序或 Web 服务器的 Python 函数
@@ -345,10 +342,10 @@ curl https://ecorp--server-files.modal.run?root=%2F	# don't forget to URL encode
 有关详细信息，请参阅[参数化函数指南](/docs/guide/parametrized-functions)。
 
 ## WebSockets
+
 带有`@modal.web_server`、`@modal.asgi_app`或`@modal.wsgi_app`注释的函数也支持
 WebSocket 协议。请咨询您的 Web 框架以获取适当的文档
 关于如何将 WebSockets 与该库一起使用。
-
 Modal 上的 WebSockets 为每个连接维护一个函数调用，这可以是
 对于保持状态很有用。大多数时候，您需要设置您的
 处理函数[允许并发输入](/docs/guide/concurrent-inputs)，
@@ -372,7 +369,6 @@ HTTP/2) 或 [RFC 7692](https://datatracker.ietf.org/doc/html/rfc7692)
 URL 可以由同一个容器处理。超出此限制，需额外
 容器将启动以水平扩展您的应用程序。当您到达
 函数对容器的限制，请求将排队等待处理。
-
 每个函数对传入请求都有速率限制。默认情况下，此设置为
 每个函数每秒 200 个函数调用或 HTTP 请求，突发次数高达
 15 秒的流量。工作区中的函数也共享工作区范围的

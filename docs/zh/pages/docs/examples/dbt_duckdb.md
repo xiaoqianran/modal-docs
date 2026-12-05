@@ -15,9 +15,8 @@
 
 ## 配置 Modal、S3 和 DBT
 
-源代码中唯一需要更新的是 S3 存储桶名称。AWS S3 存储桶名称是全球唯一的，我们使用此源中的存储桶名称来托管此示例。
-
-更新下面的 `BUCKET_NAME` 变量以及对原始值的任何引用
+源代码中唯一需要更新的是 S3 存储桶名称。
+AWS S3 存储桶名称是全局唯一的，因此请使用您自己的存储桶的名称。更新下面的 `BUCKET_NAME` 变量以及对原始值的任何引用
 `sample_proj_duckdb_s3/models/`内。下面的 AWS IAM 策略还包括存储桶
 名称并且必须更新。
 
@@ -77,6 +76,7 @@ app = modal.App(name="example-dbt-duckdb", image=dbt_image)
 dbt_target = modal.Volume.from_name("dbt-target-vol", create_if_missing=True)
 
 ```
+
 我们还需要通过 AWS 进行身份验证才能将数据存储在 S3 中。
 
 ```python
@@ -86,7 +86,6 @@ s3_secret = modal.Secret.from_name(
 )
 
 ```
-
 使用 [Secrets 仪表板](https://modal.com/secrets) 中的“AWS”模板创建此 Secret。
 下面我们将使用模态函数中提供的凭据来创建 S3 存储桶并
 使用 `.parquet` 数据填充它，因此请务必提供用户的凭据
@@ -113,8 +112,9 @@ s3_secret = modal.Secret.from_name(
 }
 ```
 
-## 上传种子数据为了给DBT提供源数据摄取和转换，
-我们有下面的 `create_source_data` 函数，它创建一个 AWS S3 存储桶并
+## 上传种子数据
+
+为了给DBT提供源数据摄取和转换，我们有下面的 `create_source_data` 函数，它创建一个 AWS S3 存储桶并
 使用基于 `seeds/` 目录中的 CSV 数据的 Parquet 文件填充它。
 
 您可以通过在 Modal 上运行此脚本来启动它：
@@ -163,6 +163,7 @@ def create_source_data():
 ```
 
 ## 使用 Modal 在云端运行 DBT
+
 Modal 可以轻松地在云端运行 Python 代码。
 而且DBT是一个Python工具，因此使用Modal运行DBT很容易：
 下面，我们导入 `dbt` 库的 `dbtRunner` 来传递来自我们的命令
@@ -191,7 +192,9 @@ def run(command: str) -> None:
 
 `modal run dbt_duckdb.py::run --command run`
 
-成功运行将记录如下内容：```
+成功运行将记录如下内容：
+
+```
 03:41:04  Running with dbt=1.5.0
 03:41:05  Found 5 models, 8 tests, 0 snapshots, 0 analyses, 313 macros, 0 operations, 3 seed files, 3 sources, 0 exposures, 0 metrics, 0 groups
 03:41:05
@@ -212,9 +215,7 @@ def run(command: str) -> None:
 03:41:08  Completed successfully
 03:41:08
 03:41:08  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 TOTAL=5
-```
-
-在 SQL 模板中查找 `'materialized='external'` DBT 配置
+```在 SQL 模板中查找 `'materialized='external'` DBT 配置
 看看`dbt-duckdb`如何将转换后的数据写回AWS S3！
 
 运行`run`命令并看到成功后，检查包含的内容
@@ -256,10 +257,10 @@ modal deploy dbt_duckdb.py
 # ...
 # Created web function serve_dbt_docs => <output-url>
 ```
-如果您导航到输出 URL，您应该会看到类似的内容
-[![dbt 文档示例](./dbt_docs.png)](https://modal-examples--example-dbt-duckdb-serve-dbt-docs.modal.run)
+如果导航到输出 URL，您应该会看到如下内容：
 
-您还可以在[此处](https://modal-examples--example-dbt-duckdb-serve-dbt-docs.modal.run)查看我们的文档实例。
+![dbt 文档示例](./dbt_docs.png)
+
 该应用程序将“无服务器”地提供服务——它将自动扩展或缩小
 在使用量增加或减少期间，您根本不需要付费
 当它缩放到零时。

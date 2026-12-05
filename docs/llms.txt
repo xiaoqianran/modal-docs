@@ -37,11 +37,15 @@ The docs are organized into three main sections:
 - Sandboxes
   - [Sandboxes](https://modal.com/docs/guide/sandboxes.md)
   - [Running commands](https://modal.com/docs/guide/sandbox-spawn.md)
-  - [Networking and security](https://modal.com/docs/guide/sandbox-networking.md)
-  - [Outbound Policies](https://modal.com/docs/guide/outbound-policies.md)
-  - [File access](https://modal.com/docs/guide/sandbox-files.md)
+  - [Scale](https://modal.com/docs/guide/sandbox-scale.md)
+  - [Persistence](https://modal.com/docs/guide/sandbox-persistence.md)
   - [Snapshots](https://modal.com/docs/guide/sandbox-snapshots.md)
-  - [Exit Snapshots (Beta)](https://modal.com/docs/guide/sandbox-exit-snapshots.md)
+  - [File Access](https://modal.com/docs/guide/sandbox-files.md)
+  - [Sandbox Networking](https://modal.com/docs/guide/sandbox-networking.md)
+  - [Outbound Policies](https://modal.com/docs/guide/outbound-policies.md)
+  - [Security and Isolation](https://modal.com/docs/guide/sandbox-security-and-isolation.md)
+  - [Runtime and Platform](https://modal.com/docs/guide/runtime-and-platform.md)
+  - [Windows Sandboxes (Alpha)](https://modal.com/docs/guide/sandbox-windows.md)
   - [Pricing and resources](https://modal.com/docs/guide/sandbox-resources.md)
   - [Sidecars (Beta)](https://modal.com/docs/guide/sandbox-sidecars.md)
 - Model APIs
@@ -218,7 +222,6 @@ The docs are organized into three main sections:
 - Hosting popular libraries
   - [YOLO: Fine-tune and serve computer vision models](https://modal.com/docs/examples/finetune_yolo.md)
   - [Blender: Build a 3D render farm](https://modal.com/docs/examples/blender_video.md)
-  - [Streamlit: Run and deploy Streamlit apps](https://modal.com/docs/examples/serve_streamlit.md)
   - [SQLite: Publish explorable data with Datasette](https://modal.com/docs/examples/cron_datasette.md)
   - [Algolia: Build docsearch with a crawler](https://modal.com/docs/examples/algolia_indexer.md)
 - Connecting to other APIs

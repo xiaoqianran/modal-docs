@@ -80,7 +80,7 @@ gVisor，我们的安全运行时之一，[报告了一个具有误导性的旧]
 实际上实现了 5.15+ 版本的 Linux 内核功能。
 
 如果过时的内核版本报告在您的应用程序中造成错误，请联系我们[在我们的 Slack 中](https://modal.com/slack)。
-或者，[VM 运行时](/docs/guide/sandboxes#runtimes) 运行真实的、最新的 Linux 内核。
+或者，[VM 运行时](/docs/guide/runtime-and-platform#runtime) 运行真实的、最新的 Linux 内核。
 
 ## L4 GPU 类型上的 CUDA 驱动程序初始化失败
 

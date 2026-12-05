@@ -747,164 +747,7 @@ fmt.Println(returnCodeSb) // 137
 
 {/snippet} </CodeTabs>
 
-## Runtimes
-
-Sandboxes run on one of two runtimes:
-
-* [**gVisor**](https://gvisor.dev/), a container runtime developed by Google,
-  provides strong isolation and is suitable for most workloads.
-* **VMs** run the Sandbox in a virtual machine with its own Linux kernel. Use
-  the VM runtime for workloads that expect a full Linux environment, such as
-  running Docker inside the Sandbox, mounting
-  [FUSE](https://man7.org/linux/man-pages/man4/fuse.4.html) filesystems, or
-  managing resources with nested
-  [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html).
-
-Switch runtimes via the `runtime` parameter, or leave unset to let Modal choose for you.
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(app=sb_app, runtime="vm")  # or: runtime="gvisor"
-p = sb.exec("uname", "-srn")
-print(p.stdout.read()) # Linux modal 7.2.6
-sb.terminate()
-```
-
-{/snippet}
-
-{#snippet javascript()}
-
-```javascript notest
-const sb = await modal.sandboxes.create(app, image, { runtime: "vm" });
-
-const p = await sb.exec(["uname", "-srn"]);
-console.log(await p.stdout.readText()); // Linux modal 7.2.6
-```
-
-{/snippet}
-
-{#snippet go()}
-
-```go notest
-sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-	Runtime: modal.SandboxRuntimeVM,
-})
-p, err := sb.Exec(ctx, []string{"uname", "-srn"}, nil)
-stdout, err := io.ReadAll(p.Stdout)
-fmt.Println(string(stdout)) // Linux modal 7.2.6
-```
-
-{/snippet} </CodeTabs>
-
-[GPU](/docs/guide/gpu) Sandboxes are only supported with `runtime="gvisor"`.
-
-### Running Docker in a Sandbox
-
-Use the VM runtime to run Docker in a Sandbox. Start `dockerd` as the Sandbox
-entrypoint and run containers with `sb.exec`. Containers on the Docker bridge
-can reach each other, and `/var/lib/docker` is included in
-[Filesystem Snapshots](/docs/guide/sandbox-snapshots#filesystem-snapshots).
-
-<CodeTabs>
-  {#snippet python()}
-
-```python notest
-# The named Image has Docker installed. It was built and published ahead of time:
-#
-#     image = (
-#         modal.Image.from_registry("ubuntu:24.04")
-#         .env({"DEBIAN_FRONTEND": "noninteractive"})
-#         .apt_install("docker.io")
-#     )
-#     image.build(sb_app).publish("sandbox-docker")
-
-sb = modal.Sandbox.create(
-    "dockerd",
-    app=sb_app,
-    # prefer named Images in Sandboxes to ensure they are never built during Sandbox launch
-    image=modal.Image.from_name("sandbox-docker"),
-    runtime="vm",
-    readiness_probe=modal.Probe.with_exec("docker", "info", interval_ms=500),
-)
-sb.wait_until_ready()
-
-p = sb.exec("docker", "run", "--rm", "alpine", "echo", "hello from Docker")
-p.wait()
-print(p.stdout.read())
-
-sb.terminate()
-```
-
-{/snippet}
-
-{#snippet javascript()}
-
-```javascript notest
-import { Probe } from "modal";
-
-const dockerImage = modal.images
-  .fromRegistry("ubuntu:24.04")
-  .dockerfileCommands([
-    "ENV DEBIAN_FRONTEND=noninteractive",
-    "RUN apt-get update && apt-get install -y docker.io",
-  ]);
-
-const sb = await modal.sandboxes.create(app, dockerImage, {
-  command: ["dockerd"],
-  runtime: "vm",
-  readinessProbe: Probe.withExec(["docker", "info"], {
-    intervalMs: 500,
-  }),
-});
-await sb.waitUntilReady();
-
-const p = await sb.exec(
-  ["docker", "run", "--rm", "alpine", "echo", "hello from Docker"],
-  { stdout: "pipe" },
-);
-await p.wait();
-console.log(await p.stdout.readText());
-
-await sb.terminate();
-```
-
-{/snippet}
-
-{#snippet go()}
-
-```go notest
-dockerImage := mc.Images.FromRegistry("ubuntu:24.04", nil).DockerfileCommands([]string{
-	"ENV DEBIAN_FRONTEND=noninteractive",
-	"RUN apt-get update && apt-get install -y docker.io",
-}, nil)
-probe, _ := modal.NewExecProbe(
-	[]string{"docker", "info"},
-	&modal.ExecProbeParams{Interval: 500 * time.Millisecond},
-)
-sb, _ := mc.Sandboxes.Create(ctx, app, dockerImage, &modal.SandboxCreateParams{
-	Command:        []string{"dockerd"},
-	Runtime:        modal.SandboxRuntimeVM,
-	ReadinessProbe: probe,
-})
-sb.WaitUntilReady(ctx, 5*time.Minute, nil)
-
-p, _ := sb.Exec(ctx, []string{
-	"docker", "run", "--rm", "alpine", "echo", "hello from Docker",
-}, &modal.SandboxExecParams{Stdout: modal.Pipe})
-p.Wait(ctx, nil)
-stdout, _ := io.ReadAll(p.Stdout)
-fmt.Println(string(stdout))
-
-sb.Terminate(ctx, nil)
-```
-
-{/snippet} </CodeTabs>
-
-## Environments
-
-### Environment variables
+## Environment variables
 
 You can set environment variables using inline secrets:
 
@@ -970,18 +813,18 @@ fmt.Println(string(stdout))
 
 {/snippet} </CodeTabs>
 
-### OIDC identity tokens
+## OIDC identity tokens
 
 Pass `include_oidc_identity_token=True` to `modal.Sandbox.create` to inject a
 `MODAL_IDENTITY_TOKEN` environment variable containing an OIDC token into the
 Sandbox. See the [OIDC integration guide](/docs/guide/oidc-integration) for
 details.
 
-### Custom Images
+## Custom Images
 
 Sandboxes support [custom images](/docs/guide/images) just as Functions do. These can be defined using [method chaining](/docs/guide/images) or by referencing an [existing Image in an external container registry](/docs/guide/existing-images).
 
-#### Separating Image builds from Sandbox creation
+### Separating Image builds from Sandbox creation
 
 To avoid blocking creation of new Sandboxes on rebuilding an invalidated Image,
 it's recommended to use Modal's named Images with sandboxes, rather than using

@@ -49,20 +49,20 @@ Sidecars 通过 Sandbox 上的 sidecars 界面进行管理
 * 独立于主沙盒容器运行自己的映像。
 * 与主 Sandbox 容器和其他 Sidecar 容器隔离
 与单独沙箱相同的隔离边界：gVisor 或 VM，具体取决于
-  沙盒的[运行时](/docs/guide/sandboxes#runtimes)。
+  沙箱的[运行时](/docs/guide/runtime-and-platform#runtime)。
 * 可以通过内部桥接网络与主沙箱容器进行通信
   和其他边车容器。在我们的基准测试中，沙箱之间的通信
   它的 Sidecar 比独立沙箱之间的速度至少快 3 倍
   同一地区。
 * 通过Modal SDK创建，而不是从Sandbox内部创建，因此代码运行
-  在主沙盒容器中无法创建或修改它。
+  在主沙箱容器中无法创建或修改它。
 * 可以在沙盒的生命周期内动态创建、终止和替换。
   终止沙盒会停止其所有 Sidecar。
-* 拥有自己的[出站网络策略](#outbound-access-control)，独立于主沙盒容器。
+* 拥有自己的[出站网络策略](#outbound-access-control)，独立于主沙箱容器。
 * 共享Sandbox的CPU和内存，这使得Sidecars更具成本效益
   而不是在多个沙箱中运行相同的进程。参见
   [资源配置](#resource-configuration)。
-* 支持像主沙箱容器一样执行命令。
+* 支持像主沙盒容器一样执行命令。
 
 ## 用法
 
@@ -525,11 +525,11 @@ Sidecar 不支持`block_network`，因为完全网络阻塞的 Sidecar
 
 Sidecar的出站网络策略在Sidecar创建时就固定了。
 在运行时更新沙盒的出站策略只会更改主容器的
-政策，并且永远不会影响 Sidecar。要更改 Sidecar 的策略，请将其终止
+政策并且永远不会影响 Sidecars。要更改 Sidecar 的策略，请将其终止
 并创建一个替代品。
 
 |选项|沙箱（主容器）|边车 || -------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| `block_network` |支持 |不支持。使用空的`outbound_cidr_allowlist`|
+| `block_network` |支持 |不支持。使用空的`outbound_cidr_allowlist` |
 | [出站政策](/docs/guide/outbound-policies) (`outbound_policy`) |支持 |不支持。使用下面的许可名单 |
 | `outbound_cidr_allowlist` |已弃用 |支持，按 Sidecar 设置 |
 | `outbound_domain_allowlist` |已弃用 |支持，按 Sidecar 设置 |
@@ -553,7 +553,7 @@ Sidecars 可用于检查来自主沙箱的传出 HTTPS 流量
 通常，应用程序需要支持显式代理配置，例如
 尊重 `HTTPS_PROXY` 环境变量，通过 Sidecar 路由流量。
 要包含来自**代理不知道**应用程序的 HTTPS 流量（端口 443 上的 TCP），您可以
-设置路由 **所有** 出站的实验性 `proxy_traffic_via_sidecar` 选项
+设置路由**所有**出站的实验性`proxy_traffic_via_sidecar`选项
 来自主 Sandbox 容器的 HTTPS 流量通过 Sidecar。
 
 <CodeTabs>
@@ -614,7 +614,7 @@ Sidecar 接收原始 TLS 流并且必须读取目标主机名
 请求过滤器。
 
 仅中继从主容器到端口 443 的 TCP 流量。出口从
-代理 Sidecar 本身以及来自任何其他 Sidecar 的代理 Sidecar 不会被中继并遵循
+代理 Sidecar 本身以及来自任何其他 Sidecar 的代理 Sidecar 不会被转发并遵循
 每个容器自己的[出站访问控制](#outbound-access-control)。
 继电器闭合失败。直到具有配置名称的 Sidecar 运行为止，
 退出后，来自主容器的 HTTPS 连接将被拒绝
@@ -669,7 +669,7 @@ Sidecars可以直接连接到主容器上的每个端口，包括
 
 在 VM 运行时上，启动 Sandbox 时需要为任何 Sidecar 预留内存。
 预留空间是从主 VM 的内存中划分出来的：它以 `memory - reserve` 启动，并且如果
-沙箱使用[内存爆发](/docs/guide/sandbox-resources)，永远不会超过`limit - reserve`，
+沙盒使用[内存爆发](/docs/guide/sandbox-resources)，永远不会超过`limit - reserve`，
 留下边车的储备。该请求必须为主虚拟机留下至少 1024 MiB。与每一个Sidecar 启动时，您可以指定用于该 Sidecar 的储备量，或者保留
 选项为空以使用全部剩余储备：
 

@@ -14,7 +14,7 @@ Meet your new serverless cloud data warehouse, powered by Modal!
 ## Configure Modal, S3, and DBT
 
 The only thing in the source code that you must update is the S3 bucket name.
-AWS S3 bucket names are globally unique, and the one in this source is used by us to host this example.
+AWS S3 bucket names are globally unique, so use the name of your own bucket.
 
 Update the `BUCKET_NAME` variable below and also any references to the original value
 within `sample_proj_duckdb_s3/models/`. The AWS IAM policy below also includes the bucket
@@ -262,10 +262,10 @@ modal deploy dbt_duckdb.py
 # Created web function serve_dbt_docs => <output-url>
 ```
 
-If you navigate to the output URL, you should see something like
-[![example dbt docs](./dbt_docs.png)](https://modal-examples--example-dbt-duckdb-serve-dbt-docs.modal.run)
+If you navigate to the output URL, you should see something like this:
 
-You can also check out our instance of the docs [here](https://modal-examples--example-dbt-duckdb-serve-dbt-docs.modal.run).
+![example dbt docs](./dbt_docs.png)
+
 The app will be served "serverlessly" -- it will automatically scale up or down
 during periods of increased or decreased usage, and you won't be charged at all
 when it has scaled to zero.

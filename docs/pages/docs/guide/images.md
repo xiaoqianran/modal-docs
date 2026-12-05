@@ -40,7 +40,7 @@ methods like `pip_install` through wrappers of core container image build
 features like `RUN` and `ENV`. We'll cover each of these in this guide,
 along with tips and tricks for building Images effectively when using each tool.
 
-Note that Image builders run atop Modal's [gVisor runtime](/docs/guide/sandboxes#runtimes).
+Note that Image builders run atop Modal's [gVisor runtime](/docs/guide/runtime-and-platform#runtime).
 
 ## Add Python packages
 

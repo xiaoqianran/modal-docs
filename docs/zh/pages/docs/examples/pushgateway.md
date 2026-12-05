@@ -40,13 +40,13 @@ gw_image = (
 
 ## 启动 Pushgateway
 
-我们将把 Pushgateway 作为单独的 Modal 应用程序启动。这样我们就可以运行Pushgateway了
+我们将把 Pushgateway 作为一个单独的 Modal 应用程序启动。这样我们就可以运行Pushgateway了
 在后台，让我们的主应用程序向其推送指标。我们将使用`web_server`
 装饰器来公开 Pushgateway 的 Web 界面。注意，我们必须设置`max_containers=1`
 因为 Pushgateway 是一个单进程应用程序。如果我们启动多个实例，它们会
 互相冲突。
 
-这是一个示例配置，但生产就绪配置在两个方面有所不同：
+这是一个示例配置，但生产就绪配置将在两个方面有所不同：
 
 1. 您应该为Pushgateway设置身份验证。 Pushgateway 支持[基本身份验证](https://github.com/prometheus/pushgateway/blob/42c4075fc5e2564031f2852885cdb2f5d570f672/README.md#tls-and-basic-authentication)
    开箱即用。如果您需要更高级的身份验证，请考虑使用[Web功能层](https://modal.com/docs/guide/webhooks#authentication)
@@ -144,26 +144,26 @@ $ modal deploy pushgateway.py
 ✓ Created objects.
 ├── 🔨 Created mount /home/ec2-user/modal/examples/10_integrations/pushgateway.py
 ├── 🔨 Created function ExampleClientApplication.*.
-├── 🔨 Created web function serve => https://modal-examples--example-pushgateway-serve.modal.run
-└── 🔨 Created web function for ExampleClientApplication.hello => https://modal-examples--hello-pushgateway.modal.run
+├── 🔨 Created web function serve => https://<pushgateway-hostname>
+└── 🔨 Created web function for ExampleClientApplication.hello => https://<client-hostname>
 ✓ App deployed! 🎉
 ```
 
-您现在可以转到[客户端应用程序](https://modal-examples--hello-pushgateway.modal.run)
-和 [Pushgateway](https://modal-examples--example-pushgateway-serve.modal.run) URL 以查看正在推送的指标。
+您现在可以访问客户端应用程序和 Pushgateway URL 以查看正在推送的指标。
 
 ## 连接普罗米修斯
 
 现在我们在 Pushgateway 中有了指标，我们可以配置 Prometheus 来抓取它们。这个
 就像在 Prometheus 配置中添加新作业一样简单。这是一个配置示例
-片段：
+片段。将 `<pushgateway-hostname>` 替换为 `serve` 打印的主机名：
 
 ```yaml
 scrape_configs:
 - job_name: 'pushgateway'
+  scheme: https
   honor_labels: true # required so that the instance label is preserved
   static_configs:
-  - targets: ['modal-examples--example-pushgateway-serve.modal.run']
+  - targets: ['<pushgateway-hostname>']
 ```
 
 请注意，如果您为 Pushgateway 设置了自定义域，则目标将会有所不同，

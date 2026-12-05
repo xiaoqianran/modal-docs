@@ -119,7 +119,7 @@ func main() {
 
 {/片段} </CodeTabs>
 
-`exec` 返回一个进程对象，其中包含命令的标准输入、输出和
+`exec` 返回一个 [process](/docs/sdk/py/latest/container_process#containerprocess) 对象，其中包含命令的标准输入、输出和
 错误流。超时限制了命令可以运行的时间。
 
 ## 输入
@@ -127,8 +127,7 @@ func main() {
 要将数据发送到命令，请写入其标准输入，然后关闭流
 发出 EOF 信号：
 
-<CodeTabs>
-  {#snippet python()}
+<CodeTabs>{#snippet python()}
 
 ```python notest
 import asyncio
@@ -168,7 +167,9 @@ await p.wait();
 await sb.terminate();
 ```
 
-{/片段}{#snippet go()}
+{/片段}
+
+{#snippet go()}
 
 ```go notest
 sb, _ := mc.Sandboxes.Create(ctx, app, image, nil)
@@ -295,7 +296,6 @@ sb.Terminate(ctx, nil)
 {/片段} </CodeTabs>
 
 ### 流类型
-
 默认情况下，每个流都是通过管道传输的：Modal 保留其输出，以便您的客户端可以读取
 它。使用 `stdout` 和 `stderr` 选项来丢弃流的输出。
 
@@ -415,3 +415,7 @@ sb.Terminate(ctx, nil)
 仍在运行，读取会阻塞，直到进程完成。执行后
 完成后，您最多可以阅读其输出 10 分钟。模态然后丢弃
 输出，因此稍后读取将失败。
+
+## 性能和吞吐量
+
+Exec 可以在短短 3 毫秒内完成端到端，沙箱每秒可以支持大约 150-200 个并发 exec。但是，高并发时端到端延迟会降低，因此建议保持 16 个或更少的并发执行。

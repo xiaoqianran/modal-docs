@@ -42,7 +42,7 @@ Python 安装与本地 Python 相同的次要版本 `v3.x`
 `RUN` 和 `ENV` 等功能。我们将在本指南中介绍每一个内容，
 以及使用每个工具时有效构建图像的提示和技巧。
 
-请注意，图像构建器在 Modal 的 [gVisor 运行时](/docs/guide/sandboxes#runtimes) 之上运行。
+请注意，图像构建器在 Modal 的 [gVisor 运行时](/docs/guide/runtime-and-platform#runtime) 之上运行。
 
 ## 添加Python包
 

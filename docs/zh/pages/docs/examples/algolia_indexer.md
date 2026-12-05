@@ -4,8 +4,7 @@
 
 本教程向您展示如何使用 Modal 运行 [Algolia docsearch
 爬虫](https://docsearch.algolia.com/docs/legacy/run-your-own/) 来索引您的
-网站并使其可搜索。这不仅仅是示例代码 - 我们运行相同的代码
-生产中的代码可支持此页面上的搜索（`Ctrl+K` 来尝试一下！）。
+网站并使其可搜索。
 
 ## 基本设置
 
@@ -21,10 +20,9 @@ import modal
 ```
 
 Modal 可以让你[使用和扩展现有的 Docker 镜像](https://modal.com/docs/guide/custom-container#use-an-existing-container-image-with-from_registry)，
-只要他们有 `python` 和 `pip` 可用。我们将使用 Algolia 构建的官方爬虫镜像，带有一个小的调整：由于该图像具有 `python` 符号链接到 `python3.6` 并且 Modal 与 Python 3.6 不兼容，因此我们
-安装 Python 3.11 并将其符号链接为 `python` 可执行文件。
-
-```python
+只要他们有 `python` 和 `pip` 可用。我们将使用 Algolia 构建的官方爬虫镜像，带有一个小的
+调整：由于该图像具有 `python` 符号链接到 `python3.6` 并且 Modal 与 Python 3.6 不兼容，因此我们
+安装 Python 3.11 并将其符号链接为 `python` 可执行文件。```python
 algolia_image = modal.Image.from_registry(
     "algolia/docsearch-scraper:v1.16.0",
     add_python="3.11",
@@ -132,7 +130,7 @@ CONFIG = {
 ## 实际功能
 
 我们希望从 CI/CD 管道触发我们的爬虫，因此我们将其作为
-[Web函数](https://modal.com/docs/guide/webhooks)，可以在部署期间由`GET`请求触发。
+[Web 函数](https://modal.com/docs/guide/webhooks)，可以在部署期间由 `GET` 请求触发。
 您还可以考虑按[计划](https://modal.com/docs/guide/cron)运行爬虫。
 
 Algolia爬虫是为Python 3.6编写的，需要在为其创建的`pipenv`中运行，
@@ -151,7 +149,9 @@ def crawl():
     )
 
 
-```我们希望能够通过 webhook 触发此功能。
+```
+
+我们希望能够通过 webhook 触发此功能。
 
 ```python
 @app.function(image=modal.Image.debian_slim().uv_pip_install("fastapi[standard]"))
@@ -163,9 +163,7 @@ def crawl_webhook():
 
 ```
 
-## 部署索引器
-
-这就是我们需要的所有代码！要部署您的应用程序，请运行
+## 部署索引器这就是我们需要的所有代码！要部署您的应用程序，请运行
 
 ```shell
 modal deploy algolia_indexer.py

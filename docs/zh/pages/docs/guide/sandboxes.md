@@ -265,7 +265,7 @@ func main() {
 
 {/片段} </CodeTabs>
 
-沙箱按`max(request, actual)`计费。看
+沙箱的收费为`max(request, actual)`。看
 [沙盒定价](/pricing#sandboxes) 了解费率。
 
 ## 生命周期
@@ -279,15 +279,15 @@ func main() {
 生命周期事件按顺序为：
 
 1. **已创建** — 已向 Modal 请求并注册沙盒。在此
-   指出 Sandbox 对象存在并具有 ID，但没有计算资源
+   指出 Sandbox 对象存在并具有 ID，但尚未使用任何计算资源
    尚未分配。这是调用`Sandbox.create`后的初始状态。
 
-2. **已安排** — 沙盒已安排给特定工作人员。的
+2. **已安排** — 沙箱已安排给特定工作人员。的
    工作人员现在正在配置沙箱所需的资源（CPU、内存、GPU、
    卷等）并准备容器环境。沙盒将
-   容器完全初始化后，过渡到 **Started**。
+   容器完全初始化后，转换到 **Started**。
 
-3. **开始** — 沙箱的容器已在工作人员上启动，并且
+3. **开始** — 沙盒的容器已在工作人员上启动，并且
    入口点进程（如果有）正在运行。此时就可以开始执行了
    沙盒内的命令带有`sandbox.exec(...)`。网络隧道和容量
    坐骑处于活动状态。
@@ -298,7 +298,7 @@ func main() {
    在处理请求之前需要预热时间。如果就绪探针是
    未配置，一旦沙盒启动，就会触发此事件。
 
-5. **完成** — 沙箱已停止运行。这可能会发生在几个人身上
+5. **完成** — 沙盒已停止运行。这可能会发生在几个人身上
    原因：入口点进程自行退出，沙箱被显式地退出
    终止（通过仪表板或`sandbox.terminate()`），超时或空闲超时
    已达到，或发生内存不足的情况。完成后，不再继续
@@ -353,7 +353,7 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 
 ### 空闲超时
 
-沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙箱被视为处于活动状态：
+沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙盒被视为处于活动状态：
 
 1.它有一个正在运行的活动[命令](/docs/guide/sandbox-spawn)（通过[`sb.exec(...)`](/docs/sdk/py/latest/Sandbox#exec)）
 2.它的标准输入正在被写入（通过[`sb.stdin.write()`](/docs/sdk/py/latest/Sandbox#stdin)）
@@ -369,7 +369,7 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 可观察到此启动阶段通常需要多长时间。
 
 就绪探测是检查 Modal 是否在沙箱内自动运行
-可配置的间隔。在沙盒上调用 `wait_until_ready()` 将被阻止，直到
+可配置的间隔。在沙箱上调用 `wait_until_ready()` 将被阻止，直到
 探测成功，或者如果未配置探测，则在沙盒启动时成功。
 
 有两种类型的就绪探针：
@@ -654,7 +654,7 @@ if err := sb.WaitUntilReady(ctx, 5*time.Minute); err != nil {
 ```
 
 {/片段} </CodeTabs>
-沙盒终止后调用`wait_until_ready()`将引发
+沙箱终止后调用`wait_until_ready()`将引发
 错误。如果沙箱已经准备好，该方法立即返回。
 
 ## 返回代码
@@ -663,8 +663,9 @@ if err := sb.WaitUntilReady(ctx, 5*time.Minute); err != nil {
 
 它们可用于以下两者：
 
-* 沙箱中的进程（通过 [`ContainerProcess.returncode`](/docs/sdk/py/latest/container_process#returncode) / [`ContainerProcess.poll()`](/docs/sdk/py/latest/container_process#poll))
-* 沙箱本身（通过 [`Sandbox.returncode`](/docs/sdk/py/latest/Sandbox#returncode) / [`Sandbox.poll()`](/docs/sdk/py/latest/Sandbox#poll))<CodeTabs>
+* 沙箱中的进程（通过 [`ContainerProcess.returncode`](/docs/sdk/py/latest/container_process#returncode) / [`ContainerProcess.poll()`](/docs/sdk/py/latest/container_process#poll))* 沙箱本身（通过 [`Sandbox.returncode`](/docs/sdk/py/latest/Sandbox#returncode) / [`Sandbox.poll()`](/docs/sdk/py/latest/Sandbox#poll))
+
+<CodeTabs>
   {#snippet python()}
 
 ```python fixture:sb_app
@@ -737,163 +738,7 @@ fmt.Println(returnCodeSb) // 137
 
 {/片段} </CodeTabs>
 
-## 运行时
-
-沙箱在两个运行时之一上运行：
-
-* [**gVisor**](https://gvisor.dev/)，Google 开发的容器运行时，
-  提供强隔离，适合大多数工作负载。
-* **虚拟机** 在具有自己的 Linux 内核的虚拟机中运行沙箱。使用
-  适用于需要完整 Linux 环境的工作负载的 VM 运行时，例如
-  在沙箱内运行 Docker，安装
-  [FUSE](https://man7.org/linux/man-pages/man4/fuse.4.html) 文件系统，或
-使用嵌套管理资源
-  [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html)。
-
-通过 `runtime` 参数切换运行时，或者保持未设置状态，让 Modal 为您选择。
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(app=sb_app, runtime="vm")  # or: runtime="gvisor"
-p = sb.exec("uname", "-srn")
-print(p.stdout.read()) # Linux modal 7.2.6
-sb.terminate()
-```
-
-{/片段}
-
-{#snippet javascript()}
-
-```javascript notest
-const sb = await modal.sandboxes.create(app, image, { runtime: "vm" });
-
-const p = await sb.exec(["uname", "-srn"]);
-console.log(await p.stdout.readText()); // Linux modal 7.2.6
-```
-
-{/片段}
-
-{#snippet go()}
-
-```go notest
-sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-	Runtime: modal.SandboxRuntimeVM,
-})
-p, err := sb.Exec(ctx, []string{"uname", "-srn"}, nil)
-stdout, err := io.ReadAll(p.Stdout)
-fmt.Println(string(stdout)) // Linux modal 7.2.6
-```
-
-{/片段} </CodeTabs>
-
-[GPU](/docs/guide/gpu) 沙箱仅支持 `runtime="gvisor"`。
-
-### 在沙箱中运行 Docker
-
-使用VM运行时在沙箱中运行Docker。启动 `dockerd` 作为沙箱
-入口点并使用 `sb.exec` 运行容器。 Docker 桥上的容器
-可以互相到达，`/var/lib/docker`包含在[文件系统快照](/docs/guide/sandbox-snapshots#filesystem-snapshots)。
-
-<CodeTabs>
-  {#snippet python()}
-
-```python notest
-# The named Image has Docker installed. It was built and published ahead of time:
-#
-#     image = (
-#         modal.Image.from_registry("ubuntu:24.04")
-#         .env({"DEBIAN_FRONTEND": "noninteractive"})
-#         .apt_install("docker.io")
-#     )
-#     image.build(sb_app).publish("sandbox-docker")
-
-sb = modal.Sandbox.create(
-    "dockerd",
-    app=sb_app,
-    # prefer named Images in Sandboxes to ensure they are never built during Sandbox launch
-    image=modal.Image.from_name("sandbox-docker"),
-    runtime="vm",
-    readiness_probe=modal.Probe.with_exec("docker", "info", interval_ms=500),
-)
-sb.wait_until_ready()
-
-p = sb.exec("docker", "run", "--rm", "alpine", "echo", "hello from Docker")
-p.wait()
-print(p.stdout.read())
-
-sb.terminate()
-```
-
-{/片段}
-
-{#snippet javascript()}
-
-```javascript notest
-import { Probe } from "modal";
-
-const dockerImage = modal.images
-  .fromRegistry("ubuntu:24.04")
-  .dockerfileCommands([
-    "ENV DEBIAN_FRONTEND=noninteractive",
-    "RUN apt-get update && apt-get install -y docker.io",
-  ]);
-
-const sb = await modal.sandboxes.create(app, dockerImage, {
-  command: ["dockerd"],
-  runtime: "vm",
-  readinessProbe: Probe.withExec(["docker", "info"], {
-    intervalMs: 500,
-  }),
-});
-await sb.waitUntilReady();
-
-const p = await sb.exec(
-  ["docker", "run", "--rm", "alpine", "echo", "hello from Docker"],
-  { stdout: "pipe" },
-);
-await p.wait();
-console.log(await p.stdout.readText());
-
-await sb.terminate();
-```
-
-{/片段}
-
-{#snippet go()}
-
-```go notest
-dockerImage := mc.Images.FromRegistry("ubuntu:24.04", nil).DockerfileCommands([]string{
-	"ENV DEBIAN_FRONTEND=noninteractive",
-	"RUN apt-get update && apt-get install -y docker.io",
-}, nil)
-probe, _ := modal.NewExecProbe(
-	[]string{"docker", "info"},
-	&modal.ExecProbeParams{Interval: 500 * time.Millisecond},
-)
-sb, _ := mc.Sandboxes.Create(ctx, app, dockerImage, &modal.SandboxCreateParams{
-	Command:        []string{"dockerd"},
-	Runtime:        modal.SandboxRuntimeVM,
-	ReadinessProbe: probe,
-})
-sb.WaitUntilReady(ctx, 5*time.Minute, nil)
-
-p, _ := sb.Exec(ctx, []string{
-	"docker", "run", "--rm", "alpine", "echo", "hello from Docker",
-}, &modal.SandboxExecParams{Stdout: modal.Pipe})
-p.Wait(ctx, nil)
-stdout, _ := io.ReadAll(p.Stdout)
-fmt.Println(string(stdout))
-
-sb.Terminate(ctx, nil)
-```
-
-{/片段} </CodeTabs>
-
-## 环境
-
-### 环境变量
+## 环境变量
 
 您可以使用内联机密设置环境变量：
 
@@ -959,18 +804,18 @@ fmt.Println(string(stdout))
 
 {/片段} </CodeTabs>
 
-### OIDC 身份令牌
+## OIDC 身份代币
 
 将`include_oidc_identity_token=True`传递给`modal.Sandbox.create`来注入
 `MODAL_IDENTITY_TOKEN` 包含 OIDC 令牌的环境变量
 沙盒。请参阅 [OIDC 集成指南](/docs/guide/oidc-integration)
 详细信息。
 
-### 自定义图像
+## 自定义图像
 
 就像函数一样，沙箱支持[自定义图像](/docs/guide/images)。这些可以使用[方法链接](/docs/guide/images)或通过引用[外部容器注册表中的现有映像](/docs/guide/existing-images)来定义。
 
-#### 将镜像构建与沙箱创建分开
+### 将图像构建与沙箱创建分开
 
 为了避免在重建无效图像时阻止创建新沙箱，
 建议使用 Modal 的命名图像和沙箱，而不是使用

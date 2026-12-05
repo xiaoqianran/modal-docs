@@ -1,6 +1,6 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 网络和安全
+# 沙箱网络
 
 沙箱默认是安全的，这意味着默认沙箱具有
 无法接受传入的网络连接或访问您的 Modal 资源。
@@ -525,28 +525,9 @@ tunnels, _ := sb.Tunnels(ctx, 5*time.Minute, nil)
 tunnel := tunnels[8080]
 fmt.Println(tunnel.URL()) // https://[...].sandbox.example.com
 sb.Terminate(ctx, nil)
-```{/片段} </CodeTabs>
+```
 
-Modal will provision a TLS certificate automatically.生成的沙箱连接令牌
-for this sandbox will also use the custom domain.
+{/片段} </CodeTabs>
 
-## 安全模型
-
-Modal Sandboxes are isolated from the host and from other workloads by one of the two
-[runtimes](/docs/guide/sandboxes#runtimes) we offer:
-
-* **gVisor**: [gVisor](https://gvisor.dev/) is a container runtime developed by Google
-  that implements the Linux system call interface in userspace.系统调用来自
-  the Sandbox are handled by gVisor instead of the host kernel, giving stronger
-  比普通容器运行时隔离。
-* **虚拟机**：沙箱在其自己的虚拟机中运行，并具有自己的 Linux
-  内核，通过Linux由CPU的硬件虚拟化隔离
-  [KVM](https://docs.kernel.org/virt/kvm/index.html) 虚拟机管理程序。
-
-此页面上的[网络访问控制](#outbound-access-control) 适用于
-两个运行时。
-
-此外，沙盒无权访问您的 Modal 中的其他资源
-工作区的方式与模态函数的方式[默认](/docs/guide/restricted-access)相同。
-因此，任何恶意代码的传播半径都将被限制在沙箱内
-本身。
+Modal 将自动提供 TLS 证书。生成的沙箱连接令牌
+此沙箱还将使用自定义域。

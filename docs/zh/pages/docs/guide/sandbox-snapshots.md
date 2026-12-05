@@ -6,7 +6,7 @@
 并稍后恢复。这对于：
 
 * 减少启动延迟
-* 创建自定义环境供您的沙盒运行
+* 创建自定义环境供您的沙箱运行
 * 备份沙箱的状态以进行调试
 * 以相同的初始状态运行大规模实验
 * 分支沙箱的状态以独立测试不同的代码更改
@@ -21,7 +21,7 @@ Modal 目前支持三种不同类型的 Sandbox 快照：
 
 不同的快照类型有不同的保留策略：
 
-|快照类型 |默认保留期限 |
+|快照类型|默认保留期限 |
 | ------------------- | ------------------------ |
 |文件系统快照 |创建后 30 天 |
 |目录快照 |创建后 30 天 |
@@ -307,7 +307,7 @@ fmt.Println(strings.TrimSpace(string(stdout3))) // "setup done"
 ### 用法
 
 使用`snapshot_directory`对目录进行快照，
-`mount_image` 在目录路径上挂载以前的目录快照，
+`mount_image` 在目录路径上挂载先前的目录快照，
 和 `unmount_image` 稍后删除已安装的图像。
 要使用客户持有的密钥材料保护目录快照，请参阅
 [客户提供的加密密钥](/docs/guide/customer-supplied-encryption-keys#directory-snapshots)。
@@ -408,11 +408,11 @@ fmt.Println(strings.TrimSpace(string(stdout))) // "data"
 ```
 {/片段} </CodeTabs>
 
-### 卸载已安装的镜像
+### 卸载已安装的映像
 
 要卸载以前安装的映像，
 在您传递到 `mount_image` 的确切路径上调用 `unmount_image`。
-卸载后，该路径下的底层沙盒文件系统再次可见。
+卸载后，该路径下的底层沙箱文件系统再次可见。
 
 <CodeTabs>
   {#snippet python()}
@@ -445,9 +445,9 @@ _ = sb2.UnmountImage(ctx, "/project", nil)
 
 </Callout>沙箱内存快照是沙箱整个状态的副本，包括内存中和文件系统上的状态。稍后可以恢复这些快照以创建新的沙箱，它是原始沙箱的精确克隆。
 
-两个 [运行时](/docs/guide/sandboxes#runtimes) 都支持内存快照，我们建议将内存快照与 `runtime="vm"` 结合使用。
+两个 [运行时](/docs/guide/runtime-and-platform#runtime) 都支持内存快照，我们建议将内存快照与 `runtime="vm"` 结合使用。
 
-要拍摄内存快照，请创建一个启用内存快照的沙箱，然后调用其实验性快照方法，该方法返回一个`SandboxSnapshot`：
+要拍摄内存快照，请创建一个启用内存快照的沙盒，然后调用其实验性快照方法，该方法返回一个`SandboxSnapshot`：
 
 <CodeTabs>
   {#snippet python()}
@@ -687,12 +687,244 @@ snapshot2, _ := sandbox2.ExperimentalSnapshot(ctx, nil)
 * 启用内存快照创建的 Sandbox 只能在与原始 Sandbox 运行时完全相同的实例类型上进行恢复。鉴于莫代尔的运力多样化，这有时会导致调度延迟。
 * 启用内存快照创建的沙箱无法固定其区域，并且从内存快照恢复的沙箱会安排在原始实例类型可用的任何位置。
 
+## 退出快照
+
+<Callout variant="beta">
+退出快照不能保证沙盒的文件系统在罕见的硬件故障的情况下得以保留。如果您需要更强的持久性保证，请考虑使用 [Volumes](/docs/guide/volumes)。
+
+</Callout>
+
+退出快照拍摄[文件系统快照](#filesystem-snapshots)
+在正常和不正常的沙箱退出时自动执行，包括
+`terminate()`、入口点完成、空闲超时、生命周期到期和 OOM。
+
+当您在沙箱消失后想要文件系统状态时，这非常有用
+必须首先自己对文件系统进行快照。典型用途：
+
+* 在空闲超时后恢复代理或编码会话
+* 从意外退出的沙盒中恢复工作
+* 避免您自己的拆解和飞行中的手动快照之间的竞争
+
+### 用法
+
+通过在创建时设置 `enable_exit_snapshot` 来选择加入
+实验选项，然后获取结果[图像](/docs/guide/images)
+沙箱退出后：
+
+<CodeTabs>
+  {#snippet python()}
+
+```python notest
+import modal
+
+app = modal.App.lookup("exit-snapshot-example", create_if_missing=True)
+
+sb = modal.Sandbox.create(
+    "bash",
+    "-c",
+    "echo hello > /tmp/marker.txt",
+    app=app,
+    experimental_options={"enable_exit_snapshot": True},
+)
+sb.wait()
+
+image = sb._experimental_get_exit_snapshot()
+restored = modal.Sandbox.create(app=app, image=image)
+print(restored.filesystem.read_text("/tmp/marker.txt"))  # "hello\n"
+restored.terminate()
+```
+
+{/片段}
+{#snippet javascript()}
+
+```javascript notest
+import { ModalClient } from "modal";
+
+const modal = new ModalClient();
+const app = await modal.apps.fromName("exit-snapshot-example", {
+  createIfMissing: true,
+});
+const image = modal.images.fromRegistry("python:3.13-slim");
+
+const sb = await modal.sandboxes.create(app, image, {
+  command: ["bash", "-c", "echo hello > /tmp/marker.txt"],
+  experimentalOptions: { enable_exit_snapshot: true },
+});
+await sb.wait();
+
+const snapshot = await sb.experimentalGetExitSnapshot();
+const restored = await modal.sandboxes.create(app, snapshot);
+console.log(await restored.filesystem.readText("/tmp/marker.txt")); // "hello"
+await restored.terminate();
+```
+
+{/片段}
+{#snippet go()}
+
+```go notest
+package main
+
+import (
+	"context"
+	"fmt"
+
+	modal "github.com/modal-labs/modal-client/go"
+)
+
+func main() {
+	ctx := context.Background()
+	mc, _ := modal.NewClient()
+
+	app, _ := mc.Apps.FromName(ctx, "exit-snapshot-example", &modal.AppFromNameParams{
+		CreateIfMissing: true,
+	})
+	image := mc.Images.FromRegistry("python:3.13-slim", nil)
+
+	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+		Command:             []string{"bash", "-c", "echo hello > /tmp/marker.txt"},
+		ExperimentalOptions: map[string]any{"enable_exit_snapshot": true},
+	})
+	sb.Wait(ctx, nil)
+
+	snapshot, _ := sb.ExperimentalGetExitSnapshot(ctx, nil)
+	restored, _ := mc.Sandboxes.Create(ctx, app, snapshot, nil)
+	text, _ := restored.Filesystem.ReadText(ctx, "/tmp/marker.txt", nil)
+	fmt.Println(text) // "hello"
+	restored.Terminate(ctx, nil)
+}
+```
+
+{/片段} </CodeTabs>
+
+您还可以稍后通过 ID 重新连接到沙盒并获取退出快照
+从那个手柄。当创建和恢复发生在
+不同的流程：
+
+<CodeTabs>
+  {#snippet python()}
+
+```python notest
+import modal
+
+app = modal.App.lookup("exit-snapshot-example", create_if_missing=True)
+
+# Process A: create a Sandbox, do work, then let it idle out or terminate.
+sb = modal.Sandbox.create(
+    app=app,
+    experimental_options={"enable_exit_snapshot": True},
+)
+sb.filesystem.write_text("session state", "/workspace/state.txt")
+sandbox_id = sb.object_id
+sb.terminate(wait=True)
+
+# Process B: resume from the exit snapshot.
+sb = modal.Sandbox.from_id(sandbox_id)
+image = sb._experimental_get_exit_snapshot()
+sb2 = modal.Sandbox.create(app=app, image=image)
+print(sb2.filesystem.read_text("/workspace/state.txt"))  # "session state"
+sb2.terminate()
+```
+
+{/片段}
+{#snippet javascript()}
+
+```javascript notest
+// Process A: create a Sandbox, do work, then let it idle out or terminate.
+const sb = await modal.sandboxes.create(app, image, {
+  experimentalOptions: { enable_exit_snapshot: true },
+});
+await sb.filesystem.writeText("session state", "/workspace/state.txt");
+const sandboxId = sb.sandboxId;
+await sb.terminate({ wait: true });
+
+// Process B: resume from the exit snapshot.
+const sb1 = await modal.sandboxes.fromId(sandboxId);
+const snapshot = await sb1.experimentalGetExitSnapshot();
+const sb2 = await modal.sandboxes.create(app, snapshot);
+console.log(await sb2.filesystem.readText("/workspace/state.txt")); // "session state"
+await sb2.terminate();
+```
+
+{/片段}
+{#snippet go()}
+
+```go notest
+// Process A: create a Sandbox, do work, then let it idle out or terminate.
+sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+	ExperimentalOptions: map[string]any{"enable_exit_snapshot": true},
+})
+sb.Filesystem.WriteText(ctx, "session state", "/workspace/state.txt", nil)
+sandboxID := sb.SandboxID
+sb.Terminate(ctx, &modal.SandboxTerminateParams{Wait: true})
+
+// Process B: resume from the exit snapshot.
+sb, _ = mc.Sandboxes.FromID(ctx, sandboxID, nil)
+snapshot, _ := sb.ExperimentalGetExitSnapshot(ctx, nil)
+sb2, _ := mc.Sandboxes.Create(ctx, app, snapshot, nil)
+text, _ := sb2.Filesystem.ReadText(ctx, "/workspace/state.txt", nil)
+fmt.Println(text) // "session state"
+sb2.Terminate(ctx, nil)
+```
+
+{/片段} </CodeTabs>
+
+### 等待快照
+
+获取退出快照长轮询，直到快照到达终端
+状态。 timeout 参数控制等待的时间：
+
+|超时 |行为 |
+| ---------------- | ---------------------------------------------------------------- ||取消设置（默认）|等待快照成功或失败 |
+| `0` |立即检查；如果待处理，则会失败并显示 `TimeoutError` |
+| `> 0` |等待指定的持续时间 |
+
+成功时，该方法会返回一个 `Image`，您可以使用它来创建新的
+沙盒。
+
+### 错误
+
+获取退出快照可能会失败并出现以下错误：
+
+|错误 |当 |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| `SnapshotCreationError` |快照创建失败 |
+| `TimeoutError` |超时后仍待处理 |
+| `InvalidError` |沙盒上未启用退出快照，或超时为负数 |
+| `NotFoundError` |沙盒不再存在 |
+
+在 Python 中，这些都是 `modal.exception` 类。请注意，`TimeoutError` 是
+Modal 自己的类而不是 Python 的内置类，所以一个裸露的 `except TimeoutError`
+不会抓住它。
+
+＃＃＃ 保留退出快照 图像在创建后保留 30 天，与
+默认为[文件系统快照](#snapshot-retention)。
+之后，尝试使用该图像失败，并显示 `NotFoundError`。
+
+### 限制
+
+* **仅限文件系统。** 退出快照捕获沙箱文件系统，而不是
+  内存或目录挂载。
+* **仅限主容器。** [Sidecar 容器](/docs/guide/sandbox-sidecars)
+  不包括在内。
+* **每个快照最大 256 GiB 的已更改文件数据。** 此限制适用于
+  快照需要处理的文件的总大小。
+* **不包括抢占。** GPU 沙箱 [可能在抢占式上运行
+容量](/docs/guide/sandbox-resources#gpu-sandboxes)，以及抢占的
+  主机通常不会给沙盒足够的时间来退出
+  快照。这仅影响 GPU 沙箱 - CPU 沙箱不受影响
+  可抢占。如果您依赖 GPU 沙箱的退出快照，也
+  [文件系统快照](#filesystem-snapshots)
+  定期。
+* **快照失败会丢失沙盒的文件系统状态。** 如果您需要
+  定期持久化具有更强的持久性保证的状态，更喜欢
+  [卷](/docs/guide/volumes)。
+
 ## 保持沙箱状态
+
 要在沙箱会话中保留状态，您需要：
 
 1. **触发快照。** 快照是从沙箱外部触发的，通常是在终止之前。一种常见的模式是在沙箱内运行 exec 进程并等待其退出。一旦完成，控制器就会拍摄快照并终止沙箱。
 2. **存储快照 ID。** 您需要此 ID 以便稍后从快照恢复。它通常由会话或用户 ID 进行键控，并且可以存储在数据库、外部键值存储或 [Modal Dict](/docs/guide/dicts) 中。
-
 以下示例展示了这种模式。此代码通常会在模态函数或您自己的后端中运行，编排沙箱：
 
 <CodeTabs>
@@ -785,6 +1017,7 @@ sb.Terminate(ctx, nil)
 由于文件系统和目录快照都是[图像](/docs/sdk/py/latest/Image)，因此您可以使用图像删除 API 删除它们。这对于管理存储或遵守数据保留策略很有用。
 
 <Callout variant="warning">
+
 删除是不可逆的。已删除的快照无法恢复，并且配置为使用已删除快照的任何沙盒都将无法启动。
 
 </Callout>

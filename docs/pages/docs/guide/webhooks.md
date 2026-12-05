@@ -312,9 +312,6 @@ For `@modal.web_server` Functions, you need to make sure that the application bi
 the external network interface, not just localhost. This usually means binding
 to `0.0.0.0` instead of `127.0.0.1`.
 
-See, for instance, our examples of how to serve [Streamlit](/docs/examples/serve_streamlit) and
-[vLLM](/docs/examples/vllm_inference) on Modal.
-
 ## Serve many configurations with parametrized functions
 
 Python functions that launch ASGI/WSGI apps or web servers on Modal

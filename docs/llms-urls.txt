@@ -80,7 +80,6 @@ https://modal.com/docs/examples/s3_bucket_mount.md
 https://modal.com/docs/examples/safe_code_execution.md
 https://modal.com/docs/examples/sandbox_pool.md
 https://modal.com/docs/examples/sandbox_secret_injection.md
-https://modal.com/docs/examples/serve_streamlit.md
 https://modal.com/docs/examples/sglang_low_latency.md
 https://modal.com/docs/examples/simple_code_interpreter.md
 https://modal.com/docs/examples/streaming_kyutai_stt.md
@@ -163,14 +162,18 @@ https://modal.com/docs/guide/region-selection.md
 https://modal.com/docs/guide/resources.md
 https://modal.com/docs/guide/restricted-access.md
 https://modal.com/docs/guide/retries.md
+https://modal.com/docs/guide/runtime-and-platform.md
 https://modal.com/docs/guide/saml-sso.md
-https://modal.com/docs/guide/sandbox-exit-snapshots.md
 https://modal.com/docs/guide/sandbox-files.md
 https://modal.com/docs/guide/sandbox-networking.md
+https://modal.com/docs/guide/sandbox-persistence.md
 https://modal.com/docs/guide/sandbox-resources.md
+https://modal.com/docs/guide/sandbox-scale.md
+https://modal.com/docs/guide/sandbox-security-and-isolation.md
 https://modal.com/docs/guide/sandbox-sidecars.md
 https://modal.com/docs/guide/sandbox-snapshots.md
 https://modal.com/docs/guide/sandbox-spawn.md
+https://modal.com/docs/guide/sandbox-windows.md
 https://modal.com/docs/guide/sandboxes.md
 https://modal.com/docs/guide/scale.md
 https://modal.com/docs/guide/scim.md

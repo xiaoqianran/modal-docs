@@ -117,7 +117,7 @@ func main() {
 
 {/snippet} </CodeTabs>
 
-`exec` returns a process object with the command's standard input, output, and
+`exec` returns a [process](/docs/sdk/py/latest/container_process#containerprocess) object with the command's standard input, output, and
 error streams. The timeout caps how long the command can run.
 
 ## Input
@@ -415,3 +415,7 @@ them. Reading a stream to the end returns all of its output; if the process is
 still running, the read blocks until the process finishes. After an exec
 completes, you can read its output for up to 10 minutes. Modal then discards the
 output, so later reads will fail.
+
+## Performance and throughput
+
+Execs can complete in as little as 3 ms end-to-end, and sandboxes can support around 150-200 concurrent execs per second. However, end-to-end latency degrades at high concurrency, so maintaining 16 concurrent execs or fewer is recommended.

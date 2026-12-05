@@ -7,13 +7,11 @@
 构建并部署一个交互式电影数据库，该数据库每天自动更新最新的 IMDb 数据。
 此示例演示如何在 Modal 上为包含数百万电影和电视节目记录的 Datasette 应用程序提供服务。
 
-亲自尝试一下[这里](https://modal-examples--example-cron-datasette-ui.modal.run)。
-
 在此过程中，我们将学习如何使用以下 Modal 功能：
 
 * [Volumes](https://modal.com/docs/guide/volumes)：持久卷让我们可以随着时间的推移存储和增长已发布的数据集。
 
-* [计划函数](https://modal.com/docs/guide/cron)：底层数据集每天都会刷新，所以我们安排一个函数每天运行。
+* [计划函数](https://modal.com/docs/guide/cron)：底层数据集每天都会刷新，因此我们安排一个函数每天运行。
 
 * [Web Functions](https://modal.com/docs/guide/webhooks)：公开 Datasette 应用程序以进行 Web 浏览器交互和 API 请求。
 
@@ -34,8 +32,8 @@ from urllib.request import urlretrieve
 import modal
 
 app = modal.App("example-cron-datasette")
-cron_image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
-    "datasette==0.65.1", "sqlite-utils==3.38", "tqdm~=4.67.1", "setuptools<80"
+cron_image = modal.Image.debian_slim(python_version="3.14").uv_pip_install(
+    "datasette==0.65.6", "sqlite-utils~=4.2.2", "tqdm~=4.70.1"
 )
 
 ```
@@ -383,7 +381,9 @@ def ui():
     return ds.app()
 
 
-```## 发布到网络
+```
+
+## 发布到网络
 
 使用 `modal run cron_datasette.py` 运行此脚本，它将在 5 分钟内创建数据库！
 
@@ -418,7 +418,4 @@ def run(force_refresh: bool = False, filter_year: int = None):
     print("  modal serve cron_datasette.py  # For development")
     print("  modal deploy cron_datasette.py  # For production deployment")
 
-
 ```
-
-您可以在[已部署的Web功能](https://modal-examples--example-cron-datasette-ui.modal.run)中探索数据。

@@ -47,7 +47,7 @@ Each Sidecar container:
 * Runs its own image independently from the main Sandbox container.
 * Is isolated from the main Sandbox container and other Sidecar containers with
   the same isolation boundary as separate Sandboxes: gVisor or a VM, depending on
-  the Sandbox's [runtime](/docs/guide/sandboxes#runtimes).
+  the Sandbox's [runtime](/docs/guide/runtime-and-platform#runtime).
 * Can communicate over an internal bridge network with the main Sandbox container
   and other Sidecar containers. In our benchmarks, communication between a Sandbox
   and its Sidecars is at least 3x faster than between separate Sandboxes in the

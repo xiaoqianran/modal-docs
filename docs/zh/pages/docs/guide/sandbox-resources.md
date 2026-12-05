@@ -10,7 +10,7 @@
 * 您需要支付 CPU 和内存费用 `max(request, actual)`。爆裂时充电`max(request, actual)`
   意味着您只需为活动资源付费。
 
-沙箱[工作负载往往具有高度可变的资源使用](https://modal.com/blog/sandbox-bursting)，因此这种突发模型往往会导致价格远低于大多数沙箱提供商。
+沙箱[工作负载往往具有高度可变的资源使用](https://modal.com/blog/sandbox-bursting)，因此这种突发模型往往会导致价格远低于大多数固定计费沙箱提供商。
 
 有关更多详细信息，请参阅资源指南中的[计费](/docs/guide/resources#billing)。
 
@@ -149,7 +149,7 @@ CPU 和内存限制的行为方式。
 
 ## 调整你的请求
 
-应用程序页面上的“沙箱”选项卡具有可帮助您监控突发情况的指标，并在需要时找到正确的请求大小：
+应用程序页面上的“沙盒”选项卡具有可帮助您监控突发情况的指标，并在需要时找到正确的请求大小：
 **每个沙箱的 CPU**、**每个沙箱的内存**、**每个沙箱的 CPU 压力**以及
 **退出原因**。
 
@@ -176,14 +176,14 @@ CPU 和内存限制的行为方式。
 
 沙盒具有相同的[磁盘限制](/docs/guide/resources#disk-limits)
 其他 Modal 容器，其磁盘大小无法增加。上
-[VM运行时](/docs/guide/sandboxes#runtimes)，根文件系统是固定的
+[VM运行时](/docs/guide/runtime-and-platform#runtime)，根文件系统是固定的
 512 GiB。
 
 ## GPU 沙箱
 
 您还可以使用 GPU 运行沙箱。请参阅 [GPU 加速](/docs/guide/gpu) 了解可用的
 GPU 类型和配置。 GPU 沙箱仅支持
-[`runtime="gvisor"`](/docs/guide/sandboxes#runtimes)。
+[`runtime="gvisor"`](/docs/guide/runtime-and-platform#runtime)。
 与 CPU 沙箱不同，GPU 沙箱受到[抢占](/docs/guide/preemption) 的影响。
 设计您的 GPU 工作负载以优雅地处理中断。
 
@@ -193,7 +193,7 @@ GPU 类型和配置。 GPU 沙箱仅支持
 让您按应用程序归因支出，包括所有应用程序的汇总成本
 沙箱。
 
-更精细的沙盒成本细分，可以使用`App.sandboxes.stats()`查询
+如需更细化的沙盒成本细分，请使用`App.sandboxes.stats()`查询
 一段时间范围内的成本，按以下值分组
 [沙盒标签](/docs/guide/sandboxes#tagging)。此示例打印过去 24 小时的`major_version` 标签每个值的成本：
 

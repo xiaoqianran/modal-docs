@@ -8,7 +8,7 @@ Modal Sandboxes differ from many other sandbox providers on two dimensions:
 * You're charged `max(request, actual)` for both CPU and memory. When bursting, charging `max(request, actual)`
   means you only pay for active-resources.
 
-Sandbox [workloads tend to have highly variable resource usage](https://modal.com/blog/sandbox-bursting), so this burst model tends to result in prices far lower than most sandbox providers.
+Sandbox [workloads tend to have highly variable resource usage](https://modal.com/blog/sandbox-bursting), so this burst model tends to result in prices far lower than most fixed-billing sandbox providers.
 
 See [Billing](/docs/guide/resources#billing) in the resource guide for more details.
 
@@ -176,14 +176,14 @@ exceeding their memory request.
 
 Sandboxes have the same [disk limits](/docs/guide/resources#disk-limits) as
 other Modal containers, and their disk size cannot be increased. On the
-[VM runtime](/docs/guide/sandboxes#runtimes), the root filesystem is a fixed
+[VM runtime](/docs/guide/runtime-and-platform#runtime), the root filesystem is a fixed
 512 GiB.
 
 ## GPU Sandboxes
 
 You can also run Sandboxes with GPUs. See [GPU acceleration](/docs/guide/gpu) for available
 GPU types and configuration. GPU Sandboxes are only supported with
-[`runtime="gvisor"`](/docs/guide/sandboxes#runtimes).
+[`runtime="gvisor"`](/docs/guide/runtime-and-platform#runtime).
 
 Unlike CPU Sandboxes, GPU Sandboxes are subject to [preemption](/docs/guide/preemption).
 Design your GPU workloads to handle interruptions gracefully.
