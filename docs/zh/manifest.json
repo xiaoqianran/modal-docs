@@ -2151,10 +2151,10 @@
       "bytes": 10183
     }
   },
-  "updatedAt": "2026-12-05T15:29:15.216Z",
+  "updatedAt": "2026-12-06T15:29:31.625Z",
   "stats": {
-    "translated": 20,
-    "skipped": 399,
+    "translated": 0,
+    "skipped": 419,
     "failed": 0,
     "total": 419
   }
