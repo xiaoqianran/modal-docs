@@ -2051,9 +2051,9 @@
       "bytes": 3286
     },
     "docs/guide/outbound-policies.md": {
-      "hash": "2b06d159f35dce38d8707f09a572aabaee8a6c54",
-      "translatedAt": "2026-12-02T01:57:31.190Z",
-      "bytes": 22453
+      "hash": "a3011fb17cfaa5db2cdc5946df7ef46ce46a5649",
+      "translatedAt": "2026-12-07T18:58:49.411Z",
+      "bytes": 22463
     },
     "docs/sdk/go/latest/OutboundBlock.md": {
       "hash": "4691b93850629059d323b09d1198992dc6fe5f22",
@@ -2151,10 +2151,10 @@
       "bytes": 10183
     }
   },
-  "updatedAt": "2026-12-06T15:29:31.625Z",
+  "updatedAt": "2026-12-07T18:58:49.411Z",
   "stats": {
-    "translated": 0,
-    "skipped": 419,
+    "translated": 1,
+    "skipped": 418,
     "failed": 0,
     "total": 419
   }

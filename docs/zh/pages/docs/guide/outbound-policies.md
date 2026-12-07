@@ -16,7 +16,7 @@
 
 出境政策取代了之前的`outbound_cidr_allowlist`，
 `outbound_domain_allowlist` 和
-`_experimental_outbound_policy` 用于沙箱。
+`_experimental_outbound_policy` 用于沙盒。
 [请参阅迁移指南](/docs/guide/migrate-outbound-policy)。
 
 </Callout>
@@ -103,7 +103,7 @@ if err != nil {
 
 ## 如何评估路线
 路由列表按顺序根据传出流量进行评估。第一个
-匹配的路由会处理流量，并且后面的路由不会产生任何影响。
+匹配的路由处理流量，并且后面的路由没有任何影响。
 
 最后一条路由必须是特殊的 *any* 路由，它匹配所有不匹配的流量
 已与之前的路线匹配。 `OutboundRoute.any()` 路线意味着
@@ -115,7 +115,7 @@ if err != nil {
 除了*any*路线外，还有三种路线类型，各有不同
 特点。|路线 |比赛|解密流量 |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------- |
-| `OutboundRoute.ip(cidrs=[...])` |任何传输和端口上到所列 IP 范围的所有流量。        |没有 |
+| `OutboundRoute.ip(cidrs=[...])` |所有传输至所列 IP 范围的任何传输和端口上的流量。        |没有 |
 | `OutboundRoute.tls(domains=[...])` | tcp/443 上的 TLS 连接，按客户端请求的域 (SNI)。   |没有 |
 | `OutboundRoute.https(domains=[...])` | tcp/443 上的 HTTPS 连接，按客户端请求的域 (SNI)。 |是的 |
 | `OutboundRoute.any()` / `OutboundRoute.any().block()` |之前的路线没有匹配的所有内容。                                   |没有 |
@@ -213,7 +213,7 @@ TLS 中的 [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication)
 名称，而不是其中的真实主机名，因此 ECH 连接会匹配
 该公共名称将被阻止，除非公共名称与路由匹配。
 
-|域名入口|比赛|不匹配|
+|域名入口|比赛|不匹配 |
 | ---------------- | ---------------------------------- | -------------------------------- || `example.com` | `example.com` | `a.example.com` |
 | `*.example.com` | `a.example.com`、`a.b.example.com` | `example.com`、`evilexample.com` |
 | `*` |任何域 |                                  |
@@ -310,7 +310,7 @@ HTTPS。这些 HTTPS 路由还可以有
   [ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)。
   只要目标支持，gRPC 和其他仅 HTTP/2 的客户端就可以工作
   HTTP/2。不共享协议的客户端和目标会导致 TLS 握手失败。
-* 升级请求，例如 WebSocket，通过。
+* 升级请求（例如 WebSocket）通过。
 
 <CodeTabs>
   {#snippet python()}```python notest
@@ -515,7 +515,7 @@ if err != nil {
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | [固定目的地](#matching-and-validating-outbound-domains) |连接到 Modal 为域解析的地址，而不是沙盒选择的地址。 | `tls` 和 `https` 路线 |
 | [域名前端保护](#https-routes-with-tls-decryption) |拒绝 `Host` 标头与请求的域不匹配的请求。               | `https` 航线 |
-| [沙箱之外的秘密](#secret-injection) |将凭据添加到请求中，而工作负载看不到它们。                    | `https` 带有标头替换的路由 || [DNS 渗透保护](#dns-lookups) |阻止数据通过 DNS 查找泄露。                                            |以 `any().block()` 结尾且没有 `*` 域的策略，用于通过沙盒解析器进行查找 |
+| [沙箱之外的秘密](#secret-injection) |将凭据添加到请求中，而工作负载却看不到它们。                    | `https` 带有标头替换的路由 || [DNS 渗透保护](#dns-lookups) |阻止数据通过 DNS 查找泄露。                                            |以 `any().block()` 结尾且没有 `*` 域的策略，用于通过沙盒解析器进行查找 |
 
 ## 更改正在运行的沙箱的策略
 
@@ -530,7 +530,7 @@ if err != nil {
 
 * 策略更新适用于所有沙箱，除非它们是使用
   `block_network=True`。
-* `allow_tls_decryption` 标志必须与创建时保持相同。
+* `allow_tls_decryption` 标志必须与创建时保持一致。
 
 <CodeTabs>
   {#snippet python()}
@@ -621,7 +621,7 @@ err = sb.SetOutboundPolicy(ctx, &modal.OutboundPolicy{
 
 {/片段} </CodeTabs>
 
-## 与其他沙箱选项结合
+## 与其他沙盒选项结合
 
 * `block_network=True` 不能与出站策略一起使用。政策仅
   `OutboundRoute.any().block()` 还会阻止所有传出流量（尽管入站流量是
@@ -638,7 +638,7 @@ err = sb.SetOutboundPolicy(ctx, &modal.OutboundPolicy{
 
 ## 限制
 
-* 跨 `OutboundPolicy` 的限制：总共 100 条路由，其中 32 条 IP 路由。
+* 跨 1 个`OutboundPolicy` 的限制：总共 100 条路由，其中 32 条 IP 路由。
 一条出站策略 HTTPS 路由最多可以包含 25 个标头值。一项政策
   可以在其所有标头替换中访问最多 25 个 Secret。
 * 带有 `allow_tls_decryption=True` 的沙箱或已设置出站策略的沙箱
@@ -650,7 +650,7 @@ err = sb.SetOutboundPolicy(ctx, &modal.OutboundPolicy{
   上游请求。
 * 如果两个路由覆盖了该路由，则只有第一个匹配的 HTTPS 路由应用其标头替换
   相同的域。
-* 标头替换中只允许命名 Secret； `Secret.from_dict`等
-  短暂的秘密被拒绝。
+* `Secret.from_dict` 不支持标头替换中的秘密
+  持久沙箱或带有 GPU 的沙箱。
 * 标头替换中的秘密值在创建时和每个 `set_outbound_policy` 上解析
   打电话；正在运行的沙箱不会接受稍后对 Secret 的更改。

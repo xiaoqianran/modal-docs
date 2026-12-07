@@ -662,7 +662,7 @@ err = sb.SetOutboundPolicy(ctx, &modal.OutboundPolicy{
   upstream requests.
 * Only the first matching HTTPS route applies its header replacements, if two routes cover the
   same domain.
-* Only named Secrets are allowed in header replacements; `Secret.from_dict` and other
-  ephemeral Secrets are rejected.
+* `Secret.from_dict` Secrets in header replacements aren't supported by
+  persistent Sandboxes or Sandboxes with a GPU.
 * Secret values in header replacements are resolved at creation and on each `set_outbound_policy`
   call; a running Sandbox will not pick up later changes to the Secret.
