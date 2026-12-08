@@ -4,6 +4,10 @@ Modal makes it easy to run your code on [GPUs](/gpu-glossary/readme).
 
 Using a GPU requires having a valid payment method on file.
 
+[Functions](/docs/guide/functions) and [Sandboxes](/docs/guide/sandboxes) accept
+the same GPU options. The examples on this page use Functions. For Sandbox
+examples, see [GPU Sandboxes](/docs/guide/sandbox-resources#gpu-sandboxes).
+
 ## Quickstart
 
 Here's a simple example of a Function running on an A100 in Modal:
@@ -24,7 +28,7 @@ def run():
 
 ## Specifying GPU type
 
-You can pick a specific GPU type for your Function via the `gpu` argument.
+You can pick a specific GPU type via the `gpu` argument.
 Modal supports the following values for this parameter:
 
 * `T4`
@@ -169,10 +173,10 @@ def llama_70b_fp8():
 
 ## GPU fallbacks
 
-Modal allows specifying a list of possible GPU types, suitable for Functions that are
-compatible with multiple options. Modal respects the ordering of this list and
-will try to allocate the most preferred GPU type before falling back to less
-preferred ones.
+Modal allows specifying a list of possible GPU types, suitable for Functions and
+Sandboxes that are compatible with multiple options. Modal respects the ordering
+of this list and will try to allocate the most preferred GPU type before falling
+back to less preferred ones.
 
 ```python
 @app.function(gpu=["H100", "A100-40GB:2"])

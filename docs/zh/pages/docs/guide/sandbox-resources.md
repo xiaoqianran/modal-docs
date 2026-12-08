@@ -187,15 +187,49 @@ GPU 类型和配置。 GPU 沙箱仅支持
 与 CPU 沙箱不同，GPU 沙箱受到[抢占](/docs/guide/preemption) 的影响。
 设计您的 GPU 工作负载以优雅地处理中断。
 
+要使用 [GPU 回退](/docs/guide/gpu#gpu-fallbacks)，请传递 GPU 类型列表
+按优先顺序排列：
+
+<CodeTabs>
+  {#snippet python()}
+
+```python notest
+sb = modal.Sandbox.create(
+    gpu=["H100", "A100-80GB"],
+    app=app,
+)
+```
+
+{/片段}
+
+{#snippet javascript()}
+
+```javascript notest
+const sb = await modal.sandboxes.create(app, image, {
+  gpu: ["H100", "A100-80GB"],
+});
+```
+
+{/片段}
+
+{#snippet go()}
+
+```go notest
+sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+	GPUs: []string{"H100", "A100-80GB"},
+})
+```
+
+{/片段} </CodeTabs>
+
 ## 成本归因
 
 [计费指南中的成本归因工具](/docs/guide/billing#attributing-costs)
 让您按应用程序归因支出，包括所有应用程序的汇总成本
-沙箱。
-
-如需更细化的沙盒成本细分，请使用`App.sandboxes.stats()`查询
+沙箱。如需更细化的沙盒成本细分，请使用`App.sandboxes.stats()`查询
 一段时间范围内的成本，按以下值分组
-[沙盒标签](/docs/guide/sandboxes#tagging)。此示例打印过去 24 小时的`major_version` 标签每个值的成本：
+[沙盒标签](/docs/guide/sandboxes#tagging)。此示例打印过去 24 小时的
+`major_version` 标签每个值的成本：
 
 <CodeTabs>
   {#snippet python()}

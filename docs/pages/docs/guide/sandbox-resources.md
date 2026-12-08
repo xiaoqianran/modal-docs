@@ -188,6 +188,41 @@ GPU types and configuration. GPU Sandboxes are only supported with
 Unlike CPU Sandboxes, GPU Sandboxes are subject to [preemption](/docs/guide/preemption).
 Design your GPU workloads to handle interruptions gracefully.
 
+To use [GPU fallbacks](/docs/guide/gpu#gpu-fallbacks), pass a list of GPU types
+in order of preference:
+
+<CodeTabs>
+  {#snippet python()}
+
+```python notest
+sb = modal.Sandbox.create(
+    gpu=["H100", "A100-80GB"],
+    app=app,
+)
+```
+
+{/snippet}
+
+{#snippet javascript()}
+
+```javascript notest
+const sb = await modal.sandboxes.create(app, image, {
+  gpu: ["H100", "A100-80GB"],
+});
+```
+
+{/snippet}
+
+{#snippet go()}
+
+```go notest
+sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+	GPUs: []string{"H100", "A100-80GB"},
+})
+```
+
+{/snippet} </CodeTabs>
+
 ## Cost attribution
 
 The [cost attribution tools in the billing guide](/docs/guide/billing#attributing-costs)

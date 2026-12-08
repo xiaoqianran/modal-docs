@@ -11,6 +11,11 @@ connected apps.
 Modal supports SCIM for automatic provisioning and deprovisioning of users and
 [user groups](/docs/guide/user-groups).
 
+Provisioning new users via SCIM requires [SAML SSO](/docs/guide/saml-sso) to be
+configured for your Workspace, and SCIM-provisioned users can only sign in
+through SSO. Without SSO configured, SCIM can still be used for deprovisioning
+and pushing user groups.
+
 ## Prerequisites
 
 * A Workspace that's on a [Team or Enterprise](/pricing) plan
@@ -235,6 +240,13 @@ practice.
 
 Confirm that you copied the full token. It has the form
 `si-XXXXXXXXXXXXXXXXXXXXXX:ss-XXXXXXXXXXXXXXXXXXXXXX`.
+
+### User provisioning fails with a precondition error
+
+Confirm that [SAML SSO](/docs/guide/saml-sso) is configured for your Workspace
+and that the user's email domain is
+[verified](/docs/guide/domain-verification). SCIM user provisioning requires
+SAML SSO, and SCIM-provisioned users can only sign in through SSO.
 
 ### A group push fails with an "already exists" error
 

@@ -358,8 +358,10 @@ billing details.
 
 * **Directory Snapshots:** `snapshot_directory()` and `mount_image()` are not
   supported.
-* **Sidecars:** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) are not
-  supported.
+* **Sidecars:** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) run Linux
+  Images only, and their
+  [memory reserve](/docs/guide/sandbox-sidecars#resource-configuration) must
+  leave the Windows Sandbox at least `2048` MiB.
 * **Secret injection and HTTPS inspection:**
   [Secret injection](/docs/guide/outbound-policies#secret-injection) and
   HTTPS-decrypting [Outbound Policies](/docs/guide/outbound-policies) are not

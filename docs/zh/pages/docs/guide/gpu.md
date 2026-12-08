@@ -6,6 +6,10 @@ Modal 使您可以轻松地在 [GPU](/gpu-glossary/readme) 上运行代码。
 
 使用 GPU 需要存档有效的付款方式。
 
+[函数](/docs/guide/functions) 和 [沙箱](/docs/guide/sandboxes) 接受
+相同的 GPU 选项。本页上的示例使用函数。对于沙盒
+示例，请参阅 [GPU 沙箱](/docs/guide/sandbox-resources#gpu-sandboxes)。
+
 ## 快速入门
 
 以下是在 Modal 中 A100 上运行的函数的简单示例：
@@ -26,8 +30,7 @@ def run():
 
 ## 指定GPU类型
 
-您可以通过 `gpu` 参数为您的函数选择特定的 GPU 类型。
-Modal 支持此参数的以下值：
+您可以通过 `gpu` 参数选择特定的 GPU 类型。Modal 支持此参数的以下值：
 
 * `T4`
 * `L4`
@@ -42,7 +45,9 @@ Modal 支持此参数的以下值：
 * `B200`/`B200+`
 * `B300`
 
-例如，要使用 B200，您可以使用 `@app.function(gpu="B200")`。请参阅我们的[定价页面](/pricing)，了解每种 GPU 类型的最新定价。
+例如，要使用 B200，您可以使用 `@app.function(gpu="B200")`。
+
+请参阅我们的[定价页面](/pricing)，了解每种 GPU 类型的最新定价。
 
 ## 指定 GPU 数量
 
@@ -62,6 +67,7 @@ A10 实例最多支持 4 个 GPU（最高 96 GB GPU RAM）。请注意，请求
 GPU 始终连接到同一台物理机器。
 
 ## 选择 GPU
+
 对于运行（而不是训练）神经网络，我们建议开始
 与[L40S](https://resources.nvidia.com/en-us-l40s/l40s-datasheet-28413)，
 它提供了成本和性能的完美平衡以及 48 GB GPU
@@ -75,7 +81,8 @@ RAM 用于存储模型权重和激活。
 
 ## B300 GPU
 
-[B300s](https://www.nvidia.com/en-us/data-center/dgx-b300/) 是 NVIDIABlackwell Ultra GPU，基于 Blackwell [架构](/gpu-glossary/device-hardware/streaming-multiprocessor-architecture)。
+[B300s](https://www.nvidia.com/en-us/data-center/dgx-b300/) 是 NVIDIA
+Blackwell Ultra GPU，基于 Blackwell [架构](/gpu-glossary/device-hardware/streaming-multiprocessor-architecture)。
 
 要请求 B300，请将 `gpu` 参数设置为 `"B300"`：
 
@@ -102,6 +109,7 @@ def run_deepseek():
 ```
 
 查看[此示例](/docs/examples/llm_inference)，了解如何使用 B200 最大限度地发挥 LLaMA 3.1-8B 的 vLLM 服务性能。
+
 在选择这款强大的 GPU 之前，请确保您了解瓶颈在哪里
 都在你的计算中。例如，运行小批量的语言模型
 （例如一次一个提示）会导致[内存瓶颈，而不是算术瓶颈](https://kipp.ly/transformer-inference-arithmetic/)。
@@ -112,7 +120,7 @@ def run_deepseek():
 ### 选择升级到 B300
 
 使用 `gpu="B200+"` 允许 Modal 在 B200 或 B300 GPU 上运行请求。
-无论使用哪种 GPU，B200+ 都按 B200 进行计费。仅使用此选项
+无论使用哪种 GPU，B200+ 的计费方式都是 B200。仅使用此选项
 如果您的代码与这两种类型的 GPU 兼容。 B300需要CUDA版本
 13.1+。使用此功能可以自动访问更大的容量池。
 
@@ -135,7 +143,6 @@ Modal 可以自动升级`gpu="H100"` 请求以在 H200 上运行。
 因此，只要不对内存容量做出严格的假设，您的代码仍然可以运行，只是速度更快。
 H200 的 [HBM3e 内存](/gpu-glossary/device-hardware/gpu-ram)
 容量为 141 GB，带宽为 4.8TB/s，比采用 HBM3 的 NVIDIA H100 大 1.75 倍，快 1.4 倍。
-
 如果自动升级到 H200 没有帮助（例如，基准测试），您可以通过
 `gpu=H100!`以避免它。
 
@@ -166,10 +173,10 @@ def llama_70b_fp8():
 
 ## GPU 回退
 
-Modal 允许指定可能的 GPU 类型列表，适用于以下功能
-兼容多种选项。 Modal 尊重此列表的顺序并且
-将尝试分配最首选的 GPU 类型，然后再回退到较少的 GPU 类型
-首选。
+Modal 允许指定可能的 GPU 类型列表，适用于函数和
+与多个选项兼容的沙箱。 Modal 尊重顺序
+并会在下降之前尝试分配最喜欢的 GPU 类型
+回到不太喜欢的。
 
 ```python
 @app.function(gpu=["H100", "A100-40GB:2"])
@@ -180,9 +187,9 @@ def run_on_80gb():
 有关更多详细信息，请参阅[此示例](/docs/examples/gpu_fallbacks)。
 
 ## 多GPU训练
-
 Modal 支持单节点上的多 GPU 训练，以及使用 [Modal Clusters](/docs/guide/multi-node-clusters) 的多节点训练。
 根据您使用的框架，您可能需要使用不同的技术在多个 GPU 上进行训练。
+
 如果框架重新执行 Python 进程的入口点（例如 [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/index.html)），如果您希望直接调用训练，则需要将策略设置为 `ddp_spawn` 或 `ddp_notebook`。另一种选择是将训练脚本作为子进程运行。
 
 ```python

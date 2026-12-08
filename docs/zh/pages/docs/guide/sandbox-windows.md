@@ -318,7 +318,7 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 
 为了在评估或计算机使用循环中快速启动，请采取
 已启动的[内存快照](/docs/guide/sandbox-snapshots#memory-snapshots)
-沙箱并从中恢复。
+沙盒并从中恢复。
 
 在拍摄内存快照之前等待所有 `exec()` 调用完成，然后开始
 您想要在沙盒快照中打开的任何 GUI 应用程序或后台服务
@@ -344,7 +344,7 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 
 Windows 沙盒定价：
 
-|资源 |每秒|每小时 |
+|资源 |每秒 |每小时 |
 | ---------- | ------------------------ | -------------------- |
 | **CPU** | `$0.00005913` / vCPU / s | `$0.2129` / vCPU / 小时 |
 | **内存** | `$0.00000667` / GiB / 秒 | `$0.0240` / GiB / 小时 |
@@ -356,8 +356,10 @@ Windows 沙盒定价：
 
 * **目录快照：** `snapshot_directory()` 和 `mount_image()` 不是
   支持。
-* **Sidecars：** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) 不是
-  支持。
+* **Sidecars：** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) 运行 Linux
+  仅图像及其
+[内存预留](/docs/guide/sandbox-sidecars#resource-configuration) 必须
+  为 Windows 沙盒保留至少 `2048` MiB。
 * **秘密注入和HTTPS检查：**
   [秘密注入](/docs/guide/outbound-policies#secret-injection) 和
   HTTPS 解密 [出站策略](/docs/guide/outbound-policies) 不是

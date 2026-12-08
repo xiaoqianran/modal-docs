@@ -1,9 +1,10 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 沙箱
+# 沙盒
 
-此页面是沙箱的高级指南，
-用于在 Modal 上执行不受信任代码的安全容器。沙箱很有用
+本页是沙箱的高级指南，沙箱是用于隔离的环境
+在 Modal 上执行不受信任的代码，作为 gVisor 容器运行或
+硬件虚拟化 microVM。沙箱很有用
 用于执行 LLM 生成的代码或隔离用户生成的代码等任务
 代码。
 
@@ -14,8 +15,7 @@
 可以使用以下命令创建沙箱
 [`Sandbox.create`](/docs/sdk/py/latest/Sandbox#create) 构造函数：
 
-<CodeTabs>
-  {#snippet python()}
+<CodeTabs>{#snippet python()}
 
 ```python
 sb_app = modal.App.lookup("my-app", create_if_missing=True)
@@ -49,7 +49,9 @@ async for line in p.stdout:
     print(line, end="")
 
 await sb.terminate.aio()
-```{/片段}
+```
+
+{/片段}
 
 {#snippet javascript()}
 
@@ -131,7 +133,8 @@ func main() {
 [`App.lookup`](/docs/sdk/py/latest/App#lookup)。 `App.lookup` 上的`create_if_missing` 旗帜
 如果不存在，将创建一个具有给定名称的 `App` 。
 
-＃＃ 配置
+## 配置
+
 沙箱是通过参数配置的
 [`Sandbox.create`](/docs/sdk/py/latest/Sandbox#create)。参考`Sandbox.create`
 有关沙箱配置的完整文档，或参阅
@@ -143,8 +146,7 @@ SDK 参考。
 [命名图像](/docs/guide/named-images) 和 [卷](/docs/guide/volumes) 只能使用
 与函数一样：
 
-<CodeTabs>
-  {#snippet python()}
+<CodeTabs>{#snippet python()}
 
 ```python fixture:sb_app
 sb = modal.Sandbox.create(
@@ -168,7 +170,9 @@ sb = await modal.Sandbox.create.aio(
 )
 ```
 
-{/片段}{#snippet javascript()}
+{/片段}
+
+{#snippet javascript()}
 
 ```javascript notest
 // prefer named Images in Sandboxes to ensure they are never built during Sandbox launch
@@ -235,7 +239,6 @@ const sb = await modal.sandboxes.create(app, image, {
 ```
 
 {/片段}
-
 {#snippet go()}
 
 ```go notest
@@ -265,7 +268,7 @@ func main() {
 
 {/片段} </CodeTabs>
 
-沙箱的收费为`max(request, actual)`。看
+沙箱的收费为`max(request, actual)`。参见
 [沙盒定价](/pricing#sandboxes) 了解费率。
 
 ## 生命周期
@@ -289,8 +292,9 @@ func main() {
 
 3. **开始** — 沙盒的容器已在工作人员上启动，并且
    入口点进程（如果有）正在运行。此时就可以开始执行了
-   沙盒内的命令带有`sandbox.exec(...)`。网络隧道和容量
+沙盒内的命令带有`sandbox.exec(...)`。网络隧道和容量
    坐骑处于活动状态。
+
 4. **就绪** — 当[就绪探针](/docs/guide/sandboxes#readiness-probes) 就绪时
    配置为沙箱，一旦探测成功，就会触发此事件，表明
    沙箱内的服务已完全初始化并准备好接受流量。
@@ -298,7 +302,7 @@ func main() {
    在处理请求之前需要预热时间。如果就绪探针是
    未配置，一旦沙盒启动，就会触发此事件。
 
-5. **完成** — 沙盒已停止运行。这可能会发生在几个人身上
+5. **完成** — 沙箱已停止运行。这可能会发生在几个人身上
    原因：入口点进程自行退出，沙箱被显式地退出
    终止（通过仪表板或`sandbox.terminate()`），超时或空闲超时
    已达到，或发生内存不足的情况。完成后，不再继续
@@ -319,6 +323,7 @@ sb = modal.Sandbox.create(app=sb_app, timeout=10*60)  # 10 minutes
 ```
 
 {/片段}
+
 {#snippet python\_async()}
 
 ```python fixture:sb_app
@@ -351,9 +356,7 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 [文件系统快照](/docs/guide/sandbox-snapshots) 保留其状态，
 然后使用后续沙箱从该快照恢复。
 
-### 空闲超时
-
-沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙盒被视为处于活动状态：
+### 空闲超时沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙盒被视为处于活动状态：
 
 1.它有一个正在运行的活动[命令](/docs/guide/sandbox-spawn)（通过[`sb.exec(...)`](/docs/sdk/py/latest/Sandbox#exec)）
 2.它的标准输入正在被写入（通过[`sb.stdin.write()`](/docs/sdk/py/latest/Sandbox#stdin)）
@@ -383,7 +386,6 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 
 两种探头类型都接受一个`interval_ms`参数（默认值：100ms）来控制如何
 通常会重试该检查，直到成功为止。
-
 #### TCP 就绪探测
 
 当您的 Sandbox 启动服务器并且您想要等到
@@ -534,9 +536,7 @@ p = await sb.exec.aio("cat", "/tmp/ready")
 await sb.terminate.aio()
 ```
 
-{/片段}
-
-{#snippet javascript()}
+{/片段}{#snippet javascript()}
 
 ```javascript notest
 import { ModalClient, Probe } from "modal";
@@ -599,7 +599,9 @@ func main() {
 }
 ```
 
-{/片段} </CodeTabs>**注意：** 就绪探针最多运行 5 分钟。如果探头没有
+{/片段} </CodeTabs>
+
+**注意：** 就绪探针最多运行 5 分钟。如果探头没有
 在该窗口内成功，`wait_until_ready()`将提高
 `modal.exception.TimeoutError`。这是 Modal 自己的错误类而不是
 内置`TimeoutError`，所以裸露的`except TimeoutError`无法捕获它。探头
@@ -630,7 +632,6 @@ except modal.exception.TimeoutError:
 ```
 
 {/片段}
-
 {#snippet javascript()}
 
 ```javascript notest
@@ -654,6 +655,7 @@ if err := sb.WaitUntilReady(ctx, 5*time.Minute); err != nil {
 ```
 
 {/片段} </CodeTabs>
+
 沙箱终止后调用`wait_until_ready()`将引发
 错误。如果沙箱已经准备好，该方法立即返回。
 
@@ -881,7 +883,6 @@ await modal.Sandbox.create.aio(app=app, image=image)
 ```
 
 {/片段}
-
 {#snippet javascript()}
 
 ```javascript notest
@@ -910,6 +911,7 @@ await modal.sandboxes.create(app, image);
 {/片段}
 
 {#snippet go()}
+
 ```go notest
 // build_sandbox_image.go
 app, err := mc.Apps.FromName(ctx, "sandbox-app", &modal.AppFromNameParams{
@@ -993,8 +995,8 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 此功能对于运行您想要的长期服务最有用
 继续在后台运行。请参阅我们的 [Jupyter 笔记本示例](/docs/examples/jupyter_sandbox)
 更具体的例子。
-
 ## 从其他代码引用沙箱
+
 如果您有正在运行的沙箱，则可以使用 `from_id` 方法引用它。这会返回一个
 惰性句柄，在第一个操作之前不执行任何网络 I/O。在Python中，
 沙箱的`returncode`是`None`，直到调用`.poll()`或`.wait()`。
@@ -1063,9 +1065,8 @@ stdout, err := io.ReadAll(p.Stdout)
 fmt.Println(string(stdout))
 ```
 
-{/片段} </CodeTabs>
-
-一个常见的用例是保持沙箱池可用于执行任务当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
+{/片段} </CodeTabs>一个常见的用例是保持沙箱池可用于执行任务
+当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
 重用它们，在使用它们的任何函数中关闭`object_id`。
 
 ## 命名沙箱
@@ -1074,11 +1075,11 @@ fmt.Println(string(stdout))
 一次只有一个“正在运行”的沙箱可以使用给定名称。请注意，关联的应用程序必须是
 已部署的应用程序。一旦沙箱完全停止运行，其名称就可以重复使用。
 一些应用程序发现沙箱名称对于确保不超过一个沙箱是有用的。
-每个资源或项目运行。如果具有给定名称的沙箱已在运行，`create()`
+每个资源或项目运行。 If a Sandbox with the given name is already running, `create()`
 会引发错误。
 
 <CodeTabs>
-{#snippet python()}
+  {#snippet python()}
 
 ```python notest
 sb1 = modal.Sandbox.create(app=sb_app, name="my-name")
@@ -1122,8 +1123,8 @@ sb2, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 
 {/片段} </CodeTabs>
 
-可以使用 `from_name()` *但只能从已部署的应用程序中获取指定的沙箱
-如果沙盒当前正在运行*。如果没有找到正在运行的沙箱，`from_name()`将引发
+A named Sandbox may be fetched from a deployed App using `from_name()` *but only
+如果沙盒当前正在运行*。 If no running Sandbox is found, `from_name()` will raise
 一个错误。
 
 <CodeTabs>
@@ -1151,9 +1152,7 @@ sb2 = await modal.Sandbox.from_name.aio("my-app", "my-name")
 assert sb1.object_id == sb2.object_id # sb1 and sb2 refer to the same Sandbox
 ```
 
-{/片段}
-
-{#snippet javascript()}
+{/片段}{#snippet javascript()}
 
 ```javascript notest
 const app = await modal.apps.fromName("my-app", { createIfMissing: true });
@@ -1182,7 +1181,9 @@ sb2, err := mc.Sandboxes.FromName(ctx, "my-app", "my-name", nil)
 fmt.Println(sb1.SandboxID == sb2.SandboxID)
 ```
 
-{/片段} </CodeTabs>沙箱名称只能包含字母数字字符、短划线、句点和下划线，并且必须
+{/片段} </CodeTabs>
+
+沙箱名称只能包含字母数字字符、短划线、句点和下划线，并且必须
 少于 64 个字符。
 
 ## 标记
@@ -1251,6 +1252,7 @@ async for sandbox in modal.Sandbox.list.aio(
 ```
 
 {/片段}
+
 {#snippet javascript()}
 
 ```javascript notest
@@ -1334,8 +1336,7 @@ for sandbox := range it {
 
 当您使用 SDK 中的沙箱句柄与沙箱交互时（例如，
 调用`exec()`），它打开与远程沙箱的直接连接并保持
-它为后续命令打开。此连接和相关资源是
-一旦它们闲置一段时间就会自动清理，所以你通常
+它为后续命令打开。此连接和相关资源是一旦它们闲置一段时间就会自动清理，所以你通常
 不需要自己管理它们。
 
 但是，如果您的客户管理大量沙箱，您可以释放

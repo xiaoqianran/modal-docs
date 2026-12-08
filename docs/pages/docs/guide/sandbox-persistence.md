@@ -27,7 +27,7 @@ Filesystem snapshotting is the workhorse of Sandbox persistence. Modal allows us
 
 Snapshotting can create save points within a Sandbox’s lifetime, and maintain a consistent, long-running agent session across multiple ephemeral sandboxes by snapshotting on [sandbox exit](/docs/guide/sandbox-snapshots#exit-snapshots).
 
-Filesystem snapshots are incremental and support high concurrency on both creation and restore (see our [Sandbox scale](/docs/guide/sandbox-scale) guide for numbers). A small diff, say from a source code edit, can snapshot in milliseconds and be forked across hundreds of new Sandboxes *per second*.
+Filesystem snapshots are incremental and support high concurrency on both creation and restore (see our [Sandbox scale](/docs/guide/sandbox-scale) guide for numbers). A small diff, say from a source code edit, can snapshot in milliseconds and be forked across hundreds of new Sandboxes *per second* on Team and Enterprise plans.
 
 Filesystem snapshotting produces standard [Images](/docs/guide/images#images), so they are interoperable with Modal’s image building APIs.
 

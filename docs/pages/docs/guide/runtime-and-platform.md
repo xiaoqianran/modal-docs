@@ -8,8 +8,8 @@ A runtime is the virtualization and sandboxing technology used to run a Sandbox 
 
 Sandboxes run on one of two runtimes:
 
-* [**gVisor**](https://gvisor.dev/), a container runtime developed by Google, provides strong isolation and is suitable for most workloads.
-* **VMs** run the Sandbox in a virtual machine with its own Linux kernel. Use the VM runtime for workloads that expect a full Linux environment, such as running Docker inside the Sandbox, mounting [FUSE](https://man7.org/linux/man-pages/man4/fuse.4.html) filesystems, or managing resources with nested [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html).
+* [**gVisor**](https://gvisor.dev/), a container runtime developed by Google that handles system calls in a user-space kernel instead of the host kernel.
+* **VMs** run each Sandbox in its own microVM with its own Linux kernel, isolated by hardware virtualization ([KVM](https://docs.kernel.org/virt/kvm/index.html)). Choose the VM runtime for untrusted code that needs the strongest isolation, or for workloads that expect a full Linux environment, such as running Docker inside the Sandbox, mounting [FUSE](https://man7.org/linux/man-pages/man4/fuse.4.html) filesystems, or managing resources with nested [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html).
 
 Switch runtimes via the `runtime` parameter, or leave unset to let Modal choose for you.
 

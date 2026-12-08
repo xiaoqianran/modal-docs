@@ -10,8 +10,7 @@
 
 沙箱在两个运行时之一上运行：
 
-* [**gVisor**](https://gvisor.dev/)，Google 开发的容器运行时，提供强大的隔离性，适用于大多数工作负载。
-* **虚拟机** 在具有自己的 Linux 内核的虚拟机中运行沙箱。将 VM 运行时用于需要完整 Linux 环境的工作负载，例如在沙箱内运行 Docker、安装 [FUSE](https://man7.org/linux/man-pages/man4/fuse.4.html) 文件系统或使用嵌套 [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html) 管理资源。
+* [**gVisor**](https://gvisor.dev/)，由 Google 开发的容器运行时，它在用户空间内核而不是主机内核中处理系统调用。* **虚拟机** 在其自己的 microVM 中运行每个沙箱，并使用自己的 Linux 内核，通过硬件虚拟化隔离 ([KVM](https://docs.kernel.org/virt/kvm/index.html))。为需要最强隔离的不受信任代码或需要完整 Linux 环境的工作负载选择 VM 运行时，例如在沙箱内运行 Docker、安装 [FUSE](https://man7.org/linux/man-pages/man4/fuse.4.html) 文件系统或使用嵌套 [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html) 管理资源。
 
 通过 `runtime` 参数切换运行时，或者保持未设置状态，让 Modal 为您选择。
 
@@ -50,8 +49,8 @@ fmt.Println(string(stdout)) // Linux modal 7.2.6
 ```
 
 {/片段} </CodeTabs>
-
 ### 选择运行时
+
 Modal SDK 将根据您的沙箱规范选择最佳或所需的运行时。例如，[GPU](/docs/guide/gpu) 沙盒目前仅支持 `runtime="gvisor"`。
 
 另一方面，为了在应用程序中运行 Docker，我们建议选择 VM 运行时。

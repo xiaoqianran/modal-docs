@@ -4,8 +4,7 @@
 
 <Callout variant="info">
 
-`@modal.experimental.localized()` 是
-[实验装饰器](/docs/guide/feature-maturity#experimental-sdk)。
+`@modal.experimental.localized()` 是一个[实验性装饰器](/docs/guide/feature-maturity#experimental-sdk)。本地化放置处于测试阶段(/docs/guide/feature-maturity#beta)。
 
 </Callout>
 
@@ -46,8 +45,8 @@ Modal 在多个不同的云中全局运行容器。默认情况下，
   它使用您的路由区域的位置。
 * `preferred_distance`：最大定价乘数。默认为
   分钟（`medium`，`max_distance`）。
-* `max_distance`：容器可运行的最远距离类别。
-  默认为`none`。仅当您的应用程序具有严格的延迟时才设置此限制要求并且不能容忍进一步的安置；限制放置可以
+* `max_distance`：容器可运行的最远距离类别。默认为`none`。仅当您的应用程序具有严格的延迟时才设置此限制
+  要求并且不能容忍进一步的安置；限制放置可以
   延迟启动。
 
 Modal 将尝试将容器放置在给定的`preferred_distance`内
@@ -69,6 +68,7 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 
 在我们的[基本使用定价](https://modal.com/pricing)之上应用乘数
 每个容器，基于其与目标位置的距离。如果集装箱落地
+
 * **在`preferred_distance`**内：集装箱按该类别计费
   乘数，即使它更接近目标。
 * **境外`preferred_distance`**：集装箱按较低计费
@@ -77,8 +77,7 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 ### 将本地化放置与区域限制相结合
 
 对于具有数据驻留要求的工作负载，您可以结合本地化
-放置在[广泛区域](/docs/guide/region-selection#container-region-options)。
-不支持与狭窄区域的组合。
+放置在[广泛区域](/docs/guide/region-selection#container-region-options)。不支持与狭窄区域的组合。
 
 容器放置同时满足`max_distance`和区域限制。
 每个集装箱按其本地乘数和实际乘数之间较高的费率计费。
@@ -87,7 +86,7 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 ## 位置选项
 
 `target_location` 支持的选项有 `ashburn`、`chicago`、`columbus`、`dallas`、
-`dublin`、`frankfurt`、`los-angeles`、`phoenix` 和 `san-jose`。
+`dublin`、`frankfurt`、`los-angeles`、`phoenix`、`san-jose`、`taipei` 和 `tokyo`。
 
 随着时间的推移，将会添加更多地点。如果您需要的地点不在此处，请告诉我们！
 

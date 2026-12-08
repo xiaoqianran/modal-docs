@@ -21,7 +21,7 @@ Modal 目前支持三种不同类型的 Sandbox 快照：
 
 不同的快照类型有不同的保留策略：
 
-|快照类型|默认保留期限 |
+|快照类型 |默认保留期限 |
 | ------------------- | ------------------------ |
 |文件系统快照 |创建后 30 天 |
 |目录快照 |创建后 30 天 |
@@ -212,7 +212,7 @@ sb2.Terminate(ctx, nil)
 
 请参阅[快照保留](#snapshot-retention)了解 TTL 配置选项，并参阅[删除快照](#deleting-snapshots)了解如何管理快照存储。
 
-请注意，文件系统快照仅涵盖沙盒的根文件系统。
+请注意，文件系统快照仅涵盖沙箱的根文件系统。
 此快照不涵盖任何已安装的[卷](/docs/guide/volumes)
 并且不会包含在生成的图像中。
 
@@ -412,7 +412,7 @@ fmt.Println(strings.TrimSpace(string(stdout))) // "data"
 
 要卸载以前安装的映像，
 在您传递到 `mount_image` 的确切路径上调用 `unmount_image`。
-卸载后，该路径下的底层沙箱文件系统再次可见。
+卸载后，该路径下的底层沙盒文件系统再次可见。
 
 <CodeTabs>
   {#snippet python()}
@@ -445,7 +445,7 @@ _ = sb2.UnmountImage(ctx, "/project", nil)
 
 </Callout>沙箱内存快照是沙箱整个状态的副本，包括内存中和文件系统上的状态。稍后可以恢复这些快照以创建新的沙箱，它是原始沙箱的精确克隆。
 
-两个 [运行时](/docs/guide/runtime-and-platform#runtime) 都支持内存快照，我们建议将内存快照与 `runtime="vm"` 结合使用。
+两个 [运行时](/docs/guide/runtime-and-platform#runtime) 都支持内存快照，我们建议将内存快照与 `runtime="vm"` 一起使用。
 
 要拍摄内存快照，请创建一个启用内存快照的沙盒，然后调用其实验性快照方法，该方法返回一个`SandboxSnapshot`：
 
@@ -890,7 +890,7 @@ sb2.Terminate(ctx, nil)
 | `SnapshotCreationError` |快照创建失败 |
 | `TimeoutError` |超时后仍待处理 |
 | `InvalidError` |沙盒上未启用退出快照，或超时为负数 |
-| `NotFoundError` |沙盒不再存在 |
+| `NotFoundError` |沙盒不再存在|
 
 在 Python 中，这些都是 `modal.exception` 类。请注意，`TimeoutError` 是
 Modal 自己的类而不是 Python 的内置类，所以一个裸露的 `except TimeoutError`
@@ -906,8 +906,8 @@ Modal 自己的类而不是 Python 的内置类，所以一个裸露的 `except 
   内存或目录挂载。
 * **仅限主容器。** [Sidecar 容器](/docs/guide/sandbox-sidecars)
   不包括在内。
-* **每个快照最大 256 GiB 的已更改文件数据。** 此限制适用于
-  快照需要处理的文件的总大小。
+* **更改的文件数据的上限为每个快照的沙盒磁盘大小。** 这
+  限制适用于快照需要处理的文件的组合大小。
 * **不包括抢占。** GPU 沙箱 [可能在抢占式上运行
 容量](/docs/guide/sandbox-resources#gpu-sandboxes)，以及抢占的
   主机通常不会给沙盒足够的时间来退出

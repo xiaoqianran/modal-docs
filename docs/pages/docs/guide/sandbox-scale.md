@@ -4,13 +4,13 @@ Modal’s Sandbox infrastructure is built for industry leading scale. Individual
 
 ## Sandbox scheduling
 
-Our scheduler supports a *default* creation rate limit of 500/s, around 10-100x higher than comparable Sandbox platforms. The Sandbox concurrency limit is 10,000 for Team plan Workspaces and starts at 100,000 for Enterprise customers.
+Our scheduler supports a *default* creation rate limit of 500/s on Team and Enterprise plans, around 10-100x higher than comparable Sandbox platforms, and 25/s on Starter. The Sandbox concurrency limit is 10,000 for Team plan Workspaces and starts at 100,000 for Enterprise customers.
 
 Modal has [scaled from zero to 1 million concurrently active sandboxes in seconds](/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds).
 
 | Plan       | Sandbox creation rate | Sandbox concurrency limit | GPU concurrency limit |
 | ---------- | --------------------- | ------------------------- | --------------------- |
-| Starter    | 50/s                  | 250                       | 10                    |
+| Starter    | 25/s                  | 250                       | 10                    |
 | Team       | 500/s                 | 10,000                    | 50                    |
 | Enterprise | Custom (≥500/s)       | Custom (default: 100,000) | Custom                |
 
@@ -45,7 +45,7 @@ Modal does not require API calls to acquire additional CPU, RAM, or disk.
 | Resource | Default request                  | Supported maximum allocation |
 | -------- | -------------------------------- | ---------------------------- |
 | CPU      | 0.125 cores                      | 64 cores                     |
-| RAM      | 128 MiB                          | 512 GiB                      |
+| RAM      | 128 MiB                          | 336 GiB                      |
 | Disk     | N/A (25 GiB guarantee, unbilled) | 512 GiB                      |
 | GPU      | None                             | 8 GPUs                       |
 
@@ -63,9 +63,9 @@ Your applications can snapshot a Sandbox and fork into many copies at large scal
 | ---------------------------- | ------------------------------ | --------------- |
 | Image creation               | 1,000/s                        | 10,000          |
 | Filesystem snapshot creation | 1,500/s                        | 1,500           |
-| Filesystem snapshot restore  | 500/s (Team), 50/s for Starter | -               |
+| Filesystem snapshot restore  | 500/s (Team), 25/s for Starter | -               |
 | Sandbox memory snapshot      | 25/s                           | -               |
-| Sandbox memory restore       | 100/s                          | -               |
+| Sandbox memory restore       | 100/s, 25/s for Starter        | -               |
 
 <Callout variant="info">
 

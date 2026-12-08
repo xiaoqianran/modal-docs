@@ -7,7 +7,7 @@
 模态沙箱通过我们提供的两个运行时之一与主机和其他工作负载隔离：
 
 * **gVisor**：[gVisor](https://gvisor.dev/)是Google开发的容器运行时，在用户空间实现Linux系统调用接口。来自沙盒的系统调用由 gVisor 而不是主机内核处理，从而提供比普通容器运行时更​​强的隔离性。
-* **虚拟机**：沙箱在拥有自己的 Linux 内核的自己的虚拟机中运行，通过 Linux [KVM](https://docs.kernel.org/virt/kvm/index.html) 虚拟机管理程序由 CPU 的硬件虚拟化隔离。
+* **虚拟机**：沙盒在自己的 microVM 中运行，具有自己的 Linux 内核，通过 Linux [KVM](https://docs.kernel.org/virt/kvm/index.html) 虚拟机管理程序由 CPU 硬件虚拟化隔离。为需要最强隔离的不受信任代码选择 VM 运行时。
 
 [网络访问控制](/docs/guide/sandbox-networking#outbound-access-control) 适用于两个运行时。
 

@@ -2,8 +2,7 @@
 
 <Callout variant="info">
 
-`@modal.experimental.localized()` is an
-[experimental decorator](/docs/guide/feature-maturity#experimental-sdk).
+`@modal.experimental.localized()` is an [experimental decorator](/docs/guide/feature-maturity#experimental-sdk). Localized placement is in [beta](/docs/guide/feature-maturity#beta).
 
 </Callout>
 
@@ -88,7 +87,7 @@ Each container is billed at the higher rate between its localized multiplier and
 ## Location options
 
 Supported options for `target_location` are `ashburn`, `chicago`, `columbus`, `dallas`,
-`dublin`, `frankfurt`, `los-angeles`, `phoenix`, and `san-jose`.
+`dublin`, `frankfurt`, `los-angeles`, `phoenix`, `san-jose`, `taipei`, and `tokyo`.
 
 More locations will be added over time. Let us know if you need a location which is not here!
 

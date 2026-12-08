@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T18:58:34.264Z",
+  "fetchedAt": "2026-12-08T18:00:28.052Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 393,
   "ok": 393,
@@ -1034,7 +1034,7 @@
       "source": "https://modal.com/docs/guide/gpu.md",
       "finalUrl": "https://modal.com/docs/guide/gpu.md",
       "path": "docs/guide/gpu.md",
-      "bytes": 7915,
+      "bytes": 8144,
       "stub": false
     },
     {
@@ -1098,7 +1098,7 @@
       "source": "https://modal.com/docs/guide/localized.md",
       "finalUrl": "https://modal.com/docs/guide/localized.md",
       "path": "docs/guide/localized.md",
-      "bytes": 4117,
+      "bytes": 4205,
       "stub": false
     },
     {
@@ -1138,7 +1138,7 @@
       "source": "https://modal.com/docs/guide/model-api-pricing.md",
       "finalUrl": "https://modal.com/docs/guide/model-api-pricing.md",
       "path": "docs/guide/model-api-pricing.md",
-      "bytes": 4021,
+      "bytes": 4250,
       "stub": false
     },
     {
@@ -1298,7 +1298,7 @@
       "source": "https://modal.com/docs/guide/resources.md",
       "finalUrl": "https://modal.com/docs/guide/resources.md",
       "path": "docs/guide/resources.md",
-      "bytes": 3992,
+      "bytes": 4531,
       "stub": false
     },
     {
@@ -1322,7 +1322,7 @@
       "source": "https://modal.com/docs/guide/runtime-and-platform.md",
       "finalUrl": "https://modal.com/docs/guide/runtime-and-platform.md",
       "path": "docs/guide/runtime-and-platform.md",
-      "bytes": 6822,
+      "bytes": 6986,
       "stub": false
     },
     {
@@ -1354,7 +1354,7 @@
       "source": "https://modal.com/docs/guide/sandbox-persistence.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-persistence.md",
       "path": "docs/guide/sandbox-persistence.md",
-      "bytes": 10309,
+      "bytes": 10338,
       "stub": false
     },
     {
@@ -1362,7 +1362,7 @@
       "source": "https://modal.com/docs/guide/sandbox-resources.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-resources.md",
       "path": "docs/guide/sandbox-resources.md",
-      "bytes": 9067,
+      "bytes": 9638,
       "stub": false
     },
     {
@@ -1370,7 +1370,7 @@
       "source": "https://modal.com/docs/guide/sandbox-scale.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-scale.md",
       "path": "docs/guide/sandbox-scale.md",
-      "bytes": 4146,
+      "bytes": 4196,
       "stub": false
     },
     {
@@ -1378,7 +1378,7 @@
       "source": "https://modal.com/docs/guide/sandbox-security-and-isolation.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-security-and-isolation.md",
       "path": "docs/guide/sandbox-security-and-isolation.md",
-      "bytes": 1426,
+      "bytes": 1495,
       "stub": false
     },
     {
@@ -1394,7 +1394,7 @@
       "source": "https://modal.com/docs/guide/sandbox-snapshots.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-snapshots.md",
       "path": "docs/guide/sandbox-snapshots.md",
-      "bytes": 36537,
+      "bytes": 36555,
       "stub": false
     },
     {
@@ -1410,7 +1410,7 @@
       "source": "https://modal.com/docs/guide/sandbox-windows.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-windows.md",
       "path": "docs/guide/sandbox-windows.md",
-      "bytes": 10257,
+      "bytes": 10397,
       "stub": false
     },
     {
@@ -1418,7 +1418,7 @@
       "source": "https://modal.com/docs/guide/sandboxes.md",
       "finalUrl": "https://modal.com/docs/guide/sandboxes.md",
       "path": "docs/guide/sandboxes.md",
-      "bytes": 38844,
+      "bytes": 38911,
       "stub": false
     },
     {
@@ -1434,7 +1434,7 @@
       "source": "https://modal.com/docs/guide/scim.md",
       "finalUrl": "https://modal.com/docs/guide/scim.md",
       "path": "docs/guide/scim.md",
-      "bytes": 10779,
+      "bytes": 11354,
       "stub": false
     },
     {

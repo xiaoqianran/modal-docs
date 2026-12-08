@@ -51,7 +51,19 @@ def my_function():
 ## How much can I request?
 
 For both CPU and memory, a maximum is enforced at Function or Sandbox creation time to
-ensure your containers can be scheduled for execution. Requests exceeding the
+ensure your containers can be scheduled for execution.
+
+For CPU-only Functions and Sandboxes, the following maximum allocations apply.
+
+| Resource | Supported minimum allocation | Supported **maximum** allocation |
+| -------- | ---------------------------- | -------------------------------- |
+| CPU      | 0.125 cores                  | 64 cores                         |
+| RAM      | 128 MiB                      | 336 GiB                          |
+
+GPU Functions and Sandboxes the limits depend on the GPU model. Ampere, Hopper, and Blackwell
+GPUs support limits of at least 1 TiB of RAM.
+
+Requests exceeding the
 maximum will be rejected with an
 [`InvalidError`](/docs/sdk/py/latest/exception#invaliderror).
 
