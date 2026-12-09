@@ -118,7 +118,7 @@ The docs are organized into three main sections:
 - Security and privacy
   - [Security and privacy](https://modal.com/docs/guide/security.md)
   - [Data residency](https://modal.com/docs/guide/data-residency.md)
-  - [Customer-supplied encryption keys (Alpha)](https://modal.com/docs/guide/customer-supplied-encryption-keys.md)
+  - [Customer-supplied encryption keys (Beta)](https://modal.com/docs/guide/customer-supplied-encryption-keys.md)
   - [Audit logs](https://modal.com/docs/guide/audit-logs.md)
 - Integrations
   - [Using OIDC to authenticate with external services](https://modal.com/docs/guide/oidc-integration.md)
@@ -191,6 +191,7 @@ The docs are organized into three main sections:
   - [WebRTC quickstart with FastRTC](https://modal.com/docs/examples/fastrtc_flip_webcam.md)
 - Computational biology
   - [Design protein binders with ESMFold2](https://modal.com/docs/examples/esmfold2_binder_design.md)
+  - [Co-folding and Design new biologics with OpenDDE v2](https://modal.com/docs/examples/opendde_predict.md)
   - [Fold proteins with Chai-1](https://modal.com/docs/examples/chai1.md)
   - [Build a protein-folding dashboard](https://modal.com/docs/examples/esm3.md)
   - [Fold proteins with Boltz-2](https://modal.com/docs/examples/boltz_predict.md)
@@ -199,6 +200,7 @@ The docs are organized into three main sections:
   - [Build a scalable AI coding platform](https://modal.com/docs/examples/modal-vibe.md)
   - [Create GIFs from Slack using the Claude Agent SDK](https://modal.com/docs/examples/claude-slack-gif-creator.md)
   - [Run a LangGraph agent's code in a secure GPU sandbox](https://modal.com/docs/examples/agent.md)
+  - [Build a computer-use agent with a Linux desktop in a Sandbox](https://modal.com/docs/examples/computer_use_linux_desktop.md)
   - [Watch a computer-use agent work in real-time over VNC](https://modal.com/docs/examples/computer_use_vnc.md)
   - [Run massively parallel evals on Modal Sandboxes](https://modal.com/docs/examples/harbor_evals.md)
   - [Build a stateful, sandboxed code interpreter](https://modal.com/docs/examples/simple_code_interpreter.md)
@@ -225,7 +227,6 @@ The docs are organized into three main sections:
   - [SQLite: Publish explorable data with Datasette](https://modal.com/docs/examples/cron_datasette.md)
   - [Algolia: Build docsearch with a crawler](https://modal.com/docs/examples/algolia_indexer.md)
 - Connecting to other APIs
-  - [Google Sheets: Sync databases and APIs to a Google Sheet](https://modal.com/docs/examples/db_to_sheet.md)
   - [OpenAI: Run a RAG Q&A chatbot](https://modal.com/docs/examples/potus_speech_qanda.md)
   - [Tailscale: Add Modal Apps to your VPN](https://modal.com/docs/examples/modal_tailscale.md)
   - [Prometheus: Publish custom metrics with Pushgateway](https://modal.com/docs/examples/pushgateway.md)

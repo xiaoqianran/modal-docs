@@ -43,11 +43,13 @@ Modal 在多个不同的云中全局运行容器。默认情况下，
 
 * `target_location`：您希望容器运行附近的位置。当省略时，
   它使用您的路由区域的位置。
-* `preferred_distance`：最大定价乘数。默认为
-  分钟（`medium`，`max_distance`）。
-* `max_distance`：容器可运行的最远距离类别。默认为`none`。仅当您的应用程序具有严格的延迟时才设置此限制
-  要求并且不能容忍进一步的安置；限制放置可以
-  延迟启动。
+* `preferred_distance`：控制您愿意为接近程度支付的费用。
+  较短的距离有利于较低的延迟和较高的最高价格。更长的距离将更大的区域视为同等优先，并限制局部区域
+  乘数以较低的比率。默认为 min(`medium`, `max_distance`)。
+* `max_distance`：容器可运行的最远距离类别。
+  默认为`none`。仅当您的应用程序具有严格的延迟时才设置此限制
+  要求并且不能容忍进一步的安置；较短的`max_distance`
+  会增加调度延迟。
 
 Modal 将尝试将容器放置在给定的`preferred_distance`内
 可用容量。否则，容器将被放置在最近的可用位置
@@ -77,7 +79,8 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 ### 将本地化放置与区域限制相结合
 
 对于具有数据驻留要求的工作负载，您可以结合本地化
-放置在[广泛区域](/docs/guide/region-selection#container-region-options)。不支持与狭窄区域的组合。
+放置在[广泛区域](/docs/guide/region-selection#container-region-options)。
+不支持与狭窄区域的组合。
 
 容器放置同时满足`max_distance`和区域限制。
 每个集装箱按其本地乘数和实际乘数之间较高的费率计费。
@@ -87,7 +90,6 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 
 `target_location` 支持的选项有 `ashburn`、`chicago`、`columbus`、`dallas`、
 `dublin`、`frankfurt`、`los-angeles`、`phoenix`、`san-jose`、`taipei` 和 `tokyo`。
-
 随着时间的推移，将会添加更多地点。如果您需要的地点不在此处，请告诉我们！
 
 ## 限制

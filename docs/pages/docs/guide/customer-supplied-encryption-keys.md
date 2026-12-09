@@ -1,6 +1,6 @@
 # Customer Supplied Encryption Keys
 
-<Callout variant="alpha" />
+<Callout variant="beta" />
 
 Customer Supplied Encryption Keys (CSEK) let you provide your own key material
 when creating supported Modal resources. Modal uses the key as part of the

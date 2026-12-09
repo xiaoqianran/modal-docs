@@ -68,31 +68,44 @@ CloudBucketMount allows customers to fulfill [data residency](/docs/guide/data-r
 <Callout variant="alpha">
 </Callout>
 
-A Persistent Sandbox is a [Sandbox](/docs/guide/sandboxes) that you can pause and resume. Pausing stops the Sandbox, saving its filesystem and maintaining the Sandbox’s identity and configuration.
+A Persistent Sandbox is a [Sandbox](/docs/guide/sandboxes) that you can pause and resume. Pausing ends the current session and snapshots its filesystem. Resuming starts a new container from that snapshot, possibly on a different host. The Sandbox keeps the same identity and configuration across sessions.
 
-A Persistent Sandbox is only deleted when it is terminated.
+Use an idempotent entrypoint: it runs from the beginning in each session and must be able to restore any state it needs from the saved filesystem.
 
-By default, Modal Sandboxes are ephemeral. To create a Persistent Sandbox, pass `_experimental_persistent=True` at creation as shown in the examples below.
+By default, Modal Sandboxes are ephemeral. Opt into persistence when creating the Sandbox, as shown below.
 
 ### Usage
 
-Create a Persistent Sandbox with the `bool` option enabled, then pause and resume it:
+<Callout variant="info">
+
+The creation option and pause and resume methods shown below are [experimental SDK APIs](/docs/guide/feature-maturity#experimental-sdk). Their names and behavior may change.
+
+</Callout>
+
+SDK operations that need a running session, such as `exec()`, raise or return `SandboxPaused` while the Sandbox is paused. Explicitly resume the Sandbox and retry the operation. The following examples pause the Sandbox, look it up by its ID, and read a file from the previous session.
 
 <CodeTabs>
   {#snippet python()}
 
 ```python notest
 import modal
+from modal.exception import SandboxPaused
 
 app = modal.App.lookup("persistent-sandbox-example", create_if_missing=True)
 
 sb = modal.Sandbox.create(app=app, timeout=None, _experimental_persistent=True)
 sb.exec("bash", "-c", "echo hello > /root/state.txt").wait()
+sandbox_id = sb.object_id  # "sx-..."
 
 sb._experimental_pause()
-sb._experimental_resume()
 
-p = sb.exec("cat", "/root/state.txt")
+# Later, possibly from another process, look up the Sandbox by its ID.
+sb = modal.Sandbox.from_id(sandbox_id)
+try:
+    p = sb.exec("cat", "/root/state.txt")
+except SandboxPaused:
+    sb._experimental_resume()
+    p = sb.exec("cat", "/root/state.txt")
 print(p.stdout.read())  # "hello\n"
 
 sb.terminate()
@@ -103,7 +116,7 @@ sb.terminate()
 {#snippet javascript()}
 
 ```javascript notest
-import { ModalClient } from "modal";
+import { ModalClient, SandboxPaused } from "modal";
 
 const modal = new ModalClient();
 const app = await modal.apps.fromName("persistent-sandbox-example", {
@@ -111,41 +124,171 @@ const app = await modal.apps.fromName("persistent-sandbox-example", {
 });
 const image = modal.images.fromRegistry("python:3.13-slim");
 
-const sb = await modal.sandboxes.create(app, image, {
+let sb = await modal.sandboxes.create(app, image, {
   experimentalPersistent: true,
 });
 await (await sb.exec(["bash", "-c", "echo hello > /root/state.txt"])).wait();
+const sandboxId = sb.sandboxId; // "sx-..."
 
 await sb.experimentalPause();
-await sb.experimentalResume();
 
-const p = await sb.exec(["cat", "/root/state.txt"]);
+// Later, possibly from another process, look up the Sandbox by its ID.
+sb = await modal.sandboxes.fromId(sandboxId);
+const command = ["cat", "/root/state.txt"];
+let p;
+try {
+  p = await sb.exec(command);
+} catch (err) {
+  if (!(err instanceof SandboxPaused)) throw err;
+  await sb.experimentalResume();
+  p = await sb.exec(command);
+}
 console.log(await p.stdout.readText()); // "hello\n"
 
 await sb.terminate();
 ```
 
+{/snippet}
+{#snippet go()}
+
+```go notest
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+
+	modal "github.com/modal-labs/modal-client/go"
+)
+
+func main() {
+	ctx := context.Background()
+	mc, _ := modal.NewClient()
+
+	app, _ := mc.Apps.FromName(ctx, "persistent-sandbox-example", &modal.AppFromNameParams{
+		CreateIfMissing: true,
+	})
+	image := mc.Images.FromRegistry("python:3.13-slim", nil)
+
+	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+		ExperimentalPersistent: true,
+	})
+	write, _ := sb.Exec(ctx, []string{"bash", "-c", "echo hello > /root/state.txt"}, nil)
+	write.Wait(ctx, nil)
+	sandboxID := sb.SandboxID // "sx-..."
+
+	sb.ExperimentalPause(ctx, nil)
+
+	// Later, possibly from another process, look up the Sandbox by its ID.
+	sb, _ = mc.Sandboxes.FromID(ctx, sandboxID, nil)
+	command := []string{"cat", "/root/state.txt"}
+	p, err := sb.Exec(ctx, command, nil)
+	var paused modal.SandboxPaused
+	if errors.As(err, &paused) {
+		if err := sb.ExperimentalResume(ctx, nil); err != nil {
+			panic(err)
+		}
+		p, err = sb.Exec(ctx, command, nil)
+	}
+	if err != nil {
+		panic(err)
+	}
+	out, _ := io.ReadAll(p.Stdout)
+	fmt.Print(string(out)) // "hello\n"
+
+	sb.Terminate(ctx, nil)
+}
+```
+
 {/snippet} </CodeTabs>
 
-Pausing ends the Sandbox’s current session, not the Sandbox itself, and `terminate()` stops a Persistent Sandbox for good. Once terminated, it can no longer be resumed.
+Pausing ends the current session, not the Sandbox itself. Terminating a Persistent Sandbox ends it permanently; it can no longer be resumed.
+
+### Responding to a pause
+
+When the session stops, Modal sends `SIGINT` to the entrypoint process if it is running. Handle the signal and save any in-memory state you need to disk before exiting.
+
+### What resets on resume
+
+* **Processes and in-memory state.** The new container runs the original entrypoint from the beginning. Processes from the previous session, including commands started with `exec()`, don't carry over. Their memory, shell variables, and open file descriptors are lost. Restart any commands you still need.
+* **Open network connections.** Connections to the old session close, including WebSockets. Encrypted tunnel addresses stay the same, and Sandbox Connect Tokens remain valid across sessions. Reconnect once your service is listening in the new session.
+* **Sidecar containers.** Recreate any sidecars you need after resuming.
+
+### Experimental options
+
+Set these options in `experimental_options` in Python, `experimentalOptions` in JavaScript, or `ExperimentalOptions` in Go. Time values are whole seconds.
+
+| Option                                    | Default | Description                                                                                                                                                                                       |
+| ----------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `persistent_sandbox_session_timeout`      | `3600`  | Session duration limit, from 10 to 86400 seconds.                                                                                                                                                 |
+| `persistent_sandbox_session_idle_timeout` | `300`   | How long a session can be idle before the Sandbox pauses, from 1 to 86400 seconds.                                                                                                                |
+| `drain_timeout_secs`                      | `60`    | How long running `exec()` commands can finish before the session stops. New `exec()` commands are refused while draining. Must be between 1 and 600 seconds and shorter than the session timeout. |
+| `resume_on_connect`                       | `false` | Lets a connection to an encrypted port resume a paused Sandbox. Requires at least one encrypted port and can't be used with blocked network access or a custom domain.                            |
+
+For example, to allow sessions of up to four hours and pause after 30 minutes of inactivity:
+
+<CodeTabs>
+  {#snippet python()}
+
+```python notest
+sb = modal.Sandbox.create(
+    app=app,
+    timeout=None,
+    _experimental_persistent=True,
+    experimental_options={
+        "persistent_sandbox_session_timeout": 4 * 60 * 60,
+        "persistent_sandbox_session_idle_timeout": 30 * 60,
+    },
+)
+```
+
+{/snippet}
+{#snippet javascript()}
+
+```javascript notest
+const sb = await modal.sandboxes.create(app, image, {
+  experimentalPersistent: true,
+  experimentalOptions: {
+    persistent_sandbox_session_timeout: 4 * 60 * 60,
+    persistent_sandbox_session_idle_timeout: 30 * 60,
+  },
+});
+```
+
+{/snippet}
+{#snippet go()}
+
+```go notest
+sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+	ExperimentalPersistent: true,
+	ExperimentalOptions: map[string]any{
+		"persistent_sandbox_session_timeout":      4 * 60 * 60,
+		"persistent_sandbox_session_idle_timeout": 30 * 60,
+	},
+})
+```
+
+{/snippet} </CodeTabs>
 
 ### Performance
 
-A paused persistent sandbox can be resumed in 100ms.
+A paused Persistent Sandbox can resume in as little as 100 ms.
 
-Once running, a persistent sandbox’s runtime performance is identical with that of an ephemeral sandbox.
+Once running, a Persistent Sandbox has the same runtime performance as an ephemeral Sandbox.
 
 ### Limitations
 
 Persistent Sandboxes don’t yet support these Sandbox features:
 
-* **Custom timeouts.** Setting a `timeout` or `idle_timeout` is rejected (in Python, pass `timeout=None`). By default, each session runs for at most 1 hour, or 5 minutes while idle, before the Sandbox is paused automatically; you can configure these up to 24 hours via `experimental_options` (`persistent_sandbox_session_timeout` and `persistent_sandbox_session_idle_timeout`). Operations that require a running session (such as `exec()`) raise `SandboxPaused` while paused and require an explicit resume (`_experimental_resume()` in Python, `experimentalResume()` in JavaScript).
-* **Names and listing.** Persistent Sandboxes can’t be named, and can’t be looked up with `from_name` or `list` (use `from_id` to reconnect by Sandbox ID).
-* **GPUs.** During alpha and beta, using GPUs with Persistent Sandboxes is not supported.
-* **Memory snapshots.** Only the filesystem is kept between pause and resume. Memory snapshot support is planned for Q1 2027.
-* **Environment variables and tags.** Use a [Secret](/docs/guide/secrets) to pass environment variables instead.
-* **Ephemeral credentials.** Secrets must be stored server-side, so locally defined Secrets such as `Secret.from_dict` aren’t supported.
-* **Updating a running Sandbox.** Changing the network policy or outbound policy, renaming the Sandbox, and mounting or unmounting Images are not supported.
-* **Sidecar containers** don’t yet carry over to the session started on resume.
+* **Standard timeouts.** Leave the regular timeout and idle timeout unset (in Python, explicitly pass `timeout=None`). Use the [experimental session timeout options](#experimental-options) instead.
+* **Names and listing.** Persistent Sandboxes can't be named, looked up by name, or listed using the SDK. Reconnect by Sandbox ID.
+* **GPUs.** Persistent Sandboxes don't support GPUs.
+* **Entrypoint PTYs and streams.** You can't attach a PTY to the entrypoint or access its stdin, stdout, or stderr directly. Use `exec()` for interactive commands and the Sandbox's logs to read entrypoint output. The SDK's logs method reads the most recent session.
+* **Memory snapshots.** The filesystem is saved between sessions, but memory isn't.
+* **Environment variables, tags, and ephemeral credentials.** Use a named [Secret](/docs/guide/secrets) to pass environment variables. Locally defined Secrets such as `Secret.from_dict` aren't supported.
+* **Updating a running Sandbox.** Changing the network policy or outbound policy, renaming the Sandbox, and mounting or unmounting Images aren't supported.
+* **Tunnel protocols.** Persistent Sandboxes support encrypted TCP tunnels. Unencrypted tunnels and HTTP/3 aren't supported.
 
 If any of these limitations is a blocker, please contact us on [Slack](https://modal.com/slack) or at <support@modal.com>.

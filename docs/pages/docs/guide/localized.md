@@ -42,12 +42,14 @@ The decorator accepts three optional parameters:
 
 * `target_location`: the location you want containers to run near. When omitted,
   it uses the location of your routing region.
-* `preferred_distance`: the maximum pricing multiplier. Defaults to
-  min(`medium`, `max_distance`).
+* `preferred_distance`: controls how much you’re willing to pay for proximity.
+  A shorter distance favors lower latency at a higher maximum price. A longer
+  distance treats a greater area as equally preferred and caps the localized
+  multiplier at a lower rate. Defaults to min(`medium`, `max_distance`).
 * `max_distance`: the furthest distance category in which containers may run.
   Defaults to `none`. Set this bound only if your application has strict latency
-  requirements and cannot tolerate further placements; restricting placement can
-  delay startups.
+  requirements and cannot tolerate further placements; a shorter `max_distance`
+  will increase scheduling latency.
 
 Modal will attempt to place containers within `preferred_distance` given
 available capacity. Otherwise, containers will be placed at the closest available

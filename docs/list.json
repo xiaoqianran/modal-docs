@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-08T18:00:28.052Z",
+  "fetchedAt": "2026-12-09T20:29:53.673Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 393,
-  "ok": 393,
+  "totalUrls": 394,
+  "ok": 394,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 32007,
+      "bytes": 32135,
       "stub": false
     },
     {
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
@@ -334,11 +334,19 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
+      "source": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
+      "finalUrl": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
+      "path": "docs/examples/computer_use_linux_desktop.md",
+      "bytes": 17504,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/examples/computer_use_vnc.md",
       "source": "https://modal.com/docs/examples/computer_use_vnc.md",
       "finalUrl": "https://modal.com/docs/examples/computer_use_vnc.md",
       "path": "docs/examples/computer_use_vnc.md",
-      "bytes": 14671,
+      "bytes": 14963,
       "stub": false
     },
     {
@@ -346,7 +354,7 @@
       "source": "https://modal.com/docs/examples/cron_datasette.md",
       "finalUrl": "https://modal.com/docs/examples/cron_datasette.md",
       "path": "docs/examples/cron_datasette.md",
-      "bytes": 13396,
+      "bytes": 13436,
       "stub": false
     },
     {
@@ -355,14 +363,6 @@
       "finalUrl": "https://modal.com/docs/examples/cursor.md",
       "path": "docs/examples/cursor.md",
       "bytes": 10307,
-      "stub": false
-    },
-    {
-      "url": "https://modal.com/docs/examples/db_to_sheet.md",
-      "source": "https://modal.com/docs/examples/db_to_sheet.md",
-      "finalUrl": "https://modal.com/docs/examples/db_to_sheet.md",
-      "path": "docs/examples/db_to_sheet.md",
-      "bytes": 10391,
       "stub": false
     },
     {
@@ -606,6 +606,14 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/examples/opendde_predict.md",
+      "source": "https://modal.com/docs/examples/opendde_predict.md",
+      "finalUrl": "https://modal.com/docs/examples/opendde_predict.md",
+      "path": "docs/examples/opendde_predict.md",
+      "bytes": 7920,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/examples/paint_flowers.md",
       "source": "https://modal.com/docs/examples/paint_flowers.md",
       "finalUrl": "https://modal.com/docs/examples/paint_flowers.md",
@@ -658,7 +666,7 @@
       "source": "https://modal.com/docs/examples/sandbox_secret_injection.md",
       "finalUrl": "https://modal.com/docs/examples/sandbox_secret_injection.md",
       "path": "docs/examples/sandbox_secret_injection.md",
-      "bytes": 4631,
+      "bytes": 4981,
       "stub": false
     },
     {
@@ -682,7 +690,7 @@
       "source": "https://modal.com/docs/examples/streaming_kyutai_stt.md",
       "finalUrl": "https://modal.com/docs/examples/streaming_kyutai_stt.md",
       "path": "docs/examples/streaming_kyutai_stt.md",
-      "bytes": 20423,
+      "bytes": 20585,
       "stub": false
     },
     {
@@ -834,7 +842,7 @@
       "source": "https://modal.com/docs/guide/customer-supplied-encryption-keys.md",
       "finalUrl": "https://modal.com/docs/guide/customer-supplied-encryption-keys.md",
       "path": "docs/guide/customer-supplied-encryption-keys.md",
-      "bytes": 7937,
+      "bytes": 7936,
       "stub": false
     },
     {
@@ -1098,7 +1106,7 @@
       "source": "https://modal.com/docs/guide/localized.md",
       "finalUrl": "https://modal.com/docs/guide/localized.md",
       "path": "docs/guide/localized.md",
-      "bytes": 4205,
+      "bytes": 4430,
       "stub": false
     },
     {
@@ -1106,7 +1114,7 @@
       "source": "https://modal.com/docs/guide/log-search-syntax.md",
       "finalUrl": "https://modal.com/docs/guide/log-search-syntax.md",
       "path": "docs/guide/log-search-syntax.md",
-      "bytes": 3294,
+      "bytes": 4308,
       "stub": false
     },
     {
@@ -1354,7 +1362,7 @@
       "source": "https://modal.com/docs/guide/sandbox-persistence.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-persistence.md",
       "path": "docs/guide/sandbox-persistence.md",
-      "bytes": 10338,
+      "bytes": 15989,
       "stub": false
     },
     {
@@ -1410,7 +1418,7 @@
       "source": "https://modal.com/docs/guide/sandbox-windows.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-windows.md",
       "path": "docs/guide/sandbox-windows.md",
-      "bytes": 10397,
+      "bytes": 10294,
       "stub": false
     },
     {

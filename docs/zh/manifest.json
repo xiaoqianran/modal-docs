@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "0438d0b07eb750c90daa5a12a38222fe6f2eb02a",
-      "translatedAt": "2026-12-05T15:28:12.240Z",
-      "bytes": 31422
+      "hash": "452a52f940e5b2cb05cfeaab85cdd45267dec032",
+      "translatedAt": "2026-12-09T20:30:21.993Z",
+      "bytes": 31564
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -187,9 +187,9 @@
       "bytes": 16281
     },
     "docs/examples/computer_use_vnc.md": {
-      "hash": "9c93beb36312bba61a2a5e0f4a981a3374e6dc5a",
-      "translatedAt": "2026-12-03T06:52:29.388Z",
-      "bytes": 14484
+      "hash": "4098923c31e29846942bd084d6e6f48f6dce4455",
+      "translatedAt": "2026-12-09T20:30:06.623Z",
+      "bytes": 14776
     },
     "docs/cli/changelog.md": {
       "hash": "98b30dd4a33c8356e1486e5a47d99d0f7e3e5dd7",
@@ -202,9 +202,9 @@
       "bytes": 6859
     },
     "docs/examples/cron_datasette.md": {
-      "hash": "ff41e2fa4f9932d69fb801626f4ecc1f7a976939",
-      "translatedAt": "2026-12-05T15:27:48.359Z",
-      "bytes": 13163
+      "hash": "5e1f1880897ebe2325cffa53d784c713467c576c",
+      "translatedAt": "2026-12-09T20:30:10.071Z",
+      "bytes": 13203
     },
     "docs/examples/deepseek_v4_flash.md": {
       "hash": "062134161771a51aa9ff72a29d063b7849db17fd",
@@ -432,9 +432,9 @@
       "bytes": 13944
     },
     "docs/examples/streaming_kyutai_stt.md": {
-      "hash": "6025ad7209ab4d09091558f4a4e8e1d518964652",
-      "translatedAt": "2026-10-02T12:19:13.158Z",
-      "bytes": 20305
+      "hash": "5d19dbf34878c6a354e64f691e681161be76ca9c",
+      "translatedAt": "2026-12-09T20:30:21.677Z",
+      "bytes": 20467
     },
     "docs/examples/text_to_image.md": {
       "hash": "f4ae896e489bf5444bdac19d11cd73188e30febc",
@@ -527,9 +527,9 @@
       "bytes": 2663
     },
     "docs/guide/customer-supplied-encryption-keys.md": {
-      "hash": "867736bb085a2664fe471c6273db4db2913b1e19",
-      "translatedAt": "2026-08-08T18:29:04.409Z",
-      "bytes": 7599
+      "hash": "d406ffd3707a5a3bc4c8b2891519758eaeff521a",
+      "translatedAt": "2026-12-09T20:30:26.333Z",
+      "bytes": 7610
     },
     "docs/guide/cuda.md": {
       "hash": "0d3661f82b951f9196a9c6939915a699fe0b570c",
@@ -1701,9 +1701,9 @@
       "bytes": 6600
     },
     "docs/examples/sandbox_secret_injection.md": {
-      "hash": "dd536a0249671c7fb854a047181603bf7238654e",
-      "translatedAt": "2026-10-02T12:19:05.766Z",
-      "bytes": 4507
+      "hash": "4bcb3cabc1ac29486605f39f24705748d66b2e92",
+      "translatedAt": "2026-12-09T20:30:16.435Z",
+      "bytes": 4811
     },
     "docs/guide/sandbox-secret-injection.md": {
       "hash": "16d712e124c4484eedfe38bf070cb9a8bd2651f5",
@@ -1871,9 +1871,9 @@
       "error": "HTTP 429"
     },
     "docs/guide/log-search-syntax.md": {
-      "hash": "03a0e5414c2a2a5a1b64e735dc611b00dc3c9529",
-      "translatedAt": "2026-10-23T11:24:22.991Z",
-      "bytes": 3033
+      "hash": "e51c1edfe3fec3453b12fc6f551305fff18d49d1",
+      "translatedAt": "2026-12-09T20:30:33.372Z",
+      "bytes": 3962
     },
     "docs/guide/sandbox-exit-snapshots.md": {
       "hash": "58e00e969414dcd62221400ef6d464ac8653b45f",
@@ -2036,9 +2036,9 @@
       "bytes": 2194
     },
     "docs/guide/localized.md": {
-      "hash": "8658db559140a6eab59e7a4fb8380c5eb19adda1",
-      "translatedAt": "2026-12-08T18:00:38.898Z",
-      "bytes": 3705
+      "hash": "cd116ab625746446fb3d057c7e7264465a363276",
+      "translatedAt": "2026-12-09T20:30:25.160Z",
+      "bytes": 3913
     },
     "docs/guide/model-apis.md": {
       "hash": "e9f15ce7f41c270abbd98c652d0f3c604bbd51b5",
@@ -2131,9 +2131,9 @@
       "bytes": 6601
     },
     "docs/guide/sandbox-persistence.md": {
-      "hash": "d7c7299d5f7b410f536ac5a4ef1b0732154f83ec",
-      "translatedAt": "2026-12-08T18:00:53.668Z",
-      "bytes": 8902
+      "hash": "4b3da711ba12965d49905d7efb3871c229c71a76",
+      "translatedAt": "2026-12-09T20:30:36.266Z",
+      "bytes": 14111
     },
     "docs/guide/sandbox-security-and-isolation.md": {
       "hash": "9576cb0b4ccc1def86480130281f0732a0e17ea7",
@@ -2146,16 +2146,26 @@
       "bytes": 3383
     },
     "docs/guide/sandbox-windows.md": {
-      "hash": "88262906e02fe22286e76b80710d71196ddeaabb",
-      "translatedAt": "2026-12-08T18:01:08.246Z",
-      "bytes": 10318
+      "hash": "c81c8bbb18132e3143fa239733cb9499a35160bf",
+      "translatedAt": "2026-12-09T20:30:33.896Z",
+      "bytes": 10215
+    },
+    "docs/examples/computer_use_linux_desktop.md": {
+      "hash": "bbebe764633067dab264324d6aca862548abc92b",
+      "translatedAt": "2026-12-09T20:30:02.180Z",
+      "bytes": 17345
+    },
+    "docs/examples/opendde_predict.md": {
+      "hash": "d75df5ee96d7ecf99f797301f6fd0c7042ee482d",
+      "translatedAt": "2026-12-09T20:30:14.242Z",
+      "bytes": 7720
     }
   },
-  "updatedAt": "2026-12-08T18:01:32.180Z",
+  "updatedAt": "2026-12-09T20:30:36.266Z",
   "stats": {
-    "translated": 13,
-    "skipped": 406,
+    "translated": 12,
+    "skipped": 409,
     "failed": 0,
-    "total": 419
+    "total": 421
   }
 }

@@ -10,10 +10,11 @@
 沙箱，因为它可能决定将其渗透并将其发送给某人
 不应该有权访问令牌。
 
-【出境政策】(https://modal.com/docs/guide/sandbox-secret-injection)
-通过将标头注入*外部*的出站 HTTPS 请求来解决此问题
-沙盒。这个秘密永远不会出现在沙盒环境中，但我们可以
-仍然对我们的 API 进行授权调用。
+【出境政策】(https://modal.com/docs/guide/outbound-policies)
+通过 HTTPS 路由解决了这个问题
+[注入标头](https://modal.com/docs/guide/sandbox-secret-injection) 到
+出站 HTTPS 请求在沙箱*外部*。这个秘密永远不会出现在
+沙盒环境，但我们仍然可以对我们的 API 进行授权调用。
 
 此示例代表部署了模拟天气 API 的外部 API
 作为模态 [Web 函数](https://modal.com/docs/guide/webhooks)。它需要
@@ -28,7 +29,6 @@ from urllib.parse import urlparse
 
 import fastapi
 import modal
-import modal.experimental
 
 app = modal.App.lookup("example-sandbox-outbound-policy", create_if_missing=True)
 
@@ -84,16 +84,25 @@ api_host = urlparse(api_url).hostname
 
 ## 定义出站策略
 
-我们可以定义一个带有标头替换的出站策略，该标头替换使用
-使用 API 密钥提供机密，并将其注入到来自某个服务器的传出 HTTPS 请求中
-沙盒。我们将替换范围限制为单个域，这样就不会泄漏
+我们可以使用 HTTPS 路由定义出站策略，其标头替换
+使用 Secret 和 API 密钥并将其注入到传出的 HTTPS 请求中
+来自沙盒。我们将路由范围限定为单个域，这样就不会泄漏
 对可能从沙箱内调用的其他服务的秘密。
+我们选择使用 `allow_tls_decryption=True` 进行 HTTPS 请求修改，并且
+允许所有其他流量通过`modal.OutboundRoute.any()`。
 
 ```python
-outbound_policy = modal.experimental.OutboundPolicy().with_header_replacement(
-    domain=api_host,
-    secret=api_secret,
-    headers={"Authorization": "Bearer $API_KEY"},
+outbound_policy = modal.OutboundPolicy(
+    allow_tls_decryption=True,
+    routes=[
+        modal.OutboundRoute.https(
+            domains=[api_host],
+            header_replacements=[
+                {"secret": api_secret, "headers": {"Authorization": "Bearer $API_KEY"}},
+            ],
+        ),
+        modal.OutboundRoute.any(),
+    ],
 )
 
 ```
@@ -110,7 +119,7 @@ sb = modal.Sandbox.create(
     str(5 * MINUTES),
     app=app,
     image=image,
-    _experimental_outbound_policy=outbound_policy,
+    outbound_policy=outbound_policy,
 )
 
 

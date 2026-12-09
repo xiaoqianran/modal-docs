@@ -27,20 +27,33 @@ character is used.
 ## Quoting
 
 Wrap a filter in double quotes to search for exactly what is inside them.
-Quote a filter that contains a space, a parenthesis, a quote, a backslash, or
-a `:` you mean literally:
+Quote a filter that contains a space, a parenthesis, a quote, a backslash, a
+`*`, or a `:` you mean literally:
 
 * `name:"my app"` — a value with a space in it.
 * `"status: success"` — the text `status: success`, not a `key:value` filter.
 
 ## Escapes
 
-A backslash only escapes a quote or another backslash, and only inside quotes.
-Anywhere else — outside quotes, before any other character, or trailing at the
-end of a quoted string — it's highlighted as an error:
+A backslash only escapes a quote, a `*`, or another backslash, and only inside
+quotes. Anywhere else — outside quotes, before any other character, or trailing
+at the end of a quoted string — it's highlighted as an error:
 
 * `"a \"quoted\" word"` — text holding double quotes.
 * `"C:\\dir"` — text holding a backslash.
+* `"Model.\*"` — text holding a `*`.
+
+## Wildcards
+
+Some search boxes support `*` as a wildcard. Every search box reserves it, so
+search for a literal `*` by escaping it inside quotes, as in
+`function:"Model.\*"`.
+
+* `key:*` matches items where `key` has any value, and `-key:*` matches items
+  where it has none. In a search box without wildcards, the filter is
+  highlighted as an error.
+* `*` only works as a whole value for now. Any other unescaped `*`, like `a*`,
+  `"*a"` or `(a OR *)`, is highlighted as an error, as is a `*` in free text.
 
 ## Examples
 
@@ -59,3 +72,7 @@ end of a quoted string — it's highlighted as an error:
 | `foo:bar`                     | Items matching the text `foo:bar`, highlighted because `foo` isn't a field. |
 | `"C:\dir"`                    | An error — `\d` doesn't escape anything.                                    |
 | `"C:\\dir"`                   | Items matching the text `C:\dir`.                                           |
+| `name:*`                      | Items with any name, where wildcards are supported.                         |
+| `-name:*`                     | Items with no name, where wildcards are supported.                          |
+| `name:"Model.\*"`             | Items named exactly `Model.*`.                                              |
+| `name:Model.*`                | An error — escape the `*` inside quotes to search for a literal `*`.        |

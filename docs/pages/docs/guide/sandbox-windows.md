@@ -34,7 +34,7 @@ import modal
 app = modal.App.lookup("windows-sandbox", create_if_missing=True)
 image = modal.Image.from_name("modal/base/windows-server:latest")
 
-sb = modal.Sandbox.create(app=app, image=image, cpu=4, memory=8192)
+sb = modal.Sandbox.create(app=app, image=image, memory=8192)
 try:
     p = sb.exec("cmd", "/c", "ver && whoami")
     print(p.stdout.read())
@@ -56,7 +56,6 @@ const app = await modal.apps.fromName("windows-sandbox", {
 const image = await modal.images.fromName("modal/base/windows-server:latest");
 
 const sb = await modal.sandboxes.create(app, image, {
-  cpu: 4,
   memoryMiB: 8192,
 });
 try {
@@ -101,7 +100,6 @@ func main() {
 	}
 
 	sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-		CPU:       4,
 		MemoryMiB: 8192,
 	})
 	if err != nil {
@@ -143,7 +141,7 @@ import modal
 app = modal.App.lookup("windows-image-build", create_if_missing=True)
 base = modal.Image.from_name("modal/base/windows-server:2026-12-03")
 
-sb = modal.Sandbox.create(app=app, image=base, cpu=4, memory=8192)
+sb = modal.Sandbox.create(app=app, image=base, memory=8192)
 try:
     p = sb.exec(
         "powershell",
@@ -164,7 +162,6 @@ finally:
 sb2 = modal.Sandbox.create(
     app=app,
     image=modal.Image.from_name("my-windows-env:v1"),
-    cpu=4,
     memory=8192,
 )
 try:
@@ -189,7 +186,6 @@ const base = await modal.images.fromName(
 );
 
 const sb = await modal.sandboxes.create(app, base, {
-  cpu: 4,
   memoryMiB: 8192,
 });
 try {
@@ -215,7 +211,6 @@ try {
 // Launch later from your published Image
 const customImage = await modal.images.fromName("my-windows-env:v1");
 const sb2 = await modal.sandboxes.create(app, customImage, {
-  cpu: 4,
   memoryMiB: 8192,
 });
 try {
@@ -258,7 +253,6 @@ func main() {
 	}
 
 	sb, err := mc.Sandboxes.Create(ctx, app, base, &modal.SandboxCreateParams{
-		CPU:       4,
 		MemoryMiB: 8192,
 	})
 	if err != nil {
@@ -296,7 +290,6 @@ func main() {
 		panic(err)
 	}
 	sb2, err := mc.Sandboxes.Create(ctx, app, customImage, &modal.SandboxCreateParams{
-		CPU:       4,
 		MemoryMiB: 8192,
 	})
 	if err != nil {

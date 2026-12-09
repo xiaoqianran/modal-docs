@@ -37,7 +37,7 @@
 
 任何难以仅从磁盘状态快速恢复的沙箱应用程序都可以从内存快照中受益。
 
-内存快照还有助于 RL 部署管理。通过对所有沙盒程序状态进行快照，可以[在没有命令日志重播的情况下恢复]（https://arxiv.org/pdf/2609.22978）推出会话，并且轨迹可以避免程序状态丢失的偏差。
+内存快照还有助于 RL 部署管理。通过对所有沙箱程序状态进行快照，可以[在没有命令日志重播的情况下恢复]（https://arxiv.org/pdf/2609.22978）推出会话，并且轨迹可以避免程序状态丢失的偏差。
 
 有关使用详细信息，请参阅沙盒 [内存快照](/docs/guide/sandbox-snapshots#memory-snapshots) 指南。
 
@@ -62,31 +62,43 @@ CloudBucketMount 允许客户满足 Modal 上的[数据驻留](/docs/guide/data-
 <Callout variant="alpha">
 </Callout>
 
-持久沙箱是一个可以暂停和恢复的[沙箱](/docs/guide/sandboxes)。暂停会停止沙箱，保存其文件系统并维护沙箱的身份和配置。
+持久沙箱是一个可以暂停和恢复的[沙箱](/docs/guide/sandboxes)。暂停会结束当前会话并为其文件系统创建快照。恢复从该快照启动一个新容器，可能在不同的主机上。沙箱在会话之间保持相同的身份和配置。
 
-持久沙箱仅在终止时才会被删除。
+使用幂等入口点：它从每个会话的开头运行，并且必须能够从保存的文件系统恢复所需的任何状态。
 
-默认情况下，模态沙箱是短暂的。要创建持久沙箱，请在创建时传递 `_experimental_persistent=True`，如下例所示。
+默认情况下，模态沙箱是短暂的。创建沙箱时选择持久性，如下所示。
 
 ### 用法
 
-创建一个启用 `bool` 选项的持久沙箱，然后暂停并恢复它：
+<Callout variant="info">
+下面显示的创建选项以及暂停和恢复方法是[实验性 SDK API](/docs/guide/feature-maturity#experimental-sdk)。他们的名字和行为可能会改变。
+
+</Callout>
+
+需要运行会话的 SDK 操作（例如 `exec()`）会在沙箱暂停时引发或返回 `SandboxPaused`。显式恢复沙箱并重试该操作。以下示例暂停沙箱，通过其 ID 查找它，并从上一个会话中读取文件。
 
 <CodeTabs>
   {#snippet python()}
 
 ```python notest
 import modal
+from modal.exception import SandboxPaused
 
 app = modal.App.lookup("persistent-sandbox-example", create_if_missing=True)
 
 sb = modal.Sandbox.create(app=app, timeout=None, _experimental_persistent=True)
 sb.exec("bash", "-c", "echo hello > /root/state.txt").wait()
+sandbox_id = sb.object_id  # "sx-..."
 
 sb._experimental_pause()
-sb._experimental_resume()
 
-p = sb.exec("cat", "/root/state.txt")
+# Later, possibly from another process, look up the Sandbox by its ID.
+sb = modal.Sandbox.from_id(sandbox_id)
+try:
+    p = sb.exec("cat", "/root/state.txt")
+except SandboxPaused:
+    sb._experimental_resume()
+    p = sb.exec("cat", "/root/state.txt")
 print(p.stdout.read())  # "hello\n"
 
 sb.terminate()
@@ -97,7 +109,7 @@ sb.terminate()
 {#snippet javascript()}
 
 ```javascript notest
-import { ModalClient } from "modal";
+import { ModalClient, SandboxPaused } from "modal";
 
 const modal = new ModalClient();
 const app = await modal.apps.fromName("persistent-sandbox-example", {
@@ -105,40 +117,168 @@ const app = await modal.apps.fromName("persistent-sandbox-example", {
 });
 const image = modal.images.fromRegistry("python:3.13-slim");
 
-const sb = await modal.sandboxes.create(app, image, {
+let sb = await modal.sandboxes.create(app, image, {
   experimentalPersistent: true,
 });
 await (await sb.exec(["bash", "-c", "echo hello > /root/state.txt"])).wait();
+const sandboxId = sb.sandboxId; // "sx-..."
 
 await sb.experimentalPause();
-await sb.experimentalResume();
 
-const p = await sb.exec(["cat", "/root/state.txt"]);
+// Later, possibly from another process, look up the Sandbox by its ID.
+sb = await modal.sandboxes.fromId(sandboxId);
+const command = ["cat", "/root/state.txt"];
+let p;
+try {
+  p = await sb.exec(command);
+} catch (err) {
+  if (!(err instanceof SandboxPaused)) throw err;
+  await sb.experimentalResume();
+  p = await sb.exec(command);
+}
 console.log(await p.stdout.readText()); // "hello\n"
 
 await sb.terminate();
 ```
 
+{/片段}
+{#snippet go()}
+
+```go notest
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+
+	modal "github.com/modal-labs/modal-client/go"
+)
+
+func main() {
+	ctx := context.Background()
+	mc, _ := modal.NewClient()
+
+	app, _ := mc.Apps.FromName(ctx, "persistent-sandbox-example", &modal.AppFromNameParams{
+		CreateIfMissing: true,
+	})
+	image := mc.Images.FromRegistry("python:3.13-slim", nil)
+
+	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+		ExperimentalPersistent: true,
+	})
+	write, _ := sb.Exec(ctx, []string{"bash", "-c", "echo hello > /root/state.txt"}, nil)
+	write.Wait(ctx, nil)
+	sandboxID := sb.SandboxID // "sx-..."
+
+	sb.ExperimentalPause(ctx, nil)
+
+	// Later, possibly from another process, look up the Sandbox by its ID.
+	sb, _ = mc.Sandboxes.FromID(ctx, sandboxID, nil)
+	command := []string{"cat", "/root/state.txt"}
+	p, err := sb.Exec(ctx, command, nil)
+	var paused modal.SandboxPaused
+	if errors.As(err, &paused) {
+		if err := sb.ExperimentalResume(ctx, nil); err != nil {
+			panic(err)
+		}
+		p, err = sb.Exec(ctx, command, nil)
+	}
+	if err != nil {
+		panic(err)
+	}
+	out, _ := io.ReadAll(p.Stdout)
+	fmt.Print(string(out)) // "hello\n"
+
+	sb.Terminate(ctx, nil)
+}
+```
+
 {/片段} </CodeTabs>
-暂停会结束沙箱的当前会话，而不是沙箱本身，并且 `terminate()` 会永久停止持久沙箱。一旦终止，就无法再恢复。
+
+暂停会结束当前会话，而不是沙盒本身。终止持久沙箱将永久结束它；它无法再恢复。
+
+### 响应暂停
+
+当会话停止时，Modal 会将 `SIGINT` 发送到入口点进程（如果该进程正在运行）。处理信号并在退出之前将需要的任何内存状态保存到磁盘。
+
+### 简历中重置的内容
+* **进程和内存状态。** 新容器从头开始运行原始入口点。上一会话中的进程（包括以 `exec()` 开头的命令）不会延续。它们的内存、shell 变量和打开的文件描述符都会丢失。重新启动您仍然需要的任何命令。
+* **打开网络连接。** 与旧会话的连接关闭，包括 WebSocket。加密的隧道地址保持不变，Sandbox Connect 令牌在会话之间保持有效。一旦您的服务在新会话中侦听，请重新连接。
+* **Sidecar 容器。** 恢复后重新创建您需要的任何 Sidecar。
+
+### 实验选项
+
+在 Python 中的 `experimental_options`、JavaScript 中的 `experimentalOptions` 或 Go 中的 `ExperimentalOptions` 中设置这些选项。时间值是整秒。
+
+|选项 |默认|描述 |
+| -------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `persistent_sandbox_session_timeout` | `3600` |会话持续时间限制，从 10 到 86400 秒。                                                                                                                                                 || `persistent_sandbox_session_idle_timeout` | `300` |沙盒暂停之前会话可以空闲多长时间，从 1 到 86400 秒。                                                                                                                |
+| `drain_timeout_secs` | `60` |在会话停止之前运行 `exec()` 命令可以完成多长时间。新的`exec()`命令在排空时被拒绝。必须介于 1 到 600 秒之间，并且短于会话超时。 |
+| `resume_on_connect` | `false` |允许与加密端口的连接恢复暂停的沙箱。需要至少一个加密端口，并且不能与阻止的网络访问或自定义域一起使用。                            |
+例如，允许会话长达四个小时并在 30 分钟不活动后暂停：
+
+<CodeTabs>
+  {#snippet python()}
+
+```python notest
+sb = modal.Sandbox.create(
+    app=app,
+    timeout=None,
+    _experimental_persistent=True,
+    experimental_options={
+        "persistent_sandbox_session_timeout": 4 * 60 * 60,
+        "persistent_sandbox_session_idle_timeout": 30 * 60,
+    },
+)
+```
+
+{/片段}
+{#snippet javascript()}
+
+```javascript notest
+const sb = await modal.sandboxes.create(app, image, {
+  experimentalPersistent: true,
+  experimentalOptions: {
+    persistent_sandbox_session_timeout: 4 * 60 * 60,
+    persistent_sandbox_session_idle_timeout: 30 * 60,
+  },
+});
+```
+
+{/片段}
+{#snippet go()}
+
+```go notest
+sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
+	ExperimentalPersistent: true,
+	ExperimentalOptions: map[string]any{
+		"persistent_sandbox_session_timeout":      4 * 60 * 60,
+		"persistent_sandbox_session_idle_timeout": 30 * 60,
+	},
+})
+```
+
+{/片段} </CodeTabs>
 
 ### 性能
 
-暂停的持久沙箱可以在 100 毫秒内恢复。
+暂停的持久沙箱可以在短短 100 毫秒内恢复。
 
-一旦运行，持久沙箱的运行时性能与临时沙箱相同。
+一旦运行，持久沙箱就具有与临时沙箱相同的运行时性能。
 
 ### 限制
 
 持久沙箱尚不支持以下沙箱功能：
 
-* **自定义超时。** 设置 `timeout` 或 `idle_timeout` 被拒绝（在 Python 中，传递 `timeout=None`）。默认情况下，每个会话在空闲时最多运行 1 小时或 5 分钟，然后沙盒会自动暂停；您可以通过 `experimental_options`（`persistent_sandbox_session_timeout` 和 `persistent_sandbox_session_idle_timeout`）将其配置为最长 24 小时。需要运行会话的操作（例如`exec()`）会在暂停时引发`SandboxPaused`，并且需要显式恢复（Python 中为`_experimental_resume()`，JavaScript 中为`experimentalResume()`）。
-* **名称和列表。** 持久沙箱无法命名，也无法使用`from_name`或`list`查找（使用`from_id`通过沙箱ID重新连接）。
-* **GPU。** 在 alpha 和 beta 期间，不支持将 GPU 与持久沙箱结合使用。
-* **内存快照。** 在暂停和恢复之间仅保留文件系统。计划于 2027 年第一季度提供内存快照支持。
-* **环境变量和标签。** 使用 [Secret](/docs/guide/secrets) 来传递环境变量。
-* **临时凭证。** Secret 必须存储在服务器端，因此不支持本地定义的 Secret，例如 `Secret.from_dict`。
+* **标准超时。** 保留常规超时和空闲超时未设置（在 Python 中，显式传递 `timeout=None`）。请改用[实验会话超时选项](#experimental-options)。
+* **名称和列表。** 持久沙箱无法命名、按名称查找或使用 SDK 列出。通过沙盒 ID 重新连接。
+* **GPU。** 持久沙箱不支持 GPU。
+* **入口点 PTY 和流。** 您不能将 PTY 连接到入口点或直接访问其 stdin、stdout 或 stderr。使用 `exec()` 进行交互式命令，并使用沙箱的日志来读取入口点输出。 SDK 的日志方法读取最近的会话。
+* **内存快照。** 文件系统在会话之间保存，但内存则不然。
+* **环境变量、标签和临时凭证。** 使用命名的 [Secret](/docs/guide/secrets) 来传递环境变量。不支持本地定义的 Secret，例如 `Secret.from_dict`。
 * **更新正在运行的沙箱。** 不支持更改网络策略或出站策略、重命名沙箱以及安装或卸载映像。
-* **Sidecar 容器** 尚未延续到恢复时开始的会话。
+* **隧道协议。** 持久沙箱支持加密的 TCP 隧道。不支持未加密的隧道和 HTTP/3。
 
-如果这些限制中有任何一个是阻碍，请通过 [Slack](https://modal.com/slack) 或 <support@modal.com> 联系我们。
+如果这些限制中有任何一个是阻碍，请通过 [Slack](https://modal.com/slack) 或<support@modal.com> 联系我们。
