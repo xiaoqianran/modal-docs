@@ -197,14 +197,15 @@ how to resolve this.
 
 Modal supports the following SCIM capabilities:
 
-| Capability                         | Supported | Notes                         |
-| ---------------------------------- | --------- | ----------------------------- |
-| SCIM 2.0                           | Yes       |                               |
-| Pagination                         | Yes       |                               |
-| Create, update, and remove users   | Yes       |                               |
-| Create, update, and delete groups  | Yes       |                               |
-| Update group membership with PATCH | Yes       |                               |
-| Generate temporary passwords       | No        | Modal authentication uses SSO |
+| Capability                         | Supported | Notes                                        |
+| ---------------------------------- | --------- | -------------------------------------------- |
+| SCIM 2.0                           | Yes       |                                              |
+| Pagination                         | Yes       |                                              |
+| Create, update, and remove users   | Yes       |                                              |
+| Create, update, and delete groups  | Yes       |                                              |
+| Update group membership with PATCH | Yes       |                                              |
+| Nested groups                      | No        | Groups only contain direct Workspace Members |
+| Generate temporary passwords       | No        | Modal authentication uses SSO                |
 
 Your IdP may also ask which user attributes Modal supports:
 
@@ -219,6 +220,16 @@ Your IdP may also ask which user attributes Modal supports:
 | active              | Yes           | Ignored on create; new users are always active |
 | addresses           | No            |                                                |
 | profileUrl          | No            |                                                |
+
+## Nested groups
+
+Modal does not support nested SCIM groups. User groups in Modal are flat and
+only contain direct Workspace Members; any child group IDs included in a SCIM
+group's `members` list are ignored during sync.
+
+If your IdP uses nested groups, configure it to flatten group memberships into
+direct user assignments before provisioning, or push the child groups to Modal
+individually.
 
 ## Managing tokens
 

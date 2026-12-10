@@ -7,13 +7,13 @@
 决定接下来要单击或输入的内容，采取该操作，然后再看一次。
 
 本示例使用[浏览器使用](https://docs.browser-use.com/) 构建一个。
-由 Modal 提供的开放权重模型
-[端点](https://modal.com/docs/guide/endpoints) 为代理提供动力。代理
+[模型 API](https://modal.com/docs/guide/model-apis) 上的开放权重模型
+赋予代理权力。代理
 在 Modal Sandbox 中驱动 Chromium
 [VM](https://modal.com/docs/guide/sandboxes#runtimes),
 而小型 Web UI 嵌入了 noVNC 桌面，因此您可以实时观看它的工作情况。
 
-## 运行示例模型端点需要[代理令牌](https://modal.com/docs/guide/webhook-proxy-auth)。
+## 运行示例模型 API 需要 [代理令牌](https://modal.com/docs/guide/webhook-proxy-auth)。
 在启用 RBAC 的工作区中创建作用域令牌，授予其访问权限
 您将运行此示例并将其存储在模态中的环境
 [秘密](https://modal.com/docs/guide/secrets):
@@ -59,16 +59,14 @@ MINUTES = 60
 ```
 
 我们可以将浏览器使用指向 OpenAI 或 Anthropic 等托管提供商
-您的 API 密钥。然而，出于我们的目的，我们提供开放权重模型
-我们自己通过模态[端点](https://modal.com/docs/guide/endpoints)。
-只需一条命令即可为代理创建兼容 OpenAI 的服务器
-称呼。代理使用您的代理令牌而不是外部 API 进行身份验证
-键，整个演示在 Modal 上运行。
+您的 API 密钥。然而，出于我们的目的，我们使用开放权重
+[Qwen4 35B A3B](https://modal.com/library/qwen/qwen4-35b-a3b) 上
+来自 Modal 的 [模型 API](https://modal.com/docs/guide/model-apis)。代理
+使用您的代理令牌而不是外部 API 密钥进行身份验证。
 
 ```python
-ENDPOINT_MODEL = "Qwen/Qwen3.6-27B-FP8"
-ENDPOINT_NAME = "example-computer-use-vnc"
-ENDPOINT_ROUTING_REGION = "us-west"
+ENDPOINT_MODEL = "Qwen/Qwen4-35B-A3B"
+ENDPOINT_NAME = "example-qwen4-35b-a3b"
 ENDPOINT_WARMUP_TIME = 5 * MINUTES
 endpoint_server = modal.Server.from_name(f"ep-{ENDPOINT_NAME}", "Server")
 proxy_token_secret = modal.Secret.from_name(
@@ -77,6 +75,9 @@ proxy_token_secret = modal.Secret.from_name(
 )
 
 VNC_PORT = 6080
+PROXY_NAME = "model-proxy"
+PROXY_PORT = 8080
+PROXY_URL = f"http://{PROXY_NAME}:{PROXY_PORT}"
 SESSION_START_TIMEOUT = 2 * MINUTES
 SANDBOX_TIMEOUT = 60 * MINUTES
 
@@ -86,7 +87,6 @@ RESULT_PREFIX = "__BROWSER_USE_RESULT__="
 DESKTOP_READY_PATH = "/tmp/desktop_ready"
 
 ```
-
 ## 设置可共享的虚拟桌面
 
 默认情况下，浏览器使用会启动 Chromium headless。不过，我们想看的是
@@ -99,6 +99,7 @@ base_image = modal.Image.debian_slim(python_version="3.12")
 web_image = base_image.uv_pip_install("fastapi[standard]==0.139.2").add_local_file(
     PAGE_PATH, remote_path=PAGE_REMOTE
 )
+proxy_image = modal.Image.from_registry("caddy:2.11")
 sandbox_image = (
     base_image.apt_install("novnc", "websockify", "x11vnc", "xvfb")
     .uv_pip_install("browser-use==0.13.6", "playwright==1.61.0")
@@ -139,9 +140,6 @@ AGENT_SCRIPT = textwrap.dedent(
     from browser_use import Agent, Browser, ChatOpenAI, Tools
 
     base_url = os.environ["ENDPOINT_BASE_URL"]
-    proxy_token = (
-        f"{os.environ['MODAL_PROXY_TOKEN_ID']}.{os.environ['MODAL_PROXY_TOKEN_SECRET']}"
-    )
     start_page = "data:text/html," + urllib.parse.quote(
         "<body style='margin:0;background:#222;color:#ddd;font:28px system-ui;"
         "display:grid;place-items:center;height:100vh'>Starting desktop...</body>"
@@ -150,9 +148,7 @@ AGENT_SCRIPT = textwrap.dedent(
 
     def wait_for_endpoint() -> str:
         deadline = time.monotonic() + int(os.environ["ENDPOINT_WARMUP_TIME"])
-        request = urllib.request.Request(
-            f"{base_url}/v1/models", headers={"Authorization": f"Bearer {proxy_token}"}
-        )
+        request = urllib.request.Request(f"{base_url}/v1/models")
         while True:
             try:
                 with urllib.request.urlopen(request, timeout=5) as response:
@@ -162,7 +158,7 @@ AGENT_SCRIPT = textwrap.dedent(
             except Exception:
                 pass
             if time.monotonic() >= deadline:
-                raise TimeoutError("Timed out waiting for the model Endpoint.")
+                raise TimeoutError("Timed out waiting for the Model API.")
             time.sleep(1)
 
 
@@ -179,7 +175,7 @@ AGENT_SCRIPT = textwrap.dedent(
         model = await asyncio.to_thread(wait_for_endpoint)
         llm = ChatOpenAI(
             model=model,
-            api_key=proxy_token,
+            api_key="unused",
             base_url=f"{base_url}/v1",
             reasoning_effort="none",
             reasoning_models=[model],
@@ -194,7 +190,8 @@ AGENT_SCRIPT = textwrap.dedent(
             llm_timeout=3 * 60,
         )
         history = await agent.run()
-        result = history.final_result() or "Agent stopped without a final result."
+        if not (result := history.final_result()):
+            raise SystemExit("Agent stopped without a final result.")
         print(os.environ["RESULT_PREFIX"] + json.dumps(result), flush=True)
 
 
@@ -204,13 +201,13 @@ AGENT_SCRIPT = textwrap.dedent(
 
 ```
 
-## 创建专用端点
+## 创建模型 API
 
-端点可能需要一些时间才能准备就绪，因为它的容器会缩放为零。
+新的模型 API 需要一些时间来获取其 URL 并开始应答。
 启动在两个地方等待：
 
-1. `start_session` 等待新的端点注册其服务器并公开 URL。
-2. 沙盒会等待端点准备就绪，然后再启动代理。
+1. `start_session` 等待新的模型 API 注册其服务器并公开 URL。
+2. 沙箱会等待模型 API 准备好后再启动代理。
 
 ```python
 def create_endpoint_if_missing() -> None:
@@ -225,12 +222,11 @@ def create_endpoint_if_missing() -> None:
         [
             *command,
             "create",
+            "--shared",
             "--name",
             ENDPOINT_NAME,
             "--model",
             ENDPOINT_MODEL,
-            "--routing-region",
-            ENDPOINT_ROUTING_REGION,
         ],
         check=True,
     )
@@ -266,10 +262,13 @@ def is_server_up(url: str) -> bool:
 虚拟桌面，绘制 Chromium，然后运行浏览器使用。 `start_session`
 等待桌面就绪标记存在并且 noVNC 页面响应，然后
 返回沙箱 ID 和观看 URL。
-
 浏览器嵌入该 URL 并使用 ID 轮询状态路由。当
-代理退出，沙箱终止，状态路由返回其最终状态
+代理退出，沙盒终止，状态路由返回其最终状态
 结果。启动失败会在返回错误之前终止沙箱。
+
+代理令牌仅存在于 Caddy 代理中
+[Sidecar](https://modal.com/docs/guide/sandbox-sidecars) 将其添加到
+请求。
 
 ```python
 @app.function(image=web_image, timeout=SESSION_START_TIMEOUT + 30)
@@ -279,6 +278,7 @@ async def start_session(task: str):
         deadline = time.monotonic() + SESSION_START_TIMEOUT
         await asyncio.to_thread(create_endpoint_if_missing)
         endpoint_url = await wait_for_endpoint_url(deadline)
+        sidecar_image = await proxy_image.build.aio()
         sandbox = await modal.Sandbox.create.aio(
             "bash",
             "-lc",
@@ -290,14 +290,30 @@ async def start_session(task: str):
                 "AGENT_SCRIPT": AGENT_SCRIPT,
                 "AGENT_TASK": task,
                 "DESKTOP_READY_PATH": DESKTOP_READY_PATH,
-                "ENDPOINT_BASE_URL": endpoint_url,
+                "ENDPOINT_BASE_URL": PROXY_URL,
                 "ENDPOINT_WARMUP_TIME": str(ENDPOINT_WARMUP_TIME),
                 "RESULT_PREFIX": RESULT_PREFIX,
             },
-            secrets=[proxy_token_secret],
             encrypted_ports=[VNC_PORT],
+            memory=1536,
             timeout=SANDBOX_TIMEOUT,
             readiness_probe=modal.Probe.with_exec("test", "-f", DESKTOP_READY_PATH),
+            experimental_options={"vm_sidecar_memory_reserve_mib": 256},
+        )
+        await sandbox._experimental_sidecars.create.aio(
+            "caddy",
+            "reverse-proxy",
+            "--from",
+            f":{PROXY_PORT}",
+            "--to",
+            endpoint_url,
+            "--change-host-header",
+            "--header-up",
+            "Authorization: Bearer {env.MODAL_PROXY_TOKEN_ID}.{env.MODAL_PROXY_TOKEN_SECRET}",
+            name=PROXY_NAME,
+            image=sidecar_image,
+            secrets=[proxy_token_secret],
+            experimental_memory_reserve_consume_mib=256,
         )
         remaining = max(1, int(deadline - time.monotonic()))
         await sandbox.wait_until_ready.aio(timeout=remaining)
@@ -393,8 +409,7 @@ def web():
 我们可以在没有 Web UI 的情况下以编程方式测试此示例。
 下面的入口点在临时 Web 应用程序上点击 `POST /api/session`，
 断言沙盒和 noVNC URL 已返回，
-检查`GET /api/session/{id}`报告实时会话，并且
-终止沙箱。
+然后等待`GET /api/session/{id}`报告代理结果。
 
 ```python
 @app.local_entrypoint()
@@ -429,28 +444,31 @@ def test_session(
         raise RuntimeError(f"noVNC not reachable at {watch_url}")
 
     status_url = f"{url.rstrip('/')}/api/session/{sandbox_id}"
-    with urllib.request.urlopen(status_url, timeout=30) as response:
-        status = json.loads(response.read().decode())
+    deadline = time.monotonic() + 10 * MINUTES
+    while True:
+        with urllib.request.urlopen(status_url, timeout=30) as response:
+            status = json.loads(response.read().decode())
+        if status.get("state") != "running" or time.monotonic() >= deadline:
+            break
+        time.sleep(5)
     print(f"status={status}")
-    if status.get("state") not in ("running", "succeeded"):
-        raise RuntimeError(f"Unexpected session state: {status}")
-
-    sandbox = modal.Sandbox.from_id(sandbox_id)
-    sandbox.terminate()
-    print("session start ok")
+    modal.Sandbox.from_id(sandbox_id).terminate()
+    if status.get("state") != "succeeded":
+        raise RuntimeError(f"Session did not succeed: {status}")
+    print("session ok")
 
 
 ```
 
 ## 清理
 
-每个沙箱都使用代理进程作为其入口点，因此当
+每个沙盒都使用代理进程作为其入口点，因此当
 任务完成或超时。启动失败终止它
-立即，并且 `test_session` 在 API 检查后终止沙箱。
+立即，`test_session`在读取结果后终止沙箱。
 
-与 `Ctrl-C` 停止`modal serve`。专用端点在空闲时缩放为零，
-但仍可用于以后的提示。完成后将其关闭：
+与 `Ctrl-C` 停止`modal serve`。模型 API 按令牌计费并保持不变
+这样以后的会话就可以重用它。完成后停止：
 
 ```bash
-modal endpoint stop example-computer-use-vnc
+modal endpoint stop example-qwen4-35b-a3b
 ```

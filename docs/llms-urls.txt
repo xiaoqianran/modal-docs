@@ -56,6 +56,7 @@ https://modal.com/docs/examples/flux.md
 https://modal.com/docs/examples/generate_music.md
 https://modal.com/docs/examples/hackernews_alerts.md
 https://modal.com/docs/examples/harbor_evals.md
+https://modal.com/docs/examples/harbor_sidecar_proxy.md
 https://modal.com/docs/examples/hello_world.md
 https://modal.com/docs/examples/hp_sweep_gpt.md
 https://modal.com/docs/examples/image_to_image.md

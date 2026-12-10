@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "452a52f940e5b2cb05cfeaab85cdd45267dec032",
-      "translatedAt": "2026-12-09T20:30:21.993Z",
-      "bytes": 31564
+      "hash": "15e0ee45c335eae5d502268171c32a67c0595bcf",
+      "translatedAt": "2026-12-10T22:19:35.013Z",
+      "bytes": 31723
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -187,9 +187,9 @@
       "bytes": 16281
     },
     "docs/examples/computer_use_vnc.md": {
-      "hash": "4098923c31e29846942bd084d6e6f48f6dce4455",
-      "translatedAt": "2026-12-09T20:30:06.623Z",
-      "bytes": 14776
+      "hash": "fef628cd2f4bdfc923aef302c012aed598ef71d6",
+      "translatedAt": "2026-12-10T22:19:16.494Z",
+      "bytes": 15484
     },
     "docs/cli/changelog.md": {
       "hash": "98b30dd4a33c8356e1486e5a47d99d0f7e3e5dd7",
@@ -202,9 +202,9 @@
       "bytes": 6859
     },
     "docs/examples/cron_datasette.md": {
-      "hash": "5e1f1880897ebe2325cffa53d784c713467c576c",
-      "translatedAt": "2026-12-09T20:30:10.071Z",
-      "bytes": 13203
+      "hash": "ce832dcc44adca623b56f4ec3c7ee82eec139a0e",
+      "translatedAt": "2026-12-10T22:19:18.586Z",
+      "bytes": 13209
     },
     "docs/examples/deepseek_v4_flash.md": {
       "hash": "062134161771a51aa9ff72a29d063b7849db17fd",
@@ -827,9 +827,9 @@
       "bytes": 3928
     },
     "docs/guide/scim.md": {
-      "hash": "4f448ba6c4479c5ee180f82bb2201b2647216f9c",
-      "translatedAt": "2026-12-08T18:01:32.180Z",
-      "bytes": 10353
+      "hash": "46ffc93876cf82c25c4f2ef9caeb9fcb72747525",
+      "translatedAt": "2026-12-10T22:19:39.948Z",
+      "bytes": 10898
     },
     "docs/guide/sandboxes.md": {
       "hash": "49acaeff1bad95e4fd80c089ef6916f58aefb55e",
@@ -847,9 +847,9 @@
       "bytes": 2297
     },
     "docs/guide/servers.md": {
-      "hash": "1dd3983c1b4df9ddfb83ce70d65b1213770e81cd",
-      "translatedAt": "2026-11-25T17:02:35.993Z",
-      "bytes": 8757
+      "hash": "c5449511bff814330fc8a88f1d94f80f1c2dda29",
+      "translatedAt": "2026-12-10T22:19:48.244Z",
+      "bytes": 9933
     },
     "docs/guide/streaming-endpoints.md": {
       "hash": "eb81c9d916a8d97f1af7e1bcd5ca8255ca5d629f",
@@ -2159,13 +2159,18 @@
       "hash": "d75df5ee96d7ecf99f797301f6fd0c7042ee482d",
       "translatedAt": "2026-12-09T20:30:14.242Z",
       "bytes": 7720
+    },
+    "docs/examples/harbor_sidecar_proxy.md": {
+      "hash": "6e145643eb2d0f8c1271cf403aa8c1812f5a66ff",
+      "translatedAt": "2026-12-10T22:19:24.305Z",
+      "bytes": 10136
     }
   },
-  "updatedAt": "2026-12-09T20:30:36.266Z",
+  "updatedAt": "2026-12-10T22:19:48.244Z",
   "stats": {
-    "translated": 12,
-    "skipped": 409,
+    "translated": 6,
+    "skipped": 416,
     "failed": 0,
-    "total": 421
+    "total": 422
   }
 }

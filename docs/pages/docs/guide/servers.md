@@ -32,6 +32,25 @@ A Modal Server is most directly analogous to a Modal Function using the `@modal.
 
 Every Server is assigned a URL as its public interface. A Server’s URL can be retrieved programmatically using `modal.Server.get_url()`.
 
+## Deploying a Server directly from a container image
+
+A Server can also be deployed directly from a container image with [`modal server deploy`](/docs/cli/latest/server#modal-server-deploy). Here the image's own `ENTRYPOINT` and `CMD` take the place of the startup method: they must start a process that binds to 0.0.0.0 and listens on `--port`.
+
+```bash
+modal server deploy --image docker.io/nginx --port 80 --unauthenticated
+```
+
+The result is an ordinary Server, so everything in this guide applies, with the `@app.server()` parameters available as command line flags (e.g. `--gpu`, `--target-concurrency`, `--region`). As with any Server, requests require authentication unless `--unauthenticated` is set.
+
+If you have a local Dockerfile, first publish it as a [named Image](/docs/guide/named-images) with [`modal image build`](/docs/cli/latest/image#modal-image-build), then deploy it by name:
+
+```bash
+modal image build -t my-image:v1 .
+modal server deploy --image my-image:v1 --port 8000
+```
+
+Registry images are pulled once and reused by later deploys. If using a mutable tag like `latest`, pass `--force-build` to pull it again, or reference the image by digest.
+
 ## Concurrency and autoscaling
 
 Modal Function containers process one input at a time unless they explicitly opt into [input concurrency](/docs/guide/concurrent-inputs), and Modal will [autoscale](/docs/guide/scale) additional Function containers to meet demand. Servers invert this: Server processes are expected to handle concurrent requests, and the Server configuration must explicitly opt into container autoscaling when desired.

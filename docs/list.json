@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T20:29:53.673Z",
+  "fetchedAt": "2026-12-10T22:19:12.010Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 394,
-  "ok": 394,
+  "totalUrls": 395,
+  "ok": 395,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 32135,
+      "bytes": 32253,
       "stub": false
     },
     {
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
@@ -346,7 +346,7 @@
       "source": "https://modal.com/docs/examples/computer_use_vnc.md",
       "finalUrl": "https://modal.com/docs/examples/computer_use_vnc.md",
       "path": "docs/examples/computer_use_vnc.md",
-      "bytes": 14963,
+      "bytes": 15636,
       "stub": false
     },
     {
@@ -354,7 +354,7 @@
       "source": "https://modal.com/docs/examples/cron_datasette.md",
       "finalUrl": "https://modal.com/docs/examples/cron_datasette.md",
       "path": "docs/examples/cron_datasette.md",
-      "bytes": 13436,
+      "bytes": 13442,
       "stub": false
     },
     {
@@ -467,6 +467,14 @@
       "finalUrl": "https://modal.com/docs/examples/harbor_evals.md",
       "path": "docs/examples/harbor_evals.md",
       "bytes": 5694,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/harbor_sidecar_proxy.md",
+      "source": "https://modal.com/docs/examples/harbor_sidecar_proxy.md",
+      "finalUrl": "https://modal.com/docs/examples/harbor_sidecar_proxy.md",
+      "path": "docs/examples/harbor_sidecar_proxy.md",
+      "bytes": 10315,
       "stub": false
     },
     {
@@ -1442,7 +1450,7 @@
       "source": "https://modal.com/docs/guide/scim.md",
       "finalUrl": "https://modal.com/docs/guide/scim.md",
       "path": "docs/guide/scim.md",
-      "bytes": 11354,
+      "bytes": 11967,
       "stub": false
     },
     {
@@ -1474,7 +1482,7 @@
       "source": "https://modal.com/docs/guide/servers.md",
       "finalUrl": "https://modal.com/docs/guide/servers.md",
       "path": "docs/guide/servers.md",
-      "bytes": 9889,
+      "bytes": 11063,
       "stub": false
     },
     {

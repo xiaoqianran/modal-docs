@@ -203,6 +203,7 @@ The docs are organized into three main sections:
   - [Build a computer-use agent with a Linux desktop in a Sandbox](https://modal.com/docs/examples/computer_use_linux_desktop.md)
   - [Watch a computer-use agent work in real-time over VNC](https://modal.com/docs/examples/computer_use_vnc.md)
   - [Run massively parallel evals on Modal Sandboxes](https://modal.com/docs/examples/harbor_evals.md)
+  - [Inject Secrets into Harbor agents with a proxy Sidecar](https://modal.com/docs/examples/harbor_sidecar_proxy.md)
   - [Build a stateful, sandboxed code interpreter](https://modal.com/docs/examples/simple_code_interpreter.md)
   - [Run Node.js, Ruby, and more in a Sandbox](https://modal.com/docs/examples/safe_code_execution.md)
   - [Speed up Sandbox starts with warm pools](https://modal.com/docs/examples/sandbox_pool.md)
