@@ -1039,7 +1039,7 @@ Deletion is irreversible. Deleted snapshots cannot be recovered, and any Sandbox
   {#snippet python()}
 
 ```python notest
-import modal.experimental
+import modal
 
 # Get the image ID from a filesystem or directory snapshot
 image = sb.snapshot_filesystem()
@@ -1047,7 +1047,7 @@ image = sb.snapshot_filesystem()
 image_id = image.object_id  # e.g., "im-abc123"
 
 # Later, delete the snapshot when no longer needed
-modal.experimental.image_delete(image_id)
+modal.Image.objects.delete(image_id)
 ```
 
 {/snippet}

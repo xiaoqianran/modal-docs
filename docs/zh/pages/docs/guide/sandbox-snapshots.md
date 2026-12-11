@@ -212,7 +212,7 @@ sb2.Terminate(ctx, nil)
 
 请参阅[快照保留](#snapshot-retention)了解 TTL 配置选项，并参阅[删除快照](#deleting-snapshots)了解如何管理快照存储。
 
-请注意，文件系统快照仅涵盖沙箱的根文件系统。
+请注意，文件系统快照仅涵盖沙盒的根文件系统。
 此快照不涵盖任何已安装的[卷](/docs/guide/volumes)
 并且不会包含在生成的图像中。
 
@@ -408,11 +408,11 @@ fmt.Println(strings.TrimSpace(string(stdout))) // "data"
 ```
 {/片段} </CodeTabs>
 
-### 卸载已安装的映像
+### 卸载已安装的镜像
 
 要卸载以前安装的映像，
 在您传递到 `mount_image` 的确切路径上调用 `unmount_image`。
-卸载后，该路径下的底层沙盒文件系统再次可见。
+卸载后，该路径下的底层沙箱文件系统再次可见。
 
 <CodeTabs>
   {#snippet python()}
@@ -679,11 +679,11 @@ snapshot2, _ := sandbox2.ExperimentalSnapshot(ctx, nil)
 {/片段} </CodeTabs>
 
 ### 限制
-* 沙箱内存快照在创建后 7 天后过期（请参阅[快照保留](#snapshot-retention)）。对于更持久的快照，请尝试[文件系统快照](#filesystem-snapshots)。
+* 沙盒内存快照将在创建后 7 天过期（请参阅[快照保留](#snapshot-retention)）。对于更持久的快照，请尝试[文件系统快照](#filesystem-snapshots)。
 * 拍摄快照时，打开的 TCP 连接将自动关闭，并且在恢复快照时需要重新打开。
-* 对沙盒进行快照目前将导致其终止。我们打算尽快取消此限制。
+* 对沙箱进行快照目前将导致其终止。我们打算尽快取消此限制。
 * 在启用内存快照或从快照恢复的情况下创建的沙箱无法与 GPU 一起运行。
-* 当 exec 命令仍在运行时，无法对沙盒进行快照。此外，由 exec 调用启动的任何后台进程在快照后都不会正确恢复。
+* 当 exec 命令仍在运行时，无法对沙箱进行快照。此外，由 exec 调用启动的任何后台进程在快照后都不会正确恢复。
 * 启用内存快照创建的 Sandbox 只能在与原始 Sandbox 运行时完全相同的实例类型上进行恢复。鉴于莫代尔的运力多样化，这有时会导致调度延迟。
 * 启用内存快照创建的沙箱无法固定其区域，并且从内存快照恢复的沙箱会安排在原始实例类型可用的任何位置。
 
@@ -873,10 +873,10 @@ sb2.Terminate(ctx, nil)
 获取退出快照长轮询，直到快照到达终端
 状态。 timeout 参数控制等待的时间：
 
-|超时 |行为 |
+|超时|行为 |
 | ---------------- | ---------------------------------------------------------------- ||取消设置（默认）|等待快照成功或失败 |
 | `0` |立即检查；如果待处理，则会失败并显示 `TimeoutError` |
-| `> 0` |等待指定的持续时间 |
+| `> 0` |等待指定的持续时间|
 
 成功时，该方法会返回一个 `Image`，您可以使用它来创建新的
 沙盒。
@@ -890,7 +890,7 @@ sb2.Terminate(ctx, nil)
 | `SnapshotCreationError` |快照创建失败 |
 | `TimeoutError` |超时后仍待处理 |
 | `InvalidError` |沙盒上未启用退出快照，或超时为负数 |
-| `NotFoundError` |沙盒不再存在|
+| `NotFoundError` |沙盒不再存在 |
 
 在 Python 中，这些都是 `modal.exception` 类。请注意，`TimeoutError` 是
 Modal 自己的类而不是 Python 的内置类，所以一个裸露的 `except TimeoutError`
@@ -925,7 +925,7 @@ Modal 自己的类而不是 Python 的内置类，所以一个裸露的 `except 
 
 1. **触发快照。** 快照是从沙箱外部触发的，通常是在终止之前。一种常见的模式是在沙箱内运行 exec 进程并等待其退出。一旦完成，控制器就会拍摄快照并终止沙箱。
 2. **存储快照 ID。** 您需要此 ID 以便稍后从快照恢复。它通常由会话或用户 ID 进行键控，并且可以存储在数据库、外部键值存储或 [Modal Dict](/docs/guide/dicts) 中。
-以下示例展示了这种模式。此代码通常会在模态函数或您自己的后端中运行，编排沙箱：
+以下示例展示了这种模式。此代码通常在模态函数或您自己的后端中运行，编排沙箱：
 
 <CodeTabs>
   {#snippet python()}
@@ -1026,7 +1026,7 @@ sb.Terminate(ctx, nil)
   {#snippet python()}
 
 ```python notest
-import modal.experimental
+import modal
 
 # Get the image ID from a filesystem or directory snapshot
 image = sb.snapshot_filesystem()
@@ -1034,7 +1034,7 @@ image = sb.snapshot_filesystem()
 image_id = image.object_id  # e.g., "im-abc123"
 
 # Later, delete the snapshot when no longer needed
-modal.experimental.image_delete(image_id)
+modal.Image.objects.delete(image_id)
 ```
 
 {/片段}

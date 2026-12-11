@@ -547,9 +547,9 @@
       "bytes": 5178
     },
     "docs/guide/audit-logs.md": {
-      "hash": "9c3cbb0ac3a7e16d8bd6e3e3cb66b78d1b6e0201",
-      "translatedAt": "2026-12-04T14:39:17.628Z",
-      "bytes": 32234
+      "hash": "b1939ba061ad815fda21135044945ced1b87dec9",
+      "translatedAt": "2026-12-11T23:11:49.414Z",
+      "bytes": 32157
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -807,9 +807,9 @@
       "bytes": 14890
     },
     "docs/guide/sandbox-snapshots.md": {
-      "hash": "07fbd2ff570aad115f11ef83e32e699d544cb2e0",
-      "translatedAt": "2026-12-08T18:01:20.027Z",
-      "bytes": 34726
+      "hash": "8e98e858d7cde107b6c3e4da5bf1e828e7db5c33",
+      "translatedAt": "2026-12-11T23:11:37.261Z",
+      "bytes": 34704
     },
     "docs/guide/scale.md": {
       "hash": "6451dfbb9f77c97756aae9d7ff56d1eb42385176",
@@ -862,9 +862,9 @@
       "bytes": 2115
     },
     "docs/guide/security.md": {
-      "hash": "3f81d251f25369eba5ac0064d76c8dfb98b83360",
-      "translatedAt": "2026-11-25T17:02:29.823Z",
-      "bytes": 12717
+      "hash": "ae158590f18c6a041a19aebd4d12a9e63a1229ff",
+      "translatedAt": "2026-12-11T23:11:47.994Z",
+      "bytes": 13270
     },
     "docs/guide/tunnels.md": {
       "hash": "55d9ff7fb0dc64ff0583f3705220a864517950e5",
@@ -2026,8 +2026,8 @@
       "bytes": 589
     },
     "docs/guide/model-api-pricing.md": {
-      "hash": "05366cbc1f812a0e48d3859e3cbaeeb0087b6b32",
-      "translatedAt": "2026-12-08T18:00:42.847Z",
+      "hash": "044403251ef007751600a7783c4664d1b2c07a1d",
+      "translatedAt": "2026-12-11T23:11:19.426Z",
       "bytes": 2195
     },
     "brand.md": {
@@ -2131,9 +2131,9 @@
       "bytes": 6601
     },
     "docs/guide/sandbox-persistence.md": {
-      "hash": "4b3da711ba12965d49905d7efb3871c229c71a76",
-      "translatedAt": "2026-12-09T20:30:36.266Z",
-      "bytes": 14111
+      "hash": "2150f821ff51ffb2ee587878fefa846f04c1f595",
+      "translatedAt": "2026-12-11T23:11:28.074Z",
+      "bytes": 14121
     },
     "docs/guide/sandbox-security-and-isolation.md": {
       "hash": "9576cb0b4ccc1def86480130281f0732a0e17ea7",
@@ -2166,10 +2166,10 @@
       "bytes": 10136
     }
   },
-  "updatedAt": "2026-12-10T22:19:48.244Z",
+  "updatedAt": "2026-12-11T23:11:49.414Z",
   "stats": {
-    "translated": 6,
-    "skipped": 416,
+    "translated": 5,
+    "skipped": 417,
     "failed": 0,
     "total": 422
   }

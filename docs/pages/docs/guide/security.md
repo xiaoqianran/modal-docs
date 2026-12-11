@@ -17,7 +17,7 @@ AppSec covers how we build, test, review, and deploy the Modal platform.
 * We make decisions that minimize our attack surface. Most interactions with Modal are well-described in a gRPC API, and occur through [`modal`](https://pypi.org/project/modal), our open-source command-line tool and Python client library.
 * We have automated synthetic monitoring test applications that continuously check for network and application isolation within our runtime.
 * We force HTTPS (TLS) for all services, including our public website and the Dashboard. Our [client library](https://pypi.org/project/modal) connects to Modal's servers over TLS and verifies TLS certificates on each connection.
-* Your data is encrypted in transit and at rest.
+* Your data is encrypted in transit and at rest. Read about our migration to [post-quantum cryptography](#post-quantum-cryptography-pqc).
 * All public Modal APIs use [TLS 1.3](https://datatracker.ietf.org/doc/html/rfc8446).
 * Internal code reviews are performed using a PR-based development workflow, and we engage external penetration testing firms to assess our software security.
 
@@ -43,6 +43,10 @@ InfraSec covers how we secure the infrastructure that runs your workloads.
 * We run business continuity and security incident exercises every year.
 
 </Collapsible>
+
+### Post-Quantum Cryptography (PQC)
+
+We are adopting post-quantum cryptography (PQC) across Modal. Our public-facing endpoints negotiate the hybrid X25519MLKEM768 key exchange with clients that support it. In the near term, we will continue to use ECDSA P-384 certificates. Once publicly trusted certificate authorities support ML-DSA certificates, we will adopt them, giving customers advance notice to avoid service disruptions.
 
 ### Vulnerability remediation
 
@@ -83,13 +87,15 @@ Retention varies by product; the table below shows how long each type of data is
 | Partitions                            | [Queues](/docs/guide/queues)                                                                                                     | Configurable per-partition TTL (default 24 hours)                                                       |
 | App, Function, and container metadata | All products                                                                                                                     | Stored for the lifetime of your account                                                                 |
 
+*While we store app logs and metadata as part of operating the platform, we access them only with your permission, to help troubleshoot an issue.*
+
+### Zero data retention (ZDR)
+
 <Callout variant="info">
 
-While we store app logs and metadata as part of operating the platform, we access them only with your permission, to help troubleshoot an issue.
+Our independent audit report on Modal's [zero data retention](/zdr) for Model APIs is available on our [Trust Center](https://trust.modal.com).
 
 </Callout>
-
-### Zero data retention
 
 [Servers](/docs/guide/servers), [Endpoints](/docs/guide/endpoints), and [Model APIs](/docs/guide/model-apis) have zero data retention. Request and response payloads are never written to disk and pass through Modal only as in-flight network traffic.
 

@@ -65,7 +65,7 @@ CloudBucketMount allows customers to fulfill [data residency](/docs/guide/data-r
 
 ## Persistent Sandboxes
 
-<Callout variant="alpha">
+<Callout variant="alpha" private>
 </Callout>
 
 A Persistent Sandbox is a [Sandbox](/docs/guide/sandboxes) that you can pause and resume. Pausing ends the current session and snapshots its filesystem. Resuming starts a new container from that snapshot, possibly on a different host. The Sandbox keeps the same identity and configuration across sessions.
