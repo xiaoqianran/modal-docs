@@ -12,8 +12,8 @@ see our [GPU Glossary](/gpu-glossary/readme).
 
 Here's the tl;dr:
 
-* The [NVIDIA Accelerated Graphics Driver for Linux-x86\_64](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#driver-installation), version 610.57.04,
-  and [CUDA Driver API](https://docs.nvidia.com/cuda/archive/13.3.0/cuda-driver-api/index.html), version 13.3, are already installed.
+* Modal's latest GPU worker images include the [NVIDIA Accelerated Graphics Driver for Linux-x86\_64](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#driver-installation), version 620.70.10,
+  and [CUDA Driver API](https://docs.nvidia.com/cuda/archive/13.5.0/cuda-driver-api/index.html), version 13.5.
   You can call `nvidia-smi` or run compiled CUDA programs from any Modal Function with access to a GPU.
 * That means you can install many popular libraries like `torch` that bundle their other CUDA dependencies [with a simple `pip_install`](#install-gpu-accelerated-torch-and-transformers-with-pip_install).
 * For bleeding-edge libraries like `flash-attn`, you may need to install CUDA dependencies manually.

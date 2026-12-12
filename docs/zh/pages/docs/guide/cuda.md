@@ -14,12 +14,12 @@ Modal 可以利用数据中心级 NVIDIA GPU 轻松加速您的工作负载。
 
 这是 tl;dr：
 
-* [适用于 Linux-x86\_64 的 NVIDIA 加速显卡驱动程序](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#driver-installation)，版本 610.57.04，
-  和 [CUDA Driver API](https://docs.nvidia.com/cuda/archive/13.3.0/cuda-driver-api/index.html) 版本 13.3 已安装。
+* Modal 最新的 GPU Worker 镜像包括 [NVIDIA Accelerated Graphics Driver for Linux-x86\_64](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#driver-installation)，版本 620.70.10，
+  和 [CUDA 驱动程序 API](https://docs.nvidia.com/cuda/archive/13.5.0/cuda-driver-api/index.html)，版本 13.5。
   您可以调用 `nvidia-smi` 或从任何可访问 GPU 的模态函数运行已编译的 CUDA 程序。
 * 这意味着您可以安装许多流行的库，例如 `torch`，它们捆绑了其他 CUDA 依赖项 [使用简单的 `pip_install`](#install-gpu-accelerated-torch-and-transformers-with-pip_install)。
 * 对于像`flash-attn`这样的前沿库，您可能需要手动安装CUDA依赖项。
-为了让您的生活更轻松，[使用现有图像](#for-more-complex-setups-use-an-officially-supported-cuda-image)。
+  为了让您的生活更轻松，[使用现有图像](#for-more-complex-setups-use-an-officially-supported-cuda-image)。
 
 ## 什么是 CUDA？
 
@@ -42,6 +42,7 @@ Linux 内核本质上是操作整个机器及其所有硬件的单个程序。
 
 由于它们是内核模块，因此这些驱动程序组件与主机操作系统紧密集成
 它运行容器化的模态函数，并且您无法自行检查或更改。
+
 ### 第 1 级：用户模式驱动程序 API
 
 Linux 中所有不在内核中发生的操作都发生在 [用户空间](https://en.wikipedia.org/wiki/User_space) 中。
@@ -52,8 +53,7 @@ Linux 中所有不在内核中发生的操作都发生在 [用户空间](https:/
 * [CUDA 驱动程序 API](/gpu-glossary/host-software/cuda-driver-api),
   一个名为 `libcuda.so` 的[共享对象](https://en.wikipedia.org/wiki/Shared_library)。
   该对象公开了类似 [`cuMemAlloc`](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1gb82d2a09844a58dd9e744dc31e8aa467) 的函数，
-  用于分配 GPU 内存。
-* [NVIDIA管理库](https://developer.nvidia.com/management-library-nvml)、`libnvidia-ml.so`及其命令行界面[`nvidia-smi`](https://developer.nvidia.com/system-management-interface)。
+  用于分配 GPU 内存。* [NVIDIA管理库](https://developer.nvidia.com/management-library-nvml)、`libnvidia-ml.so`及其命令行界面[`nvidia-smi`](https://developer.nvidia.com/system-management-interface)。
   您可以使用这些工具来检查系统 GPU 的状态。
 
 这些组件安装在所有可以访问 GPU 的 Modal 机器上。
@@ -77,7 +77,8 @@ def check_nvidia_smi():
 包装 CUDA 驱动程序 API 的是 [CUDA Runtime API](/gpu-glossary/host-software/cuda-runtime-api)，即 `libcudart.so` 共享库。
 该 API 包括 [`cudaLaunchKernel`](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-runtime-api/group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g7656391f2e52f569214adbfc19689eb3) 等函数
 并且在 CUDA 程序中更常用（请参阅[此 HackerNews 评论](https://news.ycombinator.com/item?id=20616385) 了解原因的彩色评论）。
-默认情况下，Modal 上“未”安装此共享库。
+默认情况下，Modal 上*未*安装此共享库。
+
 CUDA Runtime API 通常作为更大的 [NVIDIA CUDA Toolkit](https://docs.nvidia.com/cuda/index.html) 的一部分安装，
 其中包括 [NVIDIA CUDA 编译器驱动程序](/gpu-glossary/host-software/nvcc) (`nvcc`) 及其工具链
 以及许多用于编写和调试 CUDA 程序的 [有用的东西](/gpu-glossary/host-software/cuda-binary-utilities)（`cuobjdump`、`cudnn`、分析器等）。
@@ -94,7 +95,6 @@ CUDA Runtime API 通常作为更大的 [NVIDIA CUDA Toolkit](https://docs.nvidia
 这两种模式都与 Modal 上提供的主机驱动程序兼容。
 
 ## 安装 GPU 加速的 `torch` 和 `transformers` 以及 `pip_install`
-
 CUDA工具包的组件可以通过`pip`安装，
 通过 PyPI 包，例如 [`nvidia-cuda-runtime-cu12`](https://pypi.org/project/nvidia-cuda-runtime-cu12/)
 和[`nvidia-cuda-nvrtc-cu12`](https://pypi.org/project/nvidia-cuda-nvrtc-cu12/)。
@@ -129,15 +129,16 @@ def run_transformers():
     transcriber = pipeline(model="openai/whisper-tiny.en", device="cuda")
     result = transcriber("https://modal-cdn.com/mlk.flac")
     print(result["text"])  # I have a dream that one day this nation will rise up live out the true meaning of its creed
-```## 对于更复杂的设置，请使用官方支持的 CUDA 映像
+```
+
+## 对于更复杂的设置，请使用官方支持的 CUDA 映像
 
 通过`pip`安装CUDA堆栈的缺点是
 许多其他依赖于其组件作为普通系统包安装的库无法找到它们。
 
 对于这些情况，我们建议您使用已将完整 CUDA 堆栈安装为系统包的映像
 并且所有环境变量设置正确，例如 [Docker Hub 上的`nvidia/cuda:*-devel-*` 镜像](https://hub.docker.com/r/nvidia/cuda)。
-
-[TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/overview.html) 是一种推理引擎，可加速和优化大型语言模型的性能。它需要完整的 CUDA 工具包才能安装。
+[TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/overview.html) is an inference engine that accelerates and optimizes performance for the large language models. It requires the full CUDA toolkit for installation.
 
 ```python
 cuda_version = "12.8.1"  # should be no greater than host CUDA version
@@ -173,17 +174,18 @@ def run_tiny_model():
     print(f"Generated text: {output.outputs[0].text}")
     return output.outputs[0].text
 ```
-确保选择的 CUDA 版本不高于主机提供的版本。
-`12.*`和`13.*`系列中的旧版本保证与主机的驱动程序兼容，
-但较旧的主要版本（`11.*`、`10.*`等）可能不是。
+
+Make sure to choose a version of CUDA that is no greater than the version provided by the host machine.
+Older versions in the `12.*` and `13.*` series are guaranteed to be compatible with the host machine's driver,
+but older major versions (`11.*`, `10.*`, etc.) may not be.
 
 ## 接下来怎么办？
 
-有关在 Modal 上访问和选择 GPU 的更多信息，请查看[本指南](/docs/guide/gpu)。
+For more on accessing and choosing GPUs on Modal, check out [this guide](/docs/guide/gpu).
 要深入了解 GPU 内部结构，请查看我们的 [GPU 术语表](/gpu-glossary/readme)。
 
-要查看这些安装模式的实际效果，请查看以下示例：
+To see these installation patterns in action, check out these examples:
 
 * [大型 GPU 上的快速 LLM 推理](/docs/examples/llm_inference)
 * [优化通量推断](/docs/examples/flux)
-* [微调模型来绘制花朵](/docs/examples/paint_flowers)
+* [Fine-tune a model to paint flowers](/docs/examples/paint_flowers)

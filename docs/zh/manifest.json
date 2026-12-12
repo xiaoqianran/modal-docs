@@ -532,9 +532,9 @@
       "bytes": 7610
     },
     "docs/guide/cuda.md": {
-      "hash": "0d3661f82b951f9196a9c6939915a699fe0b570c",
-      "translatedAt": "2026-11-26T16:43:06.267Z",
-      "bytes": 9585
+      "hash": "9f555d7ab506c15c87cad52bdf5e6e6dd99dab27",
+      "translatedAt": "2026-12-12T21:56:05.794Z",
+      "bytes": 9720
     },
     "docs/guide/dataset-ingestion.md": {
       "hash": "c63c7491991c6d825e5e81ef0b7775a9c7650f03",
@@ -1497,9 +1497,9 @@
       "bytes": 27211
     },
     "docs/guide/data-residency.md": {
-      "hash": "dfe740d91aeabbc393ad38e6ad2e984025a4ebe6",
-      "translatedAt": "2026-11-25T17:01:45.371Z",
-      "bytes": 10036
+      "hash": "19ca0f0183655c3d57b3fd2a300ccb58f5788c68",
+      "translatedAt": "2026-12-12T21:56:14.132Z",
+      "bytes": 10059
     },
     "docs/sdk/go/latest/FunctionAutoscalerSettings.md": {
       "hash": "abeacba83058eb325c3015c9df2c1a3050e2cc1c",
@@ -2166,10 +2166,10 @@
       "bytes": 10136
     }
   },
-  "updatedAt": "2026-12-11T23:11:49.414Z",
+  "updatedAt": "2026-12-12T21:56:14.132Z",
   "stats": {
-    "translated": 5,
-    "skipped": 417,
+    "translated": 2,
+    "skipped": 420,
     "failed": 0,
     "total": 422
   }

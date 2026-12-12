@@ -34,7 +34,7 @@
 
 ## 数据存储位置
 
-在本节中，我们将概述不同 Modal 产品的日志和其他数据的存储位置。有关保留政策，请参阅我们的[安全和隐私文档](/docs/guide/security#data-retention)中的数据保留表。端点、模型 API 和服务器不[存储请求和响应有效负载](/docs/guide/security#zero-data-retention)。
+在本节中，我们将概述不同 Modal 产品的日志和其他数据的存储位置。有关保留政策，请参阅我们的[安全和隐私文档](/docs/guide/security#data-retention)中的数据保留表。端点、模型 API 和服务器不[存储请求和响应负载](/docs/guide/security#zero-data-retention-zdr)。
 
 |产品 |数据类型 |哪里 |针对严格居住要求的建议控制措施 |
 | --------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,10 +68,10 @@ Modal 让您能够控制客户数据如何流经平台，从而满足您的区�
 * **自带存储。** 您可以使用 [云存储桶挂载](/docs/guide/cloud-bucket-mounts) 将您自己的对象存储（例如您所在区域的 Amazon S3 存储桶）挂载到容器中。然后，静态数据将根据您自己的保留和访问策略保留在您所在的区域。
 * **使用同步调用并保持函数输入和输出 2 MiB 或更小，以便负载保留在路由区域中。** 在函数上，同步负载（通过 `.remote()` / `.map()` 或 Web Functions 发送的负载）在路由区域中保留 2 MiB 或更小。较大的有效负载以及所有生成的（异步）调用有效负载（无论大小）都保存在 Modal 的集中式美国存储中。
   * 如果您需要有效负载保留在特定区域，我们建议传递引用（例如对象键）而不是数据本身，并通过您自己安装的存储读取和写入实际数据，如上所述。这使得输入和输出数据完全脱离区域数据存储和中央存储。
-* **如果您的用例需要静态出口 IP，请使用区域代理。** 如果您对静态出口 IP 使用 [模态代理](/docs/guide/proxy-ips)，则无论您的容器区域如何，流量都会通过代理区域进行路由。数据在传输过程中被加密。
-* **当隧道流量必须保留在您的区域时，请使用加密隧道。** 加密隧道直接从您选择的容器区域提供服务。未加密的隧道通过不同地理区域的中继服务器进行路由，因此对于有驻留要求的流量应避免使用它们。
+* **Use regional proxies if your use case requires static egress IPs.** If you use [Modal Proxies](/docs/guide/proxy-ips) for static egress IPs, that traffic routes through the proxy region regardless of your container region. Data is encrypted in transit.
+* **Use encrypted tunnels when tunnel traffic must stay in your region.** Encrypted tunnels are served directly from your selected container region.未加密的隧道通过不同地理区域的中继服务器进行路由，因此对于有驻留要求的流量应避免使用它们。
 
 ### 控制创建哪些新客户数据
 
-* **清理日志中的敏感数据。** 您的代码写入`stdout`/`stderr` 的任何内容都将作为日志存储在 Modal 的集中式美国数据存储中，并根据我们发布的数据保留表进行保留。对于处理客户数据的应用程序，确保数据永远不会被记录，也不会通过错误处理而泄露。例如，未处理的异常回溯会写入`stderr`并最终记录在日志中。
-* **考虑数据流中的快照。** 沙盒快照仅在您明确请求时才会创建，但当您这样做时，无论您的工作负载在何处运行，它们都会存储在美国。内存快照捕获沙箱的整个状态，包括快照时内存中保存的任何敏感数据。文件系统快照在后台存储为模态映像，因此相同的美国驻留注意事项适用于用于启动模态容器的任何映像。
+* **Sanitize sensitive data from logs.** Anything your code writes to `stdout`/`stderr` is stored as logs in Modal's centralized US data stores and retained based on our published data retention table.对于处理客户数据的应用程序，确保数据永远不会被记录，也不会通过错误处理而泄露。例如，未处理的异常回溯会写入`stderr`并最终记录在日志中。
+* **Account for snapshots in your data flows.** Sandbox snapshots are only created when you explicitly request them, but when you do, they are stored in the United States regardless of where your workloads run.内存快照捕获沙箱的整个状态，包括快照时内存中保存的任何敏感数据。 Filesystem snapshots are stored as Modal Images under the hood, so the same US-residency considerations apply to any Image used to boot Modal containers.

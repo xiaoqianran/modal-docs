@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T23:11:16.131Z",
+  "fetchedAt": "2026-12-12T21:56:01.188Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 395,
   "ok": 395,
@@ -842,7 +842,7 @@
       "source": "https://modal.com/docs/guide/cuda.md",
       "finalUrl": "https://modal.com/docs/guide/cuda.md",
       "path": "docs/guide/cuda.md",
-      "bytes": 10046,
+      "bytes": 10064,
       "stub": false
     },
     {
@@ -858,7 +858,7 @@
       "source": "https://modal.com/docs/guide/data-residency.md",
       "finalUrl": "https://modal.com/docs/guide/data-residency.md",
       "path": "docs/guide/data-residency.md",
-      "bytes": 11919,
+      "bytes": 11923,
       "stub": false
     },
     {
