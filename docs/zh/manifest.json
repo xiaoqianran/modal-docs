@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "15e0ee45c335eae5d502268171c32a67c0595bcf",
-      "translatedAt": "2026-12-10T22:19:35.013Z",
-      "bytes": 31723
+      "hash": "04a5296b0f7375bc421ead40bcc1b0257ab0474e",
+      "translatedAt": "2026-12-13T21:14:14.729Z",
+      "bytes": 31746
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -2164,13 +2164,18 @@
       "hash": "6e145643eb2d0f8c1271cf403aa8c1812f5a66ff",
       "translatedAt": "2026-12-10T22:19:24.305Z",
       "bytes": 10136
+    },
+    "docs/examples/llm_inference_quickstart.md": {
+      "hash": "576db24b50bb1e963c598ee35c15324bc5739a71",
+      "translatedAt": "2026-12-13T21:14:02.874Z",
+      "bytes": 17395
     }
   },
-  "updatedAt": "2026-12-12T21:56:14.132Z",
+  "updatedAt": "2026-12-13T21:14:14.729Z",
   "stats": {
     "translated": 2,
-    "skipped": 420,
+    "skipped": 421,
     "failed": 0,
-    "total": 422
+    "total": 423
   }
 }

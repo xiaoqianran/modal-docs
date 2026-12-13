@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-12T21:56:01.188Z",
+  "fetchedAt": "2026-12-13T21:13:53.222Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 395,
-  "ok": 395,
+  "totalUrls": 396,
+  "ok": 396,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 32253,
+      "bytes": 32351,
       "stub": false
     },
     {
@@ -523,6 +523,14 @@
       "finalUrl": "https://modal.com/docs/examples/liquidai_embeddings_server.md",
       "path": "docs/examples/liquidai_embeddings_server.md",
       "bytes": 9319,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/llm_inference_quickstart.md",
+      "source": "https://modal.com/docs/examples/llm_inference_quickstart.md",
+      "finalUrl": "https://modal.com/docs/examples/llm_inference_quickstart.md",
+      "path": "docs/examples/llm_inference_quickstart.md",
+      "bytes": 17432,
       "stub": false
     },
     {

@@ -64,6 +64,7 @@ https://modal.com/docs/examples/image_to_video.md
 https://modal.com/docs/examples/inkling_small.md
 https://modal.com/docs/examples/liquidai_embeddings_server.md
 https://modal.com/docs/examples/llm_inference.md
+https://modal.com/docs/examples/llm_inference_quickstart.md
 https://modal.com/docs/examples/long-training.md
 https://modal.com/docs/examples/ltx.md
 https://modal.com/docs/examples/mcp_server_stateless.md

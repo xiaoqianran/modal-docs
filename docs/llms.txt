@@ -164,6 +164,7 @@ The docs are organized into three main sections:
   - [Simple web scraper](https://modal.com/docs/examples/webscraper.md)
   - [Serving Web Functions](https://modal.com/docs/examples/basic_web.md)
 - Large language models (LLMs)
+  - [Get started with LLM inference](https://modal.com/docs/examples/llm_inference_quickstart.md)
   - [Deploy an OpenAI-compatible LLM service with vLLM](https://modal.com/docs/examples/llm_inference.md)
   - [Cut Ministral 3 cold start times by 10x with snapshots](https://modal.com/docs/examples/ministral3_inference.md)
   - [Maximize tokens per second in batch processing with vLLM](https://modal.com/docs/examples/vllm_throughput.md)
