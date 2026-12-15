@@ -5,7 +5,7 @@ Modal Clusters supports petaFLOP/s jobs that run across several coordinated cont
 Modal Clusters provide:
 
 * A [secure private network](https://modal.com/docs/guide/private-networking) for orchestration.
-* A 6,400 Gbps (B300) or 3,200 Gbps (other GPUs) RDMA scale-out network ([RoCE](https://en.wikipedia.org/wiki/RDMA_over_Converged_Ethernet), [InfiniBand](https://en.wikipedia.org/wiki/InfiniBand), or [EFA](https://aws.amazon.com/hpc/efa/)).
+* A 6,400 Gbps (B300) or 3,200 Gbps (other GPUs) RDMA scale-out network ([RoCE](https://en.wikipedia.org/wiki/RDMA_over_Converged_Ethernet), [InfiniBand](https://en.wikipedia.org/wiki/InfiniBand), or [EFA](https://aws.amazon.com/hpc/efa/)), [available by request](#rdma).
 * Up to 32 nodes and 256 GPUs per cluster. [Contact us](mailto:support@modal.com) for even larger clusters.
 * Deep burn-in testing and [continuous GPU and network health monitoring](https://modal.com/blog/gpu-health).
 * Interoperability with all Modal platform functionality ([Volumes](/docs/guide/volumes), [Dicts](/docs/guide/dicts), [Tunnels](/docs/guide/tunnels), etc.).
@@ -103,6 +103,10 @@ print(f"The main container's IP is {container_ips[0]}")
 For more on what you can do with inter-container networking, see the [cluster networking guide](https://modal.com/docs/guide/private-networking).
 
 ## RDMA
+
+<Callout variant="gated-feature">
+RDMA access is available by request. To request RDMA for your Workspace, contact your Modal representative or email <a href="mailto:support@modal.com">support@modal.com</a>.
+</Callout>
 
 For even higher inter-node bandwidth, you can enable RDMA. The exact bandwidth depends on GPU type: B300 clusters have 6,400 Gbps networking, while other GPU types have 3,200 Gbps.
 

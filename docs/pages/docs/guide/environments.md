@@ -75,3 +75,5 @@ modal.Function.from_name(
 
 However, the `environment_name` argument is optional and omitting it will use
 the Environment from the object's associated App or calling context.
+
+Cross-Environment lookups are blocked both into and out of [Restricted Environments](/docs/guide/rbac#cross-environment-access).

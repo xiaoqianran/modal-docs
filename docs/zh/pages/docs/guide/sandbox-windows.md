@@ -2,11 +2,7 @@
 
 # Windows 沙箱
 
-<Callout variant="alpha">
-
-功能和定价可能会发生变化。
-
-</Callout>
+<Callout variant="beta" />
 
 模态沙箱可以运行 Windows Server 2025。将 Windows 映像传递给
 `Sandbox.create()` 和标准沙箱 API（`exec()`、`modal shell`、
@@ -17,7 +13,8 @@
 [快照](/docs/guide/sandbox-snapshots),
 [隧道](/docs/guide/sandbox-networking#forwarding-ports),
 [连接令牌](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets),
-和[出站允许列表](/docs/guide/sandbox-networking#outbound-access-control))
+和
+[出站允许列表](/docs/guide/sandbox-networking#outbound-access-control))
 开箱即用。
 
 ## 开始使用
@@ -128,7 +125,6 @@ func main() {
 并保存一个
 [文件系统快照](/docs/guide/sandbox-snapshots#filesystem-snapshots) 作为
 [命名图像](/docs/guide/named-images)。
-
 默认情况下，文件系统快照会在 30 天后过期。禁用过期时间
 建立一个长期存在的形象（参见
 [快照保留](/docs/guide/sandbox-snapshots#snapshot-retention))：
@@ -305,13 +301,12 @@ func main() {
 ## 桌面和计算机使用
 
 Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
-屏幕截图（`Pillow`、`mss`、`pyautogui`）和鼠标/键盘输入（`pyautogui`、`pywinauto`、Windows UI 自动化）直接从 `exec()` 工作。
+屏幕截图（`Pillow`、`mss`、`pyautogui`）和鼠标/键盘输入
+（`pyautogui`、`pywinauto`、Windows UI 自动化）直接从 `exec()` 工作。
 
-### 使用内存快照快速部署
-
-为了在评估或计算机使用循环中快速启动，请采取
+### 使用内存快照快速部署为了在评估或计算机使用循环中快速启动，请采取
 已启动的[内存快照](/docs/guide/sandbox-snapshots#memory-snapshots)
-沙盒并从中恢复。
+沙箱并从中恢复。
 
 在拍摄内存快照之前等待所有 `exec()` 调用完成，然后开始
 您想要在沙盒快照中打开的任何 GUI 应用程序或后台服务
@@ -320,6 +315,7 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 [内存快照限制](/docs/guide/sandbox-snapshots#limitations))。
 
 ### 实时查看桌面
+
 安装 VNC 服务器（例如 TightVNC + noVNC）并将其公开
 `encrypted_ports` 与
 [连接令牌](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets)
@@ -330,16 +326,15 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 
 ## 资源和定价
 
-* **CPU：** `0.125` vCPU 最小和默认； CPU 突发的工作方式与
+* **CPU：** `0.125` CPU 最低和默认； CPU 突发的工作方式与
   Linux 沙箱。
-* **内存：** `2048` MiB 最小值和默认值。不支持内存爆破然而，所以大小`memory`适合高峰使用。
-* **磁盘：** `512` GiB。
-
-Windows 沙盒定价：
+* **内存：** `2048` MiB 最小值和默认值。不支持内存爆破
+  然而，所以大小`memory`适合高峰使用。
+* **磁盘：** `512` GiB。Windows 沙盒定价：
 
 |资源 |每秒 |每小时 |
 | ---------- | ------------------------ | -------------------- |
-| **CPU** | `$0.00005913` / vCPU / s | `$0.2129` / vCPU / 小时 |
+| **CPU** | `$0.00005913` / CPU / s | `$0.2129` / CPU / 小时 |
 | **内存** | `$0.00000667` / GiB / 秒 | `$0.0240` / GiB / 小时 |
 
 有关一般信息，请参阅[沙盒定价和资源](/docs/guide/sandbox-resources)
@@ -351,8 +346,8 @@ Windows 沙盒定价：
   支持。
 * **Sidecars：** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) 运行 Linux
   仅图像及其
-[内存预留](/docs/guide/sandbox-sidecars#resource-configuration) 必须
-  为 Windows 沙盒保留至少 `2048` MiB。
+  [内存预留](/docs/guide/sandbox-sidecars#resource-configuration) 必须
+为 Windows 沙盒保留至少 `2048` MiB。
 * **秘密注入和HTTPS检查：**
   [秘密注入](/docs/guide/outbound-policies#secret-injection) 和
   HTTPS 解密 [出站策略](/docs/guide/outbound-policies) 不是

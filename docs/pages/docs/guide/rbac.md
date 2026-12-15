@@ -74,6 +74,26 @@ Unlike human users, service users do not have a Workspace-level role; their acce
 
 This makes service users the recommended way to let automation deploy to a specific Environment without granting broad Workspace permissions.
 
+## Cross-Environment access
+
+Code running in a [Function](/docs/guide/apps) or [Server](/docs/guide/servers) can access other Modal objects, such as reading a Volume, writing to a Dict, or calling another Function. By default, these objects come from the Environment the code is running in. Passing `environment_name` explicitly, for example `modal.Volume.from_name("model-weights", environment_name="prod")`, can allow code to reach into a different one. For more detail, see [Cross-Environment Lookups](/docs/guide/environments#cross-environment-lookups).
+
+Restricted Environments limit this access in both directions:
+
+* Code running in a restricted Environment can only access objects in its own Environment.
+* Code running in any other Environment cannot access objects in a restricted Environment.
+
+An attempt to access an object across a restricted Environment boundary fails with a permission error. Access between two unrestricted Environments, and access within a single Environment, is allowed.
+
+| Code runs in | Accesses an object in | Result  |
+| ------------ | --------------------- | ------- |
+| Unrestricted | Unrestricted          | Allowed |
+| Unrestricted | Restricted            | Denied  |
+| Restricted   | Unrestricted          | Denied  |
+| Restricted   | Restricted            | Denied  |
+
+These rules are separate from your own access. You still deploy to and manage Environments through your user or service user [Environment Role](#environment-roles). Functions that set [`restrict_modal_access=True`](/docs/guide/restricted-access) cannot access other Modal resources at all, so these rules do not apply to them.
+
 ## Proxy Tokens
 
 HTTP interfaces on [Endpoints](/docs/guide/endpoints), [Servers](/docs/guide/servers), and [Web Functions](/docs/guide/webhooks) can be protected with [Proxy Tokens](/docs/guide/webhook-proxy-auth), which authenticate inbound HTTP requests before they reach your containers.
@@ -100,40 +120,6 @@ Existing workspace-wide tokens continue to work as-is. New tokens created on wor
 
 If RBAC is disabled on a workspace, scoped tokens fall back to workspace-wide access.
 
-## Cross-Environment access
-
-Restricted Environments prevent app and task identities in other Environments from accessing resources inside the restricted Environment. For more detail, see [Cross-Environment Lookups](/docs/guide/environments#cross-environment-lookups).
-
-In practice, this means a task can access objects in its own Environment and other unrestricted Environments, but code running in another Environment cannot use APIs such as `modal.App.lookup()` or `Secret.from_name()` to reach into a restricted Environment.
-
-This prevents privilege escalation from a less trusted Environment into a more sensitive one.
-
-### Cross-Environment behavior for app and task identities
-
-Access checks are evaluated against the **target** Environment. That means workloads running inside a restricted Environment can still access objects in an **unrestricted** Environment, but workloads running outside a restricted Environment cannot reach into it.
-
-| Source Environment | Target Environment | Cross-Environment access |
-| ------------------ | ------------------ | ------------------------ |
-| Unrestricted       | Unrestricted       | Allowed                  |
-| Unrestricted       | Restricted         | Denied                   |
-| Restricted         | Unrestricted       | Allowed                  |
-| Restricted         | Restricted         | Denied                   |
-
-Same-Environment access is unaffected by these cross-Environment rules.
-
-### Example: inbound vs. outbound access
-
-Suppose you have two Environments:
-
-* `prod` — restricted
-* `test` — unrestricted
-
-A task running in `test` cannot look up secrets, volumes, or Apps in `prod`.
-
-A task running in `prod` can still access objects in `test`, because `test` is not restricted.
-
-If both `prod` and `test` are restricted, then tasks in one cannot access objects in the other.
-
 ## Protecting production secrets with restricted Environments
 
 A common RBAC setup is to place production secrets in a restricted production Environment and grant **Contributor** access only to the human users and service users that should be allowed to deploy or manage production.
@@ -142,25 +128,25 @@ A common RBAC setup is to place production secrets in a restricted production En
 | ------------------------------------------------------------------------------ | ------- |
 | Developer in `dev` tries to edit a secret in restricted `prod`                 | Denied  |
 | CI service user with Contributor access to restricted `prod` deploys to `prod` | Allowed |
-| Task running in `prod` reads a secret in `prod`                                | Allowed |
-| Task running in `prod` accesses objects in unrestricted `test`                 | Allowed |
+| Function running in `prod` reads a secret in `prod`                            | Allowed |
+| Function running in `prod` accesses objects in unrestricted `test`             | Denied  |
 
 This setup lets you keep development and testing more open while protecting production resources, including secrets, from accidental or unauthorized access.
 
 ## Common access patterns
 
-| Pattern                                                                   | Allowed?                     | Notes                                                                                       |
-| ------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| Workspace Member views logs in a Restricted Environment                   | If Viewer or Contributor     | A Member whose effective Role is No Access cannot discover the Environment                  |
-| Workspace Member deploys to a Restricted Environment                      | If Contributor               | Contributor access is required to deploy or modify resources                                |
-| Workspace Owner or Manager deploys to a Restricted Environment            | Yes                          | Owners and Managers automatically have Contributor access                                   |
-| Service user deploys to a Restricted Environment                          | Yes, if assigned Contributor | Service users have No Access by default and must be assigned Contributor to deploy          |
-| Task running in `dev` reads a Secret in Restricted `prod`                 | No                           | Cross-Environment access into a Restricted Environment is denied                            |
-| Task running in Restricted `prod` accesses objects in unrestricted `test` | Yes                          | Cross-Environment access is allowed when the target Environment is unrestricted             |
-| User views dashboards or App details in a Restricted Environment          | If Viewer or Contributor     | Viewer access includes read-only views such as dashboards, logs, metrics, and configuration |
-| Task accesses resources in its own Environment                            | Yes                          | Same-Environment access is unaffected by cross-Environment restrictions                     |
-| Scoped proxy token used on a Web Function in an associated Environment    | Yes                          | Token must be explicitly associated with the target Environment                             |
-| Scoped proxy token used on a Web Function in a non-associated Environment | No                           | Token is not valid for Environments it has not been associated with                         |
+| Pattern                                                                       | Allowed?                     | Notes                                                                                       |
+| ----------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
+| Workspace Member views logs in a Restricted Environment                       | If Viewer or Contributor     | A Member whose effective Role is No Access cannot discover the Environment                  |
+| Workspace Member deploys to a Restricted Environment                          | If Contributor               | Contributor access is required to deploy or modify resources                                |
+| Workspace Owner or Manager deploys to a Restricted Environment                | Yes                          | Owners and Managers automatically have Contributor access                                   |
+| Service user deploys to a Restricted Environment                              | Yes, if assigned Contributor | Service users have No Access by default and must be assigned Contributor to deploy          |
+| Function running in `dev` reads a Secret in Restricted `prod`                 | No                           | Cross-Environment access into a Restricted Environment is denied                            |
+| Function running in Restricted `prod` accesses objects in unrestricted `test` | No                           | Cross-Environment access out of a Restricted Environment is denied                          |
+| User views dashboards or App details in a Restricted Environment              | If Viewer or Contributor     | Viewer access includes read-only views such as dashboards, logs, metrics, and configuration |
+| Function accesses resources in its own Environment                            | Yes                          | Same-Environment access is unaffected by cross-Environment restrictions                     |
+| Scoped proxy token used on a Web Function in an associated Environment        | Yes                          | Token must be explicitly associated with the target Environment                             |
+| Scoped proxy token used on a Web Function in a non-associated Environment     | No                           | Token is not valid for Environments it has not been associated with                         |
 
 ## FAQ
 
@@ -172,10 +158,6 @@ Yes. Set a Restricted Environment's default member Role to **No Access**, then a
 
 Service tokens authenticate service users. Service users default to **No Access** on every Environment, restricted or not, and cannot read or write to an Environment until you assign them the **Viewer** or **Contributor** Role. This lets automated systems and CI/CD pipelines deploy and manage production without granting broad Workspace permissions.
 
-**Can I use `modal.App.lookup()` across different restricted Environments?**
-
-No. Apps cannot look up, read from, or write to objects in a different restricted Environment.
-
 **Can code running in a restricted Environment access other Environments?**
 
-Yes, but only when the target Environment is not restricted. A restricted Environment blocks access **into** it from other Environments.
+No. A restricted Environment blocks cross-Environment access both **into** and **out of** it.

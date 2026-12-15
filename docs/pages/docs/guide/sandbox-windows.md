@@ -1,10 +1,6 @@
 # Windows Sandboxes
 
-<Callout variant="alpha">
-
-Functionality and pricing are subject to change.
-
-</Callout>
+<Callout variant="beta" />
 
 Modal Sandboxes can run Windows Server 2025. Pass a Windows Image to
 `Sandbox.create()` and standard Sandbox APIs (`exec()`, `modal shell`,
@@ -331,7 +327,7 @@ for the general VNC-over-tunnel pattern on Modal.
 
 ## Resources and pricing
 
-* **CPU:** `0.125` vCPUs minimum and default; CPU bursting works the same as on
+* **CPU:** `0.125` CPUs minimum and default; CPU bursting works the same as on
   Linux Sandboxes.
 * **Memory:** `2048` MiB minimum and default. Memory bursting is not supported
   yet, so size `memory` for peak usage.
@@ -339,10 +335,10 @@ for the general VNC-over-tunnel pattern on Modal.
 
 Windows Sandbox pricing:
 
-| Resource   | Per second               | Per hour              |
-| ---------- | ------------------------ | --------------------- |
-| **CPU**    | `$0.00005913` / vCPU / s | `$0.2129` / vCPU / hr |
-| **Memory** | `$0.00000667` / GiB / s  | `$0.0240` / GiB / hr  |
+| Resource   | Per second              | Per hour             |
+| ---------- | ----------------------- | -------------------- |
+| **CPU**    | `$0.00005913` / CPU / s | `$0.2129` / CPU / hr |
+| **Memory** | `$0.00000667` / GiB / s | `$0.0240` / GiB / hr |
 
 See [Sandbox pricing and resources](/docs/guide/sandbox-resources) for general
 billing details.

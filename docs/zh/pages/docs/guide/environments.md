@@ -77,3 +77,5 @@ modal.Function.from_name(
 
 但是， `environment_name` 参数是可选的，省略它将使用
 来自对象关联应用程序或调用上下文的环境。
+
+进出[受限环境](/docs/guide/rbac#cross-environment-access) 的跨环境查找均被阻止。

@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-13T21:13:53.222Z",
+  "fetchedAt": "2026-12-15T01:17:00.451Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 396,
-  "ok": 396,
+  "totalUrls": 397,
+  "ok": 397,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 32351,
+      "bytes": 32407,
       "stub": false
     },
     {
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
@@ -626,7 +626,7 @@
       "source": "https://modal.com/docs/examples/opendde_predict.md",
       "finalUrl": "https://modal.com/docs/examples/opendde_predict.md",
       "path": "docs/examples/opendde_predict.md",
-      "bytes": 7920,
+      "bytes": 4561,
       "stub": false
     },
     {
@@ -758,6 +758,14 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/guide/account.md",
+      "source": "https://modal.com/docs/guide/account.md",
+      "finalUrl": "https://modal.com/docs/guide/account.md",
+      "path": "docs/guide/account.md",
+      "bytes": 1655,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/guide/apps.md",
       "source": "https://modal.com/docs/guide/apps.md",
       "finalUrl": "https://modal.com/docs/guide/apps.md",
@@ -778,7 +786,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 37757,
+      "bytes": 38511,
       "stub": false
     },
     {
@@ -794,7 +802,7 @@
       "source": "https://modal.com/docs/guide/billing.md",
       "finalUrl": "https://modal.com/docs/guide/billing.md",
       "path": "docs/guide/billing.md",
-      "bytes": 3702,
+      "bytes": 3735,
       "stub": false
     },
     {
@@ -970,7 +978,7 @@
       "source": "https://modal.com/docs/guide/environments.md",
       "finalUrl": "https://modal.com/docs/guide/environments.md",
       "path": "docs/guide/environments.md",
-      "bytes": 2431,
+      "bytes": 2561,
       "stub": false
     },
     {
@@ -1186,7 +1194,7 @@
       "source": "https://modal.com/docs/guide/multi-node-clusters.md",
       "finalUrl": "https://modal.com/docs/guide/multi-node-clusters.md",
       "path": "docs/guide/multi-node-clusters.md",
-      "bytes": 9257,
+      "bytes": 9508,
       "stub": false
     },
     {
@@ -1194,7 +1202,7 @@
       "source": "https://modal.com/docs/guide/multi-node-training.md",
       "finalUrl": "https://modal.com/docs/guide/multi-node-training.md",
       "path": "docs/guide/multi-node-training.md",
-      "bytes": 5068,
+      "bytes": 5288,
       "stub": false
     },
     {
@@ -1306,7 +1314,7 @@
       "source": "https://modal.com/docs/guide/rbac.md",
       "finalUrl": "https://modal.com/docs/guide/rbac.md",
       "path": "docs/guide/rbac.md",
-      "bytes": 15087,
+      "bytes": 14711,
       "stub": false
     },
     {
@@ -1434,7 +1442,7 @@
       "source": "https://modal.com/docs/guide/sandbox-windows.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-windows.md",
       "path": "docs/guide/sandbox-windows.md",
-      "bytes": 10294,
+      "bytes": 10224,
       "stub": false
     },
     {

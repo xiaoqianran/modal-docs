@@ -18,7 +18,7 @@ Modal supports both Workspace-level and Environment-level spend budgets. See [Bu
 
 To update your billing information, click on “Manage payment details” in the [Usage & Billing](/settings/usage) section of Settings. This will take you to a Stripe-hosted page where you can update your payment method and/or billing email.
 
-Note that you must have a payment method on file in order to use Modal. If you would like to remove your payment method and delete your Workspace, please contact <support@modal.com>.
+Note that you must have a payment method on file in order to use Modal. If you would like to remove your payment method and stop using Modal, you can [delete your Account](/docs/guide/account#deleting-your-account).
 
 ## Viewing invoice history
 

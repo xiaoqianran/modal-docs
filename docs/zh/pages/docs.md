@@ -46,7 +46,7 @@
   - [沙盒网络](https://modal.com/docs/guide/sandbox-networking.md)
   - [出境政策](https://modal.com/docs/guide/outbound-policies.md)
   - [安全与隔离](https://modal.com/docs/guide/sandbox-security-and-isolation.md)
-  - [运行时和平台](https://modal.com/docs/guide/runtime-and-platform.md)- [Windows 沙箱 (Alpha)](https://modal.com/docs/guide/sandbox-windows.md)
+  - [运行时和平台](https://modal.com/docs/guide/runtime-and-platform.md)- [Windows 沙盒（测试版）](https://modal.com/docs/guide/sandbox-windows.md)
   - [定价和资源](https://modal.com/docs/guide/sandbox-resources.md)
   - [Sidecars（测试版）](https://modal.com/docs/guide/sandbox-sidecars.md)
 - 模型 API
@@ -133,6 +133,7 @@
   - [账单](https://modal.com/docs/guide/billing.md)
   - [网络出口计费](https://modal.com/docs/guide/network-egress-billing.md)
   - [预算](https://modal.com/docs/guide/budgets.md)
+  - [您的帐户](https://modal.com/docs/guide/account.md)
 - 身份和配置
   - [域名验证](https://modal.com/docs/guide/domain-verification.md)
   - [Okta SSO](https://modal.com/docs/guide/okta-sso.md)
@@ -150,7 +151,7 @@
   - [Jupyter 笔记本](https://modal.com/docs/guide/jupyter-notebooks.md)
   - [异步API使用](https://modal.com/docs/guide/async.md)
   - [全局变量](https://modal.com/docs/guide/global-variables.md)
-  - [区域选择](https://modal.com/docs/guide/region-selection.md)
+  - [地区选择](https://modal.com/docs/guide/region-selection.md)
   - [本地化放置](https://modal.com/docs/guide/localized.md)
   - [GPU指标](https://modal.com/docs/guide/gpu-metrics.md)
   - [搜索语法](https://modal.com/docs/guide/log-search-syntax.md)
@@ -160,7 +161,7 @@
 - [精选](https://modal.com/docs/examples.md)
 - 开始使用
   - [你好，世界](https://modal.com/docs/examples/hello_world.md)
-  - [简单的网络抓取工具](https://modal.com/docs/examples/webscraper.md)
+  - [简单的网页抓取工具](https://modal.com/docs/examples/webscraper.md)
   - [服务网络功能](https://modal.com/docs/examples/basic_web.md)
 - 大型语言模型（LLM）- [LLM推理入门](https://modal.com/docs/examples/llm_inference_quickstart.md)
   - [使用 vLLM 部署兼容 OpenAI 的 LLM 服务](https://modal.com/docs/examples/llm_inference.md)
@@ -189,7 +190,7 @@
   - [FastRTC 的 WebRTC 快速入门](https://modal.com/docs/examples/fastrtc_flip_webcam.md)
 - 计算生物学
   - [使用 ESMFold2 设计蛋白质结合剂](https://modal.com/docs/examples/esmfold2_binder_design.md)
-  - [使用 OpenDDE v2 共同折叠和设计新的生物制剂](https://modal.com/docs/examples/opendde_predict.md)
+  - [与 OpenDDE v2 共同折叠并设计新的生物制剂](https://modal.com/docs/examples/opendde_predict.md)
   - [用 Chai-1 折叠蛋白质](https://modal.com/docs/examples/chai1.md)
   - [构建蛋白质折叠仪表板](https://modal.com/docs/examples/esm3.md)
   - [用 Boltz-2 折叠蛋白质](https://modal.com/docs/examples/boltz_predict.md)
@@ -198,8 +199,8 @@
   - [构建可扩展的AI编码平台](https://modal.com/docs/examples/modal-vibe.md)
   - [使用 Claude Agent SDK 从 Slack 创建 GIF](https://modal.com/docs/examples/claude-slack-gif-creator.md)
   - [在安全的 GPU 沙箱中运行 LangGraph 代理的代码](https://modal.com/docs/examples/agent.md)
-- [在沙盒中使用 Linux 桌面构建计算机使用代理](https://modal.com/docs/examples/computer_use_linux_desktop.md)
-  - [通过 VNC 观看计算机使用的代理实时工作](https://modal.com/docs/examples/computer_use_vnc.md)
+- [在沙箱中使用 Linux 桌面构建计算机使用代理](https://modal.com/docs/examples/computer_use_linux_desktop.md)
+  - [通过VNC观看计算机使用的代理实时工作](https://modal.com/docs/examples/computer_use_vnc.md)
   - [在模态沙箱上运行大规模并行评估](https://modal.com/docs/examples/harbor_evals.md)
   - [使用代理Sidecar将Secret注入Harbor代理](https://modal.com/docs/examples/harbor_sidecar_proxy.md)
   - [构建一个有状态的沙盒代码解释器](https://modal.com/docs/examples/simple_code_interpreter.md)
@@ -211,7 +212,7 @@
   - [让法学硕士数学更好](https://modal.com/docs/examples/miles_grpo.md)
 - 嵌入
   - [使用 Modal 服务器服务 Liquid AI 嵌入](https://modal.com/docs/examples/liquidai_embeddings_server.md)
-  - [使用TEI嵌入数百万文档](https://modal.com/docs/examples/amazon_embeddings.md)
+  - [使用 TEI 嵌入数百万文档](https://modal.com/docs/examples/amazon_embeddings.md)
 - 并行处理和作业调度
   - [部署黑客新闻 Slackbot](https://modal.com/docs/examples/hackernews_alerts.md)
   - [运行文档 OCR 作业队列](https://modal.com/docs/examples/doc_ocr_jobs.md)
@@ -229,7 +230,7 @@
   - [Tailscale：将模态应用程序添加到您的 VPN](https://modal.com/docs/examples/modal_tailscale.md)
   - [Prometheus：使用 Pushgateway 发布自定义指标](https://modal.com/docs/examples/pushgateway.md)
 - 管理数据
-  - [在Modal Apps中挂载S3存储桶](https://modal.com/docs/examples/s3_bucket_mount.md)
+  - [在模态应用程序中挂载 S3 存储桶](https://modal.com/docs/examples/s3_bucket_mount.md)
   - [使用 DuckDB、dbt 和 Modal 构建自己的数据仓库](https://modal.com/docs/examples/dbt_duckdb.md)
 - [其他](https://modal.com/docs/examples/miscellaneous.md)
 

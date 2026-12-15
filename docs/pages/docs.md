@@ -45,7 +45,7 @@ The docs are organized into three main sections:
   - [Outbound Policies](https://modal.com/docs/guide/outbound-policies.md)
   - [Security and Isolation](https://modal.com/docs/guide/sandbox-security-and-isolation.md)
   - [Runtime and Platform](https://modal.com/docs/guide/runtime-and-platform.md)
-  - [Windows Sandboxes (Alpha)](https://modal.com/docs/guide/sandbox-windows.md)
+  - [Windows Sandboxes (Beta)](https://modal.com/docs/guide/sandbox-windows.md)
   - [Pricing and resources](https://modal.com/docs/guide/sandbox-resources.md)
   - [Sidecars (Beta)](https://modal.com/docs/guide/sandbox-sidecars.md)
 - Model APIs
@@ -134,6 +134,7 @@ The docs are organized into three main sections:
   - [Billing](https://modal.com/docs/guide/billing.md)
   - [Network egress billing](https://modal.com/docs/guide/network-egress-billing.md)
   - [Budgets](https://modal.com/docs/guide/budgets.md)
+  - [Your Account](https://modal.com/docs/guide/account.md)
 - Identity and provisioning
   - [Domain verification](https://modal.com/docs/guide/domain-verification.md)
   - [Okta SSO](https://modal.com/docs/guide/okta-sso.md)
@@ -192,7 +193,7 @@ The docs are organized into three main sections:
   - [WebRTC quickstart with FastRTC](https://modal.com/docs/examples/fastrtc_flip_webcam.md)
 - Computational biology
   - [Design protein binders with ESMFold2](https://modal.com/docs/examples/esmfold2_binder_design.md)
-  - [Co-folding and Design new biologics with OpenDDE v2](https://modal.com/docs/examples/opendde_predict.md)
+  - [Co-fold and design new biologics with OpenDDE v2](https://modal.com/docs/examples/opendde_predict.md)
   - [Fold proteins with Chai-1](https://modal.com/docs/examples/chai1.md)
   - [Build a protein-folding dashboard](https://modal.com/docs/examples/esm3.md)
   - [Fold proteins with Boltz-2](https://modal.com/docs/examples/boltz_predict.md)

@@ -121,7 +121,7 @@ __pycache__  test00.py
 
 当容器或输入看似卡住或没有进展时，
 您可以使用 Modal Web 仪表板来找出正在执行的代码
-实时容器。为此，请在您的容器的 **Containers** 选项卡中查找 **Live Profiling**
+实时容器。为此，请在您的容器的 **Containers** 选项卡中查找 **Live profiling**
 功能仪表板。
 
 ![实时容器分析](https://modal-public-assets.s3.us-east-1.amazonaws.com/live-profiling-bigger.gif)

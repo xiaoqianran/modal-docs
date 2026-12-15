@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "04a5296b0f7375bc421ead40bcc1b0257ab0474e",
-      "translatedAt": "2026-12-13T21:14:14.729Z",
-      "bytes": 31746
+      "hash": "e8f088f279d9a1c813180aadc89bfb61f6b598b7",
+      "translatedAt": "2026-12-15T01:17:18.660Z",
+      "bytes": 31820
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -497,9 +497,9 @@
       "bytes": 3155
     },
     "docs/guide/billing.md": {
-      "hash": "8958447ce75176f7cebcdc12514303f736ab9800",
-      "translatedAt": "2026-10-01T12:56:31.834Z",
-      "bytes": 3346
+      "hash": "0c0b3787ad9e7a89befb26be169dc8583b61dad5",
+      "translatedAt": "2026-12-15T01:17:21.494Z",
+      "bytes": 3381
     },
     "docs/guide/cloud-bucket-mounts.md": {
       "hash": "943ad8f2d12e225380a56f45d1277431f24293e6",
@@ -547,9 +547,9 @@
       "bytes": 5178
     },
     "docs/guide/audit-logs.md": {
-      "hash": "b1939ba061ad815fda21135044945ced1b87dec9",
-      "translatedAt": "2026-12-11T23:11:49.414Z",
-      "bytes": 32157
+      "hash": "3236946baacf456511802618a87fc156b05d9f00",
+      "translatedAt": "2026-12-15T01:18:06.653Z",
+      "bytes": 32713
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -562,8 +562,8 @@
       "bytes": 4152
     },
     "docs/guide/developing-debugging.md": {
-      "hash": "8c8b6e53c0f406ae4fa864b02e773cb5ebe21773",
-      "translatedAt": "2026-11-17T15:50:14.170Z",
+      "hash": "72ff62f369fe4f293d7006609dacd187486a2947",
+      "translatedAt": "2026-12-15T01:17:27.065Z",
       "bytes": 8713
     },
     "docs/guide/dynamic-batching.md": {
@@ -592,9 +592,9 @@
       "bytes": 2020
     },
     "docs/guide/environments.md": {
-      "hash": "f05be64522a32612737278425f1e78df436303b2",
-      "translatedAt": "2026-08-08T18:29:13.897Z",
-      "bytes": 2224
+      "hash": "798b0df7dd5c82c8eab100ae00023fec65177da9",
+      "translatedAt": "2026-12-15T01:17:28.226Z",
+      "bytes": 2323
     },
     "docs/guide/endpoints.md": {
       "hash": "af7be192e3f61146c0582999641677f0507c480d",
@@ -697,9 +697,9 @@
       "bytes": 4833
     },
     "docs/guide/multi-node-training.md": {
-      "hash": "02c07bff3428dfe24c5e1f2505de04b833848e7e",
-      "translatedAt": "2026-10-29T12:46:38.676Z",
-      "bytes": 5042
+      "hash": "960c9f3b60e07783044922947a57dcc299367735",
+      "translatedAt": "2026-12-15T01:17:35.813Z",
+      "bytes": 5269
     },
     "docs/guide/oidc-integration.md": {
       "hash": "1407d014935a6de69195834b73bc3870581c23b7",
@@ -792,9 +792,9 @@
       "bytes": 9316
     },
     "docs/guide/rbac.md": {
-      "hash": "bbc60f3ada17f430067d06b84d99d82f1cbbc9bb",
-      "translatedAt": "2026-12-03T06:53:11.811Z",
-      "bytes": 12168
+      "hash": "2636b74a805c439dd397d68314d375d9bd09b3f0",
+      "translatedAt": "2026-12-15T01:17:46.450Z",
+      "bytes": 11909
     },
     "docs/guide/sandbox-spawn.md": {
       "hash": "b78c2a2c57f47ad6b69cbc6faa7733a82b90ed39",
@@ -1616,9 +1616,9 @@
       "bytes": 19410
     },
     "docs/guide/multi-node-clusters.md": {
-      "hash": "f59b3daba0f95c3fdb8743fbce28c6a3ee86fcee",
-      "translatedAt": "2026-10-08T13:14:15.031Z",
-      "bytes": 8501
+      "hash": "dafadab534407c7f99ec43a9e988b217d111e160",
+      "translatedAt": "2026-12-15T01:17:34.402Z",
+      "bytes": 8733
     },
     "docs/sdk/go/latest/ExperimentalOutboundPolicy.md": {
       "hash": "1eda0688caf493d4f18b08cc5201c6f2aa920e60",
@@ -2146,9 +2146,9 @@
       "bytes": 3383
     },
     "docs/guide/sandbox-windows.md": {
-      "hash": "c81c8bbb18132e3143fa239733cb9499a35160bf",
-      "translatedAt": "2026-12-09T20:30:33.896Z",
-      "bytes": 10215
+      "hash": "d54a2b9ec39b493b01726a8c6bc44ccf09a8760a",
+      "translatedAt": "2026-12-15T01:17:50.621Z",
+      "bytes": 10161
     },
     "docs/examples/computer_use_linux_desktop.md": {
       "hash": "bbebe764633067dab264324d6aca862548abc92b",
@@ -2156,9 +2156,9 @@
       "bytes": 17345
     },
     "docs/examples/opendde_predict.md": {
-      "hash": "d75df5ee96d7ecf99f797301f6fd0c7042ee482d",
-      "translatedAt": "2026-12-09T20:30:14.242Z",
-      "bytes": 7720
+      "hash": "3e06d15681d5d9ab35b79b27a722af55a65c885d",
+      "translatedAt": "2026-12-15T01:17:02.971Z",
+      "bytes": 4456
     },
     "docs/examples/harbor_sidecar_proxy.md": {
       "hash": "6e145643eb2d0f8c1271cf403aa8c1812f5a66ff",
@@ -2169,13 +2169,18 @@
       "hash": "576db24b50bb1e963c598ee35c15324bc5739a71",
       "translatedAt": "2026-12-13T21:14:02.874Z",
       "bytes": 17395
+    },
+    "docs/guide/account.md": {
+      "hash": "f103aef13fc4e00c77edef6ce54b10e1f7a7ba51",
+      "translatedAt": "2026-12-15T01:17:03.949Z",
+      "bytes": 1713
     }
   },
-  "updatedAt": "2026-12-13T21:14:14.729Z",
+  "updatedAt": "2026-12-15T01:18:06.654Z",
   "stats": {
-    "translated": 2,
-    "skipped": 421,
+    "translated": 11,
+    "skipped": 413,
     "failed": 0,
-    "total": 423
+    "total": 424
   }
 }

@@ -5,6 +5,10 @@ When you need maximum control over your training or fine-tuning loop and infrast
 This guide covers how to spin one up for frameworks based on [torchrun](https://docs.pytorch.org/docs/2.14/elastic/run.html) or [Ray](https://docs.ray.io/en/latest/index.html),
 which supports [RDMA](/docs/guide/multi-node-clusters#rdma). See [here](/docs/examples/miles_grpo) for an example that does just that.
 
+<Callout variant="gated-feature">
+RDMA access is available by request. To request RDMA for your Workspace, contact your Modal representative or email <a href="mailto:support@modal.com">support@modal.com</a>.
+</Callout>
+
 ## torchrun
 
 To use a torchrun-based framework on Modal, first create a container image with the [necessary dependencies](/docs/guide/multi-node-clusters#rdma) and [add your training script](/docs/guide/images#add-local-files-with-add_local_dir-and-add_local_file):

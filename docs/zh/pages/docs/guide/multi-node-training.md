@@ -5,7 +5,11 @@
 当您需要最大程度地控制训练或微调循环和基础设施时，可以使用[集群函数](/docs/guide/multi-node-clusters)。
 
 本指南介绍了如何为基于 [torchrun](https://docs.pytorch.org/docs/2.14/elastic/run.html) 或 [Ray](https://docs.ray.io/en/latest/index.html) 的框架启动一个框架，
-它支持 [RDMA](/docs/guide/multi-node-clusters#rdma)。有关执行此操作的示例，请参阅[此处](/docs/examples/miles_grpo)。
+它支持 [RDMA](/docs/guide/multi-node-clusters#rdma)。请参阅[此处](/docs/examples/miles_grpo) 了解执行此操作的示例。
+
+<Callout variant="gated-feature">
+RDMA 访问可根据请求提供。要为您的工作区请求 RDMA，请联系您的 Modal 代表或发送电子邮件至<a href="mailto:support@modal.com">support@modal.com</a>。
+</Callout>
 
 ## 火炬运行
 
@@ -63,6 +67,7 @@ def run():
 集群必须使用[每个节点的 GPU 设备的完整数量](/docs/guide/gpu#specifying-gpu-count)。
 
 ##雷
+
 要在集群功能上设置 [Ray 集群](https://docs.ray.io/en/latest/index.html)，请从 `modal.Cluster.from_context()` 收集有关集群和 IPv4 地址的信息。
 然后，在 0 级上启动一个头节点，在其他级上启动一个工作节点：
 

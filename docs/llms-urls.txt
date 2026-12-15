@@ -92,6 +92,7 @@ https://modal.com/docs/examples/vllm_throughput.md
 https://modal.com/docs/examples/webrtc_yolo.md
 https://modal.com/docs/examples/webscraper.md
 https://modal.com/docs/guide
+https://modal.com/docs/guide/account.md
 https://modal.com/docs/guide/apps.md
 https://modal.com/docs/guide/async.md
 https://modal.com/docs/guide/audit-logs.md

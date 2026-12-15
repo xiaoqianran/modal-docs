@@ -123,7 +123,7 @@ can be disabled with the `--no-pty` flag.
 
 When a container or input is seemingly stuck or not making progress,
 you can use the Modal web dashboard to find out what code that's executing in the
-container in real time. To do so, look for **Live Profiling** in the **Containers** tab in your
+container in real time. To do so, look for **Live profiling** in the **Containers** tab in your
 function dashboard.
 
 ![Live container profiling](https://modal-public-assets.s3.us-east-1.amazonaws.com/live-profiling-bigger.gif)
