@@ -2,7 +2,7 @@
 
 New features at Modal evolve through several stages. To help you understand their stability, we use two separate concepts:
 
-* [Release phases](#release-phases) ([Alpha](#alpha), [Beta](#beta) or [GA](#general-availability-ga)): signals the stability of a feature's underlying infrastructure
+* [Release phases](#release-phases) ([Alpha](#alpha), [Beta](#beta), [GA](#general-availability-ga), or [Shut Down](#shut-down)): signals the stability and availability of a feature's underlying infrastructure
 * [Experimental SDK](#experimental-sdk): signals API stability in the code interface
 
 This separation allows the SDK to remain stable even while we are still refining the performance or scaling of a backend feature.
@@ -25,7 +25,11 @@ Some Beta features are private, meaning you need to contact us to get access.
 
 ### General Availability (GA)
 
-GA features are stable and fully ready for production grade usage. No breaking changes are planned. Any feature not marked as Alpha or Beta in the Modal docs can be considered GA.
+GA features are stable and fully ready for production grade usage. No breaking changes are planned. Any feature not marked with another release phase in the Modal docs can be considered GA.
+
+### Shut Down
+
+Shut Down features are no longer available. Their guides may remain available by direct link with instructions for next steps, such as exporting existing data.
 
 ## Experimental SDK
 

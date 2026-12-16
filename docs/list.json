@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T02:09:26.448Z",
+  "fetchedAt": "2026-12-16T16:59:02.729Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 397,
   "ok": 397,
@@ -338,7 +338,7 @@
       "source": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
       "finalUrl": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
       "path": "docs/examples/computer_use_linux_desktop.md",
-      "bytes": 17504,
+      "bytes": 17599,
       "stub": false
     },
     {
@@ -1002,7 +1002,7 @@
       "source": "https://modal.com/docs/guide/feature-maturity.md",
       "finalUrl": "https://modal.com/docs/guide/feature-maturity.md",
       "path": "docs/guide/feature-maturity.md",
-      "bytes": 3499,
+      "bytes": 3728,
       "stub": false
     },
     {

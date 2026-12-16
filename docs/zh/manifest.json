@@ -622,9 +622,9 @@
       "bytes": 2580
     },
     "docs/guide/feature-maturity.md": {
-      "hash": "5a823be4890291672cbf73c5aa99530e537a3433",
-      "translatedAt": "2026-08-08T18:29:17.408Z",
-      "bytes": 3154
+      "hash": "8363ec68aaa33c97b426697353e40d623b042298",
+      "translatedAt": "2026-12-16T16:59:05.679Z",
+      "bytes": 3343
     },
     "docs/guide/gpu-metrics.md": {
       "hash": "907567dbf4af9ff276bc2b0188e43425a13f1277",
@@ -2151,9 +2151,9 @@
       "bytes": 10161
     },
     "docs/examples/computer_use_linux_desktop.md": {
-      "hash": "bbebe764633067dab264324d6aca862548abc92b",
-      "translatedAt": "2026-12-09T20:30:02.180Z",
-      "bytes": 17345
+      "hash": "3184f2ff889f0956c5970351f91904fb4165bbc0",
+      "translatedAt": "2026-12-16T16:59:07.668Z",
+      "bytes": 17450
     },
     "docs/examples/opendde_predict.md": {
       "hash": "75fe9c939eda9bf85479294189724e387985daf3",
@@ -2176,10 +2176,10 @@
       "bytes": 1713
     }
   },
-  "updatedAt": "2026-12-16T02:09:39.822Z",
+  "updatedAt": "2026-12-16T16:59:07.668Z",
   "stats": {
-    "translated": 4,
-    "skipped": 420,
+    "translated": 2,
+    "skipped": 422,
     "failed": 0,
     "total": 424
   }

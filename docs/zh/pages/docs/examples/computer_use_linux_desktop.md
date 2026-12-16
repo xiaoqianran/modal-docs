@@ -3,7 +3,7 @@
 # 在沙箱中使用 Linux 桌面构建计算机使用代理
 
 计算机使用代理以与人相同的方式操作计算机：
-它查看屏幕，然后单击、键入、拖动等。
+它查看屏幕，然后单击、键入、拖动等等。
 
 此示例仅使用 Modal 从头开始​​构建计算机使用代理。
 它有两个部分：
@@ -66,13 +66,13 @@ MINUTES = 60  # seconds
 桌面需要屏幕和桌面环境来在其上绘制窗口。
 [Xvfb](https://www.x.org/releases/current/doc/man/man1/Xvfb.1.xhtml) 是一个屏幕
 只存在于内存中，[XFCE](https://xfce.org)是一个轻量级的
-desktop environment.
+桌面环境。
 
 代理人需要双手和眼睛。 `xdotool` 发送鼠标键盘事件
 `scrot` 进行截图。
 
 为了让我们可以观看，x11vnc 和 [noVNC](https://novnc.com) 服务于屏幕
-to a browser tab.代理不使用它们。最后，我们安装一些应用程序：文本编辑器、终端、画图
+到浏览器选项卡。代理不使用它们。最后，我们安装一些应用程序：文本编辑器、终端、画图
 程序和网络浏览器。添加或交换您的代理所需的任何内容。
 
 ```python
@@ -160,7 +160,8 @@ def live_view(sandbox: modal.Sandbox) -> str:
 每个操作都是在沙箱内运行的一个命令。
 这是代理和计算机之间的整个接口。
 
-以下操作是一个起点。添加您想要的任何其他内容：按住某个键，放大屏幕的一部分，启动
+以下操作是一个起点。添加您想要的任何其他内容：
+按住某个键，放大屏幕的一部分，启动
 按名称或列出打开的窗口的应用程序。每条都是几行，
 编码代理擅长制定`xdotool`细节。
 
@@ -207,7 +208,7 @@ def drag(sandbox: modal.Sandbox, x1: int, y1: int, x2: int, y2: int):
 
 def type_text(sandbox: modal.Sandbox, text: str):
     """Type text into the window that has keyboard focus."""
-    run(sandbox, "xdotool", "type", "--delay", 12, "--", text)
+    run(sandbox, "xdotool", "type", "--delay", 1, "--", text)
 
 
 def press_key(sandbox: modal.Sandbox, key: str):
@@ -245,17 +246,16 @@ def scripted_demo(sandbox: modal.Sandbox) -> bytes:
 ## 向多模式 LLM 展示屏幕
 
 代理需要一个可以读取屏幕截图的模型。
-我们使用[Qwen4 35B A3B](https://modal.com/library/qwen/qwen4-35b-a3b)
+我们使用【DeepSeek V4.1 Flash 1214 Fast】(https://modal.com/library/deepseek/deepseek-v4-1-flash-1214-fast)
 通过模型 API。
-屏幕截图大约有一千个令牌，因此运行此示例
+一张截图大约有500个代币。默认任务的典型运行
 成本不到一分钱。
-
 模型 API 存在于环境中，直到您停止它，
 因此，此示例的第一次运行会创建一个，稍后运行会重用它。
 
 ```python
-MODEL = "Qwen/Qwen4-35B-A3B"
-ENDPOINT_NAME = "example-qwen4-35b-a3b"
+MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast"
+ENDPOINT_NAME = "example-deepseek-v4-1-flash-1214-fast"
 
 
 def create_endpoint_if_missing():
@@ -425,13 +425,13 @@ def run_agent(sandbox_id: str, task: str, max_steps: int = 50) -> str:
         except Exception as error:  # tell the model, so it can try something else
             result = f"error: {error!r}"
         notes.append(f"{step}. {thought} -> {action}({arguments}): {result}")
-        time.sleep(2)  # give the screen a moment to change
+        time.sleep(0.25)  # give the screen a moment to change
     return "Ran out of steps."
 
 
 ```
-
 ## 把它们放在一起
+
 我们启动桌面，运行脚本演示，然后给代理一个任务：
 找到终端，打开它，然后运行命令。
 然后我们通过阅读要求的文件来检查它的工作
@@ -495,5 +495,5 @@ modal run computer_use_linux_desktop.py \
 令牌并保留下来，以便下次运行可以重用它。完成后停止：
 
 ```bash
-modal endpoint stop example-qwen4-35b-a3b
+modal endpoint stop example-deepseek-v4-1-flash-1214-fast
 ```
