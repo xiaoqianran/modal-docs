@@ -225,7 +225,7 @@ Set these options in `experimental_options` in Python, `experimentalOptions` in 
 | `persistent_sandbox_session_timeout`      | `3600`  | Session duration limit, from 10 to 86400 seconds.                                                                                                                                                 |
 | `persistent_sandbox_session_idle_timeout` | `300`   | How long a session can be idle before the Sandbox pauses, from 1 to 86400 seconds.                                                                                                                |
 | `drain_timeout_secs`                      | `60`    | How long running `exec()` commands can finish before the session stops. New `exec()` commands are refused while draining. Must be between 1 and 600 seconds and shorter than the session timeout. |
-| `resume_on_connect`                       | `false` | Lets a connection to an encrypted port resume a paused Sandbox. Requires at least one encrypted port and can't be used with blocked network access or a custom domain.                            |
+| `resume_on_connect`                       | `false` | Lets a connection to an encrypted port, or a request with a valid token to a Sandbox Connect Token's URL, resume a paused Sandbox. Can't be used with blocked network access or a custom domain.  |
 
 For example, to allow sessions of up to four hours and pause after 30 minutes of inactivity:
 
@@ -283,12 +283,13 @@ Once running, a Persistent Sandbox has the same runtime performance as an epheme
 Persistent Sandboxes don’t yet support these Sandbox features:
 
 * **Standard timeouts.** Leave the regular timeout and idle timeout unset (in Python, explicitly pass `timeout=None`). Use the [experimental session timeout options](#experimental-options) instead.
-* **Names and listing.** Persistent Sandboxes can't be named, looked up by name, or listed using the SDK. Reconnect by Sandbox ID.
 * **GPUs.** Persistent Sandboxes don't support GPUs.
-* **Entrypoint PTYs and streams.** You can't attach a PTY to the entrypoint or access its stdin, stdout, or stderr directly. Use `exec()` for interactive commands and the Sandbox's logs to read entrypoint output. The SDK's logs method reads the most recent session.
+* **Entrypoint PTYs and streams.** You can't attach a PTY to the entrypoint or access its stdin, stdout, or stderr directly. Use `exec()` for interactive commands and the Sandbox's logs to read entrypoint output. The SDK's logs method reads the logs of every session.
 * **Memory snapshots.** The filesystem is saved between sessions, but memory isn't.
-* **Environment variables, tags, and ephemeral credentials.** Use a named [Secret](/docs/guide/secrets) to pass environment variables. Locally defined Secrets such as `Secret.from_dict` aren't supported.
-* **Updating a running Sandbox.** Changing the network policy or outbound policy, renaming the Sandbox, and mounting or unmounting Images aren't supported.
+* **Environment variables and ephemeral credentials.** Use a named [Secret](/docs/guide/secrets) to pass environment variables. Locally defined Secrets such as `Secret.from_dict` aren't supported.
+* **Updating a running Sandbox.** Changing the network policy or outbound policy, changing tags, renaming the Sandbox, and mounting or unmounting Images aren't supported.
+* **Sandbox status.** The SDK's status method isn't supported.
+* **Listing a whole Environment.** `Sandbox.list()` without an App ID lists every Sandbox in the current Environment, which is deprecated, and leaves out Persistent Sandboxes. Pass an App ID to include them.
 * **Tunnel protocols.** Persistent Sandboxes support encrypted TCP tunnels. Unencrypted tunnels and HTTP/3 aren't supported.
 
 If any of these limitations is a blocker, please contact us on [Slack](https://modal.com/slack) or at <support@modal.com>.

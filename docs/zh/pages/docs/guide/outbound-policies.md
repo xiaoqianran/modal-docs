@@ -16,7 +16,7 @@
 
 出境政策取代了之前的`outbound_cidr_allowlist`，
 `outbound_domain_allowlist` 和
-`_experimental_outbound_policy` 用于沙盒。
+`_experimental_outbound_policy` 用于沙箱。
 [请参阅迁移指南](/docs/guide/migrate-outbound-policy)。
 
 </Callout>
@@ -374,6 +374,12 @@ Modal还在Sandbox中设置公共环境变量指向
 * `CURL_CA_BUNDLE`
 * `NODE_EXTRA_CA_CERTS`
 * `GRPC_DEFAULT_SSL_ROOTS_FILE_PATH`
+Modal安装Sandbox出口CA时，还会设置
+`MODAL_SANDBOX_EGRESS_CA_CERT_FILE` 至 `/etc/modal/sandbox-egress-ca.crt` 除非
+您已经设置了该变量。该文件仅包含沙盒出口 CA。
+Modal SDK 除了其通常的根和任何额外的 CA 之外还信任它
+通过环境变量或`.modal.toml`配置的证书。
+
 如果您选择的 HTTP 客户端无法识别这些环境变量，或者
 如果您的系统 CA 捆绑包位于我们不附加 CA 的位置
 证书，配置客户端读取
@@ -499,27 +505,28 @@ if err != nil {
 ```
 
 {/片段} </CodeTabs>
-
 每个 HTTPS 路由都可以在其匹配的请求上设置标头，如
 上面的例子。添加请求没有的标头，以及任何现有的标头
 无论情况如何，副本都会被**替换**。一条路由可以设置每个header名称
 只有一次。
+
 标头替换支持针对提供的 Secret 的键进行模板化。
 在请求时，以 `$` 为前缀的密钥名称将替换为秘密值。
 要编写文字 `$`，请将其转义为 `$$`。
 
-没有 `secret` 的替换是静态的，并且使用其标头值
-逐字注入到请求中时。
+没有 `secret` 的替换是静态的，并且使用其标头值逐字注入到请求中时。
 
-＃＃ 安全|保护|它有什么作用 |适用于 |
+## 安全
+
+|保护|它有什么作用 |适用于 |
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | [固定目的地](#matching-and-validating-outbound-domains) |连接到 Modal 为域解析的地址，而不是沙盒选择的地址。 | `tls` 和 `https` 路线 |
-| [域名前端保护](#https-routes-with-tls-decryption) |拒绝 `Host` 标头与请求的域不匹配的请求。               | `https` 航线 |
-| [沙箱之外的秘密](#secret-injection) |将凭据添加到请求中，而工作负载却看不到它们。                    | `https` 带有标头替换的路由 || [DNS 渗透保护](#dns-lookups) |阻止数据通过 DNS 查找泄露。                                            |以 `any().block()` 结尾且没有 `*` 域的策略，用于通过沙盒解析器进行查找 |
+| [域名前端保护](#https-routes-with-tls-decryption) |拒绝 `Host` 标头与请求的域不匹配的请求。               | `https` 航线 || [沙箱之外的秘密](#secret-injection) |将凭据添加到请求中，而工作负载却看不到它们。                    | `https` 带有标头替换的路由 |
+| [DNS 渗透保护](#dns-lookups) |阻止数据通过 DNS 查找泄露。                                            |以 `any().block()` 结尾且没有 `*` 域的策略，用于通过沙盒解析器进行查找 |
 
 ## 更改正在运行的沙箱的策略
 
-沙箱运行时可以更改出站策略。例如：允许
+沙盒运行时可以更改出站策略。例如：允许
 安装依赖项时进行广泛的访问，然后在代理运行之前对其进行限制。
 
 使用 `set_outbound_policy()` **取代**现有的政策
@@ -530,7 +537,7 @@ if err != nil {
 
 * 策略更新适用于所有沙箱，除非它们是使用
   `block_network=True`。
-* `allow_tls_decryption` 标志必须与创建时保持一致。
+* `allow_tls_decryption` 标志必须与创建时保持相同。
 
 <CodeTabs>
   {#snippet python()}
@@ -585,9 +592,7 @@ await sb.setOutboundPolicy(
 await sb.setOutboundPolicy(
   new OutboundPolicy({ routes: [OutboundRoute.any()] }),
 );
-```
-
-{/片段}
+```{/片段}
 
 {#snippet go()}
 
@@ -621,25 +626,26 @@ err = sb.SetOutboundPolicy(ctx, &modal.OutboundPolicy{
 
 {/片段} </CodeTabs>
 
-## 与其他沙盒选项结合
+## 与其他沙箱选项结合
 
 * `block_network=True` 不能与出站策略一起使用。政策仅
   `OutboundRoute.any().block()` 还会阻止所有传出流量（尽管入站流量是
-  不受影响），并且可以稍后更新。* `inbound_cidr_allowlist` 不受任何出境政策的影响。
+  不受影响），并且可以稍后更新。
+* `inbound_cidr_allowlist` 不受任何出境政策的影响。
 * `outbound_cidr_allowlist`、`outbound_domain_allowlist` 和
   `_experimental_outbound_policy` 被`outbound_policy` 取代。
   [请参阅迁移指南](/docs/guide/migrate-outbound-policy)。
 * [模态代理](/docs/guide/proxy-ips) 适用于流量*之后*
   出境政策允许。
 * `proxy_traffic_via_sidecar` 也适用于端口 443 上的出站流量，
-  并且不允许使用 `allow_tls_decryption=True`（HTTPS 需要
+并且不允许使用 `allow_tls_decryption=True`（HTTPS 需要
   路线）。对于没有 HTTPS 路由的出站策略，流量将被重定向
   *在出站策略允许之后*到代理 sidecar。
 
 ## 限制
 
-* 跨 1 个`OutboundPolicy` 的限制：总共 100 条路由，其中 32 条 IP 路由。
-一条出站策略 HTTPS 路由最多可以包含 25 个标头值。一项政策
+* 跨 `OutboundPolicy` 的限制：总共 100 条路由，其中 32 条 IP 路由。
+  一条出站策略 HTTPS 路由最多可以包含 25 个标头值。一项政策
   可以在其所有标头替换中访问最多 25 个 Secret。
 * 带有 `allow_tls_decryption=True` 的沙箱或已设置出站策略的沙箱
   更新后不能再用 a 捕获其内存状态
@@ -653,4 +659,4 @@ err = sb.SetOutboundPolicy(ctx, &modal.OutboundPolicy{
 * `Secret.from_dict` 不支持标头替换中的秘密
   持久沙箱或带有 GPU 的沙箱。
 * 标头替换中的秘密值在创建时和每个 `set_outbound_policy` 上解析
-  打电话；正在运行的沙箱不会接受稍后对 Secret 的更改。
+称呼;正在运行的沙箱不会接受稍后对 Secret 的更改。

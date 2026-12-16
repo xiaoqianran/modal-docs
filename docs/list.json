@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T01:17:00.451Z",
+  "fetchedAt": "2026-12-16T02:09:26.448Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 397,
   "ok": 397,
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 11332,
@@ -626,7 +626,7 @@
       "source": "https://modal.com/docs/examples/opendde_predict.md",
       "finalUrl": "https://modal.com/docs/examples/opendde_predict.md",
       "path": "docs/examples/opendde_predict.md",
-      "bytes": 4561,
+      "bytes": 4564,
       "stub": false
     },
     {
@@ -1170,7 +1170,7 @@
       "source": "https://modal.com/docs/guide/model-api-pricing.md",
       "finalUrl": "https://modal.com/docs/guide/model-api-pricing.md",
       "path": "docs/guide/model-api-pricing.md",
-      "bytes": 4250,
+      "bytes": 4708,
       "stub": false
     },
     {
@@ -1250,7 +1250,7 @@
       "source": "https://modal.com/docs/guide/outbound-policies.md",
       "finalUrl": "https://modal.com/docs/guide/outbound-policies.md",
       "path": "docs/guide/outbound-policies.md",
-      "bytes": 24258,
+      "bytes": 24623,
       "stub": false
     },
     {
@@ -1386,7 +1386,7 @@
       "source": "https://modal.com/docs/guide/sandbox-persistence.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-persistence.md",
       "path": "docs/guide/sandbox-persistence.md",
-      "bytes": 15997,
+      "bytes": 16147,
       "stub": false
     },
     {

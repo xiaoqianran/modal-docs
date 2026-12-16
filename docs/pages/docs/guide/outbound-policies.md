@@ -381,6 +381,12 @@ a CA bundle containing the Sandbox CA certificate:
 * `NODE_EXTRA_CA_CERTS`
 * `GRPC_DEFAULT_SSL_ROOTS_FILE_PATH`
 
+When Modal installs the Sandbox egress CA, it also sets
+`MODAL_SANDBOX_EGRESS_CA_CERT_FILE` to `/etc/modal/sandbox-egress-ca.crt` unless
+you've already set that variable. This file contains only the Sandbox egress CA.
+The Modal SDKs trust it in addition to their usual roots and any extra CA
+certificates configured through environment variables or `.modal.toml`.
+
 If your chosen HTTP client does not recognize these environment variables, or
 if your system CA bundle is in a location where we don't append the CA
 certificate, configure the client to read the

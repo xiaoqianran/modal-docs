@@ -2026,9 +2026,9 @@
       "bytes": 589
     },
     "docs/guide/model-api-pricing.md": {
-      "hash": "044403251ef007751600a7783c4664d1b2c07a1d",
-      "translatedAt": "2026-12-11T23:11:19.426Z",
-      "bytes": 2195
+      "hash": "b4a0c1841a437da6f1b20da67b32af56a129318c",
+      "translatedAt": "2026-12-16T02:09:30.536Z",
+      "bytes": 2450
     },
     "brand.md": {
       "hash": "4ebc254c32ae4a21c10e99b3dd3ee9f59589beeb",
@@ -2051,9 +2051,9 @@
       "bytes": 3286
     },
     "docs/guide/outbound-policies.md": {
-      "hash": "a3011fb17cfaa5db2cdc5946df7ef46ce46a5649",
-      "translatedAt": "2026-12-07T18:58:49.411Z",
-      "bytes": 22463
+      "hash": "0fd5c2be01c4f44549a408d0a6e240bb854d5f63",
+      "translatedAt": "2026-12-16T02:09:37.857Z",
+      "bytes": 22767
     },
     "docs/sdk/go/latest/OutboundBlock.md": {
       "hash": "4691b93850629059d323b09d1198992dc6fe5f22",
@@ -2131,9 +2131,9 @@
       "bytes": 6601
     },
     "docs/guide/sandbox-persistence.md": {
-      "hash": "2150f821ff51ffb2ee587878fefa846f04c1f595",
-      "translatedAt": "2026-12-11T23:11:28.074Z",
-      "bytes": 14121
+      "hash": "b750bb76122565eb4de771d73ddddb8be863426e",
+      "translatedAt": "2026-12-16T02:09:39.822Z",
+      "bytes": 14263
     },
     "docs/guide/sandbox-security-and-isolation.md": {
       "hash": "9576cb0b4ccc1def86480130281f0732a0e17ea7",
@@ -2156,9 +2156,9 @@
       "bytes": 17345
     },
     "docs/examples/opendde_predict.md": {
-      "hash": "3e06d15681d5d9ab35b79b27a722af55a65c885d",
-      "translatedAt": "2026-12-15T01:17:02.971Z",
-      "bytes": 4456
+      "hash": "75fe9c939eda9bf85479294189724e387985daf3",
+      "translatedAt": "2026-12-16T02:09:27.338Z",
+      "bytes": 4459
     },
     "docs/examples/harbor_sidecar_proxy.md": {
       "hash": "6e145643eb2d0f8c1271cf403aa8c1812f5a66ff",
@@ -2176,10 +2176,10 @@
       "bytes": 1713
     }
   },
-  "updatedAt": "2026-12-15T01:18:06.654Z",
+  "updatedAt": "2026-12-16T02:09:39.822Z",
   "stats": {
-    "translated": 11,
-    "skipped": 413,
+    "translated": 4,
+    "skipped": 420,
     "failed": 0,
     "total": 424
   }
