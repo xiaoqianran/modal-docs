@@ -69,7 +69,7 @@ The Sandbox's corresponding container will be created asynchronously.
 <Parameter name="include_oidc_identity_token" type="bool" defaultValue="False" description="If True, the sandbox will receive a MODAL_IDENTITY_TOKEN env var for OIDC-based auth." />
 <Parameter name="readiness_probe" type="Probe | None" defaultValue="None" description="Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts." />
 <Parameter name="verbose" type="bool" defaultValue="False" description="Enable verbose logging for sandbox operations." />
-<Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options to pass to the sandbox. For persistent Sandboxes, `drain_timeout_secs` sets how long, in seconds, running exec commands may finish when the Sandbox pauses at its session or idle timeout. New exec commands are refused meanwhile. Defaults to 60." />
+<Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options to pass to the sandbox." />
 <Parameter name="_experimental_enable_snapshot" type="bool" defaultValue="False" description="Enable memory snapshots." />
 <Parameter name="client" type="_Client | None" defaultValue="None" description="Modal Client to use for the sandbox." />
 <Parameter name="environment_name" type="str | None" defaultValue="None" description="*DEPRECATED* Optionally override the default environment" />
@@ -178,10 +178,17 @@ Set tags (key-value pairs) on the Sandbox. Tags can be used to filter results in
 
 Setting tags replaces the Sandbox's entire tag set; passing an empty dict clears all tags.
 
+Tags can only be set while the Sandbox is running. Once a Sandbox has terminated,
+its tags can still be read with `get_tags` but can no longer be changed.
+
 **Parameters**
 
 <Parameter name="tags" type="dict[str, str]" description="Tag names and values to set on this sandbox." />
 <Parameter name="client" type="_Client | None" defaultValue="None" description="Deprecated. Prefer setting the client when creating or re-attaching to the sandbox." />
+
+**Raises**
+
+* `ConflictError`: If the Sandbox has already terminated.
 
 ## set\_outbound\_policy
 
@@ -232,7 +239,8 @@ Sandbox with the same filesystem.
 ## mount\_image
 
 ```python
-mount_image(self, path, image, *, _experimental_encryption_key=None)
+mount_image(self, path, image, *, encryption_key=None,
+    _experimental_encryption_key=None)
 ```
 
 Mount an Image at a specified path in a running Sandbox.
@@ -252,6 +260,7 @@ The `image` argument supports any Image that has an object ID, including:
 
 <Parameter name="path" type="PurePosixPath | str" description="Absolute mount point directory inside the sandbox (not `/`)." />
 <Parameter name="image" type="_Image" description="Image to mount at `path` (must be built, referenced by ID, or snapshot-based as described above)." />
+<Parameter name="encryption_key" type="bytes | None" defaultValue="None" description="Customer-supplied key used to decrypt the Image, if it was encrypted with one." />
 
 **Usage**
 
@@ -284,7 +293,7 @@ visible again.
 
 ```python
 snapshot_directory(self, path, *, timeout=55, ttl=30 * 24 * 3600,
-    _experimental_encryption_key=None)
+    encryption_key=None, _experimental_encryption_key=None)
 ```
 
 Snapshot a directory in a running Sandbox, creating a new Image with its content.
@@ -298,6 +307,7 @@ Pass `ttl=None` to retain the image indefinitely.
 **Parameters**
 
 <Parameter name="path" type="PurePosixPath | str" description="Absolute path of the directory inside the sandbox to snapshot." />
+<Parameter name="encryption_key" type="bytes | None" defaultValue="None" description="Customer-supplied key used to encrypt the snapshot. Omit to use Modal-managed encryption." />
 
 **Returns**
 
@@ -444,6 +454,61 @@ Check if the Sandbox has finished running.
 
 `None` if the Sandbox is still running, otherwise the exit code.
 
+## status
+
+```python
+status(self)
+```
+
+Get a snapshot of the Sandbox's lifecycle status.
+
+Prefer the predicates on the returned `SandboxStatus` (`is_running` and
+`terminated_with_error`) for lifecycle decisions. To check for a specific state or termination
+reason, compare `state` or `termination_reason` with `==`; they hold the closest value this
+version of the client recognizes. For display and logging, use `state_name` and
+`termination_reason_name`, which hold the values exactly as reported.
+
+**Returns**
+
+The Sandbox's current `SandboxStatus`.
+
+**Usage**
+
+```py notest
+status = sb.status()
+if status.termination_reason == modal.types.SandboxTerminationReason.PREEMPTED:
+    sb = modal.Sandbox.create(...)  # Retry on a new host
+```
+
+## processes
+
+```python
+processes: ProcessManager
+```
+
+Access processes started with `Sandbox.exec()`.
+
+### processes.get
+
+```python
+get(self, process_id, *, text=True)
+```
+
+Recover a process started with `Sandbox.exec()` in this Sandbox.
+
+You can recover a process for up to 600 seconds after it exits, as long
+as the Sandbox is still running.
+
+Stdout and stderr default to text mode. Set `text=False` to read bytes instead.
+
+Save the Sandbox's `object_id` and the process ID from `process.object_id`
+when you start the process. In another program, use the saved IDs:
+
+```python notest
+sandbox = modal.Sandbox.from_id(saved_sandbox_id)
+process = sandbox.processes.get(saved_process_id)
+```
+
 ## exec
 
 ```python
@@ -482,6 +547,73 @@ A `ContainerProcess` handle for the running command (text or bytes depending on 
 process = sandbox.exec("bash", "-c", "for i in $(seq 1 3); do echo foo $i; sleep 0.1; done")
 for line in process.stdout:
     print(line)
+```
+
+## events
+
+```python
+events: SandboxEvents
+```
+
+Namespace for fetching exec, TCP, and HTTP activity in a Sandbox.
+
+### events.fetch
+
+```python
+fetch(self, *, since=None, until=None, event_type=None, event_state=None)
+```
+
+Fetch Sandbox events in a time range, oldest first.
+
+Each result reflects the event's latest known state when it was fetched.
+Recent events may not appear yet.
+
+Events correspond to command executions, HTTP requests, or TCP connections.
+Exec events only capture the first command passed to `.exec(...)`. HTTP paths exclude query strings.
+
+**Parameters**
+
+<Parameter name="since" type="datetime | None" defaultValue="None" description="Start date to fetch events from, inclusive. Must be in UTC or timezone-naive, which is interpreted as local time. Defaults to when the Sandbox was created." />
+<Parameter name="until" type="datetime | None" defaultValue="None" description="Defaults to current date if None. Must be in UTC or timezone-naive, which is interpreted as local time." />
+<Parameter name="event_type" type="Literal[&quot;exec&quot;, &quot;tcp&quot;, &quot;http&quot;] | None" defaultValue="None" description="Filter to `&quot;exec&quot;`, `&quot;tcp&quot;`, or `&quot;http&quot;`. If None, include all types." />
+<Parameter name="event_state" type="Literal[&quot;in_progress&quot;, &quot;completed&quot;] | None" defaultValue="None" description="Filter to `&quot;in_progress&quot;` or `&quot;completed&quot;`. By default, include both." />
+
+**Usage**
+
+```python notest
+from datetime import UTC, datetime, timedelta
+
+sb = modal.Sandbox.from_id("sb-...")
+for event in sb.events.fetch(
+    since=datetime.now(UTC) - timedelta(hours=1),
+    event_type="exec",
+    event_state="completed",
+):
+    if event.type == "exec":
+        print(event.command, event.exit_code)
+```
+
+### events.tail
+
+```python
+tail(self, count=100, *, event_type=None, event_state=None)
+```
+
+Fetch up to `count` of the most newest matching Sandbox events, oldest first.
+
+**Parameters**
+
+<Parameter name="count" type="int" defaultValue="100" description="Maximum number of events to return, between 1 and 1,000." />
+<Parameter name="event_type" type="Literal[&quot;exec&quot;, &quot;tcp&quot;, &quot;http&quot;] | None" defaultValue="None" description="Filter to `&quot;exec&quot;`, `&quot;tcp&quot;`, or `&quot;http&quot;`. If None, include all types." />
+<Parameter name="event_state" type="Literal[&quot;in_progress&quot;, &quot;completed&quot;] | None" defaultValue="None" description="Filter to `&quot;in_progress&quot;` or `&quot;completed&quot;`. By default, include both." />
+
+**Usage**
+
+```python notest
+sb = modal.Sandbox.from_id("sb-...")
+for event in sb.events.tail(10, event_type="http"):
+    if event.type == "http":
+        print(event.method, event.path, event.status_code)
 ```
 
 ## filesystem

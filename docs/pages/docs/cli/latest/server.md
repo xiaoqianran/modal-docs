@@ -121,7 +121,7 @@ modal server autoscaler update [OPTIONS] SERVER
 * `--max-containers TEXT`: Maximum concurrent containers.
 * `--min-containers TEXT`: Minimum number of containers to keep running.
 * `--buffer-containers TEXT`: Extra containers to keep warm beyond current demand.
-* `--scaledown-window TEXT`: Maximum duration (in seconds) idle containers wait before scaling down.
+* `--scaledown-window TEXT`: Seconds of recent demand considered when deciding whether to scale down containers.
 * `--scaleup-window TEXT`: Seconds of sustained demand required before scaling up new containers.
 * `--target-concurrency TEXT`: Target number of concurrent requests per container. May be fractional.
 * `-e, --env TEXT`: Environment to interact with. If unspecified, defers to `MODAL_ENVIRONMENT`, your active local profile, or your workspace default, in that order.
@@ -210,10 +210,13 @@ modal server deploy [OPTIONS]
 * `--secret TEXT`: Name of a Modal Secret whose keys are set as environment variables in the running container. Repeatable. Unlike --registry-secret, it is not used to pull the image.
 * `--secret-from-env KEYS`: Comma-separated names of local environment variables whose values are set as environment variables in the running container, e.g. API\_KEY,API\_TOKEN. Unlike --registry-secret-from-env, they are not used to pull the image.
 * `--volume NAME:PATH`: Mount a Modal Volume at an absolute path in the container, creating it if needed. Repeatable.
+* `--proxy TEXT`: Name of a Modal Proxy to route the container's outbound traffic through, giving it a static IP address. The Proxy must already exist in the environment.
+* `--nonpreemptible`: Run containers on nonpreemptible instances. Only available for CPU-only Servers, not with `--gpu`.
 * `--cpu CORES[,LIMIT]`: CPU cores to request, which may be fractional, e.g. 2. Add a comma and a hard limit to also cap usage, e.g. 2,4.
 * `--memory MIB[,LIMIT]`: Memory in MiB to request, e.g. 4096. Add a comma and a hard limit to also cap usage, e.g. 4096,8192.
 * `--gpu GPU[,FALLBACK...]`: GPU request, e.g. 'A100' or 'H100:8'. Pass a comma-separated list to fall back to the next GPU type when the earlier ones are unavailable, e.g. 'H100,A100'.
-* `--region TEXT`: Region where Server requests enter Modal before reaching a container.  \[default: us-east]
+* `--routing-region TEXT`: Region where Server requests enter Modal before reaching a container.  \[default: us-east]
+* `--compute-region TEXT`: Region where containers can run, e.g. us-east. Repeatable. By default, containers can run in any region.
 * `--unauthenticated`: Accept requests without credentials. By default, requests must carry a workspace proxy token in Modal-Key and Modal-Secret headers; see 'modal workspace proxy-tokens'.
 * `--h2`: Forward requests to the container over HTTP/2. The server must accept cleartext HTTP/2 (h2c) on --port.
 * `--sessioned`: Enable sticky sessions. Clients start a session with 'Server.sessions.start()' and send its token in a 'Modal-Authorization: Bearer <token>' header; requests with the same token reach the same container.
@@ -223,7 +226,7 @@ modal server deploy [OPTIONS]
 * `--max-containers INTEGER|none`: Maximum number of containers. 'none' means bounded only by your workspace's container limit.
 * `--buffer-containers INTEGER`: Additional idle containers under active load.
 * `--scaleup-window INTEGER`: Seconds of sustained demand before scaling up containers.
-* `--scaledown-window INTEGER`: Maximum seconds idle containers wait before scaling down.
+* `--scaledown-window INTEGER`: Seconds of recent demand considered when deciding whether to scale down containers.
 * `--startup-timeout INTEGER`: Maximum container startup time in seconds.  \[default: 30]
 * `--exit-grace-period INTEGER`: Seconds to let in-flight requests finish on container shutdown.  \[default: 0]
 * `--app-name TEXT`: App to deploy under. Defaults to the image's repository name, e.g. 'api' for 'ghcr.io/org/api:v2'.

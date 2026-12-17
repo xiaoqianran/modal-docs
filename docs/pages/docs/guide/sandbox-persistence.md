@@ -291,5 +291,6 @@ Persistent Sandboxes don’t yet support these Sandbox features:
 * **Sandbox status.** The SDK's status method isn't supported.
 * **Listing a whole Environment.** `Sandbox.list()` without an App ID lists every Sandbox in the current Environment, which is deprecated, and leaves out Persistent Sandboxes. Pass an App ID to include them.
 * **Tunnel protocols.** Persistent Sandboxes support encrypted TCP tunnels. Unencrypted tunnels and HTTP/3 aren't supported.
+* **Status checks.** `Sandbox.status()` is unavailable for Persistent Sandboxes.
 
 If any of these limitations is a blocker, please contact us on [Slack](https://modal.com/slack) or at <support@modal.com>.

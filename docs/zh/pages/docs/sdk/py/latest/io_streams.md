@@ -29,6 +29,31 @@ read(self)
 
 获取流的全部内容，直到 EOF。
 
+### 告诉
+
+```python
+tell(self)
+```
+
+返回当前读取位置（以字节为单位）。
+
+仅`ContainerProcess.stdout` 和 `ContainerProcess.stderr` 支持
+当输出配置为`StreamType.PIPE`时。
+
+### 寻求
+
+```python
+seek(self, offset)
+```
+
+设置从输出开始的读取偏移量（以字节为单位）。仅`ContainerProcess.stdout` 和 `ContainerProcess.stderr` 支持
+当输出配置为`StreamType.PIPE`时。对此的迭代器
+读取器在下次读取时使用新的偏移量。
+
+您可以在流结束后进行搜索，但在搜索后进行阅读
+加注 `InvalidError`。读取过程中请勿查找。
+在文本模式下，查找 UTF-8 字符的开头。
+
 ## 流写入器
 
 ```python
@@ -43,7 +68,9 @@ class StreamWriter(object)
 write(self, data)
 ```
 
-将数据写入流但不立即发送。这是非阻塞的，并将数据排队到内部缓冲区。必须是
+将数据写入流但不立即发送。
+
+这是非阻塞的，并将数据排队到内部缓冲区。必须是
 与 `drain()` 方法一起使用，该方法刷新缓冲区。
 
 **使用**
@@ -68,7 +95,7 @@ write_eof(self)
 
 缓冲数据耗尽后关闭流的写入端。
 
-如果进程在输入时被阻止，则在输入后它将解除阻止
+如果进程在输入时被阻止，则它将在输入后解除阻止
 `write_eof()`。此方法需要与`drain()`配合使用
 方法，它将 EOF 刷新到进程。
 
@@ -80,8 +107,9 @@ drain(self)
 
 刷新写入缓冲区并将数据发送到正在运行的进程。
 
-这是一种流量控制方法，在发送数据之前会阻塞。它返回
+这是一种在发送数据之前一直阻塞的流量控制方法。它返回
 何时适合继续将数据写入流。
+
 **使用**
 
 ```python notest

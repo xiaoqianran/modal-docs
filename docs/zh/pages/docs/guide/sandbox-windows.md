@@ -311,13 +311,13 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 在拍摄内存快照之前等待所有 `exec()` 调用完成，然后开始
 您想要在沙盒快照中打开的任何 GUI 应用程序或后台服务
 入口点或 Windows 计划任务（由 `exec()` 启动的进程在以下情况下停止）
-`exec()` 退出；看到
+that `exec()` exits;看到
 [内存快照限制](/docs/guide/sandbox-snapshots#limitations))。
 
 ### 实时查看桌面
 
 安装 VNC 服务器（例如 TightVNC + noVNC）并将其公开
-`encrypted_ports` 与
+`encrypted_ports` with
 [连接令牌](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets)
 用于经过身份验证的浏览器访问，或通过 `unencrypted_ports` 进行原始 VNC
 （`5900`）。参见
@@ -332,7 +332,7 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
   然而，所以大小`memory`适合高峰使用。
 * **磁盘：** `512` GiB。Windows 沙盒定价：
 
-|资源 |每秒 |每小时 |
+|资源 |每秒|每小时 |
 | ---------- | ------------------------ | -------------------- |
 | **CPU** | `$0.00005913` / CPU / s | `$0.2129` / CPU / 小时 |
 | **内存** | `$0.00000667` / GiB / 秒 | `$0.0240` / GiB / 小时 |
@@ -344,10 +344,11 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 
 * **目录快照：** `snapshot_directory()` 和 `mount_image()` 不是
   支持。
-* **Sidecars：** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) 运行 Linux
-  仅图像及其
-  [内存预留](/docs/guide/sandbox-sidecars#resource-configuration) 必须
-为 Windows 沙盒保留至少 `2048` MiB。
+* **Sidecars：** Windows 沙箱同时支持 Windows 和 Linux
+  [Sidecars](/docs/guide/sandbox-sidecars)。每个 Windows Sidecar 需要
+  至少 `2048` MiB
+[内存预留](/docs/guide/sandbox-sidecars#resource-configuration)。
+  减去预留后，至少为主 Windows VM 保留 `2048` MiB。
 * **秘密注入和HTTPS检查：**
   [秘密注入](/docs/guide/outbound-policies#secret-injection) 和
   HTTPS 解密 [出站策略](/docs/guide/outbound-policies) 不是
@@ -356,7 +357,7 @@ Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
   `outbound_policy=modal.OutboundPolicy(routes=[modal.OutboundRoute.any().block()])`
   而是阻止出站流量。
 * **SDK 中的驱动器盘符路径：** 传递 `/...` 路径（以 `C:\` 为根，例如
-  `/Users/Administrator/app`) 至 `workdir`、`volumes`、`cloud_bucket_mounts`、
+  `/Users/Administrator/app`) 至`workdir`、`volumes`、`cloud_bucket_mounts`、
   和`Sandbox.filesystem`代替`C:\...`。
 * **GPU 和 ARM64：** Windows 沙盒仅在 `x86_64` CPU 上运行。
 * **仅限沙箱：** 不支持模态函数、类和端点。

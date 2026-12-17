@@ -272,408 +272,18 @@ func main() {
 Sandboxes are billed at `max(request, actual)`. See
 [Sandbox pricing](/pricing#sandboxes) for rates.
 
-## Lifecycle
-
-### Events
-
-Every Sandbox moves through a series of lifecycle events as it progresses from
-creation to completion. Understanding these events is useful for monitoring,
-debugging, and building automations that react to Sandbox state changes.
-
-The lifecycle events, in order, are:
-
-1. **Created** — The Sandbox has been requested and registered with Modal. At this
-   point the Sandbox object exists and has an ID, but no compute resources have been
-   allocated yet. This is the initial state immediately after calling `Sandbox.create`.
-
-2. **Scheduled** — The Sandbox has been scheduled to a specific worker. The
-   worker is now provisioning the resources the Sandbox needs (CPU, memory, GPU,
-   volumes, etc.) and preparing the container environment. The Sandbox will
-   transition to **Started** once the container is fully initialized.
-
-3. **Started** — The Sandbox's container has been launched on a worker and the
-   entrypoint process (if any) is running. At this point you can begin executing
-   commands inside the Sandbox with `sandbox.exec(...)`. Network tunnels and volume
-   mounts are active.
-
-4. **Ready** — When a [readiness probe](/docs/guide/sandboxes#readiness-probes) is
-   configured for a Sandbox, this event fires once the probe succeeds, indicating that
-   the service inside the Sandbox is fully initialized and ready to accept traffic.
-   This is especially useful for Sandboxes running web servers or other services
-   that need warm-up time before they can handle requests. If readiness probes are
-   not configured, this event is fires once the Sandbox has started.
-
-5. **Finished** — The Sandbox has stopped running. This can happen for several
-   reasons: the entrypoint process exited on its own, the Sandbox was explicitly
-   terminated (via the dashboard or `sandbox.terminate()`), the timeout or idle timeout
-   was reached, or an out-of-memory condition occurred. Once finished, no further
-   commands can be executed inside the Sandbox. You can learn more about why a Sandbox
-   stopped running in the dashboard or by examining the exit code returned from
-   `sandbox.poll()`.
-
-### Timeouts
-
-Sandboxes have a default maximum lifetime of 5 minutes. You can change this by passing
-a `timeout` of up to 24 hours to the `Sandbox.create(...)` function.
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(app=sb_app, timeout=10*60)  # 10 minutes
-```
-
-{/snippet}
-
-{#snippet python\_async()}
-
-```python fixture:sb_app
-sb = await modal.Sandbox.create.aio(app=sb_app, timeout=10*60)  # 10 minutes
-```
-
-{/snippet}
-
-{#snippet javascript()}
-
-```javascript notest
-const sb = await modal.sandboxes.create(app, image, {
-  timeoutMs: 10 * 60 * 1000, // 10 minutes
-});
-```
-
-{/snippet}
-
-{#snippet go()}
-
-```go notest
-sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-	Timeout: 10 * time.Minute,
-})
-```
-
-{/snippet} </CodeTabs>
-
-If you need a Sandbox to run for more than 24 hours, we recommend using
-[Filesystem Snapshots](/docs/guide/sandbox-snapshots) to preserve its state,
-and then restore from that snapshot with a subsequent Sandbox.
-
-### Idle Timeouts
-
-Sandboxes can also be automatically terminated after a period of inactivity - you can do this by setting the `idle_timeout` parameter. A Sandbox is considered active if any of the following are true:
-
-1. It has an active [command](/docs/guide/sandbox-spawn) running (via [`sb.exec(...)`](/docs/sdk/py/latest/Sandbox#exec))
-2. Its stdin is being written to (via [`sb.stdin.write()`](/docs/sdk/py/latest/Sandbox#stdin))
-3. It has an open TCP connection over one of its [Tunnels](/docs/guide/tunnels)
-
-### Readiness Probes
-
-After a Sandbox starts, you often need to run custom initialization logic before it's
-ready for use — pulling code with `git pull`, installing dependencies, starting a server,
-writing config files, or other setup that isn't baked into the image. Readiness probes
-give you a way to track when that initialization is complete, so you don't have to build
-the polling or signaling yourself. Modal also uses probe results to give you
-observability into how long this startup phase typically takes.
-
-A readiness probe is a check that Modal runs automatically inside the Sandbox at a
-configurable interval. Calling `wait_until_ready()` on a Sandbox will block until
-the probe succeeds, or when the Sandbox has started if no probe is configured.
-
-There are two types of readiness probes:
-
-* **TCP probe** — Checks whether a TCP port inside the Sandbox is accepting connections.
-  This is the most common choice when your startup logic includes launching a server.
-* **Exec probe** — Runs an arbitrary command inside the Sandbox and succeeds when the
-  command exits with status code 0. Use this for any other readiness condition: checking
-  that a file exists, verifying a setup script has completed, confirming dependencies are
-  installed, etc.
-
-Both probe types accept an `interval_ms` parameter (default: 100ms) that controls how
-frequently the check is retried until it succeeds.
-
-#### TCP readiness probe
-
-Use a TCP probe when your Sandbox starts a server and you want to wait until
-it's listening on a port:
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(
-    "python3", "-m", "http.server", "8080",
-    readiness_probe=modal.Probe.with_tcp(8080),
-    app=sb_app,
-)
-
-# Blocks until port 8080 is accepting connections
-sb.wait_until_ready()
-
-# The server is now ready — interact with it via tunnels, exec, etc.
-sb.terminate()
-```
-
-{/snippet}
-
-{#snippet python\_async()}
-
-```python fixture:sb_app
-sb = await modal.Sandbox.create.aio(
-    "python3", "-m", "http.server", "8080",
-    readiness_probe=modal.Probe.with_tcp(8080),
-    app=sb_app,
-)
-
-# Blocks until port 8080 is accepting connections
-await sb.wait_until_ready.aio()
-
-# The server is now ready — interact with it via tunnels, exec, etc.
-await sb.terminate.aio()
-```
-
-{/snippet}
-
-{#snippet javascript()}
-
-```javascript notest
-import { ModalClient, Probe } from "modal";
-
-const modal = new ModalClient();
-const app = await modal.apps.fromName("my-app", { createIfMissing: true });
-const image = modal.images.fromRegistry("python:3.13-slim");
-
-const sb = await modal.sandboxes.create(app, image, {
-  command: ["python3", "-m", "http.server", "8080"],
-  readinessProbe: Probe.withTcp(8080),
-});
-
-// Blocks until port 8080 is accepting connections
-await sb.waitUntilReady();
-
-// The server is now ready — interact with it via tunnels, exec, etc.
-await sb.terminate();
-```
-
-{/snippet}
-
-{#snippet go()}
-
-```go notest
-package main
-
-import (
-	"context"
-	"time"
-
-	modal "github.com/modal-labs/modal-client/go"
-)
-
-func main() {
-	ctx := context.Background()
-	mc, _ := modal.NewClient()
-
-	app, _ := mc.Apps.FromName(ctx, "my-app", &modal.AppFromNameParams{
-		CreateIfMissing: true,
-	})
-	image := mc.Images.FromRegistry("python:3.13-slim", nil)
-	probe, _ := modal.NewTCPProbe(8080, nil)
-
-	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-		Command:        []string{"python3", "-m", "http.server", "8080"},
-		ReadinessProbe: probe,
-	})
-
-	// Blocks until port 8080 is accepting connections
-	sb.WaitUntilReady(ctx, 5*time.Minute)
-
-	// The server is now ready — interact with it via tunnels, exec, etc.
-	sb.Terminate(ctx, nil)
-}
-```
-
-{/snippet} </CodeTabs>
-
-#### Exec readiness probe
-
-Use an exec probe when readiness depends on something other than a TCP port — for
-example, waiting for a file to be created or a setup script to complete:
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(
-    "bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600",
-    readiness_probe=modal.Probe.with_exec(
-        "sh", "-c", "test -f /tmp/ready",
-        interval_ms=250,
-    ),
-    app=sb_app,
-)
-
-# Blocks until "test -f /tmp/ready" exits with code 0
-sb.wait_until_ready()
-
-# The sandbox is now ready
-p = sb.exec("cat", "/tmp/ready")
-sb.terminate()
-```
-
-{/snippet}
-
-{#snippet python\_async()}
-
-```python fixture:sb_app
-sb = await modal.Sandbox.create.aio(
-    "bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600",
-    readiness_probe=modal.Probe.with_exec(
-        "sh", "-c", "test -f /tmp/ready",
-        interval_ms=250,
-    ),
-    app=sb_app,
-)
-
-# Blocks until "test -f /tmp/ready" exits with code 0
-await sb.wait_until_ready.aio()
-
-# The sandbox is now ready
-p = await sb.exec.aio("cat", "/tmp/ready")
-await sb.terminate.aio()
-```
-
-{/snippet}
-
-{#snippet javascript()}
-
-```javascript notest
-import { ModalClient, Probe } from "modal";
-
-const modal = new ModalClient();
-const app = await modal.apps.fromName("my-app", { createIfMissing: true });
-const image = modal.images.fromRegistry("python:3.13-slim");
-
-const sb = await modal.sandboxes.create(app, image, {
-  command: ["bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600"],
-  readinessProbe: Probe.withExec(["sh", "-c", "test -f /tmp/ready"], {
-    intervalMs: 250,
-  }),
-});
-
-// Blocks until "test -f /tmp/ready" exits with code 0
-await sb.waitUntilReady();
-
-// The sandbox is now ready
-await sb.terminate();
-```
-
-{/snippet}
-
-{#snippet go()}
-
-```go notest
-package main
-
-import (
-	"context"
-	"time"
-
-	modal "github.com/modal-labs/modal-client/go"
-)
-
-func main() {
-	ctx := context.Background()
-	mc, _ := modal.NewClient()
-
-	app, _ := mc.Apps.FromName(ctx, "my-app", &modal.AppFromNameParams{
-		CreateIfMissing: true,
-	})
-	image := mc.Images.FromRegistry("python:3.13-slim", nil)
-	probe, _ := modal.NewExecProbe(
-		[]string{"sh", "-c", "test -f /tmp/ready"},
-		&modal.ExecProbeParams{Interval: 250 * time.Millisecond},
-	)
-
-	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-		Command:        []string{"bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600"},
-		ReadinessProbe: probe,
-	})
-
-	// Blocks until "test -f /tmp/ready" exits with code 0
-	sb.WaitUntilReady(ctx, 5*time.Minute)
-
-	// The sandbox is now ready
-	sb.Terminate(ctx, nil)
-}
-```
-
-{/snippet} </CodeTabs>
-
-**Note:** Readiness probes will run for a maximum of 5 minutes. If the probe does not
-succeed within that window, `wait_until_ready()` will raise a
-`modal.exception.TimeoutError`. This is Modal's own error class rather than the
-builtin `TimeoutError`, so a bare `except TimeoutError` will not catch it. The probe
-timeout does **not** automatically terminate the Sandbox — you may want to catch the
-error and explicitly terminate the Sandbox if readiness is never achieved:
-
-<CodeTabs>
-  {#snippet python()}
-
-```python notest
-try:
-    sb.wait_until_ready()
-except modal.exception.TimeoutError:
-    print("Sandbox failed to become ready")
-    sb.terminate()
-```
-
-{/snippet}
-
-{#snippet python\_async()}
-
-```python notest
-try:
-    await sb.wait_until_ready.aio()
-except modal.exception.TimeoutError:
-    print("Sandbox failed to become ready")
-    await sb.terminate.aio()
-```
-
-{/snippet}
-
-{#snippet javascript()}
-
-```javascript notest
-try {
-  await sb.waitUntilReady();
-} catch (err) {
-  console.log("Sandbox failed to become ready");
-  await sb.terminate();
-}
-```
-
-{/snippet}
-
-{#snippet go()}
-
-```go notest
-if err := sb.WaitUntilReady(ctx, 5*time.Minute); err != nil {
-	fmt.Println("Sandbox failed to become ready")
-	sb.Terminate(ctx, nil)
-}
-```
-
-{/snippet} </CodeTabs>
-
-Calling `wait_until_ready()` after the Sandbox has been terminated will raise an
-error. If the Sandbox has already become ready, the method returns immediately.
-
 ## Return Codes
 
-[Unix-style exit codes](https://tldp.org/LDP/abs/html/exitcodes.html) are provided to help diagnose conditions such as success, manual termination, or out-of-memory.
+[Unix-style exit codes](https://tldp.org/LDP/abs/html/exitcodes.html) report how
+a process exited.
 
 They are available on both:
 
-* Processes in the sandbox (via [`ContainerProcess.returncode`](/docs/sdk/py/latest/container_process#returncode) / [`ContainerProcess.poll()`](/docs/sdk/py/latest/container_process#poll))
-* The Sandbox itself (via [`Sandbox.returncode`](/docs/sdk/py/latest/Sandbox#returncode) / [`Sandbox.poll()`](/docs/sdk/py/latest/Sandbox#poll))
+* Processes started with `Sandbox.exec()` (via [`ContainerProcess.returncode`](/docs/sdk/py/latest/container_process#returncode) / [`ContainerProcess.poll()`](/docs/sdk/py/latest/container_process#poll))
+* The Sandbox itself (via [`SandboxStatus.exit_code`](/docs/sdk/py/latest/types#sandboxstatus) / [`Sandbox.status()`](/docs/sdk/py/latest/Sandbox#status))
+
+For more information on why a Sandbox terminated, you can see its
+[termination reason](/docs/guide/sandbox-lifecycle#termination-reasons) with [`Sandbox.status()`](/docs/sdk/py/latest/Sandbox#status).
 
 <CodeTabs>
   {#snippet python()}
@@ -686,10 +296,10 @@ p = sb.exec("sh", "-c", "exit 42")
 p.wait()
 print(p.returncode) # 42
 
-# Read returncode of finished sandbox
-# Terminate sends a SIGKILL, code 137
+# Read the Sandbox's exit code once it has terminated
 sb.terminate(wait=True)
-print(sb.returncode) # 137
+status = sb.status()
+print(status.exit_code)
 ```
 
 {/snippet}
@@ -704,10 +314,10 @@ p = await sb.exec.aio("sh", "-c", "exit 42")
 await p.wait.aio()
 print(p.returncode) # 42
 
-# Read returncode of finished sandbox
-# Terminate sends a SIGKILL, code 137
+# Read the Sandbox's exit code once it has terminated
 await sb.terminate.aio(wait=True)
-print(sb.returncode) # 137
+status = await sb.status.aio()
+print(status.exit_code)
 ```
 
 {/snippet}
@@ -722,10 +332,10 @@ const p = await sb.exec(["sh", "-c", "exit 42"]);
 const returnCode = await p.wait();
 console.log(returnCode); // 42
 
-// Read returncode of finished sandbox
-// Terminate sends a SIGKILL, code 137
-const returnCodeSb = await sb.terminate({ wait: true });
-console.log(returnCodeSb); // 137
+// Read the Sandbox's exit code once it has terminated
+await sb.terminate({ wait: true });
+const status = await sb.status();
+console.log(status.exitCode);
 ```
 
 {/snippet}
@@ -737,13 +347,15 @@ sb, _ := mc.Sandboxes.Create(ctx, app, image, nil)
 
 // Read returncode of individual process
 p, _ := sb.Exec(ctx, []string{"sh", "-c", "exit 42"}, nil)
-returnCode, _ := p.Wait(ctx)
+returnCode, _ := p.Wait(ctx, nil)
 fmt.Println(returnCode) // 42
 
-// Read returncode of finished sandbox
-// Terminate sends a SIGKILL, code 137
-returnCodeSb, _ := sb.Terminate(ctx, &modal.SandboxTerminateParams{Wait: true})
-fmt.Println(returnCodeSb) // 137
+// Read the Sandbox's exit code once it has terminated
+sb.Terminate(ctx, &modal.SandboxTerminateParams{Wait: true})
+status, _ := sb.Status(ctx, nil)
+if status.ExitCode != nil {
+	fmt.Println(*status.ExitCode)
+}
 ```
 
 {/snippet} </CodeTabs>
@@ -1009,8 +621,8 @@ for a more concrete example of this.
 ## Referencing Sandboxes from other code
 
 If you have a running Sandbox, you can reference it using the `from_id` method. This returns a
-lazy handle that doesn't perform any network I/O until the first operation. In Python,
-the `returncode` of the Sandbox is `None` until `.poll()` or `.wait()` are called.
+lazy handle that doesn't perform any network I/O until the first operation. To check
+whether the Sandbox is still running, call [`Sandbox.status()`](/docs/guide/sandbox-lifecycle#states).
 
 <CodeTabs>
   {#snippet python()}

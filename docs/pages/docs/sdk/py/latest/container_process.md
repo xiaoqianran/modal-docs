@@ -12,10 +12,20 @@ Container processes communicate via direct communication with
 the Modal worker where the container is running.
 
 ```python
-__init__(self, process_id, task_id, client, command_router_client,
+__init__(self, exec_id, task_id, client, command_router_client,
     stdout=StreamType.PIPE, stderr=StreamType.PIPE, exec_deadline=None,
-    text=True, by_line=False)
+    text=True, by_line=False, *, _stdin_status=None)
 ```
+
+### object\_id
+
+```python
+object_id(self)
+```
+
+Process id to pass to `sandbox.processes.get(process_id)`.
+
+Note that this is not the same as the process's os pid from the guest os.
 
 ### stdout
 

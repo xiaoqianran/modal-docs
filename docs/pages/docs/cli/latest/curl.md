@@ -10,6 +10,7 @@ authentication adds latency to requests, so this utility is recommended only for
 experimentation and debugging purposes.
 
 All arguments are passed directly to `curl`, which must be installed locally.
+Redirects are not followed for endpoints that require authentication.
 
 Examples:
 

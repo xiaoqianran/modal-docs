@@ -19,7 +19,7 @@
 剩下足够时间的沙盒。
 
 每个沙盒都配置有一个
-[就绪探针](https://modal.com/docs/guide/sandboxes#readiness-probes)这样我们就可以
+[就绪探针](https://modal.com/docs/guide/sandbox-lifecycle#readiness-probes)这样我们就可以
 在将服务器添加到池中之前，可靠地等待服务器准备就绪。
 
 它分为两个应用程序：
@@ -27,7 +27,7 @@
 * `example-sandbox-pool`是主App，包含维护的所有控制逻辑
   池，公开索取沙箱的方法等。
 * `example-sandbox-pool-sandboxes` 包含所有实际的沙箱，除此之外别无其他。
-该实现借鉴了[pawalt](https://github.com/pawalt)的[沙盒池
+该实现借鉴了 [pawalt](https://github.com/pawalt) 的 [沙箱池
 示例要点](https://gist.github.com/pawalt/7a505c38bba75cafae0780a5dd40e8b8)。 🙏
 
 ```python
@@ -65,7 +65,7 @@ READINESS_PROBE_TIMEOUT_SECONDS = 10
 ```
 
 在此示例中，沙箱存在 5 分钟，我们假设它们用于
-2 分钟，这意味着如果沙箱剩余时间少于 2 分钟，则视为
+2 分钟，这意味着如果沙箱剩余时间少于 2 分钟，则会被视为
 过期太快，将被终止。
 
 您需要根据您的用例调整这些值。我们不设定`idle_timeout`：根据定义，池化沙箱是空闲的，因此它将终止它们
@@ -90,7 +90,7 @@ pool_queue = modal.Queue.from_name(POOL_QUEUE_NAME, create_if_missing=True)
 
 ```
 
-Modal 不会暴露沙箱的剩余生命周期，因此我们自己跟踪它。
+Modal 不会暴露沙盒的剩余生命周期，因此我们自己跟踪它。
 `expires_at` 是近似值：它是在 `create` 返回后计算的，并且仅
 考虑了挂钟超时，而不是沙盒可能死亡的其他原因。
 
@@ -111,8 +111,8 @@ class SandboxReference:
 生命周期（`expires_at`，根本不是健康）。 `is_still_good` 结合了后两者。
 
 `is_healthy` 在三种类型的故障上返回 false：沙盒消失、服务器丢失
-崩溃了，或者隧道不稳定。要区分它们，请检查沙盒本身
-（`sb.poll()`在运行时返回`None`，即未完成）。
+崩溃了，或者隧道不稳定。要区分它们，请检查沙箱本身
+`sb.status()`。
 
 ```python
 def is_healthy(url: str) -> bool:
@@ -212,7 +212,7 @@ def terminate_sandboxes(sandbox_ids: list[str]) -> int:
 
 ```
 
-### 从池中领取沙盒
+### 从池中领取沙箱
 
 我们公开了两种从池中声明沙盒并获取服务器 URL 的方法：
 

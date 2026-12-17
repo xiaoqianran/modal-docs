@@ -108,7 +108,7 @@ modal endpoint create [OPTIONS]
 * `--max-containers INTEGER RANGE`: Maximum number of containers that can run concurrently.  \[x>=1]
 * `--buffer-containers INTEGER RANGE`: Extra containers to keep running beyond current demand.  \[x>=0]
 * `--scaleup-window INTEGER RANGE`: Seconds of sustained demand required before scaling up.  \[x>=1]
-* `--scaledown-window INTEGER RANGE`: Seconds an idle container waits before scaling down.  \[2<=x<=3600]
+* `--scaledown-window INTEGER RANGE`: Seconds of recent demand considered when deciding whether to scale down containers.  \[2<=x<=3600]
 * `--help`: Show this message and exit.
 
 ## `modal endpoint info`
@@ -187,7 +187,7 @@ modal endpoint library [OPTIONS]
 
 **Options**:
 
-* `--input-modality [text|image|audio]`: Only show models that accept any of these inputs. Can be repeated.
+* `--input-modality [text|image|audio|video]`: Only show models that accept any of these inputs. Can be repeated.
 * `--json`: Output models as JSON.
 * `--help`: Show this message and exit.
 

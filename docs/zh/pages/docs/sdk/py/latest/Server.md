@@ -74,7 +74,7 @@ export(self, *, since=None, until=None, bucket_size=None, groups=None)
 默认为过去一小时内的所有组。 `since` 默认一小时
 `until`之前；天真的日期时间使用当地时间。最大范围为 31
 天，每个系列最多 500 分。自动时省略 `bucket_size`
-sizing.边界向下舍入到 UTC 存储桶边界；部分桶
+尺码。边界向下舍入到 UTC 存储桶边界；部分桶
 `until` 被排除在外。缺失的观察值没有价值。
 
 使用 `schema()` 无需获取样本即可发现组和系列。
@@ -113,7 +113,7 @@ fetch(self, *, since, until=None, source=None, search_text="")
 
 **产量**
 
-`LogEntry` objects in chronological order.
+`LogEntry` 按时间顺序排列的对象。
 
 **使用**
 
@@ -182,7 +182,7 @@ for entry in server.logs.stream(timeout=60):
 sessions: ServerSessionsManager
 ```
 
-在用`@modal.sessioned()`装饰的服务器上启动和终止粘性会话。
+在用`@modal.sessioned()`修饰的服务器上启动和终止粘性会话。
 
 ### 会话.start
 
@@ -299,7 +299,7 @@ update_autoscaler(self, *, target_concurrency=None, min_containers=None,
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Limit on the number of containers that can be concurrently running." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Extra containers to scale up beyond current demand." />
 <Parameter name="scaleup_window" type="int | None" defaultValue="None" description="Seconds of sustained demand required before scaling up new containers." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Maximum duration (in seconds) idle containers wait before scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 
 **退货**
 
@@ -349,7 +349,7 @@ from_name(cls, app_name, name, *, environment_name=None, client=None)
 
 通过名称从已部署的应用程序引用服务器。
 
-这是一种延迟对局部进行补水的惰性方法
+这是一种延迟给局部补水的惰性方法
 具有来自 Modal 服务器的元数据的对象，直到第一个
 实际使用的时间。
 
@@ -361,7 +361,7 @@ from_id(cls, server_id, *, client=None)
 
 通过 ID 从已部署或正在运行的应用程序引用服务器。
 
-这是一种延迟对局部进行补水的惰性方法
+这是一种延迟给局部补水的惰性方法
 具有来自 Modal 服务器的元数据的对象，直到第一个
 实际使用的时间。
 

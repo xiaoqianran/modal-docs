@@ -94,7 +94,9 @@ modal volume delete [OPTIONS] NAME
 从 modal.Volume 对象下载文件。
 
 如果为 REMOTE\_PATH 传递了一个文件夹，则将下载该文件夹的内容
-递归地，包括所有子目录。
+递归地，包括所有子目录。当LOCAL\_DESTINATION不存在时，
+创建为保存这些内容的目录。当它是一个现有目录时，
+文件夹放置在其中。
 
 示例：
 
@@ -130,12 +132,13 @@ modal volume list [OPTIONS]
 **选项**：
 
 * `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
-* `--json`
-* `--help`：显示此消息并退出。
+* `--json`* `--help`：显示此消息并退出。
 
 ## `modal volume ls`
 
-列出 modal.Volume 卷中的文件和目录。**用法**：
+列出 modal.Volume 卷中的文件和目录。
+
+**用法**：
 
 ```shell
 modal volume ls [OPTIONS] VOLUME_NAME [PATH]
@@ -157,7 +160,6 @@ REMOTE\_PATH 以正斜杠 (/) 结尾，假定它是一个目录
 文件将以当前名称上传到该目录下。
 
 **用法**：
-
 ```shell
 modal volume put [OPTIONS] VOLUME_NAME LOCAL_PATH [REMOTE_PATH]
 ```

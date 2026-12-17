@@ -71,6 +71,34 @@ client = modal.Client.from_credentials("my_token_id", "my_token_secret")
 modal.Sandbox.create("echo", "hi", client=client, app=app)
 ```
 
+## from\_access\_token
+
+```python
+from_access_token(cls, access_token)
+```
+
+Constructor based on a short-lived access token, obtained by exchanging an
+OIDC identity token with Modal.
+
+The client never renews the token. Once it expires, exchange a new identity
+token and construct a new client.
+
+**Parameters**
+
+<Parameter name="access_token" type="str" description="Access token returned by Modal&#x27;s token endpoint." />
+
+**Returns**
+
+An authenticated `Client` with its connection opened.
+
+**Usage**
+
+```python notest
+client = modal.Client.from_access_token(access_token)
+
+modal.Sandbox.create("echo", "hi", client=client, app=app)
+```
+
 ## from\_oauth\_credentials
 
 ```python

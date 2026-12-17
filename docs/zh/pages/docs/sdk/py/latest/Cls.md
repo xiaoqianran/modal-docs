@@ -33,7 +33,7 @@ from_name(cls, app_name, name, *, version=None, environment_name=None,
 
 通过名称引用已部署应用程序中的 Cl。
 
-这是一种延迟对局部进行补水的惰性方法
+这是一种延迟给局部补水的惰性方法
 具有来自 Modal 服务器的元数据的对象，直到第一个
 实际使用的时间。
 
@@ -89,7 +89,7 @@ with_options(self, *, cpu=None, memory=None, gpu=None, env=None, secrets=None,
 <Parameter name="retries" type="int | Retries | None" defaultValue="None" description="Retry policy or count for invocations." />
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Cap on concurrently running containers for this Cls configuration." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Extra idle containers kept warm while the Function is active." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds a container may stay idle before scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 <Parameter name="timeout" type="int | None" defaultValue="None" description="Function timeout in seconds." />
 <Parameter name="region" type="str | Sequence[str] | None" defaultValue="None" description="One region or a list of regions to schedule on." />
 <Parameter name="cloud" type="str | None" defaultValue="None" description="Cloud provider (for example `⟦T27⟧⟦T28⟧⟦T29⟧⟦T30⟧⟦T31⟧⟦T32⟧⟦T33⟧`)." />

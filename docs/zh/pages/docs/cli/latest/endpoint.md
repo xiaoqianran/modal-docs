@@ -34,7 +34,7 @@ modal endpoint [OPTIONS] COMMAND [ARGS]...
 部署新的端点。
 
 默认情况下创建专用端点，支持自定义权重和计算放置。
-使用 --shared 为具有 Modal 管理容量的受支持的基本模型提供服务。
+使用 --shared 通过 Modal 管理的容量来服务受支持的基本模型。
 
 示例：
 
@@ -62,7 +62,7 @@ modal endpoint create --model Qwen/Qwen3.6-27B-FP8 \
   --routing-region us-east --compute-region us-west
 ```
 
-从私有 Hugging Face 模型创建 Endpoint：
+从私有 Hugging Face 模型创建端点：
 
 ```bash
 modal endpoint create --name my-ft --model Qwen/Qwen3.6-27B-FP8 \
@@ -106,7 +106,7 @@ modal endpoint create [OPTIONS]
 * `--min-containers INTEGER RANGE`：无论需求如何，保持运行的最小容器数量。  \[x>=0]
 * `--max-containers INTEGER RANGE`：可以同时运行的最大容器数。  \[x>=1]
 * `--buffer-containers INTEGER RANGE`：额外的容器可以在超出当前需求的情况下继续运行。  \[x>=0]
-* `--scaleup-window INTEGER RANGE`：扩大规模之前所需的持续需求秒数。  \[x>=1]* `--scaledown-window INTEGER RANGE`：空闲容器在缩小规模之前等待的秒数。  \[2<=x<=3600]
+* `--scaleup-window INTEGER RANGE`：扩大规模之前所需的持续需求秒数。  \[x>=1]* `--scaledown-window INTEGER RANGE`：在决定是否缩小容器规模时考虑最近需求的秒数。  \[2<=x<=3600]
 * `--help`：显示此消息并退出。
 
 ## `modal endpoint info`
@@ -183,7 +183,7 @@ modal endpoint create --model Qwen/Qwen3.8-27B --shared
 modal endpoint library [OPTIONS]
 ```
 
-**选项**：* `--input-modality [text|image|audio]`：仅显示接受任何这些输入的模型。可以重复。
+**选项**：* `--input-modality [text|image|audio|video]`：仅显示接受任何这些输入的模型。可以重复。
 * `--json`：将模型输出为 JSON。
 * `--help`：显示此消息并退出。
 
@@ -209,6 +209,7 @@ modal endpoint list [OPTIONS]
 
 默认情况下，此命令获取最后 100 个日志条目并退出。使用 `-f` 来
 相反，来自正在运行的端点的实时流日志。获取和跟随是互斥的。
+
 示例：
 
 按端点名称获取最近的日志：
@@ -261,9 +262,9 @@ modal endpoint logs [OPTIONS] ENDPOINT_IDENTIFIER
 
 **选项**：
 
-* `-f, --follow`：流日志输出直到中断
-* `--since TEXT`：时间范围的开始。接受 ISO 8601 日期时间或相对时间，例如“1d”、“2h”或“30m”。
-* `--until TEXT`：时间范围结束；接受与 --since 相同的参数类型* `-n, --tail INTEGER`：仅显示最后N条日志条目
+* `-f, --follow`：流日志输出直到中断* `--since TEXT`：时间范围的开始。接受 ISO 8601 日期时间或相对时间，例如“1d”、“2h”或“30m”。
+* `--until TEXT`：时间范围结束；接受与 --since 相同的参数类型
+* `-n, --tail INTEGER`：仅显示最后N条日志条目
 * `--search TEXT`：按搜索文本过滤
 * `--container TEXT`: 按容器 ID 过滤 (ta-\*)
 * `-s, --source TEXT`：按来源过滤：'stdout'、'stderr' 或 'system'
@@ -274,7 +275,6 @@ modal endpoint logs [OPTIONS] ENDPOINT_IDENTIFIER
 * `--help`：显示此消息并退出。
 
 ## `modal endpoint stats`
-
 显示专用端点的聚合服务器统计信息。
 
 默认时间范围是最近一小时。指标提供在
@@ -327,9 +327,8 @@ modal endpoint stats qwen-chat --container-id ta-12345
 modal endpoint stats [OPTIONS] ENDPOINT_IDENTIFIER
 ```
 
-**选项**：
-
-* `--since TEXT`：时间范围的开始。如果未提供时区，则视为当地时间。接受 ISO 8601 日期时间或相对时间，例如“2h”或“30m”。* `--until TEXT`：时间范围结束。如果未提供时区，则视为当地时间。
+**选项**：* `--since TEXT`：时间范围的开始。如果未提供时区，则视为当地时间。接受 ISO 8601 日期时间或相对时间，例如“2h”或“30m”。
+* `--until TEXT`：时间范围结束。如果未提供时区，则视为当地时间。
 * `--container-id CONTAINER_ID`：仅计算此容器的统计数据。
 * `--no-color`：禁用输出中的颜色。
 * `--json`：将统计数据输出为 JSON。
@@ -347,7 +346,6 @@ modal endpoint stop [OPTIONS] ENDPOINT_IDENTIFIER
 ```
 
 **选项**：
-
 * `-y, --yes`：运行时不暂停确认。
 * `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。

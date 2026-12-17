@@ -48,11 +48,13 @@ client.hello()
 
 ```python
 from_credentials(cls, token_id, token_secret)
-```基于token凭证的构造函数；对于代表第三方用户管理 Modal 很有用。
+```
+
+基于token凭证的构造函数；对于代表第三方用户管理 Modal 很有用。
 
 当需要显式管理客户端的生命周期时也很有用
-（例如，在分叉子进程中运行 Modal 时）- 请参阅
-[疑难解答](/docs/guide/troubleshooting#connection-issues-in-forked-processes)。
+（例如，在分叉的子流程中运行 Modal 时）- 请参阅
+[故障排除](/docs/guide/troubleshooting#connection-issues-in-forked-processes)。
 
 **参数**
 
@@ -71,6 +73,33 @@ client = modal.Client.from_credentials("my_token_id", "my_token_secret")
 modal.Sandbox.create("echo", "hi", client=client, app=app)
 ```
 
+## 来自\_access\_token
+
+```python
+from_access_token(cls, access_token)
+```
+
+基于短期访问令牌的构造函数，通过交换
+带 Modal 的 OIDC 身份令牌。
+客户端永远不会更新令牌。过期后，更换新身份
+令牌并构建一个新客户端。
+
+**参数**
+
+<Parameter name="access_token" type="str" description="Access token returned by Modal&#x27;s token endpoint." />
+
+**退货**
+
+经过身份验证的`Client`，其连接已打开。
+
+**使用**
+
+```python notest
+client = modal.Client.from_access_token(access_token)
+
+modal.Sandbox.create("echo", "hi", client=client, app=app)
+```
+
 ## 来自\_oauth\_credentials
 
 ```python
@@ -82,10 +111,11 @@ from_oauth_credentials(cls, refresh_token, *, oauth_client_id, oauth_jwt_key)
 **参数**
 
 <Parameter name="refresh_token" type="str" description="OAuth refresh token returned by Modal&#x27;s token endpoint." />
-<Parameter name="oauth_client_id" type="str" description="Modal-issued OAuth client ID, with an ⟦T11⟧ prefix." />
-<Parameter name="oauth_jwt_key" type="str" description="Unencrypted RSA private key encoded as PEM, with literal or escaped newlines. Requires ⟦T12⟧." />
+<Parameter name="oauth_client_id" type="str" description="Modal-issued OAuth client ID, with an ⟦T14⟧ prefix." />
+<Parameter name="oauth_jwt_key" type="str" description="Unencrypted RSA private key encoded as PEM, with literal or escaped newlines. Requires ⟦T15⟧." />
 
 **退货**
+
 经过身份验证的`Client`，其连接已打开。
 
 **使用**

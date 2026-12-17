@@ -169,6 +169,7 @@ https://modal.com/docs/guide/retries.md
 https://modal.com/docs/guide/runtime-and-platform.md
 https://modal.com/docs/guide/saml-sso.md
 https://modal.com/docs/guide/sandbox-files.md
+https://modal.com/docs/guide/sandbox-lifecycle.md
 https://modal.com/docs/guide/sandbox-networking.md
 https://modal.com/docs/guide/sandbox-persistence.md
 https://modal.com/docs/guide/sandbox-resources.md

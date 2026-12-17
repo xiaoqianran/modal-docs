@@ -38,15 +38,16 @@
   - [动态配置](https://modal.com/docs/guide/dynamic-function-config.md)
 - 沙箱
   - [沙盒](https://modal.com/docs/guide/sandboxes.md)
+  - [生命周期](https://modal.com/docs/guide/sandbox-lifecycle.md)
   - [运行命令](https://modal.com/docs/guide/sandbox-spawn.md)
-  - [比例](https://modal.com/docs/guide/sandbox-scale.md)
+  - [音阶](https://modal.com/docs/guide/sandbox-scale.md)
   - [坚持](https://modal.com/docs/guide/sandbox-persistence.md)
   - [快照](https://modal.com/docs/guide/sandbox-snapshots.md)
   - [文件访问](https://modal.com/docs/guide/sandbox-files.md)
   - [沙盒网络](https://modal.com/docs/guide/sandbox-networking.md)
   - [出境政策](https://modal.com/docs/guide/outbound-policies.md)
   - [安全与隔离](https://modal.com/docs/guide/sandbox-security-and-isolation.md)
-  - [运行时和平台](https://modal.com/docs/guide/runtime-and-platform.md)- [Windows 沙盒（测试版）](https://modal.com/docs/guide/sandbox-windows.md)
+  - [运行时和平台](https://modal.com/docs/guide/runtime-and-platform.md)- [Windows 沙箱（测试版）](https://modal.com/docs/guide/sandbox-windows.md)
   - [定价和资源](https://modal.com/docs/guide/sandbox-resources.md)
   - [Sidecars（测试版）](https://modal.com/docs/guide/sandbox-sidecars.md)
 - 模型 API
@@ -72,7 +73,7 @@
   - [配置CPU、内存和磁盘](https://modal.com/docs/guide/resources.md)
 - 横向扩展
   - [横向扩展](https://modal.com/docs/guide/scale.md)
-  - [输入并发数](https://modal.com/docs/guide/concurrent-inputs.md)
+  - [输入并发](https://modal.com/docs/guide/concurrent-inputs.md)
   - [批量处理](https://modal.com/docs/guide/batch-processing.md)
   - [作业队列](https://modal.com/docs/guide/job-queue.md)
   - [动态批处理](https://modal.com/docs/guide/dynamic-batching.md)
@@ -96,7 +97,7 @@
   - [集群网络](https://modal.com/docs/guide/private-networking.md)
 - 数据共享和存储
   - [传递本地数据](https://modal.com/docs/guide/local-data.md)
-  - [卷数](https://modal.com/docs/guide/volumes.md)
+  - [卷](https://modal.com/docs/guide/volumes.md)
   - [存储模型权重](https://modal.com/docs/guide/model-weights.md)
   - [云桶坐骑](https://modal.com/docs/guide/cloud-bucket-mounts.md)
   - [词典](https://modal.com/docs/guide/dicts.md)
@@ -113,7 +114,7 @@
   - [失败和重试](https://modal.com/docs/guide/retries.md)
   - [抢占](https://modal.com/docs/guide/preemption.md)
   - [超时](https://modal.com/docs/guide/timeouts.md)
-  - [GPU 健康状况](https://modal.com/docs/guide/gpu-health.md)
+  - [GPU健康状况](https://modal.com/docs/guide/gpu-health.md)
   - [疑难解答](https://modal.com/docs/guide/troubleshooting.md)
 - 安全和隐私
   - [安全与隐私](https://modal.com/docs/guide/security.md)
@@ -127,10 +128,10 @@
 - 工作区和帐户设置
   - [工作空间](https://modal.com/docs/guide/workspaces.md)
   - [环境](https://modal.com/docs/guide/environments.md)
-  - [服务使用者](https://modal.com/docs/guide/service-users.md)
+  - [服务用户](https://modal.com/docs/guide/service-users.md)
   - [用户组](https://modal.com/docs/guide/user-groups.md)
-  - [基于角色的访问控制 (RBAC)](https://modal.com/docs/guide/rbac.md)
-  - [账单](https://modal.com/docs/guide/billing.md)
+  - [基于角色的访问控制（RBAC）](https://modal.com/docs/guide/rbac.md)
+  - [计费](https://modal.com/docs/guide/billing.md)
   - [网络出口计费](https://modal.com/docs/guide/network-egress-billing.md)
   - [预算](https://modal.com/docs/guide/budgets.md)
   - [您的帐户](https://modal.com/docs/guide/account.md)
@@ -151,7 +152,7 @@
   - [Jupyter 笔记本](https://modal.com/docs/guide/jupyter-notebooks.md)
   - [异步API使用](https://modal.com/docs/guide/async.md)
   - [全局变量](https://modal.com/docs/guide/global-variables.md)
-  - [地区选择](https://modal.com/docs/guide/region-selection.md)
+  - [区域选择](https://modal.com/docs/guide/region-selection.md)
   - [本地化放置](https://modal.com/docs/guide/localized.md)
   - [GPU指标](https://modal.com/docs/guide/gpu-metrics.md)
   - [搜索语法](https://modal.com/docs/guide/log-search-syntax.md)
@@ -161,7 +162,7 @@
 - [精选](https://modal.com/docs/examples.md)
 - 开始使用
   - [你好，世界](https://modal.com/docs/examples/hello_world.md)
-  - [简单的网页抓取工具](https://modal.com/docs/examples/webscraper.md)
+  - [简单的网络抓取](https://modal.com/docs/examples/webscraper.md)
   - [服务网络功能](https://modal.com/docs/examples/basic_web.md)
 - 大型语言模型（LLM）- [LLM推理入门](https://modal.com/docs/examples/llm_inference_quickstart.md)
   - [使用 vLLM 部署兼容 OpenAI 的 LLM 服务](https://modal.com/docs/examples/llm_inference.md)
@@ -199,12 +200,12 @@
   - [构建可扩展的AI编码平台](https://modal.com/docs/examples/modal-vibe.md)
   - [使用 Claude Agent SDK 从 Slack 创建 GIF](https://modal.com/docs/examples/claude-slack-gif-creator.md)
   - [在安全的 GPU 沙箱中运行 LangGraph 代理的代码](https://modal.com/docs/examples/agent.md)
-- [在沙箱中使用 Linux 桌面构建计算机使用代理](https://modal.com/docs/examples/computer_use_linux_desktop.md)
-  - [通过VNC观看计算机使用的代理实时工作](https://modal.com/docs/examples/computer_use_vnc.md)
+- [在沙盒中使用 Linux 桌面构建计算机使用代理](https://modal.com/docs/examples/computer_use_linux_desktop.md)
+  - [通过 VNC 观看计算机使用的代理实时工作](https://modal.com/docs/examples/computer_use_vnc.md)
   - [在模态沙箱上运行大规模并行评估](https://modal.com/docs/examples/harbor_evals.md)
   - [使用代理Sidecar将Secret注入Harbor代理](https://modal.com/docs/examples/harbor_sidecar_proxy.md)
   - [构建一个有状态的沙盒代码解释器](https://modal.com/docs/examples/simple_code_interpreter.md)
-  - [在沙箱中运行 Node.js、Ruby 等](https://modal.com/docs/examples/safe_code_execution.md)
+  - [在沙盒中运行 Node.js、Ruby 等](https://modal.com/docs/examples/safe_code_execution.md)
   - [加速沙盒从暖池开始](https://modal.com/docs/examples/sandbox_pool.md)
   - [将机密注入出站请求](https://modal.com/docs/examples/sandbox_secret_injection.md)
 - 强化学习
@@ -230,7 +231,7 @@
   - [Tailscale：将模态应用程序添加到您的 VPN](https://modal.com/docs/examples/modal_tailscale.md)
   - [Prometheus：使用 Pushgateway 发布自定义指标](https://modal.com/docs/examples/pushgateway.md)
 - 管理数据
-  - [在模态应用程序中挂载 S3 存储桶](https://modal.com/docs/examples/s3_bucket_mount.md)
+  - [在模态应用程序中挂载S3存储桶](https://modal.com/docs/examples/s3_bucket_mount.md)
   - [使用 DuckDB、dbt 和 Modal 构建自己的数据仓库](https://modal.com/docs/examples/dbt_duckdb.md)
 - [其他](https://modal.com/docs/examples/miscellaneous.md)
 
@@ -448,4 +449,4 @@
 
 ## 品牌
 
-- [标志、品牌颜色和新闻图片](https://modal.com/brand.md)
+- [徽标、品牌颜色和新闻图片](https://modal.com/brand.md)

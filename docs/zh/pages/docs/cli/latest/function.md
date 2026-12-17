@@ -111,7 +111,7 @@ modal function autoscaler update [OPTIONS] FUNCTION
 * `--max-containers TEXT`：最大并发容器数。
 * `--min-containers TEXT`：保持运行的最小容器数量。
 * `--buffer-containers TEXT`：超出当前需求的额外容器以保暖。
-* `--scaledown-window TEXT`：空闲容器在缩小规模之前等待的最大持续时间（以秒为单位）。
+* `--scaledown-window TEXT`：在决定是否缩小容器规模时考虑最近需求的秒数。
 * `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。
 
@@ -172,8 +172,8 @@ modal function calls [OPTIONS] FUNCTION
 ## `modal function info`
 
 显示有关给定模态函数的信息。FUNCTION 可以是函数 ID (`fu-...`) 或已部署的函数名称，格式如下
-`APP_NAME/FUNCTION_NAME`。此命令的输出包括有关任何资源的信息
-此功能请求的任何计划/自动缩放设置、任何已安装的卷或存储桶、
+`APP_NAME/FUNCTION_NAME`。此命令的输出包括有关所有资源的信息
+此功能请求的任何调度/自动缩放设置、任何已安装的卷或存储桶、
 以及任何 HTTP 设置。
 
 示例：
@@ -274,8 +274,8 @@ modal function logs [OPTIONS] FUNCTION_REF
 * `--search TEXT`：按搜索文本过滤
 * `--function-call TEXT`: 按 FunctionCall ID 过滤 (fc-\*)
 * `--container TEXT`: 按容器 ID 过滤 (ta-\*)
-* `-s, --source TEXT`：按来源过滤：'stdout'、'stderr' 或 'system'
-* `--timestamps`：在每行前面加上时间戳
+* `-s, --source TEXT`：按源过滤：'stdout'、'stderr' 或 'system'
+* `--timestamps`：在每行前面加上时间戳作为前缀
 * `--show-function-id`：在每行前面加上其功能 ID 前缀
 * `--show-function-call-id`：在每一行前面加上其 FunctionCall ID 前缀
 * `--show-container-id`：在每行前面加上容器 ID 前缀

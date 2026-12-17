@@ -2,6 +2,8 @@
 
 Run a command or interactive shell inside a Modal container.
 
+A new Sandbox stops when the shell exits or after one hour. There is no idle timeout.
+
 Examples:
 
 Start an interactive shell inside the default Debian-based image:
@@ -46,6 +48,12 @@ Start a shell inside a virtual machine:
 
 ```
 modal shell --runtime vm
+```
+
+Start a PowerShell session inside a Windows Server virtual machine:
+
+```
+modal shell --platform windows/amd64
 ```
 
 Connect to a running Sandbox by ID:

@@ -680,7 +680,7 @@ pricing](/docs/guide/sandbox-resources) for more details.
 On the VM runtime, you need to reserve memory for any Sidecars when you launch the Sandbox.
 The reserve is carved out of the main VM's memory: it boots with `memory - reserve` and, if the
 Sandbox uses [memory bursting](/docs/guide/sandbox-resources), never grows past `limit - reserve`,
-leaving the reserve for Sidecars. The request must leave the main VM at least 1024 MiB. With every
+leaving the reserve for Sidecars. The request must leave the main VM at least 1024 MiB on Linux or 2048 MiB on Windows. With every
 Sidecar launch, you either specify how much of the reserve to use for that Sidecar, or leave the
 option empty to use the entire remaining reserve:
 
@@ -771,6 +771,13 @@ _ = worker
 {/snippet} </CodeTabs>
 
 Terminated VM Sidecars return their reserve for reuse by new Sidecars.
+
+[Windows Sandboxes](/docs/guide/sandbox-windows) can run Linux and Windows
+Sidecars together. A Windows Sidecar requires a Windows Sandbox and at least
+2048 MiB of reserved memory. Specify the Sidecar's allocation explicitly.
+For example, to run two 8192 MiB Windows VMs, request 16384 MiB for the
+Sandbox, reserve 8192 MiB, and assign the full reserve to the Sidecar.
+Each VM boots separately and has its own filesystem.
 
 ## Limitations
 

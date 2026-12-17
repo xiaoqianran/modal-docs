@@ -347,10 +347,11 @@ billing details.
 
 * **Directory Snapshots:** `snapshot_directory()` and `mount_image()` are not
   supported.
-* **Sidecars:** [Sandbox Sidecars](/docs/guide/sandbox-sidecars) run Linux
-  Images only, and their
-  [memory reserve](/docs/guide/sandbox-sidecars#resource-configuration) must
-  leave the Windows Sandbox at least `2048` MiB.
+* **Sidecars:** Windows Sandboxes support both Windows and Linux
+  [Sidecars](/docs/guide/sandbox-sidecars). Each Windows Sidecar needs at
+  least `2048` MiB from the
+  [memory reserve](/docs/guide/sandbox-sidecars#resource-configuration).
+  Leave at least `2048` MiB for the main Windows VM after subtracting the reserve.
 * **Secret injection and HTTPS inspection:**
   [Secret injection](/docs/guide/outbound-policies#secret-injection) and
   HTTPS-decrypting [Outbound Policies](/docs/guide/outbound-policies) are not

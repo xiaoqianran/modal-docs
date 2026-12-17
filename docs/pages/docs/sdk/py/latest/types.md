@@ -619,6 +619,28 @@ Simple data structure storing credentials for making HTTP connections to a sandb
 <Parameter name="url" type="str" description="" />
 <Parameter name="token" type="str" description="" />
 
+## SandboxExecEvent
+
+A Sandbox command execution. `command` is only the first argument (argv\[0]).
+
+**Attributes**
+
+<Parameter name="command" type="str" description="" />
+<Parameter name="exit_code" type="int | None" description="" />
+<Parameter name="bytes_in" type="int | None" description="" />
+<Parameter name="bytes_stdout" type="int | None" description="" />
+<Parameter name="bytes_stderr" type="int | None" description="" />
+<Parameter name="received_at" type="datetime" description="" />
+<Parameter name="started_at" type="datetime | None" description="" />
+<Parameter name="finished_at" type="datetime | None" description="" />
+<Parameter name="type" type="Literal[&quot;exec&quot;]" defaultValue="&#x27;exec&#x27;" description="" />
+
+### duration
+
+```python
+duration(self)
+```
+
 ## SandboxGroupStats
 
 Statistics for a group of Sandboxes over a time range.
@@ -628,6 +650,61 @@ Statistics for a group of Sandboxes over a time range.
 <Parameter name="tags" type="dict[str, str | None]" description="" />
 <Parameter name="cost" type="Decimal" description="" />
 <Parameter name="cost_by_resource" type="dict[str, Decimal]" description="" />
+
+## SandboxHTTPEvent
+
+An HTTP request received by a Sandbox. `path` excludes the query string.
+
+**Attributes**
+
+<Parameter name="method" type="str" description="" />
+<Parameter name="path" type="str" description="" />
+<Parameter name="status_code" type="int | None" description="" />
+<Parameter name="source_ip" type="ipaddress.IPv4Address | ipaddress.IPv6Address | None" description="" />
+<Parameter name="port" type="int" description="" />
+<Parameter name="bytes_in" type="int | None" description="" />
+<Parameter name="bytes_out" type="int | None" description="" />
+<Parameter name="received_at" type="datetime" description="" />
+<Parameter name="connected_at" type="datetime | None" description="" />
+<Parameter name="upgraded_at" type="datetime | None" description="" />
+<Parameter name="finished_at" type="datetime | None" description="" />
+<Parameter name="type" type="Literal[&quot;http&quot;]" defaultValue="&#x27;http&#x27;" description="" />
+
+### duration
+
+```python
+duration(self)
+```
+
+### websocket
+
+```python
+websocket(self)
+```
+
+Whether the request was upgraded to a WebSocket connection.
+
+## SandboxState
+
+```python
+class SandboxState(enum.Enum)
+```
+
+Lifecycle state of a Sandbox.
+
+Prefer the predicates (e.g. `is_running`) on `SandboxStatus` for lifecycle decisions. New states
+may be added, and states unknown to this version of the client are reported as `UNKNOWN`.
+`SandboxStatus.state_name` holds the state exactly as reported.
+
+The possible values are:
+
+* `CREATED`
+* `SCHEDULED`
+* `STARTING`
+* `READY`
+* `TERMINATING`
+* `TERMINATED`
+* `UNKNOWN`
 
 ## SandboxStats
 
@@ -643,6 +720,89 @@ Statistics for a single Sandbox over a time range.
 <Parameter name="cost_by_resource" type="dict[str, Decimal]" description="" />
 <Parameter name="billed_cpu_core_seconds" type="float" description="" />
 <Parameter name="billed_memory_gib_seconds" type="float" description="" />
+
+## SandboxStatus
+
+A snapshot of a Sandbox's lifecycle, returned by `Sandbox.status()`.
+
+Prefer the predicates `is_running` and `terminated_with_error` for lifecycle decisions: their
+meaning stays the same as new states and termination reasons are added.
+
+To check for a specific state or termination reason, compare `state` or `termination_reason`
+with `==`, e.g. `status.termination_reason == SandboxTerminationReason.PREEMPTED`. These hold
+the closest value this version of the client recognizes.
+
+`state_name` and `termination_reason_name` hold the values exactly as reported, which may be
+newer than this client. Use them for display and logging; the status's repr shows them too.
+
+`since` is when the Sandbox entered its current state, e.g. when it became ready or when it
+terminated. `deadline` is set only while the Sandbox is terminating: it's when the Sandbox will
+be killed if it hasn't exited by then. Both are timezone-aware datetimes in UTC.
+
+**Attributes**
+
+<Parameter name="state" type="SandboxState" description="" />
+<Parameter name="state_name" type="str" description="" />
+<Parameter name="termination_reason" type="SandboxTerminationReason | None" description="" />
+<Parameter name="termination_reason_name" type="str | None" description="" />
+<Parameter name="exit_code" type="int | None" description="" />
+<Parameter name="message" type="str | None" description="" />
+<Parameter name="since" type="datetime" description="" />
+<Parameter name="deadline" type="datetime | None" description="" />
+<Parameter name="is_running" type="bool" description="" />
+<Parameter name="terminated_with_error" type="bool | None" description="" />
+
+## SandboxTCPEvent
+
+A TCP connection received by a Sandbox.
+
+**Attributes**
+
+<Parameter name="source_ip" type="ipaddress.IPv4Address | ipaddress.IPv6Address | None" description="" />
+<Parameter name="port" type="int" description="" />
+<Parameter name="bytes_in" type="int | None" description="" />
+<Parameter name="bytes_out" type="int | None" description="" />
+<Parameter name="error_reason" type="str | None" description="" />
+<Parameter name="received_at" type="datetime" description="" />
+<Parameter name="connected_at" type="datetime | None" description="" />
+<Parameter name="closed_at" type="datetime | None" description="" />
+<Parameter name="type" type="Literal[&quot;tcp&quot;]" defaultValue="&#x27;tcp&#x27;" description="" />
+
+### duration
+
+```python
+duration(self)
+```
+
+## SandboxTerminationReason
+
+```python
+class SandboxTerminationReason(enum.Enum)
+```
+
+The reason why a Sandbox terminated.
+
+New reasons may be added in the future, which may be represented to this version of the
+client as `UNKNOWN`.
+
+The possible values are:
+
+* `EXITED`
+* `FAILED`
+* `START_FAILED`
+* `USER_TERMINATED`
+* `PREEMPTED`
+* `MEMORY_CONTENTION`
+* `MEMORY_THRASHING`
+* `MEMORY_LIMIT`
+* `TIMEOUT`
+* `IDLE_TIMEOUT`
+* `PLATFORM_ERROR`
+* `SECURITY_POLICY`
+* `SPEND_LIMIT`
+* `APP_STOPPED`
+* `SCHEDULING_TIMEOUT`
+* `UNKNOWN`
 
 ## SecretInfo
 

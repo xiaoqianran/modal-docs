@@ -174,13 +174,13 @@ modal environment delete [OPTIONS] NAME
 
 ## `modal environment list`
 
-列出当前工作区中的所有环境。**用法**：
+列出当前工作区中的所有环境。
+
+**用法**：
 
 ```shell
 modal environment list [OPTIONS]
-```
-
-**选项**：
+```**选项**：
 
 * `--json`
 * `--help`：显示此消息并退出。
@@ -189,8 +189,8 @@ modal environment list [OPTIONS]
 
 管理用户和服务用户的环境角色。
 
-环境角色是“贡献者”（读写）、“查看者”（只读）或
-“禁止访问”，并规定对环境的访问。参见
+环境角色是“贡献者”（读写）、“查看者”（只读）、“无访问权”、
+或工作区中定义的自定义角色，并规定对环境的访问。参见
 https://modal.com/docs/guide/rbac 了解可以分配哪些主体的详细信息
 哪些角色。
 
@@ -236,7 +236,7 @@ modal environment roles update [OPTIONS] ENVIRONMENT PRINCIPAL
 
 **选项**：
 
-* `--role [contributor|viewer|no-access]`: 分配的角色\[必需]
+* `--role TEXT`：要分配的角色：“贡献者”、“查看者”、“无访问权限”或自定义角色的名称\[必需]
 * `--service-user`：将 PRINCIPAL 视为服务使用者的名称
 * `--help`：显示此消息并退出。
 

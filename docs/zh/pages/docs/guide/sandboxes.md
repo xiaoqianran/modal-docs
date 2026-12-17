@@ -1,6 +1,6 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 沙盒
+# 沙箱
 
 本页是沙箱的高级指南，沙箱是用于隔离的环境
 在 Modal 上执行不受信任的代码，作为 gVisor 容器运行或
@@ -126,7 +126,7 @@ func main() {
 
 {/片段} </CodeTabs>
 
-**注意：** 您可以直接使用`python my_script.py`将上面的示例作为脚本运行。这里不需要`modal run`，因为没有[入口点](/docs/guide/apps#entrypoints-for-ephemeral-apps)。
+**注意：**您可以直接使用`python my_script.py`将上面的示例作为脚本运行。这里不需要`modal run`，因为没有[入口点](/docs/guide/apps#entrypoints-for-ephemeral-apps)。
 
 沙盒从外部生成时需要传递 [`App`](/docs/guide/apps)
 模态容器的。您可以传入一个常规的 `App` 对象，或者通过名称查找一个
@@ -137,7 +137,7 @@ func main() {
 
 沙箱是通过参数配置的
 [`Sandbox.create`](/docs/sdk/py/latest/Sandbox#create)。参考`Sandbox.create`
-有关沙箱配置的完整文档，或参阅
+有关沙盒配置的完整文档，或参阅
 [JavaScript](/docs/sdk/js/latest/Sandbox) 和 [Go](/docs/sdk/go/latest/Sandbox)
 SDK 参考。
 
@@ -268,404 +268,20 @@ func main() {
 
 {/片段} </CodeTabs>
 
-沙箱的收费为`max(request, actual)`。参见
+沙箱按`max(request, actual)`计费。参见
 [沙盒定价](/pricing#sandboxes) 了解费率。
-
-## 生命周期
-
-### 活动
-
-每个沙箱都会经历一系列生命周期事件，因为它从
-创作到完成。了解这些事件对于监控很有用，
-调试以及构建对沙箱状态变化做出反应的自动化。
-
-生命周期事件按顺序为：
-
-1. **已创建** — 已向 Modal 请求并注册沙盒。在此
-   指出 Sandbox 对象存在并具有 ID，但尚未使用任何计算资源
-   尚未分配。这是调用`Sandbox.create`后的初始状态。
-
-2. **已安排** — 沙箱已安排给特定工作人员。的
-   工作人员现在正在配置沙箱所需的资源（CPU、内存、GPU、
-   卷等）并准备容器环境。沙盒将
-   容器完全初始化后，转换到 **Started**。
-
-3. **开始** — 沙盒的容器已在工作人员上启动，并且
-   入口点进程（如果有）正在运行。此时就可以开始执行了
-沙盒内的命令带有`sandbox.exec(...)`。网络隧道和容量
-   坐骑处于活动状态。
-
-4. **就绪** — 当[就绪探针](/docs/guide/sandboxes#readiness-probes) 就绪时
-   配置为沙箱，一旦探测成功，就会触发此事件，表明
-   沙箱内的服务已完全初始化并准备好接受流量。
-   这对于运行 Web 服务器或其他服务的沙箱特别有用
-   在处理请求之前需要预热时间。如果就绪探针是
-   未配置，一旦沙盒启动，就会触发此事件。
-
-5. **完成** — 沙箱已停止运行。这可能会发生在几个人身上
-   原因：入口点进程自行退出，沙箱被显式地退出
-   终止（通过仪表板或`sandbox.terminate()`），超时或空闲超时
-   已达到，或发生内存不足的情况。完成后，不再继续
-   可以在沙箱内执行命令。您可以详细了解为什么沙盒
-   在仪表板中停止运行或通过检查从返回的退出代码
-   `sandbox.poll()`。
-
-### 超时
-
-沙箱的默认最长生命周期为 5 分钟。您可以通过传递来更改此设置
-`timeout` 长达 24 小时的 `Sandbox.create(...)` 功能。
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(app=sb_app, timeout=10*60)  # 10 minutes
-```
-
-{/片段}
-
-{#snippet python\_async()}
-
-```python fixture:sb_app
-sb = await modal.Sandbox.create.aio(app=sb_app, timeout=10*60)  # 10 minutes
-```
-
-{/片段}
-
-{#snippet javascript()}
-
-```javascript notest
-const sb = await modal.sandboxes.create(app, image, {
-  timeoutMs: 10 * 60 * 1000, // 10 minutes
-});
-```
-
-{/片段}
-
-{#snippet go()}
-
-```go notest
-sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-	Timeout: 10 * time.Minute,
-})
-```
-
-{/片段} </CodeTabs>
-
-如果您需要沙盒运行超过 24 小时，我们建议使用
-[文件系统快照](/docs/guide/sandbox-snapshots) 保留其状态，
-然后使用后续沙箱从该快照恢复。
-
-### 空闲超时沙箱也可以在一段时间不活动后自动终止 - 您可以通过设置 `idle_timeout` 参数来做到这一点。如果满足以下任一条件，则沙盒被视为处于活动状态：
-
-1.它有一个正在运行的活动[命令](/docs/guide/sandbox-spawn)（通过[`sb.exec(...)`](/docs/sdk/py/latest/Sandbox#exec)）
-2.它的标准输入正在被写入（通过[`sb.stdin.write()`](/docs/sdk/py/latest/Sandbox#stdin)）
-3. 它在其中一个[隧道](/docs/guide/tunnels) 上有一个开放的 TCP 连接
-
-### 就绪探针
-
-沙盒启动后，您通常需要在沙盒启动之前运行自定义初始化逻辑
-准备使用 - 使用 `git pull` 提取代码，安装依赖项，启动服务器，
-编写配置文件或其他未烘焙到映像中的设置。就绪探针
-为您提供一种跟踪初始化何时完成的方法，因此您不必构建
-轮询或向自己发出信号。 Modal 还使用探测结果为您提供
-可观察到此启动阶段通常需要多长时间。
-
-就绪探测是检查 Modal 是否在沙箱内自动运行
-可配置的间隔。在沙箱上调用 `wait_until_ready()` 将被阻止，直到
-探测成功，或者如果未配置探测，则在沙盒启动时成功。
-
-有两种类型的就绪探针：
-
-* **TCP 探测** — 检查沙箱内的 TCP 端口是否正在接受连接。
-  当您的启动逻辑包括启动服务器时，这是最常见的选择。
-* **Execprobe** — 在沙箱内运行任意命令，并在以下情况下成功：
-  命令退出，状态代码为 0。将此用于任何其他就绪条件：检查
-  文件存在，验证安装脚本是否已完成，确认依赖关系
-  安装等
-
-两种探头类型都接受一个`interval_ms`参数（默认值：100ms）来控制如何
-通常会重试该检查，直到成功为止。
-#### TCP 就绪探测
-
-当您的 Sandbox 启动服务器并且您想要等到
-它正在监听一个端口：
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(
-    "python3", "-m", "http.server", "8080",
-    readiness_probe=modal.Probe.with_tcp(8080),
-    app=sb_app,
-)
-
-# Blocks until port 8080 is accepting connections
-sb.wait_until_ready()
-
-# The server is now ready — interact with it via tunnels, exec, etc.
-sb.terminate()
-```
-
-{/片段}
-
-{#snippet python\_async()}
-
-```python fixture:sb_app
-sb = await modal.Sandbox.create.aio(
-    "python3", "-m", "http.server", "8080",
-    readiness_probe=modal.Probe.with_tcp(8080),
-    app=sb_app,
-)
-
-# Blocks until port 8080 is accepting connections
-await sb.wait_until_ready.aio()
-
-# The server is now ready — interact with it via tunnels, exec, etc.
-await sb.terminate.aio()
-```
-
-{/片段}
-
-{#snippet javascript()}
-
-```javascript notest
-import { ModalClient, Probe } from "modal";
-
-const modal = new ModalClient();
-const app = await modal.apps.fromName("my-app", { createIfMissing: true });
-const image = modal.images.fromRegistry("python:3.13-slim");
-
-const sb = await modal.sandboxes.create(app, image, {
-  command: ["python3", "-m", "http.server", "8080"],
-  readinessProbe: Probe.withTcp(8080),
-});
-
-// Blocks until port 8080 is accepting connections
-await sb.waitUntilReady();
-
-// The server is now ready — interact with it via tunnels, exec, etc.
-await sb.terminate();
-```
-
-{/片段}
-
-{#snippet go()}
-
-```go notest
-package main
-
-import (
-	"context"
-	"time"
-
-	modal "github.com/modal-labs/modal-client/go"
-)
-
-func main() {
-	ctx := context.Background()
-	mc, _ := modal.NewClient()
-
-	app, _ := mc.Apps.FromName(ctx, "my-app", &modal.AppFromNameParams{
-		CreateIfMissing: true,
-	})
-	image := mc.Images.FromRegistry("python:3.13-slim", nil)
-	probe, _ := modal.NewTCPProbe(8080, nil)
-
-	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-		Command:        []string{"python3", "-m", "http.server", "8080"},
-		ReadinessProbe: probe,
-	})
-
-	// Blocks until port 8080 is accepting connections
-	sb.WaitUntilReady(ctx, 5*time.Minute)
-
-	// The server is now ready — interact with it via tunnels, exec, etc.
-	sb.Terminate(ctx, nil)
-}
-```
-
-{/片段} </CodeTabs>
-
-#### 执行就绪探测
-
-当准备情况取决于 TCP 端口以外的其他因素时，请使用 exec 探针 — 例如
-例如，等待文件创建或安装脚本完成：
-
-<CodeTabs>
-  {#snippet python()}
-
-```python fixture:sb_app
-sb = modal.Sandbox.create(
-    "bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600",
-    readiness_probe=modal.Probe.with_exec(
-        "sh", "-c", "test -f /tmp/ready",
-        interval_ms=250,
-    ),
-    app=sb_app,
-)
-
-# Blocks until "test -f /tmp/ready" exits with code 0
-sb.wait_until_ready()
-
-# The sandbox is now ready
-p = sb.exec("cat", "/tmp/ready")
-sb.terminate()
-```
-
-{/片段}
-
-{#snippet python\_async()}
-
-```python fixture:sb_app
-sb = await modal.Sandbox.create.aio(
-    "bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600",
-    readiness_probe=modal.Probe.with_exec(
-        "sh", "-c", "test -f /tmp/ready",
-        interval_ms=250,
-    ),
-    app=sb_app,
-)
-
-# Blocks until "test -f /tmp/ready" exits with code 0
-await sb.wait_until_ready.aio()
-
-# The sandbox is now ready
-p = await sb.exec.aio("cat", "/tmp/ready")
-await sb.terminate.aio()
-```
-
-{/片段}{#snippet javascript()}
-
-```javascript notest
-import { ModalClient, Probe } from "modal";
-
-const modal = new ModalClient();
-const app = await modal.apps.fromName("my-app", { createIfMissing: true });
-const image = modal.images.fromRegistry("python:3.13-slim");
-
-const sb = await modal.sandboxes.create(app, image, {
-  command: ["bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600"],
-  readinessProbe: Probe.withExec(["sh", "-c", "test -f /tmp/ready"], {
-    intervalMs: 250,
-  }),
-});
-
-// Blocks until "test -f /tmp/ready" exits with code 0
-await sb.waitUntilReady();
-
-// The sandbox is now ready
-await sb.terminate();
-```
-
-{/片段}
-
-{#snippet go()}
-
-```go notest
-package main
-
-import (
-	"context"
-	"time"
-
-	modal "github.com/modal-labs/modal-client/go"
-)
-
-func main() {
-	ctx := context.Background()
-	mc, _ := modal.NewClient()
-
-	app, _ := mc.Apps.FromName(ctx, "my-app", &modal.AppFromNameParams{
-		CreateIfMissing: true,
-	})
-	image := mc.Images.FromRegistry("python:3.13-slim", nil)
-	probe, _ := modal.NewExecProbe(
-		[]string{"sh", "-c", "test -f /tmp/ready"},
-		&modal.ExecProbeParams{Interval: 250 * time.Millisecond},
-	)
-
-	sb, _ := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
-		Command:        []string{"bash", "-c", "sleep 5 && touch /tmp/ready && sleep 3600"},
-		ReadinessProbe: probe,
-	})
-
-	// Blocks until "test -f /tmp/ready" exits with code 0
-	sb.WaitUntilReady(ctx, 5*time.Minute)
-
-	// The sandbox is now ready
-	sb.Terminate(ctx, nil)
-}
-```
-
-{/片段} </CodeTabs>
-
-**注意：** 就绪探针最多运行 5 分钟。如果探头没有
-在该窗口内成功，`wait_until_ready()`将提高
-`modal.exception.TimeoutError`。这是 Modal 自己的错误类而不是
-内置`TimeoutError`，所以裸露的`except TimeoutError`无法捕获它。探头
-超时不会自动终止沙盒 - 您可能想要捕获
-如果从未准备就绪，则会出现错误并显式终止沙箱：
-
-<CodeTabs>
-  {#snippet python()}
-
-```python notest
-try:
-    sb.wait_until_ready()
-except modal.exception.TimeoutError:
-    print("Sandbox failed to become ready")
-    sb.terminate()
-```
-
-{/片段}
-
-{#snippet python\_async()}
-
-```python notest
-try:
-    await sb.wait_until_ready.aio()
-except modal.exception.TimeoutError:
-    print("Sandbox failed to become ready")
-    await sb.terminate.aio()
-```
-
-{/片段}
-{#snippet javascript()}
-
-```javascript notest
-try {
-  await sb.waitUntilReady();
-} catch (err) {
-  console.log("Sandbox failed to become ready");
-  await sb.terminate();
-}
-```
-
-{/片段}
-
-{#snippet go()}
-
-```go notest
-if err := sb.WaitUntilReady(ctx, 5*time.Minute); err != nil {
-	fmt.Println("Sandbox failed to become ready")
-	sb.Terminate(ctx, nil)
-}
-```
-
-{/片段} </CodeTabs>
-
-沙箱终止后调用`wait_until_ready()`将引发
-错误。如果沙箱已经准备好，该方法立即返回。
 
 ## 返回代码
 
-提供[Unix风格的退出代码](https://tldp.org/LDP/abs/html/exitcodes.html)来帮助诊断成功、手动终止或内存不足等情况。
+[Unix风格的退出代码](https://tldp.org/LDP/abs/html/exitcodes.html)报告如何
+一个进程退出了。
 
 它们可用于以下两者：
 
-* 沙箱中的进程（通过 [`ContainerProcess.returncode`](/docs/sdk/py/latest/container_process#returncode) / [`ContainerProcess.poll()`](/docs/sdk/py/latest/container_process#poll))* 沙箱本身（通过 [`Sandbox.returncode`](/docs/sdk/py/latest/Sandbox#returncode) / [`Sandbox.poll()`](/docs/sdk/py/latest/Sandbox#poll))
+* 以 `Sandbox.exec()` 开头的进程（通过 [`ContainerProcess.returncode`](/docs/sdk/py/latest/container_process#returncode) / [`ContainerProcess.poll()`](/docs/sdk/py/latest/container_process#poll))
+* 沙箱本身（通过 [`SandboxStatus.exit_code`](/docs/sdk/py/latest/types#sandboxstatus) / [`Sandbox.status()`](/docs/sdk/py/latest/Sandbox#status)）
+
+有关沙箱终止原因的更多信息，您可以查看其[终止原因](/docs/guide/sandbox-lifecycle#termination-reasons) 和 [`Sandbox.status()`](/docs/sdk/py/latest/Sandbox#status)。
 
 <CodeTabs>
   {#snippet python()}
@@ -678,10 +294,10 @@ p = sb.exec("sh", "-c", "exit 42")
 p.wait()
 print(p.returncode) # 42
 
-# Read returncode of finished sandbox
-# Terminate sends a SIGKILL, code 137
+# Read the Sandbox's exit code once it has terminated
 sb.terminate(wait=True)
-print(sb.returncode) # 137
+status = sb.status()
+print(status.exit_code)
 ```
 
 {/片段}
@@ -696,10 +312,10 @@ p = await sb.exec.aio("sh", "-c", "exit 42")
 await p.wait.aio()
 print(p.returncode) # 42
 
-# Read returncode of finished sandbox
-# Terminate sends a SIGKILL, code 137
+# Read the Sandbox's exit code once it has terminated
 await sb.terminate.aio(wait=True)
-print(sb.returncode) # 137
+status = await sb.status.aio()
+print(status.exit_code)
 ```
 
 {/片段}
@@ -714,10 +330,10 @@ const p = await sb.exec(["sh", "-c", "exit 42"]);
 const returnCode = await p.wait();
 console.log(returnCode); // 42
 
-// Read returncode of finished sandbox
-// Terminate sends a SIGKILL, code 137
-const returnCodeSb = await sb.terminate({ wait: true });
-console.log(returnCodeSb); // 137
+// Read the Sandbox's exit code once it has terminated
+await sb.terminate({ wait: true });
+const status = await sb.status();
+console.log(status.exitCode);
 ```
 
 {/片段}
@@ -729,13 +345,15 @@ sb, _ := mc.Sandboxes.Create(ctx, app, image, nil)
 
 // Read returncode of individual process
 p, _ := sb.Exec(ctx, []string{"sh", "-c", "exit 42"}, nil)
-returnCode, _ := p.Wait(ctx)
+returnCode, _ := p.Wait(ctx, nil)
 fmt.Println(returnCode) // 42
 
-// Read returncode of finished sandbox
-// Terminate sends a SIGKILL, code 137
-returnCodeSb, _ := sb.Terminate(ctx, &modal.SandboxTerminateParams{Wait: true})
-fmt.Println(returnCodeSb) // 137
+// Read the Sandbox's exit code once it has terminated
+sb.Terminate(ctx, &modal.SandboxTerminateParams{Wait: true})
+status, _ := sb.Status(ctx, nil)
+if status.ExitCode != nil {
+	fmt.Println(*status.ExitCode)
+}
 ```
 
 {/片段} </CodeTabs>
@@ -998,8 +616,8 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 ## 从其他代码引用沙箱
 
 如果您有正在运行的沙箱，则可以使用 `from_id` 方法引用它。这会返回一个
-惰性句柄，在第一个操作之前不执行任何网络 I/O。在Python中，
-沙箱的`returncode`是`None`，直到调用`.poll()`或`.wait()`。
+惰性句柄，在第一个操作之前不执行任何网络 I/O。检查
+无论沙盒是否仍在运行，请调用 [`Sandbox.status()`](/docs/guide/sandbox-lifecycle#states)。
 
 <CodeTabs>
   {#snippet python()}
@@ -1065,7 +683,9 @@ stdout, err := io.ReadAll(p.Stdout)
 fmt.Println(string(stdout))
 ```
 
-{/片段} </CodeTabs>一个常见的用例是保持沙箱池可用于执行任务
+{/片段} </CodeTabs>
+
+一个常见的用例是保持沙箱池可用于执行任务
 当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
 重用它们，在使用它们的任何函数中关闭`object_id`。
 
@@ -1075,7 +695,7 @@ fmt.Println(string(stdout))
 一次只有一个“正在运行”的沙箱可以使用给定名称。请注意，关联的应用程序必须是
 已部署的应用程序。一旦沙箱完全停止运行，其名称就可以重复使用。
 一些应用程序发现沙箱名称对于确保不超过一个沙箱是有用的。
-每个资源或项目运行。 If a Sandbox with the given name is already running, `create()`
+每个资源或项目运行。如果给定名称的沙箱已经在运行，`create()`
 会引发错误。
 
 <CodeTabs>
@@ -1123,8 +743,8 @@ sb2, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 
 {/片段} </CodeTabs>
 
-A named Sandbox may be fetched from a deployed App using `from_name()` *but only
-如果沙盒当前正在运行*。 If no running Sandbox is found, `from_name()` will raise
+可以使用 `from_name()` *但只能从已部署的应用程序中获取指定的沙箱
+如果沙盒当前正在运行*。如果没有找到正在运行的沙箱，`from_name()`将引发
 一个错误。
 
 <CodeTabs>
@@ -1340,7 +960,7 @@ for sandbox := range it {
 不需要自己管理它们。
 
 但是，如果您的客户管理大量沙箱，您可以释放
-通过在沙盒上调用`detach()`来急切地获取这些资源。这永久
+通过调用沙箱上的`detach()`来急切地获取这些资源。这永久
 关闭该句柄的所有连接并阻止它打开新的连接。
 分离不会终止或以其他方式影响远程沙箱；仅此而已
 清理客户端资源。

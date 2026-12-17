@@ -90,7 +90,7 @@ Container arguments (`volumes` and `secrets`) from later calls replace earlier v
 <Parameter name="retries" type="int | Retries | None" defaultValue="None" description="Retry policy or count for invocations." />
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Cap on concurrently running containers for this Cls configuration." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Extra idle containers kept warm while the Function is active." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds a container may stay idle before scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 <Parameter name="timeout" type="int | None" defaultValue="None" description="Function timeout in seconds." />
 <Parameter name="region" type="str | Sequence[str] | None" defaultValue="None" description="One region or a list of regions to schedule on." />
 <Parameter name="cloud" type="str | None" defaultValue="None" description="Cloud provider (for example ``aws``, ``gcp``, ``oci``, or ``auto``)." />

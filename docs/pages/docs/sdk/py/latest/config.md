@@ -5,15 +5,21 @@ Modal client configuration.
 Configuration values are read from the active profile in `.modal.toml`. Each
 setting can be overridden by an environment variable named `MODAL_<SETTING>`.
 
-Client processes can authenticate in two ways:
+Client processes can authenticate in four ways:
 
 1. Modal API tokens use `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`. The
    `modal token set` command stores these values in `.modal.toml`.
-2. Third-party OAuth integrations typically inject `MODAL_OAUTH_REFRESH_TOKEN`,
+2. An access token uses `MODAL_ACCESS_TOKEN`. The client sends it
+   as-is and does not renew it.
+3. A workload with an OIDC identity token uses `MODAL_OIDC_TOKEN_FILE`, the
+   path of a file holding the token, and `MODAL_OIDC_TRUST_ID`, the OIDC trust
+   that accepts it. The client exchanges the token for a short-lived access token
+   and renews it before it expires.
+4. Third-party OAuth integrations typically inject `MODAL_OAUTH_REFRESH_TOKEN`,
    `MODAL_OAUTH_CLIENT_ID`, and `MODAL_OAUTH_JWT_KEY` (an unencrypted RSA private
    key in PEM) into the process.
 
-The two authentication methods cannot be combined, and all values for the
+These authentication methods cannot be combined, and all values for the
 selected method must be provided.
 
 ## .modal.toml
@@ -93,6 +99,21 @@ Other possible configuration options are:
   return stored keys or values (e.g. `Dict.get`, `Dict.keys`, `Queue.get`) raise an
   error, since those are always pickled. Operations that only store or look up
   keys and values (e.g. `Dict.put`, `Dict.contains`, `Queue.put`) still work.
+
+## TLS certificate trust
+
+The Python SDK and CLI use the bundled certifi roots for Modal API and HTTPS
+data transfer requests. If your network uses a TLS-inspecting proxy, set one
+or both of these environment variables before starting the SDK or CLI:
+
+* `MODAL_EXTRA_CA_CERT_FILE`: path to a PEM file containing one or more
+  additional CA certificates.
+* `MODAL_EXTRA_CA_CERT_DIR`: path to a directory of PEM CA certificates
+  indexed by OpenSSL subject hash (run `openssl rehash /path/to/certs`).
+
+You can also set `extra_ca_cert_file` and `extra_ca_cert_dir` in your
+`.modal.toml` profile. Environment variables take precedence. These settings
+add to the bundled certifi roots.
 
 ## Meta-configuration
 

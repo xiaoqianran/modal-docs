@@ -63,7 +63,7 @@ HTTPS 路由总是解密流量，这需要策略
 **参数**
 
 <Parameter name="domains" type="Sequence[str]" description="Domains to match. A ⟦T29⟧ prefix matches subdomains at any depth but not the domain itself: ⟦T30⟧ matches ⟦T31⟧ and ⟦T32⟧, not ⟦T33⟧. A bare ⟦T34⟧ matches all domains." />
-<Parameter name="header_replacements" type="Sequence[OutboundHeaderReplacement] | None" defaultValue="None" description="Headers to set on matching requests, in public beta. Each entry is a dict with a ⟦T35⟧ key (header name -&gt; value template) and an optional ⟦T36⟧ key: a named Secret (e.g. from ⟦T37⟧) whose keys the header values may reference. Each header is set on every matching request, so the request has exactly one header with that name and the given value. Copies the request already has are removed, whatever their case, and the header is added if the request has none. A route can set each header name only once, ignoring case." />
+<Parameter name="header_replacements" type="Sequence[OutboundHeaderReplacement] | None" defaultValue="None" description="Headers to set on matching requests, in public beta. Each entry is a dict with a ⟦T35⟧ key (header name -&gt; value template) and an optional ⟦T36⟧ key: a Secret whose keys the header values may reference. A named Secret (e.g. from ⟦T37⟧) is looked up when the policy is applied. The values of a Secret from ⟦T38⟧ are sent with the policy and aren&#x27;t stored. Persistent Sandboxes and Sandboxes with a GPU or PTY don&#x27;t support them. Each header is set on every matching request, so the request has exactly one header with that name and the given value. Copies the request already has are removed, whatever their case, and the header is added if the request has none. A route can set each header name only once, ignoring case." />
 
 **使用**
 
@@ -88,7 +88,7 @@ ip(cls, *, cidrs)
 
 **参数**
 
-<Parameter name="cidrs" type="Sequence[str]" description="CIDR ranges to match, e.g. ⟦T39⟧." />
+<Parameter name="cidrs" type="Sequence[str]" description="CIDR ranges to match, e.g. ⟦T40⟧." />
 
 ## 任意
 

@@ -12,7 +12,7 @@ class Environment(modal.object.Object)
 hydrate(self, client=None)
 ```
 
-将本地对象与其在 Modal 服务器上的身份同步。
+将本地对象与其在 Modal 服务器上的标识同步。
 
 很少需要显式调用此方法，因为大多数操作
 需要时会懒洋洋地补充水分。主要用例是当您需要时
@@ -118,9 +118,9 @@ update(self, *, users=None, service_users=None)
 ```
 
 更新用户和服务用户的环境角色。
-每个角色都是“贡献者”、“查看者”或“无访问权限”之一。服务用户可以是
-在任何环境中分配角色，而工作区成员只能分配一个角色
-在受限环境中的作用。
+每个角色都是“贡献者”、“查看者”、“无访问权限”或定义的自定义角色的名称
+在工作区中。可以在任何环境中为服务用户分配角色，而工作区
+只能在受限环境中为成员分配角色。
 
 **示例：**
 
@@ -128,7 +128,7 @@ update(self, *, users=None, service_users=None)
 env = modal.Environment.from_name("my-restricted-env")
 env.roles.update(
     users={"alice": "contributor", "bob": "viewer"},
-    service_users={"alice-bot": "contributor"},
+    service_users={"alice-bot": "contributor", "ops-bot": "function-caller"},
 )
 ```
 
@@ -152,15 +152,15 @@ list(self)
 [`App.info()`](https://modal.com/docs/sdk/py/latest/App#info),
 [`App.logs`](https://modal.com/docs/sdk/py/latest/App#logs)，以及
 [`Sandbox.create()`](https://modal.com/docs/sdk/py/latest/Sandbox#create)。列出应用程序不会创建
-应用程序。
-
-**使用**
+应用程序。**使用**
 
 ```python notest
 environment = modal.Environment.from_name("prod")
 apps = environment.apps.list()
 print([app.name for app in apps])
-```## 来自\_context
+```
+
+## 来自\_context
 
 ```python
 from_context(*, client=None)
@@ -236,7 +236,7 @@ summary(self, cycle=None)
 
 与类似的 `Workspace.billing.summary()` 不同，此 API 仅发出计量成本
 信息。这是因为由于积分、免费存储等而导致的账单调整是
-应用在工作空间级别，因此不能归因于各个环境。
+应用在工作空间级别，因此不能归因于单个环境。
 
 **参数**
 

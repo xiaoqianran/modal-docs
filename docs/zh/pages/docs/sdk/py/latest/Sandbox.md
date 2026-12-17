@@ -1,6 +1,6 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 沙箱
+# 沙盒
 
 ```python
 class Sandbox(modal.object.Object)
@@ -56,10 +56,10 @@ Sandbox对应的容器将被异步创建。
 <Parameter name="memory" type="int | tuple[int, int] | None" defaultValue="None" description="Specify, in MiB, a memory request which is the minimum memory required. Or, pass (request, limit) to additionally specify a hard limit in MiB. Modal Sandboxes support bursting above the memory request, so most users don&#x27;t need to specify a request." />
 <Parameter name="runtime" type="SandboxRuntime | None" defaultValue="None" description="Runtime under which the Sandbox executes, or None to let Modal pick." />
 <Parameter name="block_network" type="bool" defaultValue="False" description="Whether to block network access." />
-<Parameter name="outbound_cidr_allowlist" type="Sequence[str] | None" defaultValue="None" description="Deprecated: use ⟦T60⟧ with a ⟦T61⟧ route. List of CIDRs the sandbox is allowed to access. If None, all CIDRs are allowed." />
-<Parameter name="outbound_domain_allowlist" type="Sequence[str] | None" defaultValue="None" description="Deprecated: use ⟦T62⟧ with a ⟦T63⟧ route, or a ⟦T64⟧ route for HTTPS-specific features. List of domain names the sandbox is allowed to access. Supports wildcard prefixes (`⟦T65⟧⟦T66⟧⟦T67⟧` allows all domains." />
-<Parameter name="outbound_policy" type="_OutboundPolicy | None" defaultValue="None" description="Routes that control which outbound network traffic from the Sandbox is allowed. HTTPS routes can also set headers on matching requests, with values from named Secrets that are never visible inside the Sandbox. See ⟦T68⟧. Cannot be combined with ⟦T69⟧, ⟦T70⟧, ⟦T71⟧ or ⟦T72⟧. Can be replaced later with ⟦T73⟧." />
-<Parameter name="_experimental_outbound_policy" type="_ExperimentalOutboundPolicy | None" defaultValue="None" description="Deprecated, and removed in modal 1.8.0: use ⟦T74⟧ with ⟦T75⟧ routes. Configuration for replacing headers in outbound HTTPS requests from the Sandbox. See ⟦T76⟧." />
+<Parameter name="outbound_cidr_allowlist" type="Sequence[str] | None" defaultValue="None" description="Deprecated: use ⟦T70⟧ with a ⟦T71⟧ route. List of CIDRs the sandbox is allowed to access. If None, all CIDRs are allowed." />
+<Parameter name="outbound_domain_allowlist" type="Sequence[str] | None" defaultValue="None" description="Deprecated: use ⟦T72⟧ with a ⟦T73⟧ route, or a ⟦T74⟧ route for HTTPS-specific features. List of domain names the sandbox is allowed to access. Supports wildcard prefixes (`⟦T75⟧⟦T76⟧⟦T77⟧` allows all domains." />
+<Parameter name="outbound_policy" type="_OutboundPolicy | None" defaultValue="None" description="Routes that control which outbound network traffic from the Sandbox is allowed. HTTPS routes can also set headers on matching requests, with values from named Secrets that are never visible inside the Sandbox. See ⟦T78⟧. Cannot be combined with ⟦T79⟧, ⟦T80⟧, ⟦T81⟧ or ⟦T82⟧. Can be replaced later with ⟦T83⟧." />
+<Parameter name="_experimental_outbound_policy" type="_ExperimentalOutboundPolicy | None" defaultValue="None" description="Deprecated, and removed in modal 1.8.0: use ⟦T84⟧ with ⟦T85⟧ routes. Configuration for replacing headers in outbound HTTPS requests from the Sandbox. See ⟦T86⟧." />
 <Parameter name="inbound_cidr_allowlist" type="Sequence[str] | None" defaultValue="None" description="List of CIDRs allowed to connect inbound to the sandbox (encrypted tunnels and connection tokens). If None, all CIDRs are allowed." />
 <Parameter name="volumes" type="dict[str | os.PathLike, _Volume | _CloudBucketMount]" defaultValue="&#123;&#125;" description="Mount points for Modal Volumes and CloudBucketMounts." />
 <Parameter name="pty" type="bool" defaultValue="False" description="Enable a PTY for the Sandbox entrypoint command. When enabled, all output (stdout and stderr from the process) is multiplexed into stdout, and the stderr stream is effectively empty." />
@@ -70,11 +70,11 @@ Sandbox对应的容器将被异步创建。
 <Parameter name="include_oidc_identity_token" type="bool" defaultValue="False" description="If True, the sandbox will receive a MODAL_IDENTITY_TOKEN env var for OIDC-based auth." />
 <Parameter name="readiness_probe" type="Probe | None" defaultValue="None" description="Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts." />
 <Parameter name="verbose" type="bool" defaultValue="False" description="Enable verbose logging for sandbox operations." />
-<Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options to pass to the sandbox. For persistent Sandboxes, ⟦T77⟧ sets how long, in seconds, running exec commands may finish when the Sandbox pauses at its session or idle timeout. New exec commands are refused meanwhile. Defaults to 60." />
+<Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options to pass to the sandbox." />
 <Parameter name="_experimental_enable_snapshot" type="bool" defaultValue="False" description="Enable memory snapshots." />
 <Parameter name="client" type="_Client | None" defaultValue="None" description="Modal Client to use for the sandbox." />
 <Parameter name="environment_name" type="str | None" defaultValue="None" description="*DEPRECATED* Optionally override the default environment" />
-<Parameter name="pty_info" type="api_pb2.PTYInfo | None" defaultValue="None" description="*DEPRECATED* Use ⟦T78⟧ instead. ⟦T79⟧ will override ⟦T80⟧." />
+<Parameter name="pty_info" type="api_pb2.PTYInfo | None" defaultValue="None" description="*DEPRECATED* Use ⟦T87⟧ instead. ⟦T88⟧ will override ⟦T89⟧." />
 <Parameter name="cidr_allowlist" type="Sequence[str] | None" defaultValue="None" description="*DEPRECATED* Use outbound_cidr_allowlist instead." />
 
 **退货**
@@ -125,8 +125,8 @@ from_name(app_name, name, *, environment_name=None, include_terminated=False,
 <Parameter name="app_name" type="str" description="Name of the deployed app to look up the sandbox under." />
 <Parameter name="name" type="str" description="Sandbox name to resolve." />
 <Parameter name="environment_name" type="str | None" defaultValue="None" description="Optional environment name for the lookup; defaults to the configured environment." />
-<Parameter name="include_terminated" type="bool" defaultValue="False" description="If set to ⟦T88⟧ and no Sandbox with the name is currently running, the most recent terminated Sandbox will be returned instead." />
-<Parameter name="client" type="_Client | None" defaultValue="None" description="Modal client to use for the RPC; defaults to ⟦T89⟧ when omitted." />
+<Parameter name="include_terminated" type="bool" defaultValue="False" description="If set to ⟦T97⟧ and no Sandbox with the name is currently running, the most recent terminated Sandbox will be returned instead." />
+<Parameter name="client" type="_Client | None" defaultValue="None" description="Modal client to use for the RPC; defaults to ⟦T98⟧ when omitted." />
 
 **退货**
 
@@ -143,8 +143,8 @@ from_id(cls, sandbox_id, client=None)
 
 根据先前创建的 Sandbox 的 id 构造 Sandbox 句柄。
 
-此操作不会运行沙箱的任何服务器端验证或状态检查。
-沙箱对象的 ID 可以使用 `.object_id` 访问。
+此操作不会运行沙盒的任何服务器端验证或状态检查。
+可以使用`.object_id`访问沙箱对象的ID。
 
 **参数**
 
@@ -176,10 +176,17 @@ set_tags(self, tags, *, client=None)
 在沙盒上设置标签（键值对）。标签可用于过滤`Sandbox.list`中的结果。
 设置标签会替换沙箱的整个标签集；传递一个空字典会清除所有标签。
 
+标签只能在沙箱运行时设置。一旦沙箱终止，
+它的标签仍然可以用`get_tags`读取，但不能再更改。
+
 **参数**
 
 <Parameter name="tags" type="dict[str, str]" description="Tag names and values to set on this sandbox." />
 <Parameter name="client" type="_Client | None" defaultValue="None" description="Deprecated. Prefer setting the client when creating or re-attaching to the sandbox." />
+
+**加薪**
+
+* `ConflictError`：如果沙盒已经终止。
 
 ## 设置出站策略
 
@@ -189,19 +196,19 @@ set_outbound_policy(self, outbound_policy)
 
 替换正在运行的沙箱的出站策略。
 
-新策略取代了沙盒的整个出站网络配置：`outbound_policy`
-它是用其 `outbound_cidr_allowlist` 和 `outbound_domain_allowlist` 创建或最后设置的，并且
-它的`_experimental_outbound_policy`。 `inbound_cidr_allowlist` 不变。成立
+新策略替换了沙盒的整个出站网络配置：`outbound_policy`
+它是用其 `outbound_cidr_allowlist` 和 `outbound_domain_allowlist` 创建或最后设置的，并且它是`_experimental_outbound_policy`。 `inbound_cidr_allowlist` 不变。成立
 新策略不允许的连接将被终止。
 
-`allow_tls_decryption`在沙箱创建时就被修复了，所以新策略必须保留它：`True` 如果沙箱是使用允许 TLS 解密的 `outbound_policy` 创建的，或者使用
+`allow_tls_decryption`在沙盒创建时就被修复了，所以新策略必须保留它：
+`True` 如果沙箱是使用允许 TLS 解密的 `outbound_policy` 创建的，或者使用
 `_experimental_outbound_policy`，`False` 否则。
 
 使用 `block_network=True` 创建的沙箱失败。一旦设置了沙箱的出站策略
 这样，其出站允许列表和实验性出站策略就无法再更新，并且无法再更新。
 不再是内存快照。
 
-如果沙盒仍在启动，则会等待大约一分钟。一个已经完成的沙盒
+如果沙盒仍在启动，则会等待大约一分钟。一个已经完成的沙箱
 无法更新。每个沙箱的更新速率受到限制。
 
 **参数**
@@ -218,35 +225,37 @@ snapshot_filesystem(self, timeout=55, *, ttl=30 * 24 * 3600)
 
 **参数**
 
-<Parameter name="timeout" type="int" defaultValue="55" description="Maximum time in seconds to wait for the snapshot operation. If the snapshot does not return within that window, the call is cancelled and ⟦T107⟧ is raised." />
-<Parameter name="ttl" type="int | None" defaultValue="30 * 24 * 3600" description="The resulting Image is retained for ⟦T108⟧ seconds (default: 30 days). Pass ⟦T109⟧ to retain the image indefinitely." />
+<Parameter name="timeout" type="int" defaultValue="55" description="Maximum time in seconds to wait for the snapshot operation. If the snapshot does not return within that window, the call is cancelled and ⟦T118⟧ is raised." />
+<Parameter name="ttl" type="int | None" defaultValue="30 * 24 * 3600" description="The resulting Image is retained for ⟦T119⟧ seconds (default: 30 days). Pass ⟦T120⟧ to retain the image indefinitely." />
 
 **退货**
+
 一个 [`Image`](https://modal.com/docs/sdk/py/latest/Image) 对象，可用于生成新对象
 具有相同文件系统的沙箱。
 
 ##挂载\_image
 
 ```python
-mount_image(self, path, image, *, _experimental_encryption_key=None)
+mount_image(self, path, image, *, encryption_key=None,
+    _experimental_encryption_key=None)
 ```
 
 将镜像挂载到正在运行的沙箱中的指定路径。
 
 `path` 应该是一个**不是**根路径（`/`）的目录。如果路径不存在
 它将被创建。如果存在且包含数据，则替换之前的目录
-由山。
-
-`image`参数支持任何具有对象ID的图像，包括：
+由山。`image`参数支持任何具有对象ID的图像，包括：
 
 * 使用`image.build()`构建的图像
-* 通过 ID 引用的图像，例如`Image.from_id(...)`* 文件系统/目录快照，例如由`.snapshot_directory()`或`.snapshot_filesystem()`创建
+* 通过 ID 引用的图像，例如`Image.from_id(...)`
+* 文件系统/目录快照，例如由`.snapshot_directory()`或`.snapshot_filesystem()`创建
 * 使用`Image.from_scratch()`创建的空图像
 
 **参数**
 
-<Parameter name="path" type="PurePosixPath | str" description="Absolute mount point directory inside the sandbox (not ⟦T119⟧)." />
-<Parameter name="image" type="_Image" description="Image to mount at ⟦T120⟧ (must be built, referenced by ID, or snapshot-based as described above)." />
+<Parameter name="path" type="PurePosixPath | str" description="Absolute mount point directory inside the sandbox (not ⟦T130⟧)." />
+<Parameter name="image" type="_Image" description="Image to mount at ⟦T131⟧ (must be built, referenced by ID, or snapshot-based as described above)." />
+<Parameter name="encryption_key" type="bytes | None" defaultValue="None" description="Customer-supplied key used to decrypt the Image, if it was encrypted with one." />
 
 **使用**
 
@@ -268,7 +277,7 @@ unmount_image(self, path)
 从正在运行的沙箱中卸载以前安装的映像。
 
 `path` 必须是传递给 `.mount_image()` 的确切安装点。
-卸载后，该路径下的底层沙箱文件系统变为
+卸载后，该路径下的底层沙盒文件系统变为
 再次可见。
 
 **参数**
@@ -279,19 +288,20 @@ unmount_image(self, path)
 
 ```python
 snapshot_directory(self, path, *, timeout=55, ttl=30 * 24 * 3600,
-    _experimental_encryption_key=None)
+    encryption_key=None, _experimental_encryption_key=None)
 ```
-
 对正在运行的沙箱中的目录进行快照，用其内容创建一个新图像。
 
 `timeout` 如果快照未在该窗口内返回，则调用被取消
 并且`modal.exception.TimeoutError`升高。
+
 `ttl` 生成的图像保留 `ttl` 秒（默认值：30 天）
 通过`ttl=None`无限期保留图像。
 
 **参数**
 
 <Parameter name="path" type="PurePosixPath | str" description="Absolute path of the directory inside the sandbox to snapshot." />
+<Parameter name="encryption_key" type="bytes | None" defaultValue="None" description="Customer-supplied key used to encrypt the snapshot. Omit to use Modal-managed encryption." />
 
 **退货**
 
@@ -326,9 +336,7 @@ wait(self, raise_on_termination=True)
 wait_until_ready(self, *, timeout=300)
 ```
 
-等待沙盒准备就绪。
-
-一旦探针通过，带有就绪探针的沙箱就准备好了；
+等待沙盒准备就绪。一旦探针通过，带有就绪探针的沙箱就准备好了；
 没有沙箱的沙箱一旦启动就准备好了。
 
 **参数**
@@ -353,8 +361,10 @@ sandbox.wait_until_ready()
 tunnels(self, timeout=50)
 ```
 
-获取沙箱的隧道元数据。注意：在客户端 [v0.64.153](https://modal.com/docs/sdk/py/changelog#064153-2024-09-30) 之前，此
-返回`TunnelData`对象的列表。
+获取沙箱的隧道元数据。
+
+注意：在客户端 [v0.64.153](https://modal.com/docs/sdk/py/changelog#064153-2024-09-30) 之前，此
+返回 `TunnelData` 对象的列表。
 
 **参数**
 
@@ -375,7 +385,6 @@ create_connect_token(self, user_metadata=None, port=8080)
 ```
 
 创建用于与沙箱建立 HTTP 连接的令牌。
-
 接受可选的 user\_metadata 字符串或字典来与令牌关联。这个元数据
 将请求转发到沙箱时，将由代理添加到标头中。
 还接受请求将被路由到的端口。
@@ -384,6 +393,7 @@ create_connect_token(self, user_metadata=None, port=8080)
 
 <Parameter name="user_metadata" type="str | dict[str, Any] | None" defaultValue="None" description="Optional JSON-serializable metadata or string stored with the connect token." />
 <Parameter name="port" type="int" defaultValue="8080" description="Optional container port that requests are routed to when using this token." />
+
 **退货**
 
 用于通过 HTTP 连接到沙箱的 URL 和令牌凭据。
@@ -427,11 +437,66 @@ terminate(self, *, wait=False)
 
 ```python
 poll(self)
-```检查沙盒是否已完成运行。
+```
+
+检查沙盒是否已完成运行。
 
 **退货**
 
 `None` 如果沙盒仍在运行，否则退出代码。
+
+## 状态
+
+```python
+status(self)
+```
+
+获取沙箱生命周期状态的快照。
+
+首选返回的 `SandboxStatus` 上的谓词（`is_running` 和
+`terminated_with_error`) 用于生命周期决策。检查特定状态或终止
+原因，将`state`或`termination_reason`与`==`进行比较；他们持有最接近的值
+客户端识别的版本。对于显示和记录，请使用 `state_name` 和
+`termination_reason_name`，其保存的值与报告的完全相同。
+
+**退货**
+
+沙盒当前的`SandboxStatus`。
+
+**使用**
+
+```py notest
+status = sb.status()
+if status.termination_reason == modal.types.SandboxTerminationReason.PREEMPTED:
+    sb = modal.Sandbox.create(...)  # Retry on a new host
+```
+
+## 进程
+
+```python
+processes: ProcessManager
+```
+
+访问过程以`Sandbox.exec()`开始。
+
+### 进程.get
+
+```python
+get(self, process_id, *, text=True)
+```
+
+恢复此沙箱中以`Sandbox.exec()`启动的进程。
+
+进程退出后最多可以恢复 600 秒，只要
+因为沙箱仍在运行。
+
+Stdout 和 stderr 默认为文本模式。设置 `text=False` 来读取字节。保存沙箱的`object_id`和`process.object_id`的进程ID
+当你开始这个过程时。在另一个程序中，使用保存的 ID：
+
+```python notest
+sandbox = modal.Sandbox.from_id(saved_sandbox_id)
+process = sandbox.processes.get(saved_process_id)
+```
 
 ## 执行
 
@@ -456,10 +521,10 @@ exec(self, *args, stdout=StreamType.PIPE, stderr=StreamType.PIPE, timeout=None,
 <Parameter name="env" type="dict[str, str | None] | None" defaultValue="None" description="Environment variables to set during command execution." />
 <Parameter name="secrets" type="Collection[_Secret] | None" defaultValue="None" description="Secrets to inject as environment variables during command execution." />
 <Parameter name="text" type="bool" defaultValue="True" description="If True, decode streams as text; if False, yield bytes." />
-<Parameter name="bufsize" type="Literal[-1, 1]" defaultValue="-1" description="Control line-buffered output. `⟦T136⟧⟦T137⟧⟦T138⟧⟦T139⟧⟦T140⟧` is True)." />
+<Parameter name="bufsize" type="Literal[-1, 1]" defaultValue="-1" description="Control line-buffered output. `⟦T161⟧⟦T162⟧⟦T163⟧⟦T164⟧⟦T165⟧` is True)." />
 <Parameter name="pty" type="bool" defaultValue="False" description="Enable a PTY for the command. When enabled, all output (stdout and stderr from the process) is multiplexed into stdout, and the stderr stream is effectively empty." />
-<Parameter name="_pty_info" type="api_pb2.PTYInfo | None" defaultValue="None" description="*DEPRECATED* Use ⟦T141⟧ instead. ⟦T142⟧ will override ⟦T143⟧." />
-<Parameter name="pty_info" type="api_pb2.PTYInfo | None" defaultValue="None" description="*DEPRECATED* Use ⟦T144⟧ instead. ⟦T145⟧ will override ⟦T146⟧." />
+<Parameter name="_pty_info" type="api_pb2.PTYInfo | None" defaultValue="None" description="*DEPRECATED* Use ⟦T166⟧ instead. ⟦T167⟧ will override ⟦T168⟧." />
+<Parameter name="pty_info" type="api_pb2.PTYInfo | None" defaultValue="None" description="*DEPRECATED* Use ⟦T169⟧ instead. ⟦T170⟧ will override ⟦T171⟧." />
 
 **退货**
 
@@ -473,13 +538,77 @@ for line in process.stdout:
     print(line)
 ```
 
+## 活动
+
+```python
+events: SandboxEvents
+```
+
+用于在沙箱中获取 exec、TCP 和 HTTP 活动的命名空间。
+
+### events.fetch
+
+```python
+fetch(self, *, since=None, until=None, event_type=None, event_state=None)
+```
+获取某个时间范围内的沙箱事件，最早的事件在前。
+
+每个结果都反映了事件在获取时的最新已知状态。
+最近发生的事件可能还没有出现。
+
+事件对应于命令执行、HTTP 请求或 TCP 连接。
+Exec 事件仅捕获传递给 `.exec(...)` 的第一个命令。 HTTP 路径不包括查询字符串。
+
+**参数**
+
+<Parameter name="since" type="datetime | None" defaultValue="None" description="Start date to fetch events from, inclusive. Must be in UTC or timezone-naive, which is interpreted as local time. Defaults to when the Sandbox was created." />
+<Parameter name="until" type="datetime | None" defaultValue="None" description="Defaults to current date if None. Must be in UTC or timezone-naive, which is interpreted as local time." />
+<Parameter name="event_type" type="Literal[&quot;exec&quot;, &quot;tcp&quot;, &quot;http&quot;] | None" defaultValue="None" description="Filter to ⟦T175⟧, ⟦T176⟧, or ⟦T177⟧. If None, include all types." />
+<Parameter name="event_state" type="Literal[&quot;in_progress&quot;, &quot;completed&quot;] | None" defaultValue="None" description="Filter to ⟦T178⟧ or ⟦T179⟧. By default, include both." />
+
+**使用**
+
+```python notest
+from datetime import UTC, datetime, timedelta
+
+sb = modal.Sandbox.from_id("sb-...")
+for event in sb.events.fetch(
+    since=datetime.now(UTC) - timedelta(hours=1),
+    event_type="exec",
+    event_state="completed",
+):
+    if event.type == "exec":
+        print(event.command, event.exit_code)
+```
+
+### events.tail
+
+```python
+tail(self, count=100, *, event_type=None, event_state=None)
+```
+
+获取最多 `count` 的最新匹配沙盒事件，最旧的在前。
+
+**参数**
+
+<Parameter name="count" type="int" defaultValue="100" description="Maximum number of events to return, between 1 and 1,000." />
+<Parameter name="event_type" type="Literal[&quot;exec&quot;, &quot;tcp&quot;, &quot;http&quot;] | None" defaultValue="None" description="Filter to ⟦T181⟧, ⟦T182⟧, or ⟦T183⟧. If None, include all types." />
+<Parameter name="event_state" type="Literal[&quot;in_progress&quot;, &quot;completed&quot;] | None" defaultValue="None" description="Filter to ⟦T184⟧ or ⟦T185⟧. By default, include both." />
+
+**使用**
+
+```python notest
+sb = modal.Sandbox.from_id("sb-...")
+for event in sb.events.tail(10, event_type="http"):
+    if event.type == "http":
+        print(event.method, event.path, event.status_code)
+```
+
 ## 文件系统
 
 ```python
 filesystem: SandboxFilesystem
-```
-
-沙箱文件系统 API 的命名空间。
+```沙箱文件系统 API 的命名空间。
 
 ### filesystem.copy\_from\_local
 
@@ -488,6 +617,7 @@ copy_from_local(self, local_path, remote_path)
 ```
 
 将本地文件复制到沙箱中。
+
 `remote_path` 必须是沙盒中文件的绝对路径。
 如果需要，会创建 `remote_path` 的父目录。
 如果远程文件已存在，则将其覆盖。
@@ -501,7 +631,7 @@ copy_from_local(self, local_path, remote_path)
 
 * `SandboxFilesystemNotADirectoryError`：`remote_path`的父路径组件不是目录。
 * `SandboxFilesystemIsADirectoryError`: `remote_path` 指向一个目录。
-* `SandboxFilesystemPermissionError`：沙盒中的写入权限被拒绝。
+* `SandboxFilesystemPermissionError`：沙箱中的写入权限被拒绝。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
 * `FileNotFoundError`: `local_path` 不存在。
 * `IsADirectoryError`: `local_path` 是一个目录。
@@ -522,9 +652,11 @@ sandbox.filesystem.copy_from_local(local_path, "/tmp/hello.txt")
 
 ```python
 copy_to_local(self, remote_path, local_path)
-```将文件从沙箱复制到本地路径。
+```
 
-`remote_path` 必须是沙盒中文件的绝对路径。
+将文件从沙盒复制到本地路径。
+
+`remote_path` 必须是沙箱中文件的绝对路径。
 如果需要，会创建 `local_path` 的父目录。
 如果本地文件已存在，则覆盖该文件。
 
@@ -538,11 +670,10 @@ copy_to_local(self, remote_path, local_path)
 * `SandboxFilesystemNotFoundError`: 远程路径不存在。
 * `SandboxFilesystemIsADirectoryError`：远程路径指向一个目录。
 * `SandboxFilesystemFileTooLargeError`：文件超出读取大小限制。
-* `SandboxFilesystemPermissionError`：沙箱中的读取权限被拒绝。
-* `SandboxFilesystemError`：命令因任何其他原因失败。
-* `IsADirectoryError`: `local_path` 指向一个目录。
+* `SandboxFilesystemPermissionError`：沙箱中的读取权限被拒绝。* `SandboxFilesystemError`：命令因任何其他原因失败。
+* `IsADirectoryError`: `local_path` points to a directory.
 * `NotADirectoryError`：`local_path` 父级的组件不是目录。
-* `PermissionError`：不允许书写`local_path`。
+* `PermissionError`：不允许写入`local_path`。
 
 **使用**
 
@@ -587,25 +718,25 @@ for entry in entries:
 ```python
 make_directory(self, remote_path, *, create_parents=True)
 ```
-
 在沙箱中创建一个新目录。
 
-`remote_path` 必须是沙盒中的绝对路径。当`create_parents`为`True`（默认）时，将创建任何缺失的父目录，并且调用
+`remote_path` 必须是沙盒中的绝对路径。
+
+当`create_parents`为`True`（默认）时，将创建任何缺失的父目录，并且调用
 幂等（如果目录已存在，则静默成功）。当`create_parents`为`False`时，
 直接父目录必须已存在，并且路径不得已存在。
 
 **参数**
 
 <Parameter name="remote_path" type="str" description="Absolute path of the directory to create in the Sandbox." />
-<Parameter name="create_parents" type="bool" defaultValue="True" description="When `⟦T186⟧`, create missing parents and succeed if the directory already exists." />
+<Parameter name="create_parents" type="bool" defaultValue="True" description="When `⟦T223⟧`, create missing parents and succeed if the directory already exists." />
 
 **加薪**
 
 * `SandboxFilesystemNotFoundError`：父目录不存在，`create_parents`为假。
 * `SandboxFilesystemPathAlreadyExistsError`: 路径已存在。
 * `SandboxFilesystemNotADirectoryError`：路径组件不是目录。
-* `SandboxFilesystemPermissionError`：不允许创作。
-* `InvalidError`：安装座不支持该操作。
+* `SandboxFilesystemPermissionError`：不允许创建。* `InvalidError`：安装座不支持该操作。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
 
 **使用**
@@ -613,6 +744,7 @@ make_directory(self, remote_path, *, create_parents=True)
 ```python fixture:sandbox
 sandbox.filesystem.make_directory("/tmp/a/b/c")
 ```
+
 ### 文件系统.read\_bytes
 
 ```python
@@ -621,7 +753,7 @@ read_bytes(self, remote_path)
 
 从沙盒中读取文件并以字节形式返回其内容。
 
-`remote_path` 必须是沙箱中文件的绝对路径。
+`remote_path` 必须是沙盒中文件的绝对路径。
 
 **参数**
 
@@ -646,14 +778,15 @@ sandbox.filesystem.write_bytes(b"Hello, world!\n", "/tmp/hello.bin")
 contents = sandbox.filesystem.read_bytes("/tmp/hello.bin")
 print(contents.decode("utf-8"))
 ```
-
 ### 文件系统.read\_text
 
 ```python
 read_text(self, remote_path)
 ```
 
-从沙盒中读取文件并将其内容作为 UTF-8 字符串返回。`remote_path` 必须是沙箱中文件的绝对路径。
+从沙盒中读取文件并将其内容作为 UTF-8 字符串返回。
+
+`remote_path` 必须是沙盒中文件的绝对路径。
 
 **参数**
 
@@ -685,11 +818,10 @@ print(contents)
 remove(self, remote_path, *, recursive=False)
 ```
 
-删除沙箱中的文件或目录。
-
-当`remote_path`是目录且`recursive`是`False`时（
+删除沙箱中的文件或目录。当`remote_path`是目录且`recursive`是`False`时（
 默认），仅当它为空时才将其删除。当`recursive`为`True`时，
 删除该目录及其所有内容。
+
 并非所有安装都支持递归目录删除。
 特别是`CloudBucketMount`不支持。安
 在这种情况下，`InvalidError` 会被引发。
@@ -697,7 +829,7 @@ remove(self, remote_path, *, recursive=False)
 **参数**
 
 <Parameter name="remote_path" type="str" description="Absolute path to the file in the Sandbox." />
-<Parameter name="recursive" type="bool" defaultValue="False" description="When `⟦T213⟧`, remove the directory and all its contents." />
+<Parameter name="recursive" type="bool" defaultValue="False" description="When `⟦T250⟧`, remove the directory and all its contents." />
 
 **加薪**
 
@@ -715,7 +847,6 @@ remove(self, remote_path, *, recursive=False)
 sandbox.filesystem.write_bytes(b"Hello, world!\n", "/tmp/hello.bin")
 sandbox.filesystem.remove("/tmp/hello.bin")
 ```
-
 要删除目录及其所有内容：
 
 ```python fixture:sandbox
@@ -727,7 +858,9 @@ sandbox.filesystem.remove("/tmp/mydir", recursive=True)
 
 ```python
 stat(self, remote_path)
-```返回沙箱中单个文件、目录或符号链接的元数据。
+```
+
+返回沙箱中单个文件、目录或符号链接的元数据。
 
 `remote_path` 必须是沙盒中的绝对路径。如果 `remote_path` 是符号链接，则返回
 `FileInfo` 对象描述符号链接，而不是它指向的目标。
@@ -744,8 +877,7 @@ stat(self, remote_path)
 
 * `SandboxFilesystemNotFoundError`: 路径不存在。
 * `SandboxFilesystemNotADirectoryError`：路径的非叶组件不是目录。
-* `SandboxFilesystemPermissionError`：路径的某个组件不可搜索。
-* `SandboxFilesystemError`：命令因任何其他原因失败。
+* `SandboxFilesystemPermissionError`：路径的某个组件不可搜索。* `SandboxFilesystemError`：命令因任何其他原因失败。
 
 **使用**
 
@@ -762,6 +894,7 @@ watch(self, remote_path, *, filter=None, recursive=False, timeout=None)
 ```
 
 观察沙盒中的路径以了解文件系统更改。
+
 `remote_path` 必须是沙盒中的绝对路径。如果它指向
 对于某个文件，会报告该文件的事件。如果它指向一个
 目录，报告直接位于其中的条目的事件。套装
@@ -772,14 +905,15 @@ watch(self, remote_path, *, filter=None, recursive=False, timeout=None)
 **参数**
 
 <Parameter name="remote_path" type="str" description="Absolute path in the Sandbox to watch." />
-<Parameter name="filter" type="Optional[list[FileWatchEventType]]" defaultValue="None" description="Restrict the kinds of events emitted to those included in the list. The default `⟦T232⟧` permits all event types." />
-<Parameter name="recursive" type="bool" defaultValue="False" description="When `⟦T233⟧`, also report events for all nested subdirectories." />
-<Parameter name="timeout" type="Optional[int]" defaultValue="None" description="Number of seconds to watch for. `⟦T234⟧` means watch indefinitely." />
+<Parameter name="filter" type="Optional[list[FileWatchEventType]]" defaultValue="None" description="Restrict the kinds of events emitted to those included in the list. The default `⟦T269⟧` permits all event types." />
+<Parameter name="recursive" type="bool" defaultValue="False" description="When `⟦T270⟧`, also report events for all nested subdirectories." />
+<Parameter name="timeout" type="Optional[int]" defaultValue="None" description="Number of seconds to watch for. `⟦T271⟧` means watch indefinitely." />
 
 **产量**
 
 `FileWatchEvent` 对象发生变化，直到 `timeout` 秒
-elapse，迭代器关闭，或者沙箱终止。当`timeout`经过后，迭代器停止而不引发异常。
+elapse，迭代器关闭，或者沙箱终止。当`timeout`
+经过后，迭代器停止而不引发异常。
 
 **加薪**
 
@@ -811,9 +945,7 @@ write_bytes(self, data, remote_path)
 
 `remote_path` 必须是沙盒中文件的绝对路径。
 如果需要，会创建 `remote_path` 的父目录。
-如果远程文件已存在，则将其覆盖。
-
-**参数**
+如果远程文件已存在，则将其覆盖。**参数**
 
 <Parameter name="data" type="bytes | bytearray | memoryview" description="Bytes to write." />
 <Parameter name="remote_path" type="str" description="Absolute path to the file in the Sandbox." />
@@ -823,7 +955,7 @@ write_bytes(self, data, remote_path)
 * `TypeError`：`data` 不是类似字节的。
 * `SandboxFilesystemNotADirectoryError`：父路径组件不是目录。
 * `SandboxFilesystemIsADirectoryError`: `remote_path` 指向一个目录。
-* `SandboxFilesystemPermissionError`：写权限被拒绝。
+* `SandboxFilesystemPermissionError`: 写权限被拒绝。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
 
 **使用**
@@ -840,7 +972,7 @@ write_text(self, data, remote_path)
 
 将 UTF-8 文本写入沙箱中的文件。
 
-`remote_path` 必须是沙箱中文件的绝对路径。
+`remote_path` 必须是沙盒中文件的绝对路径。
 如果需要，会创建 `remote_path` 的父目录。
 如果远程文件已存在，则将其覆盖。
 
@@ -853,7 +985,8 @@ write_text(self, data, remote_path)
 
 * `TypeError`: `data` 不是字符串。
 * `SandboxFilesystemNotADirectoryError`：父路径组件不是目录。
-* `SandboxFilesystemIsADirectoryError`: `remote_path` 指向一个目录。* `SandboxFilesystemPermissionError`: 写权限被拒绝。
+* `SandboxFilesystemIsADirectoryError`: `remote_path` 指向一个目录。
+* `SandboxFilesystemPermissionError`: 写权限被拒绝。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
 
 **使用**
@@ -905,13 +1038,12 @@ stdin(self)
 
 ```python
 returncode(self)
-```
-
-如果沙箱进程已完成运行，则返回代码，否则`None`。
+```如果沙箱进程已完成运行，则返回代码，否则`None`。
 
 **退货**
 
 沙箱进程完成时退出代码，否则无。
+
 ## 列表
 
 ```python
@@ -925,7 +1057,7 @@ list(*, app_id=None, tags=None, client=None)
 
 <Parameter name="app_id" type="str | None" defaultValue="None" description="If set, restrict results to sandboxes under this app ID." />
 <Parameter name="tags" type="dict[str, str] | None" defaultValue="None" description="If set, only sandboxes containing at least these tags are returned." />
-<Parameter name="client" type="_Client | None" defaultValue="None" description="Modal client to use for listing; defaults to ⟦T266⟧ when omitted." />
+<Parameter name="client" type="_Client | None" defaultValue="None" description="Modal client to use for listing; defaults to ⟦T303⟧ when omitted." />
 
 **退货**
 
@@ -944,7 +1076,7 @@ logs: SandboxLogsManager
 从 UTC 时间范围读取日志，[`tail()`](#logstail)
 读取最新的日志。
 
-请注意，沙盒中执行命令的日志（通过`exec()`）不包含在
+请注意，沙箱中执行命令的日志（通过`exec()`）不包含在
 入口点日志。
 
 **另见**
@@ -989,7 +1121,7 @@ for entry in sandbox.logs.fetch(
 tail(self, entries=100, *, source=None)
 ```
 
-获取最新的沙盒日志。
+获取最新的沙箱日志。
 
 **参数**
 

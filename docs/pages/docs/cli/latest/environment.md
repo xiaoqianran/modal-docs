@@ -196,8 +196,8 @@ modal environment list [OPTIONS]
 
 Manage the Environment Roles of users and service users.
 
-An Environment Role is one of 'contributor' (read-write), 'viewer' (read-only), or
-'no-access', and dictates access to Environments. See
+An Environment Role is 'contributor' (read-write), 'viewer' (read-only), 'no-access',
+or a custom role defined in the Workspace, and dictates access to Environments. See
 https://modal.com/docs/guide/rbac for details on which principals can be assigned
 which roles.
 
@@ -244,7 +244,7 @@ modal environment roles update [OPTIONS] ENVIRONMENT PRINCIPAL
 
 **Options**:
 
-* `--role [contributor|viewer|no-access]`: Role to assign  \[required]
+* `--role TEXT`: Role to assign: 'contributor', 'viewer', 'no-access', or the name of a custom role  \[required]
 * `--service-user`: Treat PRINCIPAL as the name of a service user
 * `--help`: Show this message and exit.
 

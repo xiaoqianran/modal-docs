@@ -48,8 +48,8 @@ class AppState(str, enum.Enum)
 * `DETACHED`
 * `DEPLOYED`
 * `STOPPING`
-* `STOPPED`
-* `INITIALIZING`* `DISABLED`
+* `STOPPED`* `INITIALIZING`
+* `DISABLED`
 
 ## 应用统计
 
@@ -86,12 +86,12 @@ class AppState(str, enum.Enum)
 <Parameter name="total" type="int" description="" />
 <Parameter name="finished" type="int" description="" />
 <Parameter name="live" type="int" description="" />
-
 </Parameter>
 <Parameter name="lifecycle" type="AppLifecycle" description="" />
 <Parameter name="deployment_count" type="int | None" description="" />
 
 <Collapsible title="CallCounts">
+
 完成功能输入；每个地图项单独计数。
 
 **属性**
@@ -207,8 +207,8 @@ class AppState(str, enum.Enum)
 
 </Parameter>
 <Parameter name="metadata" type="dict[str, Any] | str" description="" />
-
 ## 账单报告项目
+
 特定对象在特定时间间隔内生成的成本。
 
 **属性**
@@ -573,7 +573,7 @@ class OutboundHeaderReplacement(dict)
 在与 `OutboundPolicy` 的 HTTPS 路由匹配的请求上设置的标头。
 
 标头值支持使用 `secret` 中的键进行模板化：以 `$` 为前缀的键
-秘密中的名称将替换为秘密值。文字`$`
+秘密中的名称将替换为秘密值。字面量`$`
 字符写为`$$`。## 代理令牌信息
 
 有关代理令牌的元数据，不包括令牌秘密。
@@ -605,8 +605,29 @@ class OutboundHeaderReplacement(dict)
 <Parameter name="url" type="str" description="" />
 <Parameter name="token" type="str" description="" />
 
-## 沙箱组统计
+## 沙箱执行事件
 
+沙箱命令执行。 `command` 只是第一个参数 (argv\[0])。
+
+**属性**
+
+<Parameter name="command" type="str" description="" />
+<Parameter name="exit_code" type="int | None" description="" />
+<Parameter name="bytes_in" type="int | None" description="" />
+<Parameter name="bytes_stdout" type="int | None" description="" />
+<Parameter name="bytes_stderr" type="int | None" description="" />
+<Parameter name="received_at" type="datetime" description="" />
+<Parameter name="started_at" type="datetime | None" description="" />
+<Parameter name="finished_at" type="datetime | None" description="" />
+<Parameter name="type" type="Literal[&quot;exec&quot;]" defaultValue="&#x27;exec&#x27;" description="" />
+
+### 持续时间
+
+```python
+duration(self)
+```
+
+## 沙箱组统计
 一段时间内一组沙箱的统计数据。
 
 **属性**
@@ -614,6 +635,60 @@ class OutboundHeaderReplacement(dict)
 <Parameter name="tags" type="dict[str, str | None]" description="" />
 <Parameter name="cost" type="Decimal" description="" />
 <Parameter name="cost_by_resource" type="dict[str, Decimal]" description="" />
+
+## 沙盒HTTPEvent
+
+沙箱收到的 HTTP 请求。 `path` 排除查询字符串。
+
+**属性**
+
+<Parameter name="method" type="str" description="" />
+<Parameter name="path" type="str" description="" />
+<Parameter name="status_code" type="int | None" description="" />
+<Parameter name="source_ip" type="ipaddress.IPv4Address | ipaddress.IPv6Address | None" description="" />
+<Parameter name="port" type="int" description="" />
+<Parameter name="bytes_in" type="int | None" description="" />
+<Parameter name="bytes_out" type="int | None" description="" />
+<Parameter name="received_at" type="datetime" description="" />
+<Parameter name="connected_at" type="datetime | None" description="" />
+<Parameter name="upgraded_at" type="datetime | None" description="" />
+<Parameter name="finished_at" type="datetime | None" description="" />
+<Parameter name="type" type="Literal[&quot;http&quot;]" defaultValue="&#x27;http&#x27;" description="" />
+
+### 持续时间
+
+```python
+duration(self)
+```
+
+### 网络套接字
+
+```python
+websocket(self)
+```
+
+请求是否升级为WebSocket连接。
+
+## 沙箱状态
+
+```python
+class SandboxState(enum.Enum)
+```
+
+沙箱的生命周期状态。
+
+优先使用 `SandboxStatus` 上的谓词（例如 `is_running`）来进行生命周期决策。新州可能会添加，并且此版本的客户端未知的状态将报告为`UNKNOWN`。
+`SandboxStatus.state_name` 保持与报告完全相同的状态。
+
+可能的值为：
+
+* `CREATED`
+* `SCHEDULED`
+* `STARTING`
+* `READY`
+* `TERMINATING`
+* `TERMINATED`
+* `UNKNOWN`
 
 ## 沙箱统计
 
@@ -630,6 +705,87 @@ class OutboundHeaderReplacement(dict)
 <Parameter name="billed_cpu_core_seconds" type="float" description="" />
 <Parameter name="billed_memory_gib_seconds" type="float" description="" />
 
+## 沙箱状态
+
+沙盒生命周期的快照，由 `Sandbox.status()` 返回。
+
+对于生命周期决策，首选谓词 `is_running` 和 `terminated_with_error`：它们的
+含义与新状态保持相同，并添加终止原因。
+
+要检查特定状态或终止原因，请比较 `state` 或 `termination_reason`
+与 `==`，例如`status.termination_reason == SandboxTerminationReason.PREEMPTED`。这些持有
+该版本的客户端识别的最接近的值。
+
+`state_name` 和 `termination_reason_name` 保持与报告完全相同的值，这可能是
+比这个客户端新。使用它们进行显示和记录；状态的代表也显示了它们。
+
+`since` 是沙盒进入当前状态的时间，例如当它准备好或当它
+终止。 `deadline` 仅在沙盒终止时设置：此时沙盒将终止
+如果到那时还没有退出，就会被杀死。两者都是 UTC 中的时区感知日期时间。
+
+**属性**
+
+<Parameter name="state" type="SandboxState" description="" />
+<Parameter name="state_name" type="str" description="" />
+<Parameter name="termination_reason" type="SandboxTerminationReason | None" description="" />
+<Parameter name="termination_reason_name" type="str | None" description="" />
+<Parameter name="exit_code" type="int | None" description="" />
+<Parameter name="message" type="str | None" description="" />
+<Parameter name="since" type="datetime" description="" />
+<Parameter name="deadline" type="datetime | None" description="" />
+<Parameter name="is_running" type="bool" description="" />
+<Parameter name="terminated_with_error" type="bool | None" description="" />## 沙箱TCP事件
+
+沙箱接收到的 TCP 连接。
+
+**属性**
+
+<Parameter name="source_ip" type="ipaddress.IPv4Address | ipaddress.IPv6Address | None" description="" />
+<Parameter name="port" type="int" description="" />
+<Parameter name="bytes_in" type="int | None" description="" />
+<Parameter name="bytes_out" type="int | None" description="" />
+<Parameter name="error_reason" type="str | None" description="" />
+<Parameter name="received_at" type="datetime" description="" />
+<Parameter name="connected_at" type="datetime | None" description="" />
+<Parameter name="closed_at" type="datetime | None" description="" />
+<Parameter name="type" type="Literal[&quot;tcp&quot;]" defaultValue="&#x27;tcp&#x27;" description="" />
+
+### 持续时间
+
+```python
+duration(self)
+```
+
+## 沙箱终止原因
+
+```python
+class SandboxTerminationReason(enum.Enum)
+```
+
+沙盒终止的原因。
+
+将来可能会添加新的原因，这可能会体现在本版本的
+客户端为`UNKNOWN`。
+
+可能的值为：
+
+* `EXITED`
+* `FAILED`
+* `START_FAILED`
+* `USER_TERMINATED`
+* `PREEMPTED`
+* `MEMORY_CONTENTION`
+* `MEMORY_THRASHING`
+* `MEMORY_LIMIT`
+* `TIMEOUT`
+* `IDLE_TIMEOUT`
+* `PLATFORM_ERROR`
+* `SECURITY_POLICY`
+* `SPEND_LIMIT`
+* `APP_STOPPED`
+* `SCHEDULING_TIMEOUT`
+* `UNKNOWN`
+
 ## 秘密信息
 
 有关 Secret 对象的信息。
@@ -641,7 +797,6 @@ class OutboundHeaderReplacement(dict)
 <Parameter name="created_at" type="datetime" description="" />
 <Parameter name="created_by" type="str | None" description="" />
 <Parameter name="last_used" type="datetime | None" description="" />
-
 ## 服务器自动缩放器设置
 
 **属性**
@@ -696,15 +851,14 @@ class OutboundHeaderReplacement(dict)
 <Parameter name="rdma" type="bool" description="" />
 <Parameter name="fabric_size" type="int | None" description="" />
 
-</Parameter><Parameter name="volumes" type="dict[str, VolumeMountInfo]" description="" />
+</Parameter>
+<Parameter name="volumes" type="dict[str, VolumeMountInfo]" description="" />
 <Parameter name="cloud_bucket_mounts" type="dict[str, CloudBucketMountInfo]" description="" />
 <Parameter name="secrets" type="list[str]" description="" />
 
 ## 服务器会话凭证
 
-服务器上粘性会话的凭据。
-
-携带`token`的请求将被路由到同一个容器。
+服务器上粘性会话的凭据。携带`token`的请求将被路由到同一个容器。
 
 **属性**
 
@@ -753,6 +907,7 @@ class OutboundHeaderReplacement(dict)
 <Parameter name="expires_at" type="datetime | None" description="" />
 <Parameter name="environment_roles" type="dict[str, str]" description="" />
 <Parameter name="tokens" type="list[TokenMetadata]" description="">
+
 <Parameter name="token_id" type="str" description="" />
 <Parameter name="expires_at" type="datetime | None" description="" />
 
@@ -766,14 +921,13 @@ token_id(self)
 
 ## 统计百分比
 
-A percentile measurement for a metric or strat.
-
+指标或策略的百分位数测量。
 **属性**
 
 <Parameter name="percentile" type="float" description="" />
 <Parameter name="value" type="float" description="" />
 
-## StatsPercentileDistribution
+## 统计百分比分布
 
 **属性**
 
@@ -782,7 +936,7 @@ A percentile measurement for a metric or strat.
 
 ## 时间序列点
 
-A metric sample at a UTC bucket start. A missing observation has value None.
+UTC 存储桶开始处的指标示例。缺失的观察值没有值。
 
 **属性**
 
@@ -791,7 +945,7 @@ A metric sample at a UTC bucket start. A missing observation has value None.
 
 ## 代币数据
 
-A token ID / secret pair.
+令牌 ID/秘密对。
 
 **属性**
 
@@ -799,7 +953,9 @@ A token ID / secret pair.
 <Parameter name="token_secret" type="str" description="" />
 <Parameter name="expires_at" type="datetime | None" description="" />
 
-## 卷创建选项创建卷时使用的选项。
+## 卷创建选项
+
+创建卷时使用的选项。
 
 **属性**
 
@@ -835,7 +991,7 @@ A token ID / secret pair.
 <Parameter name="adjustments" type="dict[str, Decimal]" description="" />
 <Parameter name="billed_cost" type="Decimal" description="" />
 
-## WorkspaceMemberInfo
+## 工作区成员信息
 
 有关工作区成员的元数据。
 
@@ -848,7 +1004,7 @@ A token ID / secret pair.
 <Parameter name="joined_at" type="datetime" description="" />
 <Parameter name="last_active_at" type="Optional[datetime]" description="" />
 
-## WorkspaceSettings
+## 工作区设置
 
 工作区的当前设置。
 

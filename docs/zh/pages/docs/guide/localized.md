@@ -12,7 +12,7 @@ Modal 在多个不同的云中全局运行容器。默认情况下，
 容器可以在任何有容量的地方运行，但某些应用程序有延迟
 要求并需要容器在靠近特定地理位置的地方运行。
 
-本地化放置可让您指定容器的放置位置
+本地化放置可让您指定容器放置的位置
 跑。 Modal 将尝试将您的容器安排在尽可能靠近该位置的位置可能，但需支付额外费用。如果莫代尔将容器放置在您首选的容器之外
 地区，集装箱计费费率较低。
 
@@ -24,7 +24,7 @@ Modal 在多个不同的云中全局运行容器。默认情况下，
 | `short` | <800公里| <20 毫秒 | 1.8 倍 |
 | `medium` | <2,500 公里 | <50 毫秒 | 1.5 倍 |
 | `long` | <6,400 公里 | <100 毫秒 | 1.1 倍 |
-| `none`（任何地方）|任何|不适用 | 1x |
+| `none`（任何地方）|任何 |不适用 | 1x |
 
 ## 配置本地化放置
 
@@ -76,9 +76,7 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 * **境外`preferred_distance`**：集装箱按较低计费
   其运行距离类别的乘数。
 
-### 将本地化放置与区域限制相结合
-
-对于具有数据驻留要求的工作负载，您可以结合本地化
+### 将本地化放置与区域限制相结合对于具有数据驻留要求的工作负载，您可以结合本地化
 放置在[广泛区域](/docs/guide/region-selection#container-region-options)。
 不支持与狭窄区域的组合。
 
@@ -89,7 +87,7 @@ Modal 将尝试将容器放置在给定的`preferred_distance`内
 ## 位置选项
 
 `target_location` 支持的选项有 `ashburn`、`chicago`、`columbus`、`dallas`、
-`dublin`、`frankfurt`、`los-angeles`、`phoenix`、`san-jose`、`taipei` 和 `tokyo`。
+`dublin`、`frankfurt`、`los-angeles`、`paris`、`phoenix`、`san-jose`、`taipei` 和 `tokyo`。
 随着时间的推移，将会添加更多地点。如果您需要的地点不在此处，请告诉我们！
 
 ## 限制

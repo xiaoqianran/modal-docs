@@ -188,7 +188,7 @@ its static configuration.
 <Parameter name="min_containers" type="int | None" defaultValue="None" description="Minimum number of containers to keep running." />
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Maximum concurrent containers." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Extra containers to keep warm beyond current demand." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Maximum duration (in seconds) idle containers wait before scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 
 **Returns**
 
@@ -206,7 +206,7 @@ f.update_autoscaler(min_containers=2, buffer_containers=1)
 # Limit this Function to avoid spinning up more than 5 containers
 f.update_autoscaler(max_containers=5)
 
-# Extend the scaledown window to increase the amount of time that idle containers stay alive
+# Consider a longer period of recent demand before scaling down containers
 f.update_autoscaler(scaledown_window=300)
 ```
 
@@ -547,7 +547,7 @@ its Autoscaler settings back to those defined on the Function at creation time.
 <Parameter name="min_containers" type="int | None" defaultValue="UNSET_PARAMETER" description="Minimum number of containers to keep running. Must be a nonnegative integer, or `None`. Passing `None` is equivalent to setting the minimum to 0." />
 <Parameter name="max_containers" type="int | None" defaultValue="UNSET_PARAMETER" description="Maximum concurrent containers. Must be a positive integer, or `None`. Passing `None` is equivalent to disabling the upper bound on container concurrency at the Function level (note that Environment and Workspace level container upper limits still apply.)" />
 <Parameter name="buffer_containers" type="int | None" defaultValue="UNSET_PARAMETER" description="Extra containers to keep warm beyond current demand. Must be a nonnegative integer, or `None`. Passing `None` is equivalent to setting the buffer to 0." />
-<Parameter name="scaledown_window" type="int" defaultValue="UNSET_PARAMETER" description="Maximum duration (in seconds) idle containers wait before scaling down. Must be a positive integer between 2 and 3600, inclusive." />
+<Parameter name="scaledown_window" type="int" defaultValue="UNSET_PARAMETER" description="Seconds of recent demand considered when deciding whether to scale down containers. Must be a positive integer between 2 and 3600, inclusive." />
 
 **Returns**
 

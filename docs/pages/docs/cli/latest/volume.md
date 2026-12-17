@@ -96,7 +96,9 @@ modal volume delete [OPTIONS] NAME
 Download files from a modal.Volume object.
 
 If a folder is passed for REMOTE\_PATH, the contents of the folder will be downloaded
-recursively, including all subdirectories.
+recursively, including all subdirectories. When LOCAL\_DESTINATION does not exist, it is
+created as a directory holding those contents. When it is an existing directory, the
+folder is placed inside of it.
 
 Examples:
 

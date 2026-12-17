@@ -14,10 +14,20 @@ class ContainerProcess(typing.Generic)
 容器正在运行的 Modal Worker。
 
 ```python
-__init__(self, process_id, task_id, client, command_router_client,
+__init__(self, exec_id, task_id, client, command_router_client,
     stdout=StreamType.PIPE, stderr=StreamType.PIPE, exec_deadline=None,
-    text=True, by_line=False)
+    text=True, by_line=False, *, _stdin_status=None)
 ```
+
+### 对象\_id
+
+```python
+object_id(self)
+```
+
+传递给`sandbox.processes.get(process_id)`的进程ID。
+
+请注意，这与来宾操作系统中进程的 os pid 不同。
 
 ### 标准输出
 

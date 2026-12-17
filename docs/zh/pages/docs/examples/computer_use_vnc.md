@@ -124,7 +124,7 @@ SANDBOX_COMMAND = textwrap.dedent(
 
 代理循环是代理的核心。在每一步中，它都会查看当前
 页面，选择一个操作，例如单击、键入或导航，并使用
-浏览器使用。循环重复直到模型决定任务完成。
+浏览器使用。循环重复，直到模型决定任务完成。
 
 ```python
 AGENT_SCRIPT = textwrap.dedent(
@@ -207,7 +207,7 @@ AGENT_SCRIPT = textwrap.dedent(
 启动在两个地方等待：
 
 1. `start_session` 等待新的模型 API 注册其服务器并公开 URL。
-2. 沙箱会等待模型 API 准备好后再启动代理。
+2. 沙盒会等待模型 API 准备好后再启动代理。
 
 ```python
 def create_endpoint_if_missing() -> None:
@@ -370,16 +370,16 @@ async def session_status(sandbox_id: str):
         raise fastapi.HTTPException(404, "Session not found.")
     sandbox = modal.Sandbox.from_id(sandbox_id)
     try:
-        returncode = await sandbox.poll.aio()
+        status = await sandbox.status.aio()
     except modal.exception.NotFoundError as exc:
         raise fastapi.HTTPException(404, "Session not found.") from exc
 
-    if returncode is None:
+    if status.state != modal.types.SandboxState.TERMINATED:
         return {"state": "running"}
     stdout = await sandbox.stdout.read.aio()
     stderr = await sandbox.stderr.read.aio()
 
-    if returncode == 0:
+    if not status.terminated_with_error:
         result = None
         for line in reversed(stdout.splitlines()):
             if line.startswith(RESULT_PREFIX):
@@ -391,7 +391,7 @@ async def session_status(sandbox_id: str):
     message = (stderr or stdout).strip()[-4000:]
     return {
         "state": "failed",
-        "result": message or f"Agent exited with code {returncode}.",
+        "result": message or f"Agent stopped: {status.termination_reason_name}.",
     }
 
 

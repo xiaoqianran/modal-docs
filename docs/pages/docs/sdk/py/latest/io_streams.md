@@ -27,6 +27,33 @@ read(self)
 
 Fetch the entire contents of the stream until EOF.
 
+### tell
+
+```python
+tell(self)
+```
+
+Return the current read position in bytes.
+
+Only supported on `ContainerProcess.stdout` and `ContainerProcess.stderr`
+when the output is configured as `StreamType.PIPE`.
+
+### seek
+
+```python
+seek(self, offset)
+```
+
+Set the read offset in bytes from the start of the output.
+
+Only supported on `ContainerProcess.stdout` and `ContainerProcess.stderr`
+when the output is configured as `StreamType.PIPE`. An iterator on this
+reader uses the new offset on its next read.
+
+You can seek after the stream has ended, but reading after that seek
+raises `InvalidError`. Do not seek while a read is in progress.
+In text mode, seek to the start of a UTF-8 character.
+
 ## StreamWriter
 
 ```python

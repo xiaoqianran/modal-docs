@@ -12,6 +12,9 @@ destination. The last route must be `OutboundRoute.any()`, which matches
 everything no earlier route matched and either lets it through or, with
 `.block()`, blocks it.
 
+A policy ending in `.block()` will filter DNS: Requests get NXDOMAIN unless
+a `tls` or `https` route matches the name.
+
 **Usage**
 
 ```python

@@ -379,7 +379,7 @@ Decorator to register a new Modal Function with this App.
 <Parameter name="min_containers" type="int | None" defaultValue="None" description="Minimum number of containers to keep warm, even when Function is idle." />
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Limit on the number of containers that can be concurrently running." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Number of additional idle containers to maintain under active load." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Max time (in seconds) a container can remain idle while scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 <Parameter name="proxy" type="_Proxy | None" defaultValue="None" description="Reference to a Modal Proxy to use in front of this function." />
 <Parameter name="retries" type="int | Retries | None" defaultValue="None" description="Number of times to retry each input in case of failure." />
 <Parameter name="timeout" type="int" defaultValue="300" description="Maximum execution time for inputs and startup time in seconds." />
@@ -435,7 +435,7 @@ Decorator to register a new Modal [Cls](https://modal.com/docs/sdk/py/latest/Cls
 <Parameter name="min_containers" type="int | None" defaultValue="None" description="Minimum number of containers to keep warm, even when Function is idle." />
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Limit on the number of containers that can be concurrently running." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Number of additional idle containers to maintain under active load." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Max time (in seconds) a container can remain idle while scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 <Parameter name="proxy" type="_Proxy | None" defaultValue="None" description="Reference to a Modal Proxy to use in front of this function." />
 <Parameter name="retries" type="int | Retries | None" defaultValue="None" description="Number of times to retry each input in case of failure." />
 <Parameter name="timeout" type="int" defaultValue="300" description="Maximum execution time for inputs and startup time in seconds." />
@@ -470,7 +470,7 @@ server(self, *, image=None, env=None, secrets=None, gpu=None, serialized=False,
     unauthenticated=False, h2_enabled=False, exit_grace_period=0,
     routing_region="us-east", compute_region=None, cloud=None,
     nonpreemptible=False, proxy=None, i6pn=None, enable_memory_snapshot=False,
-    include_source=None, experimental_options=None)
+    include_source=None, restrict_modal_access=False, experimental_options=None)
 ```
 
 Decorator to register a new Modal Server with this App.
@@ -500,7 +500,7 @@ See the [guide](https://modal.com/docs/guide/servers) for more information.
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Limit on the number of containers that can be concurrently running." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Extra containers to scale up beyond current demand." />
 <Parameter name="scaleup_window" type="int | None" defaultValue="None" description="Seconds of sustained demand required before scaling up new containers." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Maximum duration (in seconds) idle containers wait before scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 <Parameter name="startup_timeout" type="int" defaultValue="30" description="Maximum container startup time in seconds." />
 <Parameter name="name" type="str | None" defaultValue="None" description="Sets the Modal name of the function within the app, defaults to class name." />
 <Parameter name="port" type="int" defaultValue="8000" description="Port the HTTP server listens on." />
@@ -515,6 +515,7 @@ See the [guide](https://modal.com/docs/guide/servers) for more information.
 <Parameter name="i6pn" type="bool | None" defaultValue="None" description="Enable IPv6 container networking." />
 <Parameter name="enable_memory_snapshot" type="bool" defaultValue="False" description="Enable memory checkpointing." />
 <Parameter name="include_source" type="bool | None" defaultValue="None" description="Whether to add source to container." />
+<Parameter name="restrict_modal_access" type="bool" defaultValue="False" description="Whether to deny this server&#x27;s containers access to other Modal resources, such as Functions, Queues and Dicts." />
 <Parameter name="experimental_options" type="dict[str, Any] | None" defaultValue="None" description="Experimental options." />
 
 **Usage**

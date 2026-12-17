@@ -114,7 +114,7 @@ modal function autoscaler update [OPTIONS] FUNCTION
 * `--max-containers TEXT`: Maximum concurrent containers.
 * `--min-containers TEXT`: Minimum number of containers to keep running.
 * `--buffer-containers TEXT`: Extra containers to keep warm beyond current demand.
-* `--scaledown-window TEXT`: Maximum duration (in seconds) idle containers wait before scaling down.
+* `--scaledown-window TEXT`: Seconds of recent demand considered when deciding whether to scale down containers.
 * `-e, --env TEXT`: Environment to interact with. If unspecified, defers to `MODAL_ENVIRONMENT`, your active local profile, or your workspace default, in that order.
 * `--help`: Show this message and exit.
 

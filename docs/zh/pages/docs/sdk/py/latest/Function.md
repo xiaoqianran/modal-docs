@@ -186,7 +186,7 @@ update_autoscaler(self, *, min_containers=None, max_containers=None,
 <Parameter name="min_containers" type="int | None" defaultValue="None" description="Minimum number of containers to keep running." />
 <Parameter name="max_containers" type="int | None" defaultValue="None" description="Maximum concurrent containers." />
 <Parameter name="buffer_containers" type="int | None" defaultValue="None" description="Extra containers to keep warm beyond current demand." />
-<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Maximum duration (in seconds) idle containers wait before scaling down." />
+<Parameter name="scaledown_window" type="int | None" defaultValue="None" description="Seconds of recent demand considered when deciding whether to scale down containers." />
 
 **退货**
 
@@ -204,7 +204,7 @@ f.update_autoscaler(min_containers=2, buffer_containers=1)
 # Limit this Function to avoid spinning up more than 5 containers
 f.update_autoscaler(max_containers=5)
 
-# Extend the scaledown window to increase the amount of time that idle containers stay alive
+# Consider a longer period of recent demand before scaling down containers
 f.update_autoscaler(scaledown_window=300)
 ```
 
@@ -247,7 +247,7 @@ from_name(cls, app_name, name, *, version=None, environment_name=None,
 
 通过名称引用已部署应用程序中的函数。
 
-这是一种延迟对局部进行补水的惰性方法
+这是一种延迟给局部补水的惰性方法
 具有来自 Modal 服务器的元数据的对象，直到第一个
 实际使用的时间。
 
@@ -537,7 +537,7 @@ update(self, *, min_containers=UNSET_PARAMETER, max_containers=UNSET_PARAMETER,
 <Parameter name="min_containers" type="int | None" defaultValue="UNSET_PARAMETER" description="Minimum number of containers to keep running. Must be a nonnegative integer, or ⟦T106⟧. Passing ⟦T107⟧ is equivalent to setting the minimum to 0." />
 <Parameter name="max_containers" type="int | None" defaultValue="UNSET_PARAMETER" description="Maximum concurrent containers. Must be a positive integer, or ⟦T108⟧. Passing ⟦T109⟧ is equivalent to disabling the upper bound on container concurrency at the Function level (note that Environment and Workspace level container upper limits still apply.)" />
 <Parameter name="buffer_containers" type="int | None" defaultValue="UNSET_PARAMETER" description="Extra containers to keep warm beyond current demand. Must be a nonnegative integer, or ⟦T110⟧. Passing ⟦T111⟧ is equivalent to setting the buffer to 0." />
-<Parameter name="scaledown_window" type="int" defaultValue="UNSET_PARAMETER" description="Maximum duration (in seconds) idle containers wait before scaling down. Must be a positive integer between 2 and 3600, inclusive." />
+<Parameter name="scaledown_window" type="int" defaultValue="UNSET_PARAMETER" description="Seconds of recent demand considered when deciding whether to scale down containers. Must be a positive integer between 2 and 3600, inclusive." />
 
 **退货**
 
@@ -545,7 +545,7 @@ update(self, *, min_containers=UNSET_PARAMETER, max_containers=UNSET_PARAMETER,
 
 **使用**
 
-更新 `my_function` 以便 2 个容器始终处于活动状态。
+更新`my_function`，使 2 个容器始终处于活动状态。
 
 ```python notest
 fn = modal.Function.from_name("my-app", "my_function")

@@ -89,7 +89,7 @@ Each container is billed at the higher rate between its localized multiplier and
 ## Location options
 
 Supported options for `target_location` are `ashburn`, `chicago`, `columbus`, `dallas`,
-`dublin`, `frankfurt`, `los-angeles`, `phoenix`, `san-jose`, `taipei`, and `tokyo`.
+`dublin`, `frankfurt`, `los-angeles`, `paris`, `phoenix`, `san-jose`, `taipei`, and `tokyo`.
 
 More locations will be added over time. Let us know if you need a location which is not here!
 

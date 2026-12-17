@@ -117,7 +117,7 @@ modal server autoscaler update [OPTIONS] SERVER
 * `--max-containers TEXT`：最大并发容器数。
 * `--min-containers TEXT`：保持运行的最小容器数量。
 * `--buffer-containers TEXT`：超出当前需求的额外容器以保暖。
-* `--scaledown-window TEXT`：空闲容器在缩小规模之前等待的最大持续时间（以秒为单位）。
+* `--scaledown-window TEXT`：在决定是否缩小容器规模时考虑最近需求的秒数。
 * `--scaleup-window TEXT`：扩大新容器规模之前所需的持续需求秒数。
 * `--target-concurrency TEXT`：每个容器的目标并发请求数。可能是分数。
 * `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。* `--help`：显示此消息并退出。
@@ -134,7 +134,7 @@ modal server autoscaler update [OPTIONS] SERVER
 在`--port`。
 服务器由镜像自身的ENTRYPOINT和CMD启动； `--entrypoint` 和 `--cmd`
 覆盖它们。
-注册表映像被拉取一次，并由相同引用的后续部署重复使用。如果一个
+注册表映像被拉取一次，并由同一引用的后续部署重复使用。如果一个
 注册表中的`latest`等标签发生变化，通过`--force-build`再次拉取，
 或通过摘要引用图像。
 
@@ -202,33 +202,35 @@ modal server deploy [OPTIONS]
 * `--secret TEXT`：Modal Secret 的名称，其键被设置为运行容器中的环境变量。可重复。与 --registry-secret 不同，它不用于拉取镜像。
 * `--secret-from-env KEYS`：以逗号分隔的本地环境变量名称，其值被设置为正在运行的容器中的环境变量，例如API\_KEY、API\_TOKEN。与 --registry-secret-from-env 不同，它们不用于拉取映像。
 * `--volume NAME:PATH`：在容器中的绝对路径处挂载模态卷，如果需要则创建它。可重复。
+* `--proxy TEXT`：模态代理的名称，用于路由容器的出站流量，为其提供静态 IP 地址。代理必须已存在于环境中。
+* `--nonpreemptible`：在不可抢占实例上运行容器。仅适用于仅使用 CPU 的服务器，不适用于 `--gpu`。
 * `--cpu CORES[,LIMIT]`：要请求的CPU核心数，可能是小数，例如2. 添加逗号和硬限制来限制使用，例如2,4。
 * `--memory MIB[,LIMIT]`：要请求的 MiB 内存，例如4096. 添加逗号和硬限制以限制使用，例如4096,8192。
 * `--gpu GPU[,FALLBACK...]`：GPU请求，例如“A100”或“H100:8”。当较早的 GPU 类型不可用时，传递一个以逗号分隔的列表以回退到下一个 GPU 类型，例如'H100，A100'。
-* `--region TEXT`：服务器请求在到达容器之前进入 Modal 的区域。  \[默认值：美国东部]
+* `--routing-region TEXT`：服务器请求在到达容器之前进入 Modal 的区域。  \[默认值：美国东部]
+* `--compute-region TEXT`：容器可以运行的区域，例如美国东部。可重复。默认情况下，容器可以在任何区域运行。
 * `--unauthenticated`：接受没有凭据的请求。默认情况下，请求必须在 Modal-Key 和 Modal-Secret 标头中携带工作区代理令牌；请参阅“模态工作区代理令牌”。
 * `--h2`：通过 HTTP/2 将请求转发到容器。服务器必须在 --port 上接受明文 HTTP/2 (h2c)。
 * `--sessioned`：启用粘性会话。客户端使用“Server.sessions.start()”启动会话，并在“Modal-Authorization: Bearer <token>”标头中发送其令牌；具有相同令牌的请求到达相同的容器。
 * `--target-concurrency FLOAT|none`：每个容器在扩展之前要处理的并发请求。可能是分数。 “none”将服务器保留在单个容器上。
 * `--max-concurrency INTEGER|none`：每个容器的最大并发请求数；高于它的请求会收到 429。“无”表示无限制。
 * `--min-containers INTEGER`：保温容器的最小数量。
-* `--max-containers INTEGER|none`：最大容器数量。 “无”表示仅受工作区容器限制的限制。
+* `--max-containers INTEGER|none`：最大容器数。 “无”表示仅受工作区容器限制的限制。
 * `--buffer-containers INTEGER`：活动负载下的额外空闲容器。
-* `--scaleup-window INTEGER`：在扩大容器规模之前持续需求的秒数。
-* `--scaledown-window INTEGER`：缩小规模之前空闲容器等待的最大秒数。
+* `--scaleup-window INTEGER`：在扩大容器规模之前持续需求的秒数。* `--scaledown-window INTEGER`：在决定是否缩小容器规模时考虑最近需求的秒数。
 * `--startup-timeout INTEGER`：最大容器启动时间（以秒为单位）。  \[默认值：30]
 * `--exit-grace-period INTEGER`：在容器关闭时让正在进行的请求完成的秒数。  \[默认值：0]
 * `--app-name TEXT`：要部署的应用程序。默认为图像的存储库名称，例如“api”为“ghcr.io/org/api:v2”。
 * `--stream-logs`：部署时从服务器流式传输日志。
-* `-y, --yes`：直接运行，无需暂停确认。* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
+* `-y, --yes`：直接运行，无需暂停确认。
+* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。
 
 ## `modal server info`
-
 显示有关给定模态服务器的信息。
 
 SERVER 可以是功能 ID (`fu-...`) 或已部署的服务器名称，格式如下
-`APP_NAME/SERVER_NAME`。此命令的输出包括有关任何资源的信息
+`APP_NAME/SERVER_NAME`。此命令的输出包括有关所有资源的信息
 此服务器请求的任何计划/自动缩放设置、任何已安装的卷或存储桶、
 以及任何 HTTP 设置。
 
@@ -247,14 +249,14 @@ modal server info hello-world-app/test_server
 ```
 
 **用法**：
+
 ```shell
 modal server info [OPTIONS] SERVER
 ```
 
 **选项**：
 
-* `--json`：输出为 JSON。
-* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
+* `--json`：输出为 JSON。* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。
 
 ## `modal server logs`
@@ -276,7 +278,9 @@ modal server logs fu-12345
 
 ```
 modal server logs my-app/qwen-server
-```跟踪（流式传输）来自正在运行的服务器的日志：
+```
+
+跟踪（流式传输）来自正在运行的服务器的日志：
 
 ```
 modal server logs my-app/qwen-server -f
@@ -299,7 +303,6 @@ modal server logs my-app/qwen-server --since 2h
 ```
 modal server logs my-app/qwen-server --since 2026-09-01T05:00:00 --until 2026-09-01T08:00:00
 ```
-
 按来源过滤日志：
 
 ```
@@ -326,32 +329,32 @@ modal server logs [OPTIONS] SERVER_REF
 * `-n, --tail INTEGER`：仅显示最后N条日志条目
 * `--search TEXT`：按搜索文本过滤
 * `--container TEXT`: 按容器 ID 过滤 (ta-\*)
-* `-s, --source TEXT`：按来源过滤：'stdout'、'stderr' 或 'system'
-* `--timestamps`：在每行前面加上时间戳作为前缀
+* `-s, --source TEXT`：按来源过滤：'stdout'、'stderr' 或 'system'* `--timestamps`：为每行添加时间戳作为前缀
 * `--show-server-id`：在每行前面加上服务器 ID 前缀
 * `--show-container-id`：在每行前面加上容器 ID 前缀
-* `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
+* `-e, --env TEXT`: Environment to interact with.如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
 * `--help`：显示此消息并退出。
 
 ## `modal server metrics`
 
-预览并导出模态服务器的指标。
+Preview and export metrics for a Modal Server.
 
 SERVER 可以是对象 ID 或已部署的服务器名称，格式为
-`APP_NAME/SERVER_NAME`。每个指标都是从`--since`到`--until`窗口内的时间序列
+`APP_NAME/SERVER_NAME`.
+
+每个指标都是从`--since`到`--until`窗口内的时间序列
 （默认值：最后一小时，最大值：31 天）。样本被聚合成
 固定宽度的桶。
-
-用`--bucket-size`设置宽度。每个系列仅限 500 个桶，所以窗口很长
+Set the width with `--bucket-size`.每个系列仅限 500 个桶，所以窗口很长
 需要更宽的水桶。时间范围向下舍入为 UTC 格式的存储桶边界。
 结果可能包括 --since 之前的数据，并排除最后一个边界和 --until 之间的数据。
 
-系列按名称分组。使用 `--group` 指定要返回的指标。
+系列按名称分组。 Specify which metrics to return with `--group`.
 
 默认情况下，打印一个架构，总结日期范围、存储桶大小和时间序列
 被退回。使用 `--json` 或 `--csv` 来输出原始样本。
 
-预览可用的服务器指标：
+Preview available Server metrics:
 
 ```shell
 modal server metrics my-app/my-server
@@ -384,8 +387,9 @@ modal server metrics [OPTIONS] SERVER
 **选项**：
 
 * `--since TEXT`：开始时间：ISO 8601 或相对持续时间（例如 2 小时）。天真的时代是本地的。
-* `--until TEXT`：结束时间；与 --since 语法相同。默认为现在。* `--group TEXT`：公制组；重复选择多个。默认为全部。有效值为“容器”、“CPU”、“内存”、“网络”、“GPU”、“请求”。
-* `--bucket-size DURATION`：铲斗宽度：1m、2m、3m、4m、5m、6m、10m、12m、15m、20m、30m、1h、2h、3h、4h、8h、12h、1d。默认情况下，选择一个值将时间范围分割为大约 100 个存储桶。
+* `--until TEXT`: 结束时间；与 --since 语法相同。默认为现在。
+* `--group TEXT`: Metric group;重复选择多个。默认为全部。有效值为“容器”、“CPU”、“内存”、“网络”、“GPU”、“请求”。
+*`--bucket-size DURATION`：铲斗宽度：1m、2m、3m、4m、5m、6m、10m、12m、15m、20m、30m、1h、2h、3h、4h、8h、12h、1d。默认情况下，选择一个值将时间范围分割为大约 100 个存储桶。
 * `--json`：获取指标样本并输出 JSON。
 * `--csv`：获取指标样本并输出 CSV。
 * `-e, --env TEXT`：交互环境。如果未指定，则按照 `MODAL_ENVIRONMENT`、您的活动本地配置文件或您的工作区默认值的顺序。
@@ -393,12 +397,11 @@ modal server metrics [OPTIONS] SERVER
 
 ## `modal server requests`
 
-显示模态服务器最近处理的请求。
-SERVER 可以是功能 ID 或已部署的服务器名称，格式为
+显示模态服务器最近处理的请求。SERVER 可以是功能 ID 或已部署的服务器名称，格式为
 `APP_NAME/SERVER_NAME`。
 
 使用 `--since` 和/或 `--until` 获取时间范围内的所有输入，
-最老的排在第一位。 `--until` 默认为现在。如果省略`--since`，则为前一小时
+最老的排在第一位。 `--until` defaults to now. If `--since` is omitted, the preceeding hour
 已获取。如果省略时区，则时间将被解释为当地时间。
 
 `--tail` 不能与任一日期选项结合使用。
@@ -430,7 +433,9 @@ modal server requests my-app/my-server --no-color
 modal server requests [OPTIONS] SERVER
 ```
 
-**选项**：* `-n, --tail INTEGER RANGE`：显示最近 N 个服务器请求。默认为 10。不能与 --since 或 --until 组合使用。  \[1<=x<=1000]
+**选项**：
+
+* `-n, --tail INTEGER RANGE`：显示最近 N 个服务器请求。默认为 10。不能与 --since 或 --until 组合使用。  \[1<=x<=1000]
 * `--since TEXT`：在该时间或之后获取请求（例如“2h”或 ISO 8601 日期时间）。
 * `--until TEXT`：获取该时间之前的请求（例如“1h”或 ISO 8601 日期时间）。
 * `--json`：将请求输出为 JSON。
@@ -457,7 +462,7 @@ SERVER 可以是功能 ID 或已部署的服务器名称，格式为
 modal server stats fu-abc123
 ```
 
-显示相关窗口的统计数据：
+显示相关窗口的统计信息：
 
 ```
 modal server stats my-app/my-server --since 5h --until 2h
@@ -487,7 +492,8 @@ modal server stats my-app/my-server --container-id ta-12345
 modal server stats [OPTIONS] SERVER
 ```
 
-**选项**：* `--since TEXT`：时间范围的开始。如果未提供时区，则视为当地时间。接受 ISO 8601 日期时间或相对时间，例如“2h”或“30m”。
+**选项**：
+* `--since TEXT`：时间范围的开始。如果未提供时区，则视为当地时间。接受 ISO 8601 日期时间或相对时间，例如“2h”或“30m”。
 * `--until TEXT`：时间范围结束。如果未提供时区，则视为当地时间。接受与 --since 相同的参数类型。
 * `--container-id CONTAINER_ID`：仅计算此容器的统计数据。
 * `--no-color`：禁用输出中的颜色。

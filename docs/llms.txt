@@ -36,6 +36,7 @@ The docs are organized into three main sections:
   - [Dynamic configuration](https://modal.com/docs/guide/dynamic-function-config.md)
 - Sandboxes
   - [Sandboxes](https://modal.com/docs/guide/sandboxes.md)
+  - [Lifecycle](https://modal.com/docs/guide/sandbox-lifecycle.md)
   - [Running commands](https://modal.com/docs/guide/sandbox-spawn.md)
   - [Scale](https://modal.com/docs/guide/sandbox-scale.md)
   - [Persistence](https://modal.com/docs/guide/sandbox-persistence.md)
