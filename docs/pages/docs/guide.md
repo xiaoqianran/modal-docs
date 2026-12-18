@@ -73,6 +73,6 @@ And when you're ready for something fancier, explore our [full library of exampl
 * [Running your own LLM inference](/docs/examples/llm_inference)
 * [Transcribing speech in real time with Kyutai STT](/docs/examples/streaming_kyutai_stt)
 * [Fine-tuning a model to paint flowers](/docs/examples/paint_flowers)
-* [Building a coding agent with Modal Sandboxes and LangGraph](/docs/examples/agent)
+* [Running Claude Code in a Modal Sandbox](/docs/examples/sandbox_agent)
 * [Training a small language model from scratch](/docs/examples/hp_sweep_gpt)
 * [Parallel processing of Parquet files on S3](/docs/examples/s3_bucket_mount)

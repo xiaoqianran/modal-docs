@@ -154,7 +154,7 @@ def test(
 Now deploy the Chatterbox API from this file's directory:
 
 ```shell
-modal deploy -m 06_gpu_and_ml.text-to-audio.chatterbox_tts
+modal deploy -m 05_inference.text-to-audio.chatterbox_tts
 ```
 
 And query the endpoint with:

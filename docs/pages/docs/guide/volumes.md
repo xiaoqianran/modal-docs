@@ -574,6 +574,6 @@ root / → sync /mnt/2files2furious # Ensure changes are persisted before exitin
 
 ## Further examples
 
-* [LLM post-training with Miles and GRPO](/docs/examples/miles_grpo) with datasets and checkpoints on Volumes
+* [RL training on SWE-gym](/docs/examples/swe_gym) with datasets and checkpoints on Volumes
 * [Protein folding](/docs/examples/chai1) with model weights and output files stored on Volumes
 * [Dataset visualization with Datasette](/docs/examples/cron_datasette) using a SQLite database on a Volume

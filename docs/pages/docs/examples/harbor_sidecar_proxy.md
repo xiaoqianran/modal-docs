@@ -40,7 +40,7 @@ dependencies.
 To run this example:
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_sidecar_proxy.py
+uv run --python 3.12 --script 03_sandboxes/harbor_sidecar_proxy.py
 ```
 
 ```python

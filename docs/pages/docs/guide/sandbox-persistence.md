@@ -213,19 +213,19 @@ When the session stops, Modal sends `SIGINT` to the entrypoint process if it is 
 ### What resets on resume
 
 * **Processes and in-memory state.** The new container runs the original entrypoint from the beginning. Processes from the previous session, including commands started with `exec()`, don't carry over. Their memory, shell variables, and open file descriptors are lost. Restart any commands you still need.
-* **Open network connections.** Connections to the old session close, including WebSockets. Encrypted tunnel addresses stay the same, and Sandbox Connect Tokens remain valid across sessions. Reconnect once your service is listening in the new session.
+* **Open network connections.** Connections to the old session close, including WebSockets. Tunnel addresses, encrypted and unencrypted, stay the same, and Sandbox Connect Tokens remain valid across sessions. Reconnect once your service is listening in the new session.
 * **Sidecar containers.** Recreate any sidecars you need after resuming.
 
 ### Experimental options
 
 Set these options in `experimental_options` in Python, `experimentalOptions` in JavaScript, or `ExperimentalOptions` in Go. Time values are whole seconds.
 
-| Option                                    | Default | Description                                                                                                                                                                                       |
-| ----------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `persistent_sandbox_session_timeout`      | `3600`  | Session duration limit, from 10 to 86400 seconds.                                                                                                                                                 |
-| `persistent_sandbox_session_idle_timeout` | `300`   | How long a session can be idle before the Sandbox pauses, from 1 to 86400 seconds.                                                                                                                |
-| `drain_timeout_secs`                      | `60`    | How long running `exec()` commands can finish before the session stops. New `exec()` commands are refused while draining. Must be between 1 and 600 seconds and shorter than the session timeout. |
-| `resume_on_connect`                       | `false` | Lets a connection to an encrypted port, or a request with a valid token to a Sandbox Connect Token's URL, resume a paused Sandbox. Can't be used with blocked network access or a custom domain.  |
+| Option                                    | Default | Description                                                                                                                                                                                                     |
+| ----------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `persistent_sandbox_session_timeout`      | `3600`  | Session duration limit, from 10 to 86400 seconds.                                                                                                                                                               |
+| `persistent_sandbox_session_idle_timeout` | `300`   | How long a session can be idle before the Sandbox pauses, from 1 to 86400 seconds.                                                                                                                              |
+| `drain_timeout_secs`                      | `60`    | How long running `exec()` commands can finish before the session stops. New `exec()` commands are refused while draining. Must be between 1 and 600 seconds and shorter than the session timeout.               |
+| `resume_on_connect`                       | `false` | Lets a connection to an encrypted or unencrypted port, or a request with a valid token to a Sandbox Connect Token's URL, resume a paused Sandbox. Can't be used with blocked network access or a custom domain. |
 
 For example, to allow sessions of up to four hours and pause after 30 minutes of inactivity:
 
@@ -290,7 +290,7 @@ Persistent Sandboxes don’t yet support these Sandbox features:
 * **Updating a running Sandbox.** Changing the network policy or outbound policy, changing tags, renaming the Sandbox, and mounting or unmounting Images aren't supported.
 * **Sandbox status.** The SDK's status method isn't supported.
 * **Listing a whole Environment.** `Sandbox.list()` without an App ID lists every Sandbox in the current Environment, which is deprecated, and leaves out Persistent Sandboxes. Pass an App ID to include them.
-* **Tunnel protocols.** Persistent Sandboxes support encrypted TCP tunnels. Unencrypted tunnels and HTTP/3 aren't supported.
+* **HTTP/3 tunnels.** Persistent Sandboxes support encrypted and unencrypted TCP tunnels, but not HTTP/3.
 * **Status checks.** `Sandbox.status()` is unavailable for Persistent Sandboxes.
 
 If any of these limitations is a blocker, please contact us on [Slack](https://modal.com/slack) or at <support@modal.com>.

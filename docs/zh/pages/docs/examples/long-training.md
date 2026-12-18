@@ -2,7 +2,7 @@
 
 # 在 Modal 上运行长时间、可恢复的训练作业
 
-单个模态函数调用有 [24 小时的最大超时](https://modal.com/docs/guide/timeouts)。
+单独的模态函数调用有一个[最大超时时间为 24 小时](https://modal.com/docs/guide/timeouts)。
 您仍然可以在 Modal 上运行长时间的训练作业，方法是将其设置为可中断和可恢复
 （又名 [*可重入*](https://en.wikipedia.org/wiki/Reentrancy_%28computing%29)）。
 
@@ -17,7 +17,7 @@
 
 1.定期将检查点保存到Modal [Volume](https://modal.com/docs/guide/volumes)
 2. 当您的训练功能开始时，检查最新检查点的音量
-3. 在训练功能中添加[重试](https://modal.com/docs/guide/retries)
+3. 训练功能添加[重试](https://modal.com/docs/guide/retries)
 
 ## 从训练循环中的检查点恢复
 
@@ -177,7 +177,7 @@ def main(experiment: Optional[str] = None):
 你可以运行这个
 
 ```bash
-modal run --detach 06_gpu_and_ml/long-training.py
+modal run --detach 06_training/long-training.py
 ```
 
 您应该看到训练作业开始然后被中断，
@@ -185,7 +185,7 @@ modal run --detach 06_gpu_and_ml/long-training.py
 该作业将在几秒钟内重新启动。
 
 `--detach` 标志确保即使您关闭终端或关闭计算机，训练也会继续。
-尝试分离，然后查看[Modal 仪表板](https://modal.com/apps) 中的日志。
+尝试分离，然后在 [Modal 仪表板](https://modal.com/apps) 中观察日志。
 
 ## PyTorch Lightning 实现的详细信息
 

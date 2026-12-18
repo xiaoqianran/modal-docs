@@ -368,7 +368,7 @@ def finetune():
 当提交更改时将会丢失！
 
 您可以同时运行的提交数量是有限的。如果你跑太多
-并发提交 由于争用，每次提交都会花费更长的时间。如果你是
+并发提交 由于争用，每次提交将花费更长的时间。如果你是
 提交小的更改，避免进行超过 5 次并发提交（数量
 您可以进行的并发提交数与更改的大小成正比
 正在承诺）。
@@ -483,7 +483,7 @@ Volumes v2 中的文件数量没有限制。
 
 ### 在 v2 中，您可以使用 `sync` 提交
 
-对于 Volumes v2，您可以从沙盒或模态 shell 中触发提交
+对于 Volumes v2，您可以从沙箱或模态 shell 中触发提交
 通过在挂载点上运行 `sync` 命令：
 
 ```bash
@@ -569,6 +569,6 @@ root / → sync /mnt/2files2furious # Ensure changes are persisted before exitin
 
 ## 更多示例
 
-* [使用 Miles 和 GRPO 进行 LLM 后期培训](/docs/examples/miles_grpo)，包含卷上的数据集和检查点
+* [SWE-gym 上的强化学习训练](/docs/examples/swe_gym)，包含卷上的数据集和检查点
 * [蛋白质折叠](/docs/examples/chai1)，模型权重和输出文件存储在卷上
 * [使用 Datasette 进行数据集可视化](/docs/examples/cron_datasette) 在卷上使用 SQLite 数据库

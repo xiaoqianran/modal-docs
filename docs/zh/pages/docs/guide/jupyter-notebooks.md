@@ -48,8 +48,3 @@ with modal.enable_output():
 
 我们正在努力消除这些已知问题，以便编写模态应用程序
 在笔记本中感觉就像在常规 Python 模块和脚本中进行开发一样。
-
-## 更多示例
-
-* [在笔记本中运行Modal的基本演示](https://github.com/modal-labs/modal-examples/blob/main/11_notebooks/basic.ipynb)
-* [在模态函数中运行 Jupyter 服务器](https://github.com/modal-labs/modal-examples/blob/main/11_notebooks/jupyter_inside_modal.py)

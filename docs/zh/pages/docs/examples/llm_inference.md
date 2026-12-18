@@ -16,7 +16,7 @@ OpenAI 的 API 已成为该接口的标准，
 [LLM工程师年鉴](https://modal.com/llm-almanac)。
 
 我们的示例存储库还包括用于运行客户端和 OpenAI 兼容 API 负载测试的脚本
-[这里](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/llm-serving/openai_compatible)。
+[这里](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)。
 
 ## 设置容器镜像
 
@@ -245,7 +245,7 @@ modal deploy vllm_inference.py
 
 要在 Python 中以编程方式与 API 交互，我们推荐使用 `openai` 库。
 请参阅示例存储库中的 `client.py` 脚本
-[这里](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/llm-serving/openai_compatible)
+[这里](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)
 试一试：
 
 ```bash
@@ -361,7 +361,7 @@ async def _send_request(
 ```
 
 我们还提供了一个使用负载测试设置的基本示例
-`load_test.py` 脚本中的`locust` [此处](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/llm-serving/openai_compatible)：
+`load_test.py` 脚本中的`locust` [此处](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)：
 
 ```bash
 modal run openai_compatible/load_test.py

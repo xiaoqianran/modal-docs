@@ -42,7 +42,7 @@ Sidecar 中的任意请求级逻辑，例如跨不同的路由调用
 要运行此示例：
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_sidecar_proxy.py
+uv run --python 3.12 --script 03_sandboxes/harbor_sidecar_proxy.py
 ```
 
 ```python

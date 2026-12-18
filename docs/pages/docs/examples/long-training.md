@@ -176,7 +176,7 @@ expire after 24 hours.
 You can run this with
 
 ```bash
-modal run --detach 06_gpu_and_ml/long-training.py
+modal run --detach 06_training/long-training.py
 ```
 
 You should see the training job start and then be interrupted,

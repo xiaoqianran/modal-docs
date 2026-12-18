@@ -187,7 +187,7 @@ rather than *pipeline parallelism*,
 which splits the entire model across GPUs.
 
 There are few models below 70B parameters that work well in 4bit floating point
-(with exceptions like [GPT-OSS](https://modal.com/docs/examples/gpt_oss_inference)).
+(with exceptions like [gpt-oss](/library/openai/gpt-oss-120b)).
 Additionally, at time of writing in early 2026, there are not high-quality open source
 Blackwell-optimized kernels for latency-sensitive LLM inference.
 Therefore, we generally recommend FP8-quantized models on H100s or H200s.

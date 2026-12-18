@@ -124,7 +124,7 @@ def main(input: str | None = None):
 ## 预测抗体环的骨架
 
 OpenDDE 还可以预测单域抗体中 CDR-H3 环的形状
-（VHH）。在[输入JSON](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/protein-folding/data/opendde_7st3_vhh_h3_design.json)中，
+（VHH）。在[输入JSON](https://github.com/modal-labs/modal-examples/blob/main/05_inference/protein-folding/data/opendde_7st3_vhh_h3_design.json)中，
 B 链上的 10 个 `X` 残基标记了环。其余抗体
 顺序是固定的。 `distance_constraint.site`场引导链B走向
 抗原（A 链）上的残基 69 和 72 以 8 Å 距离结合。

@@ -124,7 +124,7 @@ def main(input: str | None = None):
 ## Predict the backbone of an antibody loop
 
 OpenDDE can also predict the shape of the CDR-H3 loop in a single-domain antibody
-(VHH). In the [input JSON](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/protein-folding/data/opendde_7st3_vhh_h3_design.json),
+(VHH). In the [input JSON](https://github.com/modal-labs/modal-examples/blob/main/05_inference/protein-folding/data/opendde_7st3_vhh_h3_design.json),
 the ten `X` residues on chain B mark the loop. The rest of the antibody
 sequence is fixed. The `distance_constraint.site` field guides chain B toward
 residues 69 and 72 on the antigen (chain A) with an 8 Å distance bound.

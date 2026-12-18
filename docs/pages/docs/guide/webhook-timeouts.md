@@ -75,6 +75,3 @@ async def poll_results(call_id: str):
         http_accepted_code = 202
         return fastapi.responses.JSONResponse({}, status_code=http_accepted_code)
 ```
-
-[*Document OCR Web App*](/docs/examples/doc_ocr_webapp) is an example that uses
-this pattern.

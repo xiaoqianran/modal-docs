@@ -123,4 +123,3 @@ async def wrapper(segments):
 
 * Complete code for the simple examples given above is available
   [in our modal-examples Github repository](https://github.com/modal-labs/modal-examples/blob/main/07_web/streaming.py).
-* [An end-to-end example of streaming audio transcriptions with OpenAI's Whisper model.](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/speech-to-text/streaming_whisper.py)

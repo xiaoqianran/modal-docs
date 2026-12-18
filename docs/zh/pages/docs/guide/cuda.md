@@ -138,7 +138,7 @@ def run_transformers():
 
 对于这些情况，我们建议您使用已将完整 CUDA 堆栈安装为系统包的映像
 并且所有环境变量设置正确，例如 [Docker Hub 上的`nvidia/cuda:*-devel-*` 镜像](https://hub.docker.com/r/nvidia/cuda)。
-[TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/overview.html) is an inference engine that accelerates and optimizes performance for the large language models. It requires the full CUDA toolkit for installation.
+[TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/overview.html) 是一种推理引擎，可加速和优化大型语言模型的性能。它需要完整的 CUDA 工具包才能安装。
 
 ```python
 cuda_version = "12.8.1"  # should be no greater than host CUDA version
@@ -175,17 +175,16 @@ def run_tiny_model():
     return output.outputs[0].text
 ```
 
-Make sure to choose a version of CUDA that is no greater than the version provided by the host machine.
-Older versions in the `12.*` and `13.*` series are guaranteed to be compatible with the host machine's driver,
-but older major versions (`11.*`, `10.*`, etc.) may not be.
+确保选择的 CUDA 版本不高于主机提供的版本。
+`12.*`和`13.*`系列中的旧版本保证与主机的驱动程序兼容，
+但较旧的主要版本（`11.*`、`10.*`等）可能不是。
 
 ## 接下来怎么办？
 
-For more on accessing and choosing GPUs on Modal, check out [this guide](/docs/guide/gpu).
+有关在 Modal 上访问和选择 GPU 的更多信息，请查看[本指南](/docs/guide/gpu)。
 要深入了解 GPU 内部结构，请查看我们的 [GPU 术语表](/gpu-glossary/readme)。
 
-To see these installation patterns in action, check out these examples:
+要查看这些安装模式的实际效果，请查看以下示例：
 
 * [大型 GPU 上的快速 LLM 推理](/docs/examples/llm_inference)
-* [优化通量推断](/docs/examples/flux)
-* [Fine-tune a model to paint flowers](/docs/examples/paint_flowers)
+* [微调模型来绘制花朵](/docs/examples/paint_flowers)

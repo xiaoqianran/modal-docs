@@ -615,8 +615,7 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 {/snippet} </CodeTabs>
 
 This functionality is most useful for running long-lived services that you want
-to keep running in the background. See our [Jupyter notebook example](/docs/examples/jupyter_sandbox)
-for a more concrete example of this.
+to keep running in the background.
 
 ## Referencing Sandboxes from other code
 

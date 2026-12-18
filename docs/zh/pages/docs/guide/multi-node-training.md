@@ -5,7 +5,7 @@
 当您需要最大程度地控制训练或微调循环和基础设施时，可以使用[集群函数](/docs/guide/multi-node-clusters)。
 
 本指南介绍了如何为基于 [torchrun](https://docs.pytorch.org/docs/2.14/elastic/run.html) 或 [Ray](https://docs.ray.io/en/latest/index.html) 的框架启动一个框架，
-它支持 [RDMA](/docs/guide/multi-node-clusters#rdma)。请参阅[此处](/docs/examples/miles_grpo) 了解执行此操作的示例。
+它支持 [RDMA](/docs/guide/multi-node-clusters#rdma)。请参阅[此处](/docs/examples/swe_gym) 了解执行此操作的示例。
 
 <Callout variant="gated-feature">
 RDMA 访问可根据请求提供。要为您的工作区请求 RDMA，请联系您的 Modal 代表或发送电子邮件至<a href="mailto:support@modal.com">support@modal.com</a>。

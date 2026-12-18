@@ -292,7 +292,7 @@ Then we restart training for the best model and train it to completion.
 You can kick off training with the following command:
 
 ```bash
-modal run 06_gpu_and_ml/hyperparameter-sweep/hp_sweep_gpt.py
+modal run 06_training/hyperparameter-sweep/hp_sweep_gpt.py
 ```
 
 The output will look something like this:
@@ -412,7 +412,7 @@ under TensorBoard > Time Series > Run and use the Regex:
 You can deploy this TensorBoard service by running
 
 ```
-modal deploy 06_gpu_and_ml/hyperparameter-sweep/hp_sweep_gpt.py
+modal deploy 06_training/hyperparameter-sweep/hp_sweep_gpt.py
 ```
 
 and visit it at the URL that ends with `-monitor-training.modal.run`.

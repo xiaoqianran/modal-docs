@@ -73,6 +73,6 @@ Python 是构建 Modal 应用程序和实现 Modal 函数的主要语言，但�
 * [运行您自己的 LLM 推理](/docs/examples/llm_inference)
 * [使用 Kyutai STT 实时转录语音](/docs/examples/streaming_kyutai_stt)
 * [微调模型以绘制花朵](/docs/examples/paint_flowers)
-* [使用 Modal Sandboxes 和 LangGraph 构建编码代理](/docs/examples/agent)
+* [在模态沙箱中运行 Claude 代码](/docs/examples/sandbox_agent)
 * [从头开始训练小语言模型](/docs/examples/hp_sweep_gpt)
 * [S3 上 Parquet 文件的并行处理](/docs/examples/s3_bucket_mount)

@@ -10,18 +10,18 @@
 [卷](/docs/guide/volumes),
 [云桶安装](/docs/guide/cloud-bucket-mounts),
 [秘密](/docs/guide/secrets),
+[Windows 和 Linux Sidecars](#sidecars),
 [快照](/docs/guide/sandbox-snapshots),
 [隧道](/docs/guide/sandbox-networking#forwarding-ports),
 [连接令牌](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets),
-和
-[出站允许列表](/docs/guide/sandbox-networking#outbound-access-control))
+和[出站允许列表](/docs/guide/sandbox-networking#outbound-access-control))
 开箱即用。
 
 ## 开始使用
 
 从Modal的Windows Server 2025开始[命名图像](/docs/guide/named-images)
 （`modal/base/windows-server:latest`，或日期固定标签，例如
-`modal/base/windows-server:2026-12-03` 用于可重现的构建）：
+`modal/base/windows-server:2026-12-17` 用于可重现的构建）：
 
 <CodeTabs>
   {#snippet python()}
@@ -119,15 +119,24 @@ func main() {
 
 {/片段} </CodeTabs>
 
+### 边车
+
+Windows Sandbox 可以运行 [Sidecars](/docs/guide/sandbox-sidecars)
+Windows 或 Linux 映像。每个 Sidecar 都在自己的虚拟机中运行。主虚拟机可以
+通过其名称到达 Sidecar，并且 Sidecar 可以通过 `main` 到达主 VM。
+设置`runtime="vm"`和[预留内存](/docs/guide/sandbox-sidecars#resource-configuration)
+当您创建沙箱时。每个 Windows VM 至少需要 `2048` MiB，
+包括主虚拟机。
+
 ## 自定义图像
 
 通过启动沙盒自定义基础镜像，通过 `exec()` 安装软件包，
 并保存一个
 [文件系统快照](/docs/guide/sandbox-snapshots#filesystem-snapshots) 作为
 [命名图像](/docs/guide/named-images)。
+
 默认情况下，文件系统快照会在 30 天后过期。禁用过期时间
-建立一个长期存在的形象（参见
-[快照保留](/docs/guide/sandbox-snapshots#snapshot-retention))：
+建立一个长期存在的形象（参见[快照保留](/docs/guide/sandbox-snapshots#snapshot-retention))：
 
 <CodeTabs>
   {#snippet python()}
@@ -136,7 +145,7 @@ func main() {
 import modal
 
 app = modal.App.lookup("windows-image-build", create_if_missing=True)
-base = modal.Image.from_name("modal/base/windows-server:2026-12-03")
+base = modal.Image.from_name("modal/base/windows-server:2026-12-17")
 
 sb = modal.Sandbox.create(app=app, image=base, memory=8192)
 try:
@@ -179,7 +188,7 @@ const app = await modal.apps.fromName("windows-image-build", {
   createIfMissing: true,
 });
 const base = await modal.images.fromName(
-  "modal/base/windows-server:2026-12-03",
+  "modal/base/windows-server:2026-12-17",
 );
 
 const sb = await modal.sandboxes.create(app, base, {
@@ -244,7 +253,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	base, err := mc.Images.FromName(ctx, "modal/base/windows-server:2026-12-03", nil)
+	base, err := mc.Images.FromName(ctx, "modal/base/windows-server:2026-12-17", nil)
 	if err != nil {
 		panic(err)
 	}
@@ -300,29 +309,33 @@ func main() {
 
 ## 桌面和计算机使用
 
-Windows 沙箱包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
+Windows 沙盒包括 `1920x1080` 桌面显示器，因此 GUI 应用程序，
 屏幕截图（`Pillow`、`mss`、`pyautogui`）和鼠标/键盘输入
 （`pyautogui`、`pywinauto`、Windows UI 自动化）直接从 `exec()` 工作。
 
-### 使用内存快照快速部署为了在评估或计算机使用循环中快速启动，请采取
+### 使用内存快照快速部署
+
+为了在评估或计算机使用循环中快速启动，请采取
 已启动的[内存快照](/docs/guide/sandbox-snapshots#memory-snapshots)
-沙箱并从中恢复。
+沙盒并从中恢复。
+从同一个内存快照恢复的沙箱共享同一台机器
+身份，包括计算机 GUID、帐户 SID 和 DPAPI 密钥。
 
 在拍摄内存快照之前等待所有 `exec()` 调用完成，然后开始
 您想要在沙盒快照中打开的任何 GUI 应用程序或后台服务
 入口点或 Windows 计划任务（由 `exec()` 启动的进程在以下情况下停止）
-that `exec()` exits;看到
+`exec()` 退出；看到
 [内存快照限制](/docs/guide/sandbox-snapshots#limitations))。
 
 ### 实时查看桌面
 
 安装 VNC 服务器（例如 TightVNC + noVNC）并将其公开
-`encrypted_ports` with
+`encrypted_ports` 与
 [连接令牌](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets)
 用于经过身份验证的浏览器访问，或通过 `unencrypted_ports` 进行原始 VNC
 （`5900`）。参见
-[观看计算机使用代理通过 VNC 实时工作](/docs/examples/computer_use_vnc)
-用于 Modal 上的一般 VNC-over-tunnel 模式。
+[使用 Linux 桌面构建计算机使用代理](/docs/examples/computer_use_linux_desktop)
+有关使用 Connect 令牌通过 `encrypted_ports` 提供 noVNC 服务的示例。
 
 ## 资源和定价
 
@@ -330,8 +343,9 @@ that `exec()` exits;看到
   Linux 沙箱。
 * **内存：** `2048` MiB 最小值和默认值。不支持内存爆破
   然而，所以大小`memory`适合高峰使用。
-* **磁盘：** `512` GiB。Windows 沙盒定价：
+* **磁盘：** `512` GiB。
 
+Windows 沙盒定价：
 |资源 |每秒|每小时 |
 | ---------- | ------------------------ | -------------------- |
 | **CPU** | `$0.00005913` / CPU / s | `$0.2129` / CPU / 小时 |
@@ -344,20 +358,11 @@ that `exec()` exits;看到
 
 * **目录快照：** `snapshot_directory()` 和 `mount_image()` 不是
   支持。
-* **Sidecars：** Windows 沙箱同时支持 Windows 和 Linux
-  [Sidecars](/docs/guide/sandbox-sidecars)。每个 Windows Sidecar 需要
-  至少 `2048` MiB
-[内存预留](/docs/guide/sandbox-sidecars#resource-configuration)。
-  减去预留后，至少为主 Windows VM 保留 `2048` MiB。
+* **Sidecar 快照：** [内存快照](/docs/guide/sandbox-sidecars#limitations)
+  不捕获 Sidecar 内存。
 * **秘密注入和HTTPS检查：**
   [秘密注入](/docs/guide/outbound-policies#secret-injection) 和
   HTTPS 解密 [出站策略](/docs/guide/outbound-policies) 不是
   支持。 IP/CIDR 和域白名单有效。
-* **`block_network=True`:** 使用
-  `outbound_policy=modal.OutboundPolicy(routes=[modal.OutboundRoute.any().block()])`
-  而是阻止出站流量。
-* **SDK 中的驱动器盘符路径：** 传递 `/...` 路径（以 `C:\` 为根，例如
-  `/Users/Administrator/app`) 至`workdir`、`volumes`、`cloud_bucket_mounts`、
-  和`Sandbox.filesystem`代替`C:\...`。
 * **GPU 和 ARM64：** Windows 沙盒仅在 `x86_64` CPU 上运行。
 * **仅限沙箱：** 不支持模态函数、类和端点。

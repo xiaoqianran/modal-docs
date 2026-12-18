@@ -72,9 +72,6 @@ In this example:
 * The results of a `.spawn()` are accessible via `FunctionCall.get()` for up to
   7 days after completion. After this period, we return an expired response.
 
-[Document OCR Web App](/docs/examples/doc_ocr_webapp) is an example that uses
-this pattern.
-
 ## Integration with web frameworks
 
 You can easily integrate the job queue pattern with web frameworks like FastAPI.

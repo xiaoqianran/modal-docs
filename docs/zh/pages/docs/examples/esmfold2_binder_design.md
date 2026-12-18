@@ -84,7 +84,7 @@ image = (
 ## 在模态体积上缓存权重和持久结果
 
 ESMFold2 基于 6B 参数 ESMC 编码器构建；与四个人一起
-用于最终评分的批评家模型，模型权重约为 50 GB。
+用于最终评分的批评模型，模型权重约为 50 GB。
 我们将它们缓存在[模态卷](https://modal.com/docs/guide/volumes)
 与重新下载相比，它在冷启动时提供更好的性能
 每次都来自《拥抱的脸》。
@@ -119,10 +119,10 @@ results_dir = Path("/results")
 执行。我们会看到它被称为via `.remote()`（单一设计）和via
 `.spawn()` + [`modal.FunctionCall.gather`](https://modal.com/docs/reference/modal.FunctionCall)
 （平行扫描）进一步如下。类本身是一个薄薄的包装
-[`ESMFold2Designer`](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/binder-design/binder_design/models.py)
+[`ESMFold2Designer`](https://github.com/modal-labs/modal-examples/blob/main/05_inference/binder-design/binder_design/models.py)
 来自帮助程序包，它处理实际的模型加载和
 梯度引导优化循环（`design_binder` in
-[`binder_design.design`](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/binder-design/binder_design/design.py))。
+[`binder_design.design`](https://github.com/modal-labs/modal-examples/blob/main/05_inference/binder-design/binder_design/design.py))。
 
 ```python
 @app.cls(
@@ -225,14 +225,14 @@ def run_sweep(
 
 `main` 运行单一设计。覆盖
 `target_name` / `binder_name` 尝试其中一种
-[捆绑目标](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/binder-design/binder_design/prompts.py)
+[捆绑目标](https://github.com/modal-labs/modal-examples/blob/main/05_inference/binder-design/binder_design/prompts.py)
 （`cd45`、`ctla4`、`egfr`、`pd-l1`、`pdgfr`）和活页夹模板
 （`minibinder`、`trastuzumab_framework_vhvl`、`atezolizumab_framework_vhvl`、
 `ocankitug_framework_vhvl`)，或者传递任意的`target_sequence` /
 直接`binder_sequence`。
 
 ```shell
-modal run -m 06_gpu_and_ml.binder-design.esmfold2_binder_design::main \
+modal run -m 05_inference.binder-design.esmfold2_binder_design::main \
     --target-name pd-l1 --binder-name minibinder
 ```
 
@@ -278,7 +278,7 @@ def main(
 命令同时散布到两者上：
 
 ```shell
-modal run -m 06_gpu_and_ml.binder-design.esmfold2_binder_design::sweep \
+modal run -m 05_inference.binder-design.esmfold2_binder_design::sweep \
     --target-names pd-l1,ctla4 \
     --binder-names minibinder,trastuzumab_framework_vhvl \
     --n-seeds 8

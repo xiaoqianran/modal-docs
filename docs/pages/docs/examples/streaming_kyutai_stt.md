@@ -26,7 +26,7 @@ with the dependencies of our speech-to-text system and our local frontend that w
 
 We do use a bit of JS for the audio processing in the browser.
 We add it to the Server's Image using `add_local_dir`.
-You can find the frontend files [here](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/speech-to-text/streaming-kyutai-stt-frontend).
+You can find the frontend files [here](https://github.com/modal-labs/modal-examples/tree/main/05_inference/speech-to-text/streaming-kyutai-stt-frontend).
 
 ```python
 app = modal.App(name="example-streaming-kyutai-stt")

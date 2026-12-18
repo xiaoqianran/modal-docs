@@ -8,3 +8,5 @@ Modal exposes a number of GPU metrics that help monitor the health and utilizati
 * **GPU memory used** is the amount of memory allocated on the GPU, in bytes.
 
 In general, these metrics are useful signals or correlates of performance, but can't be used to directly debug performance issues. Instead, we (and [the manufacturers!](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/#assess-parallelize-optimize-deploy)) recommend tracing and profiling workloads. See [this example](/docs/examples/torch_profiling) of profiling PyTorch applications on Modal.
+
+GPU profiling is disabled by default. Please reach out to <support@modal.com> if you need GPU profiling.

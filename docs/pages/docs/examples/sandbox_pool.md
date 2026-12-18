@@ -329,7 +329,7 @@ def maintain_pool():
 This also runs the `maintain_pool` function to ensure the pool is at the correct size
 without having to wait for the first scheduled maintenance run.
 
-Run it with `python 13_sandboxes/sandbox_pool.py deploy`.
+Run it with `python 03_sandboxes/sandbox_pool.py deploy`.
 
 ```python
 def deploy():
@@ -346,7 +346,7 @@ def deploy():
 
 ### Check the current state of the pool
 
-Run it with `python 13_sandboxes/sandbox_pool.py check`.
+Run it with `python 03_sandboxes/sandbox_pool.py check`.
 
 ```python
 def check():
@@ -368,7 +368,7 @@ def check():
 This is implemented as if you wanted to call the Function from a Python backend
 application using the Modal SDK, i.e. using `.from_name()` to get the Function, etc.
 
-Run it with `python 13_sandboxes/sandbox_pool.py claim`.
+Run it with `python 03_sandboxes/sandbox_pool.py claim`.
 
 ```python
 def claim() -> None:
@@ -383,7 +383,7 @@ def claim() -> None:
 This is implemented as if you wanted to call the Function from a Python backend
 application using the Modal SDK, i.e. using `.from_name()` to get the Function, etc.
 
-Run it with `python 13_sandboxes/sandbox_pool.py demo`.
+Run it with `python 03_sandboxes/sandbox_pool.py demo`.
 
 ```python
 def demo():

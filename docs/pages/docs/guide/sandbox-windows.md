@@ -8,6 +8,7 @@ Modal Sandboxes can run Windows Server 2025. Pass a Windows Image to
 [Volumes](/docs/guide/volumes),
 [Cloud Bucket Mounts](/docs/guide/cloud-bucket-mounts),
 [Secrets](/docs/guide/secrets),
+[Windows and Linux Sidecars](#sidecars),
 [snapshots](/docs/guide/sandbox-snapshots),
 [Tunnels](/docs/guide/sandbox-networking#forwarding-ports),
 [Connect Tokens](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets),
@@ -19,7 +20,7 @@ work out of the box.
 
 Start from Modal's Windows Server 2025 [Named Image](/docs/guide/named-images)
 (`modal/base/windows-server:latest`, or a date-pinned tag like
-`modal/base/windows-server:2026-12-03` for reproducible builds):
+`modal/base/windows-server:2026-12-17` for reproducible builds):
 
 <CodeTabs>
   {#snippet python()}
@@ -117,6 +118,16 @@ func main() {
 
 {/snippet} </CodeTabs>
 
+### Sidecars
+
+A Windows Sandbox can run [Sidecars](/docs/guide/sandbox-sidecars) with
+Windows or Linux Images. Each Sidecar runs in its own VM. The main VM can
+reach a Sidecar by its name, and the Sidecar can reach the main VM as `main`.
+
+Set `runtime="vm"` and [reserve memory](/docs/guide/sandbox-sidecars#resource-configuration)
+when you create the Sandbox. Each Windows VM needs at least `2048` MiB,
+including the main VM.
+
 ## Customizing the Image
 
 Customize the base Image by booting a Sandbox, installing packages via `exec()`,
@@ -135,7 +146,7 @@ building a long-lived Image (see
 import modal
 
 app = modal.App.lookup("windows-image-build", create_if_missing=True)
-base = modal.Image.from_name("modal/base/windows-server:2026-12-03")
+base = modal.Image.from_name("modal/base/windows-server:2026-12-17")
 
 sb = modal.Sandbox.create(app=app, image=base, memory=8192)
 try:
@@ -178,7 +189,7 @@ const app = await modal.apps.fromName("windows-image-build", {
   createIfMissing: true,
 });
 const base = await modal.images.fromName(
-  "modal/base/windows-server:2026-12-03",
+  "modal/base/windows-server:2026-12-17",
 );
 
 const sb = await modal.sandboxes.create(app, base, {
@@ -243,7 +254,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	base, err := mc.Images.FromName(ctx, "modal/base/windows-server:2026-12-03", nil)
+	base, err := mc.Images.FromName(ctx, "modal/base/windows-server:2026-12-17", nil)
 	if err != nil {
 		panic(err)
 	}
@@ -309,6 +320,9 @@ For fast startup in evals or computer-use loops, take a
 [Memory Snapshot](/docs/guide/sandbox-snapshots#memory-snapshots) of a booted
 Sandbox and restore from it.
 
+Sandboxes restored from the same Memory Snapshot share the same machine
+identity, including the machine GUID, account SID, and DPAPI keys.
+
 Wait for all `exec()` calls to finish before taking a Memory Snapshot, and start
 any GUI app or background service you want open in the snapshot from the Sandbox
 entrypoint or a Windows scheduled task (processes started by `exec()` stop when
@@ -322,8 +336,8 @@ Install a VNC server (such as TightVNC + noVNC) and expose it over
 [Connect Tokens](/docs/guide/sandbox-networking#connecting-to-sandboxes-with-http-and-websockets)
 for authenticated browser access, or over `unencrypted_ports` for raw VNC
 (`5900`). See
-[Watch a computer-use agent work in real-time over VNC](/docs/examples/computer_use_vnc)
-for the general VNC-over-tunnel pattern on Modal.
+[Build a computer-use agent with a Linux desktop](/docs/examples/computer_use_linux_desktop)
+for an example of serving noVNC over `encrypted_ports` with a Connect Token.
 
 ## Resources and pricing
 
@@ -347,20 +361,11 @@ billing details.
 
 * **Directory Snapshots:** `snapshot_directory()` and `mount_image()` are not
   supported.
-* **Sidecars:** Windows Sandboxes support both Windows and Linux
-  [Sidecars](/docs/guide/sandbox-sidecars). Each Windows Sidecar needs at
-  least `2048` MiB from the
-  [memory reserve](/docs/guide/sandbox-sidecars#resource-configuration).
-  Leave at least `2048` MiB for the main Windows VM after subtracting the reserve.
+* **Sidecar snapshots:** [Memory Snapshots](/docs/guide/sandbox-sidecars#limitations)
+  do not capture Sidecar memory.
 * **Secret injection and HTTPS inspection:**
   [Secret injection](/docs/guide/outbound-policies#secret-injection) and
   HTTPS-decrypting [Outbound Policies](/docs/guide/outbound-policies) are not
   supported. IP/CIDR and domain allowlists work.
-* **`block_network=True`:** Use
-  `outbound_policy=modal.OutboundPolicy(routes=[modal.OutboundRoute.any().block()])`
-  to block outbound traffic instead.
-* **Drive-letter paths in SDKs:** Pass `/...` paths (rooted on `C:\`, e.g.
-  `/Users/Administrator/app`) to `workdir`, `volumes`, `cloud_bucket_mounts`,
-  and `Sandbox.filesystem` instead of `C:\...`.
 * **GPUs and ARM64:** Windows Sandboxes run on `x86_64` CPUs only.
 * **Sandboxes only:** Modal Functions, Classes, and Endpoints are not supported.

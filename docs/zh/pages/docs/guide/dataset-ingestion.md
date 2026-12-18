@@ -34,17 +34,17 @@ def download_and_transform() -> None:
 
 ### 对于小文件数据集更喜欢分片或存档输出
 
-卷可以存储大型数据集，但由数百万个小文件组成的数据集则无法存储
+卷可以存储大型数据集，但由数百万个小文件组成的数据集是
 当它们第一次被分组为更大的工件时，通常仍然更容易摄取和消耗，例如
 tar 分片、WebDataset 存档、Parquet 文件或其他批处理格式。
 
-有关更多详细信息，请参阅下面的[转换](#transforming)部分。
+有关更多详细信息，请参阅下面的 [transforming](#transforming) 部分。
 
 ## 实验
 下载和转换大型数据集可能很繁琐。在迭代可靠的摄取程序时
 您可能需要一个交互式环境，以便您可以检查下载的文件、验证凭据、
-在自动化完整的摄取工作之前进行基准转换。你可以运行一个
-[沙箱中的 Jupyter 服务器](/docs/examples/jupyter_sandbox) 为此。附加与您的摄取功能使用的相同的卷，保持短暂的刮擦
+在自动化完整的摄取工作之前进行基准转换。迭代
+以交互方式，附加您的摄取函数使用的相同卷，保持短暂的刮擦
 `/tmp`中的数据，并在`/mnt/...`下保留中间工件。
 
 ## 下载中
@@ -95,15 +95,3 @@ volume.commit()
 
 转换完成后，将最终的数据集布局写入附加的卷并提交
 后续的函数和沙箱可以重新加载并使用相同的数据。
-
-## 示例
-本指南中提供的最佳实践在 [`modal-examples` 存储库](https://github.com/modal-labs/modal-examples/tree/main/12_datasets) 中进行了演示。
-
-这些示例包括以下流行的大型数据集：
-
-* [ImageNet](https://www.image-net.org/)，开启深度学习革命的图像标注数据集
-* [COCO](https://cocodataset.org/#download)，密集标签图像COntext数据集中的常见对象
-* [LAION-400M](https://laion.ai/blog/laion-400-open-dataset/)，稳定扩散训练数据集
-* 数据来源于【大“神奇”数据库】(https://bfd.mmseqs.com/)，
-  [蛋白质数据库](https://www.wwpdb.org/)、[UniProt数据库](https://www.uniprot.org/)
-  用于训练[RoseTTAFold](https://github.com/RosettaCommons/RoseTTAFold)蛋白质结构模型

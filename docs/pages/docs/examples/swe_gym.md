@@ -105,7 +105,7 @@ SMOKE_TRAINING = {
 The `load_tasks()` helper selects 31 issues from the SkyRL SWE-Gym dataset (to use a larger subset, change the task selection in `helpers/dataset.py`
 and `helpers/task_ids.json`). After each attempt, we apply the agent's patch in a fresh Sandbox and run the task's tests. The reward is 1 if the patch
 solves the issue, or 0 otherwise. You can find the grading code in
-[this helper file](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/swe_gym/helpers/rollouts.py).
+[this helper file](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/rollouts.py).
 
 ## Create a LoRA training client
 
@@ -221,7 +221,7 @@ version += 1
 
 New rollout groups use the updated sampler; groups already in flight keep their
 original checkpoint. These snippets show the core loop. We compile all the above sections into a single `TrainingJob` class, which also handles checkpointing, timeouts, and shutdown. You can find the implementation
-[here](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/swe_gym/helpers/job.py).
+[here](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/job.py).
 
 ## Launch the training jobs
 
@@ -231,7 +231,7 @@ By default, eight jobs share the Spindle server and compute.
 Run the example with:
 
 ```shell
-uv run --python 3.12 --script 06_gpu_and_ml/swe_gym/swe_gym.py
+uv run --python 3.12 --script 06_training/swe-gym/swe_gym.py
 ```
 
 By default, this script runs eight clients with 100 batches each.

@@ -120,10 +120,10 @@ We decorate our `design` method with `@modal.method()` to enable remote
 execution. We'll see it called both via `.remote()` (single design) and via
 `.spawn()` + [`modal.FunctionCall.gather`](https://modal.com/docs/reference/modal.FunctionCall)
 (parallel sweep) further below. The class itself is a thin wrapper around
-[`ESMFold2Designer`](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/binder-design/binder_design/models.py)
+[`ESMFold2Designer`](https://github.com/modal-labs/modal-examples/blob/main/05_inference/binder-design/binder_design/models.py)
 from the helper package, which handles the actual model loading and the
 gradient-guided optimization loop (`design_binder` in
-[`binder_design.design`](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/binder-design/binder_design/design.py)).
+[`binder_design.design`](https://github.com/modal-labs/modal-examples/blob/main/05_inference/binder-design/binder_design/design.py)).
 
 ```python
 @app.cls(
@@ -226,14 +226,14 @@ def run_sweep(
 
 `main` runs a single design. Override the
 `target_name` / `binder_name` to try one of the
-[bundled targets](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/binder-design/binder_design/prompts.py)
+[bundled targets](https://github.com/modal-labs/modal-examples/blob/main/05_inference/binder-design/binder_design/prompts.py)
 (`cd45`, `ctla4`, `egfr`, `pd-l1`, `pdgfr`) and binder templates
 (`minibinder`, `trastuzumab_framework_vhvl`, `atezolizumab_framework_vhvl`,
 `ocankitug_framework_vhvl`), or pass an arbitrary `target_sequence` /
 `binder_sequence` directly.
 
 ```shell
-modal run -m 06_gpu_and_ml.binder-design.esmfold2_binder_design::main \
+modal run -m 05_inference.binder-design.esmfold2_binder_design::main \
     --target-name pd-l1 --binder-name minibinder
 ```
 
@@ -281,7 +281,7 @@ and the `trastuzumab_framework_vhvl` antibody template -- so a single
 command fans out across both at once:
 
 ```shell
-modal run -m 06_gpu_and_ml.binder-design.esmfold2_binder_design::sweep \
+modal run -m 05_inference.binder-design.esmfold2_binder_design::sweep \
     --target-names pd-l1,ctla4 \
     --binder-names minibinder,trastuzumab_framework_vhvl \
     --n-seeds 8

@@ -28,7 +28,7 @@ import modal
 
 我们确实使用了一些 JS 来在浏览器中进行音频处理。
 我们使用 `add_local_dir` 将其添加到服务器镜像中。
-您可以在[此处](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/speech-to-text/streaming-kyutai-stt-frontend)找到前端文件。
+您可以在[此处](https://github.com/modal-labs/modal-examples/tree/main/05_inference/speech-to-text/streaming-kyutai-stt-frontend)找到前端文件。
 
 ```python
 app = modal.App(name="example-streaming-kyutai-stt")

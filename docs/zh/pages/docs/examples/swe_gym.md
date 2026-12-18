@@ -105,7 +105,7 @@ SMOKE_TRAINING = {
 `load_tasks()` 帮助器从 SkyRL SWE-Gym 数据集中选择 31 个问题（要使用更大的子集，请更改 `helpers/dataset.py` 中的任务选择
 和`helpers/task_ids.json`）。每次尝试后，我们都会在新的沙箱中应用代理的补丁并运行任务的测试。如果补丁奖励为1
 解决问题，否则为 0。您可以在以下位置找到评分代码
-[此帮助文件](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/swe_gym/helpers/rollouts.py)。
+[此帮助文件](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/rollouts.py)。
 
 ## 创建LoRA训练客户端
 
@@ -221,7 +221,7 @@ version += 1
 
 新的推出组使用更新的采样器；已经在逃亡的团体保留他们的
 原来的检查站。这些片段显示了核心循环。我们将上述所有部分编译成一个 `TrainingJob` 类，该类还处理检查点、超时和关闭。你可以找到实现
-[这里](https://github.com/modal-labs/modal-examples/blob/main/06_gpu_and_ml/swe_gym/helpers/job.py)。
+[这里](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/job.py)。
 
 ## 启动训练作业驱动程序为每个 LoRA 客户端创建一个 `TrainingJob` 并同时运行它们。
 默认情况下，八个作业共享 Spindle 服务器和计算。
@@ -229,7 +229,7 @@ version += 1
 使用以下命令运行示例：
 
 ```shell
-uv run --python 3.12 --script 06_gpu_and_ml/swe_gym/swe_gym.py
+uv run --python 3.12 --script 06_training/swe-gym/swe_gym.py
 ```
 
 默认情况下，此脚本运行 8 个客户端，每个客户端 100 个批次。

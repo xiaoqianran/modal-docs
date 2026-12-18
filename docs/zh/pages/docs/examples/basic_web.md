@@ -48,7 +48,7 @@ def hello():
 ```
 
 您可以通过运行 `modal serve basic_web.py` 将此 Web 函数公开到互联网。
-在输出中，您应该看到以 `hello-dev.modal.run` 结尾的 URL。
+在输出中，您应该看到一个以 `hello-dev.modal.run` 结尾的 URL。
 如果您导航到此 URL，您应该会在浏览器中看到 `"Hello world!"` 消息。
 
 您还可以找到由 OpenAPI 和 Swagger 提供支持的交互式文档，
@@ -216,10 +216,12 @@ curl -H "Modal-Key: $TOKEN_ID" \
 Modal 的 `fastapi_endpoint` 装饰器是专为相对简单的 Web 应用程序而设计的——
 您想要向 Web 公开的一个或几个独立的 Python 函数。
 
-三个额外的装饰器允许您通过更好的控制来服务更复杂的 Web 应用程序：
+两个额外的装饰器允许您通过更好的控制来服务更复杂的 Web 应用程序：
 
 * [`asgi_app`](https://modal.com/docs/guide/webhooks#asgi) 为符合ASGI标准的应用程序提供服务，
   像[FastAPI](https://fastapi.tiangolo.com/)
 * [`wsgi_app`](https://modal.com/docs/guide/webhooks#wsgi) 为符合 WSGI 标准的应用程序提供服务，
   像[烧瓶](https://flask.palletsprojects.com/)
-* [`web_server`](https://modal.com/docs/guide/webhooks#non-asgi-web-servers) 为任何侦听端口的应用程序提供服务
+
+最后，您还可以运行任何侦听 TCP 端口的应用程序
+[莫代尔`Server`s](https://modal.com/docs/guide/servers)

@@ -279,7 +279,7 @@ class ModelHyperparameters:
 
 它将跨 8 个容器并行训练 8 个模型，每个模型
 使用不同的超参数，改变头的数量（`n_heads`），
-`context_size`（Karpathy 称为“区块大小”）和 dropout 率 (`dropout`)。跑进去并行我们需要使用[`starmap`方法](https://modal.com/docs/guide/scale#parallel-execution-of-inputs)。
+`context_size`（Karpathy 称为“区块大小”），以及 dropout 率 (`dropout`)。跑进去并行我们需要使用[`starmap`方法](https://modal.com/docs/guide/scale#parallel-execution-of-inputs)。
 
 我们训练所有模型直到第一个检查点，然后提前停止，所以我们
 可以比较验证损失。
@@ -289,7 +289,7 @@ class ModelHyperparameters:
 您可以使用以下命令开始训练：
 
 ```bash
-modal run 06_gpu_and_ml/hyperparameter-sweep/hp_sweep_gpt.py
+modal run 06_training/hyperparameter-sweep/hp_sweep_gpt.py
 ```
 
 输出将如下所示：
@@ -409,7 +409,7 @@ class VolumeMiddleware:
 您可以通过运行来部署此 TensorBoard 服务
 
 ```
-modal deploy 06_gpu_and_ml/hyperparameter-sweep/hp_sweep_gpt.py
+modal deploy 06_training/hyperparameter-sweep/hp_sweep_gpt.py
 ```
 
 并通过以 `-monitor-training.modal.run` 结尾的 URL 访问它。

@@ -19,7 +19,7 @@ Web 功能请求应该快速完成，最好在一段时间内完成
 
 （**注意：** 这不适用于需要
 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)，自从
-您的代码不会及时返回响应，服务器无法响应
+您的代码将无法及时返回响应，服务器无法响应
 填充 CORS 标头。）
 
 某些库和工具可能需要您添加标志或选项才能
@@ -28,14 +28,14 @@ Web 功能请求应该快速完成，最好在一段时间内完成
 直到请求完成。
 
 （**注：** 截至 2025 年 3 月，Python 标准库的 `urllib` 模块具有
-默认情况下，任何单个 URL 的最大重定向数设置为 4（[来源](https://github.com/python/cpython/blob/main/Lib/urllib/request.py)），这会将总超时限制为 12.5 分钟（5 \* 150 s = 750 s），除非覆盖此设置。）
+默认情况下，重定向到任何单个 URL 的最大数量设置为 4（[源](https://github.com/python/cpython/blob/main/Lib/urllib/request.py)），这会将总超时限制为 12.5 分钟（5 \* 150 秒 = 750 秒），除非覆盖此设置。）
 
 ## 轮询解决方案
 
 有时，能够轮询结果而不是等待结果会很有用
 长时间运行的 HTTP 请求。最简单的方法就是让您的网络
 端点产生一个 `modal.Function` 调用并返回函数调用 id
-另一个端点可用于轮询已提交函数的状态。这是一个
+另一个端点可以用来轮询提交的函数的状态。这是一个
 示例：
 
 ```python
@@ -76,6 +76,3 @@ async def poll_results(call_id: str):
         http_accepted_code = 202
         return fastapi.responses.JSONResponse({}, status_code=http_accepted_code)
 ```
-
-[*Document OCR Web App*](/docs/examples/doc_ocr_webapp) 是一个使用
-这个图案。

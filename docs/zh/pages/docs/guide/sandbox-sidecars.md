@@ -26,12 +26,8 @@
 * 凭证注入，通过在单独的受信任容器中运行代理来实现
   来自主应用程序，并让该代理注入凭据
   或其他秘密，然后再将网络调用传递给外部服务。的
-  [凭证代理示例](/docs/examples/sidecar_secrets_injection) 使用
-仅在 sidecar 中注入的模态 [Secret](/docs/guide/secrets)。
-* 通过[路由沙箱的 HTTPS] 监控和过滤出站流量
-  通过代理 Sidecar 的流量](#routing-https-traffic-through-a-sidecar)
-  用你自己的规则。 [流量路由示例](/docs/examples/sidecar_traffic_routing)
-  显示基于 mitmproxy 的请求过滤器。
+  [Harbor 代理示例](/docs/examples/harbor_sidecar_proxy) 存储其
+仅安装在 Sidecar 上的模态 [Secret](/docs/guide/secrets) 中的凭据。
 * 将复杂的多服务应用程序拆分到单独的容器上，
   例如数据库、缓存或工作进程，类似于 Docker Compose。的
   [Redis 示例](/docs/examples/sidecar_redis) 显示了该模式。
@@ -48,17 +44,17 @@ Sidecars 通过 Sandbox 上的 sidecars 界面进行管理
 
 * 独立于主沙箱容器运行自己的映像。
 * 与主 Sandbox 容器和其他 Sidecar 容器隔离
-与单独沙箱相同的隔离边界：gVisor 或 VM，具体取决于
+  与单独沙箱相同的隔离边界：gVisor 或 VM，具体取决于
   沙箱的[运行时](/docs/guide/runtime-and-platform#runtime)。
 * 可以通过内部桥接网络与主沙箱容器进行通信
-  和其他边车容器。在我们的基准测试中，沙箱之间的通信
+和其他边车容器。在我们的基准测试中，沙箱之间的通信
   它的 Sidecar 比独立沙箱之间的速度至少快 3 倍
   同一地区。
 * 通过Modal SDK创建，而不是从Sandbox内部创建，因此代码运行
   在主沙盒容器中无法创建或修改它。
-* 可以在沙盒的生命周期内动态创建、终止和替换。
+* 可以在沙箱的生命周期内动态创建、终止和替换。
   终止沙盒会停止其所有 Sidecar。
-* 拥有自己的[出站网络策略](#outbound-access-control)，独立于主沙盒容器。
+* 拥有自己的[出站网络策略](#outbound-access-control)，独立于主沙箱容器。
 * 共享Sandbox的CPU和内存，这使得Sidecars更具成本效益
   而不是在多个沙箱中运行相同的进程。参见
   [资源配置](#resource-configuration)。
@@ -141,7 +137,6 @@ await sb.terminate();
 ```
 
 {/片段}
-
 {#snippet go()}
 
 ```go
@@ -233,11 +228,12 @@ _ = sidecar
 
 {/片段} </CodeTabs>
 
-### OIDC 代币与沙箱一样，Sidecar 不会收到 [OIDC](/docs/guide/oidc-integration)
+### OIDC 代币
+
+与沙箱一样，Sidecar 不会收到 [OIDC](/docs/guide/oidc-integration)
 默认情况下的令牌。要选择加入，请在创建时传递 `include_oidc_identity_token=True`
 边车。然后，该令牌可通过以下方式在 Sidecar 内使用：
-`MODAL_IDENTITY_TOKEN`环境变量。 Sidecar的身份令牌已发行
-对于其容器，因此其 `container_id` 声明与相应的 Sandbox 不同。
+`MODAL_IDENTITY_TOKEN`环境变量。 Sidecar的身份令牌已发行对于其容器，因此其 `container_id` 声明与相应的 Sandbox 不同。
 
 ### 文件系统快照
 
@@ -291,11 +287,12 @@ fmt.Println(state) // "ready"
 {/片段} </CodeTabs>
 
 ### 目录挂载和快照
-
 您可以在正在运行的 Sidecar 中将图像挂载到绝对路径并卸载它
 稍后。您还可以将 Sidecar 目录快照到新镜像中。由此产生的
 图像可以在任何接受现有图像的地方使用，包括作为安装
-或作为新容器的文件系统。下面的示例使用已安装的 `/workspace` 作为会话状态，对其进行快照，
+或作为新容器的文件系统。
+
+下面的示例使用已安装的 `/workspace` 作为会话状态，对其进行快照，
 终止原始 Sidecar，并将快照挂载到替换的 Sidecar 中
 边车：
 
@@ -436,20 +433,20 @@ fmt.Println(string(stdout))
 {/片段} </CodeTabs>
 
 使用 [OIDC 身份验证](/docs/guide/cloud-bucket-mounts#using-oidc-identity-tokens)，
-身份令牌是为 Sidecar 容器颁发的，因此它的 `container_id`声明与主容器的声明不同。匹配的 IAM 信任策略
+身份令牌是为 Sidecar 容器颁发的，因此它的 `container_id`
+声明与主容器的声明不同。匹配的 IAM 信任策略
 完整的主题也必须允许 Sidecar 的容器 ID。
 
 ## 网络
 
-### 容器之间的通信
-
-主沙盒容器可通过主机名 `main` 访问，并且每个
+### 容器之间的通信主沙盒容器可通过主机名 `main` 访问，并且每个
 Sidecar 可以通过创建它时使用的 `name` 访问。这些主机名是
 列于`/etc/hosts`。
 
 `main`沙箱容器和Sidecars之间的流量不受沙箱`OutboundPolicy`的约束，
 同样，Sidecar 的 `outbound_cidr_allowlist` 和 `outbound_domain_allowlist` 不适用于主容器或其他 Sidecar 的流量。其他私有IP地址
 保持封锁状态。
+
 ### 出站访问控制
 
 每个Sidecar都有自己的出站网络访问控制，独立于主
@@ -463,7 +460,8 @@ Sidecar 不会影响主容器或其他 Sidecar。
   任何协议或端口。
 * `outbound_domain_allowlist` 仅允许端口 443 上的 TLS 流量到达所列的
   域，匹配于
-  [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication)。通配符支持诸如`*.example.com`之类的前缀，并且也匹配`example.com`。
+  [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication)。通配符
+  支持诸如`*.example.com`之类的前缀，并且也匹配`example.com`。
 * 设置两个白名单后，将允许与任一白名单匹配的流量。
 
 <CodeTabs>
@@ -503,9 +501,7 @@ sidecar, _ := sb.ExperimentalSidecars.Create(ctx, "restricted", image, &modal.Si
 	OutboundDomainAllowlist: &modal.Allowlist{Entries: []string{"api.openai.com", "*.github.com"}},
 })
 _ = sidecar
-```
-
-{/片段} </CodeTabs>
+```{/片段} </CodeTabs>
 
 Sidecar 不支持`block_network`，因为完全网络阻塞的 Sidecar
 无法到达主容器。阻止所有外部出口，同时保持
@@ -523,13 +519,13 @@ Sidecar 不支持`block_network`，因为完全网络阻塞的 Sidecar
 
 </Callout>
 
-Sidecar的出站网络策略在Sidecar创建时就被固定了。
-在运行时更新沙箱的出站策略只会更改主容器的
+Sidecar的出站网络策略在Sidecar创建时就固定了。
+在运行时更新沙盒的出站策略只会更改主容器的
 政策并且永远不会影响 Sidecars。要更改 Sidecar 的策略，请将其终止
 并创建一个替代品。
 
-|选项 |沙箱（主容器）|边车 || -------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| `block_network` |支持 |不支持。使用空的`outbound_cidr_allowlist`|
+|选项 |沙箱（主容器）|边车 |
+| -------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- || `block_network` |支持 |不支持。使用空的`outbound_cidr_allowlist` |
 | [出站政策](/docs/guide/outbound-policies) (`outbound_policy`) |支持 |不支持。使用下面的许可名单 |
 | `outbound_cidr_allowlist` |已弃用 |支持，按 Sidecar 设置 |
 | `outbound_domain_allowlist` |已弃用 |支持，按 Sidecar 设置 |
@@ -538,7 +534,8 @@ Sidecar的出站网络策略在Sidecar创建时就被固定了。
 
 ### 模态代理
 
-您可以指定来自 Sidecar 的流量应通过[Proxy](/docs/guide/proxy-ips) 通过在创建 Sidecar 时传递 `proxy` ，就像
+您可以指定来自 Sidecar 的流量应通过
+[Proxy](/docs/guide/proxy-ips) 通过在 Sidecar 创建时传递 `proxy` ，就像
 对于沙箱。 Sidecar 的代理是独立于主代理配置的
 容器的，因此其静态出站 IP 可能与主容器的不同。
 GPU 不支持将代理与 Sidecar 一起使用
@@ -550,6 +547,7 @@ Sidecars 可用于检查来自主沙箱的传出 HTTPS 流量
 不同上下文中的容器，例如执行更高级的请求
 过滤、检查日志请求或注入主要的秘密
 沙盒容器不应具有访问权限。
+
 通常，应用程序需要支持显式代理配置，例如
 尊重 `HTTPS_PROXY` 环境变量，通过 Sidecar 路由流量。
 要包含来自**代理不知道**应用程序的 HTTPS 流量（端口 443 上的 TCP），您可以
@@ -609,20 +607,18 @@ Sidecar 接收原始 TLS 流并且必须读取目标主机名
 来自`ClientHello`的SNI。原来的目的IP没有转发，所以
 诸如`SO_ORIGINAL_DST`之类的机制不起作用。读取或重写 HTTP
 请求，使用证书颁发机构终止代理中的 TLS
-沙盒信任。参见【Sidecar流量路由
-示例](/docs/examples/sidecar_traffic_routing) 完整的基于 mitmproxy
-请求过滤器。
+沙盒信任。
 
 仅中继从主容器到端口 443 的 TCP 流量。出口从
-代理 Sidecar 本身以及来自任何其他 Sidecar 的代理 Sidecar 不会被中继并遵循
+代理 Sidecar 本身以及来自任何其他 Sidecar 的代理 Sidecar 不会被转发并遵循
 每个容器自己的[出站访问控制](#outbound-access-control)。
+
 继电器闭合失败。直到具有配置名称的 Sidecar 运行为止，
 退出后，来自主容器的 HTTPS 连接将被拒绝
 而不是直接出去。一个新创建的同名 Sidecar 需要
 通过继电器。
 
 #### 与出口控制的交互
-
 在主容器上，`proxy_traffic_via_sidecar` 与[出站策略](/docs/guide/outbound-policies) 交互：（HTTPS，端口 443）连接首先必须得到 `OutboundPolicy` 的允许，否则它永远不会到达 Sidecar。 `allow_tls_decryption`（HTTPS 路由所需）不能与 `proxy_traffic_via_sidecar` 一起使用。
 
 它也不能与`block_network`（已弃用的`outbound_domain_allowlist`）组合使用，
@@ -632,8 +628,7 @@ Sidecar 接收原始 TLS 流并且必须读取目标主机名
 最多 64 个字符长，并且只能包含字母、数字、短划线、
 和下划线。
 
-在 Sidecar 上，中继流量由代理 Sidecar 自己的出口控制控制，这
-默认打开。除非您通过`outbound_cidr_allowlist`或
+在 Sidecar 上，中继流量由代理 Sidecar 自己的出口控制控制，这默认打开。除非您通过`outbound_cidr_allowlist`或
 `outbound_domain_allowlist` 到代理Sidecar，中继流量可以到达任意
 代理 Sidecar 连接到的目的地。
 
@@ -649,7 +644,6 @@ Sidecars可以直接连接到主容器上的每个端口，包括
 在同一个沙箱中。
 
 </Callout>
-
 ## 资源配置
 
 主Sandbox容器和Sidecar容器共享Sandbox的资源分配（CPU和内存），
@@ -659,11 +653,12 @@ Sidecars可以直接连接到主容器上的每个端口，包括
 
 例如，如果您想运行具有两个 Sidecar 的沙盒，并且您期望主要
 容器使用 1 个 CPU 核心和 512 MiB 内存，Sidecar A 使用 0.5 个 CPU 和 256 MiB，
-和 Sidecar B 使用 0.5 CPU 和 256 MiB，您应该将沙箱的资源设置为
+和 Sidecar B 使用 0.5 CPU 和 256 MiB，您应该将 Sandbox 的资源设置为
 至少 2 个 CPU 和 1024 MiB 来容纳所有三个容器。
 
 每个沙箱有 **250** 并发 sidecar 容器的硬性限制，
 与资源预留无关。
+
 在gVisor运行时，爆发仍然是可能的；请参阅[沙箱资源指南和
 定价](/docs/guide/sandbox-resources) 了解更多详细信息。
 
@@ -766,7 +761,7 @@ _ = worker
 边车在一起。 Windows Sidecar 需要 Windows Sandbox，并且至少
 2048 MiB 保留内存。明确指定 Sidecar 的分配。
 例如，要运行两个 8192 MiB Windows VM，请请求 16384 MiB
-沙箱，预留8192 MiB，并将全部预留分配给Sidecar。
+沙盒，预留 8192 MiB，并将全部预留分配给 Sidecar。
 每个虚拟机单独启动并拥有自己的文件系统。
 
 ## 限制
@@ -775,7 +770,7 @@ _ = worker
 对于边车：
 
 * **仅预构建图像**：Sidecar 图像必须已存在：使用 `image.build()` 预构建，a
-  [命名图像](/docs/guide/named-images) 通过 `Image.from_name()` 使用 `.build(app)` 解决后，
+[命名图像](/docs/guide/named-images) 通过 `Image.from_name()` 使用 `.build(app)` 解决后，
   通过 `Image.from_id()` 的 ID，或从 [文件系统](/docs/guide/sandbox-snapshots#filesystem-snapshots)/[目录](/docs/guide/sandbox-snapshots#directory-snapshots) 快照创建。懒惰的形象
   Sidecar 不支持构建。另请参阅
   [将图像构建与沙箱创建分开](/docs/guide/sandboxes#separating-image-builds-from-sandbox-creation)。
@@ -784,7 +779,7 @@ _ = worker
 * **不支持内存快照**：Sidecar的[文件系统](/docs/guide/sandbox-snapshots#filesystem-snapshots)和[单个目录](/docs/guide/sandbox-snapshots#directory-snapshots)可以独立进行快照，但Sidecar内存状态不能用
   [内存快照](/docs/guide/sandbox-snapshots#memory-snapshots)。
 * **Sidecars 绕过 Connect Tokens**：Sidecar 可以直接到达主容器的 Connect Token 端口并设置任何
-  `X-Verified-User-Data` 标题。请参阅[连接令牌](#connect-tokens)。
+`X-Verified-User-Data` 标题。请参阅[连接令牌](#connect-tokens)。
 * **Sidecar 没有`block_network`**：Sidecar 无法完全网络阻塞，
   并且其出站网络策略创建后无法更改。参见
   [出站访问控制](#outbound-access-control)。

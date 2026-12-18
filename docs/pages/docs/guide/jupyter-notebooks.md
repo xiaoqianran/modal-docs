@@ -46,8 +46,3 @@ If the issue persists, contact us [in our Slack](https://modal.com/slack).
 
 We are working on removing these known issues so that writing Modal applications
 in a notebook feels just like developing in regular Python modules and scripts.
-
-## Further examples
-
-* [Basic demonstration of running Modal in a notebook](https://github.com/modal-labs/modal-examples/blob/main/11_notebooks/basic.ipynb)
-* [Running Jupyter server within a Modal Function](https://github.com/modal-labs/modal-examples/blob/main/11_notebooks/jupyter_inside_modal.py)

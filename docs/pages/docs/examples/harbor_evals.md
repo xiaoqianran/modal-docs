@@ -27,7 +27,7 @@ dependencies.
 To run this example:
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_evals.py
+uv run --python 3.12 --script 03_sandboxes/harbor_evals.py
 ```
 
 ```python
@@ -182,11 +182,11 @@ every [Modal plan](https://modal.com/pricing). To see real scale, pass a larger
 value, up to your plan's concurrent container limit:
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_evals.py --n-parallel 100
+uv run --python 3.12 --script 03_sandboxes/harbor_evals.py --n-parallel 100
 ```
 
 You can also pass a local directory to run your own task instead:
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_evals.py --task ./my-task
+uv run --python 3.12 --script 03_sandboxes/harbor_evals.py --task ./my-task
 ```

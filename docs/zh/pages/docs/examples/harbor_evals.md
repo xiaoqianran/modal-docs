@@ -29,7 +29,7 @@
 要运行此示例：
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_evals.py
+uv run --python 3.12 --script 03_sandboxes/harbor_evals.py
 ```
 
 ```python
@@ -184,11 +184,11 @@ if __name__ == "__main__":
 值，最高可达您计划的并发容器限制：
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_evals.py --n-parallel 100
+uv run --python 3.12 --script 03_sandboxes/harbor_evals.py --n-parallel 100
 ```
 
 您还可以传递本地目录来运行您自己的任务：
 
 ```shell
-uv run --python 3.12 --script 13_sandboxes/harbor_evals.py --task ./my-task
+uv run --python 3.12 --script 03_sandboxes/harbor_evals.py --task ./my-task
 ```

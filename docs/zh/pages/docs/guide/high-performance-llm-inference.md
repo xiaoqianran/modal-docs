@@ -149,7 +149,7 @@ Modal 提供了用于构建
 当代 Transformer 语言模型是连续的，因此会生成它们的响应
 连续地，导致响应中第一个令牌的创建与最后一个令牌的创建之间存在很长的间隙。
 
-这些长解码或令牌生成阶段需要截然不同的性能
+这些长解码或令牌生成阶段需要完全不同的性能
 从硬件上来说，比长预填充更有效。
 它们通常是[内存限制](https://modal.com/gpu-glossary/perf/memory-bound)
 因此受益于减少每个令牌加载到内存中的技术
@@ -163,14 +163,14 @@ Modal 提供了用于构建
 * [推测解码](https://huggingface.co/docs/text-generation-inference/en/conceptual/speculation)
   通过草稿模型一次生成多个代币
 
-对于内存限制的工作负载，将模型量化为硬件本身不支持的格式
+对于内存密集型工作负载，将模型量化为硬件本身不支持的格式
 有时仍然可以带来收益。
 对内存带宽需求的减少减少了内存延迟，并且通常有足够的未使用空间
 [算术带宽](https://modal.com/gpu-glossary/perf/arithmetic-bandwidth)
 执行额外的数值转换。
 
 推测解码技术有很多种，从简单的 n 元语法推测到
-模型堆栈按顺序为彼此起草令牌。
+模型堆栈按顺序为彼此起草标记。
 我们一般发现[EAGLE-3方法](https://arxiv.org/abs/2503.01840)
 以最少的开销提供最佳的性能改进——
 计算上和操作上。
@@ -188,12 +188,12 @@ Hugging Face 上提供了通用草图模型，
 而不是*管道并行*，
 它将整个模型拆分到多个 GPU 上。
 70B参数以下的型号很少能在4bit浮点上运行良好
-（[GPT-OSS](https://modal.com/docs/examples/gpt_oss_inference) 等例外）。
+（但 [gpt-oss](/library/openai/gpt-oss-120b) 等例外）。
 此外，截至 2026 年初撰写本文时，还没有高质量的开源软件
 Blackwell 优化的内核，用于延迟敏感的 LLM 推理。
 因此，我们通常建议在 H100 或 H200 上使用 FP8 量化模型。
 
-最后推荐一下[SGLang](https://docs.sglang.io/)
+最后推荐[SGLang](https://docs.sglang.io/)
 这些工作负载的推理引擎。
 SGLang 通常表现出较低的主机开销 -
 GPU 空闲等待 CPU 的时间 --

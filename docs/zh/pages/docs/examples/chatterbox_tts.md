@@ -153,7 +153,7 @@ def test(
 现在从此文件的目录部署 Chatterbox API：
 
 ```shell
-modal deploy -m 06_gpu_and_ml.text-to-audio.chatterbox_tts
+modal deploy -m 05_inference.text-to-audio.chatterbox_tts
 ```
 
 并使用以下命令查询端点：

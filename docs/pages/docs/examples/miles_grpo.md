@@ -1,427 +1,419 @@
-# Make LLMs better at math
+# Train coding agents
 
-This example trains [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
-to solve problems from [DAPO-math-17k](https://huggingface.co/datasets/zhuzilin/dapo-math-17k)
-with [Miles](https://github.com/radixark/miles) and Group Relative Policy
-Optimization (GRPO).
+This example trains a coding agent with reinforcement learning on
+[SWE-Gym](https://github.com/SWE-Gym/SWE-Gym) using
+[Spindle](https://modal.com/docs/guide/spindle), Modal's Tinker-compatible API.
 
-We use [Clustered Functions for distributed training](https://modal.com/docs/guide/multi-node-training)
-on two nodes, each with eight H100 GPUs.
+During rollouts, the agent reads a repository issue and uses a bash tool to
+inspect and edit files in a [Modal Sandbox](https://modal.com/docs/guide/sandboxes).
 
-![Training reward, AIME correctness, step timing, and response truncation across 100 updates](https://modal-cdn.com/cdnbot/qwen3-4b-fsdp-8k-100-updates-labeled_4c365b52.png)
+This example is inspired by
+[ProRL-Agent-Server's SWE-Gym recipe](https://github.com/NVIDIA-NeMo/ProRL-Agent-Server/tree/6a1ead6bfac054fce6c1e62d1a77b330d96c58db/examples/swegym_slime_grpo).
+Accordingly, we'll train our model using Group Relative Policy Optimization (GRPO) on a 31-task subset of SWE-Gym for simplicity, but it's easy to expand the dataset when you're
+ready to train a more general coding agent!
 
-Run this example with:
+Spindle's multi-tenant backend enables multiple LoRA training jobs to share
+compute, which we will utilize to run concurrent training jobs on a single trainer node.
 
-```bash
-modal run --detach 14_clusters/miles_grpo.py
+Some plots from our SWE-Gym run using this recipe:
+
+![SWE-Gym average reward and full batch time for eight clients](https://modal-cdn.com/examples/swe-gym/qwen3-5-9b-reward-time-17676ad259b6f588.png)
+
+## Connect to the training server
+
+See the [setup guide](/docs/guide/spindle) for how to deploy your Spindle server.
+Once you have the server's URL and a generated API key, set them:
+
+```shell
+export TINKER_BASE_URL='https://your-server-url.modal.run'
+export TINKER_API_KEY='your-api-key'
 ```
 
-The default runs 100 training updates; our run took about three hours on
-two eight-GPU H200 nodes with the image and inputs cached.
+```python
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "modal==1.5.5",
+#   "tinker==0.24.1",
+#   "numpy==2.4.6",
+#   "transformers[chat-template]==5.17.0",
+#   "swegym @ git+https://github.com/SWE-Gym/SWE-Bench-Package.git@16dd480cce9b27bf111a362d280881c6def5d2a7",
+# ]
+# ///
+```
 
 ```python
+import argparse
 import json
 import os
-import shlex
-import socket
-import subprocess
 import time
-import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+```
+
+## Choose the training recipe
+
+In our GRPO recipe, we'll admit 128k max context length across 20 turns for our multi-turn RL, with a batch size of 32 groups and 8 prompts per group.
+With DAPO-style filtering, groups where every attempt gets the same reward are replaced, since they provide no policy gradient signal.
+
+In our async RL recipe, rollout and grading workers produce data samples to a queue for the trainer loop to consume from. The rollout workers submit sampling
+requests to our sampling server, the grading workers spin up sandboxes to execute agent code for determining rewards, and the trainer loop calls our trainer
+server's endpoints (`forward_backward` and `optim_step`) to update the policy weights with these generated rollouts and rewards.
+
+The `rollout_workers` and `grading_workers` parameters can be tuned to provide more parallelism, and the `completed_group_buffer` denotes the size of the queue
+that the trainer loop consumes from. Note that these are all on the *client-side* (i.e., within the Tinker SDK), and unrelated to any server-side concurrency.
+
+Below we detail our full training config for this run:
+
+```python
+MODEL = "Qwen/Qwen3.5-9B"
+MODEL_REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+
+TRAINING = {
+    "context_tokens": 131_072,
+    "turn_tokens": 8192,
+    "max_turns": 20,
+    "group_size": 8,
+    "groups_per_batch": 32,
+    "minibatch_groups": 8,
+    "temperature": 1.0,
+    "kl_coef": 1e-4,
+    "seed": 4242,
+    "rollout_workers": 64,
+    "inflight_groups": 32,
+    "grading_workers": 64,
+    "grading_queue_size": 64,
+    "completed_group_buffer": 8,
+    "filter_mixed_rewards": True,
+    "prefetch": True,
+}
+
+SMOKE_TRAINING = {
+    "context_tokens": 4096,
+    "turn_tokens": 512,
+    "max_turns": 2,
+    "group_size": 2,
+    "filter_mixed_rewards": False,
+    "prefetch": False,
+}
+
+```
+
+## Define a reward function
+
+The `load_tasks()` helper selects 31 issues from the SkyRL SWE-Gym dataset (to use a larger subset, change the task selection in `helpers/dataset.py`
+and `helpers/task_ids.json`). After each attempt, we apply the agent's patch in a fresh Sandbox and run the task's tests. The reward is 1 if the patch
+solves the issue, or 0 otherwise. You can find the grading code in
+[this helper file](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/rollouts.py).
+
+## Create a LoRA training client
+
+Pass the Hugging Face model name as `base_model` to let the server select its recipe.
+Each job gets its own rank-32 adapter and optimizer state but share the same multi-LoRA trainer node.
+
+```python
+def create_training_client(service, base_model, checkpoint=None):
+    trainer = service.create_lora_training_client(
+        base_model=base_model, rank=32, train_unembed=False
+    )
+    if checkpoint:
+        trainer.load_state_with_optimizer(checkpoint["checkpoint"]).result(timeout=3600)
+    return trainer
+
+
+```
+
+## Publish weights for sampling
+
+Each group needs a fixed policy across all eight attempts and their tool turns.
+A named sampling checkpoint lets an in-progress attempt keep using those
+weights while training updates the adapter.
+
+```python
+def publish_policy(trainer, service, name):
+    receipt = trainer.save_weights_for_sampler(name=name).result(timeout=3600)
+    return service.create_sampling_client(model_path=receipt.path)
+```
+
+## Async RL Loop
+
+Because our Spindle server and the Tinker SDK all support async operations as a first-class primitive, we'll show how to implement an async RL loop using the Tinker SDK, which will allow us to interleave
+long multi-turn code-execution rollouts with trainer updates. The high-level idea is to split up rollout producing, grading, and training into separate threads, all of which can run concurrently and communicate with each other via queues.
+
+### Rollout generation
+
+In the "producer" side of the loop, we'll generate rollouts for each issue, generating eight attempts using the
+same sampling checkpoint for each task. `generate_rollout()` runs the full multi-turn agent loop:
+sample a command, run it in a Sandbox, and feed the output back to the model.
+
+```python
+rollouts = [
+    rollout_pool.submit(
+        generate_rollout,
+        task,
+        sampler,
+        tokenizer,
+        environments,
+        cfg,
+        log,
+        {**identity, "attempt": attempt},
+    )
+    for attempt in range(cfg["group_size"])
+]
+```
+
+### Rollout grading
+
+As each attempt finishes, we then send it to the grading pool to calculate rewards. `grade_rollout()` applies
+its patch in a fresh Sandbox and runs the tests. It gets a reward of 1 if it
+solves the issue, or 0 otherwise. Rollout workers can start new attempts while
+these tests run.
+
+```python
+graded = [
+    graders.submit(grade_rollout, future.result(), task, environments, log)
+    for future in as_completed(rollouts)
+]
+completed_groups.put(
+    {
+        "episodes": [future.result() for future in graded],
+        "policy_version": version,
+    }
+)
+```
+
+### Trainer policy update
+
+The trainer pulls groups from the `completed_groups` queue. We use DAPO-style filtering (only keep groups with mixed rewards), and one-step off policy lag (drop groups more than one publication behind the current policy).
+
+```python
+chosen = []
+while len(chosen) < cfg["groups_per_batch"]:
+    group = completed_groups.get()
+    rewards = [episode["reward"] for episode in group["episodes"]]
+    if 0 < sum(rewards) < len(rewards) and version - group["policy_version"] <= 1:
+        chosen.append(group)
+```
+
+Lastly, we split the batch into minibatches and update the adapter. `prepare_minibatch()`
+computes group-relative advantages and reference logprobs, masks prompt/tool
+tokens, and normalizes by the minibatch's generated-token count. Then we send to the trainer to update the policy, which completes the "loop"!
+
+```python
+for minibatch in batched(chosen, cfg["minibatch_groups"]):
+    data = prepare_minibatch(minibatch, reference, cfg["kl_coef"])
+    forward = trainer.forward_backward(
+        data,
+        "ppo",
+        loss_fn_config={"clip_low_threshold": 0.8, "clip_high_threshold": 1.28},
+    )
+    optimizer = trainer.optim_step(
+        types.AdamParams(learning_rate=1e-6, grad_clip_norm=1.0)
+    )
+    forward.result(timeout=7200)
+    optimizer.result(timeout=7200)
+
+trainer.save_state(name).result(timeout=3600)
+sampler = publish_policy(trainer, service, name)
+version += 1
+```
+
+New rollout groups use the updated sampler; groups already in flight keep their
+original checkpoint. These snippets show the core loop. We compile all the above sections into a single `TrainingJob` class, which also handles checkpointing, timeouts, and shutdown. You can find the implementation
+[here](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/job.py).
+
+## Launch the training jobs
+
+The driver creates one `TrainingJob` per LoRA client and runs them concurrently.
+By default, eight jobs share the Spindle server and compute.
+
+Run the example with:
+
+```shell
+uv run --python 3.12 --script 06_training/swe-gym/swe_gym.py
+```
+
+By default, this script runs eight clients with 100 batches each.
+Use `--clients` and `--steps` to change these defaults.
+
+Each completed batch prints the job, step, mean reward, and checkpoint path.
+Summaries are saved locally to `/tmp/swe-gym-results/events.jsonl` by default.
+Use `--output` to choose a different directory.
+To understand an individual attempt, you can also inspect its tool turns, patch, and test
+report under `/tmp/swe-gym-results/episodes/`.
+
+```python
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--clients", type=int, default=8)
+    parser.add_argument("--steps", type=int, default=100)
+    parser.add_argument(
+        "--groups-per-batch", type=int, default=TRAINING["groups_per_batch"]
+    )
+    parser.add_argument("--hours", type=float, default=24)
+    parser.add_argument("--output", type=Path, default=Path("/tmp/swe-gym-results"))
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--smoke-test", action="store_true")
+    args = parser.parse_args(argv)
+    if args.smoke_test:
+        args.clients, args.steps, args.groups_per_batch = 1, 2, 1
+    if min(args.clients, args.steps, args.groups_per_batch, args.hours) <= 0:
+        parser.error("clients, steps, groups-per-batch, and hours must be positive")
+    if args.output.exists() and any(args.output.iterdir()) and not args.resume:
+        parser.error(
+            "Use a new output directory or --resume to preserve existing results"
+        )
+    cfg = {
+        **TRAINING,
+        "steps": args.steps,
+        "groups_per_batch": args.groups_per_batch,
+        "inflight_groups": min(TRAINING["inflight_groups"], args.groups_per_batch),
+        "completed_group_buffer": min(
+            TRAINING["completed_group_buffer"], args.groups_per_batch
+        ),
+    }
+    if args.smoke_test:
+        cfg.update(SMOKE_TRAINING)
+    base_model = "swe-gym-smoke" if args.smoke_test else MODEL
+    log = Log(args.output)
+    atomic_json(
+        args.output / "config.json",
+        {
+            **cfg,
+            "model": MODEL,
+            "revision": MODEL_REVISION,
+            "preset": base_model,
+            "clients": args.clients,
+        },
+    )
+    tasks = load_tasks()
+    if args.smoke_test:
+        tasks = [t for t in tasks if t["instance_id"] == "facebookresearch__hydra-1560"]
+    environments = Environments()
+
+    headers = {}
+    if os.environ.get("MODAL_PROXY_TOKEN_ID") and os.environ.get(
+        "MODAL_PROXY_TOKEN_SECRET"
+    ):
+        headers = {
+            "Modal-Key": os.environ["MODAL_PROXY_TOKEN_ID"],
+            "Modal-Secret": os.environ["MODAL_PROXY_TOKEN_SECRET"],
+        }
+    service = tinker.ServiceClient(
+        base_url=os.environ["TINKER_BASE_URL"],
+        api_key=os.environ["TINKER_API_KEY"],
+        default_headers=headers,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION)
+    reference = service.create_sampling_client(base_model=base_model)
+    jobs = []
+    for client in range(args.clients):
+        checkpoint_file = args.output / f"train-job{client}-checkpoint.json"
+        checkpoint = (
+            json.loads(checkpoint_file.read_text())
+            if args.resume and checkpoint_file.exists()
+            else None
+        )
+        start_step = checkpoint["step"] + 1 if checkpoint else 0
+        if start_step >= args.steps:
+            continue
+        trainer = create_training_client(service, base_model, checkpoint)
+        job = TrainingJob(
+            client,
+            trainer,
+            service,
+            tokenizer,
+            environments,
+            tasks,
+            cfg,
+            log,
+            reference,
+        )
+        jobs.append((job, start_step))
+
+    deadline = time.time() + args.hours * 3600
+
+    phase = f"run-{time.time_ns()}"
+    with ThreadPoolExecutor(args.clients) as pool:
+        futures = [
+            pool.submit(job.run, phase, deadline, start_step)
+            for job, start_step in jobs
+        ]
+        for future in futures:
+            future.result()
+
+
+```
+
+## Addenda
+
+We include the following code for testing purposes.
+
+```python
 import modal
 
-app = modal.App("example-miles-grpo")
-MINUTES = 60  # seconds
-TRAINING_TIMEOUT = 12 * 60 * MINUTES
-N_NODES = 2
-GPUS_PER_NODE = 8
-DATA = Path("/data")
-RESULTS = Path("/results")
-MILES = Path("/opt/miles")
-MILES_COMMIT = "2806267d060d51b1d3b62f85a1f9b145047aeef9"  # v0.1.1
-
-```
-
-## Download the model and datasets
-
-We download the model and datasets before training so that we don't waste
-GPU time. A [Modal Volume](https://modal.com/docs/guide/volumes) caches them
-for subsequent runs. FSDP loads the Hugging Face checkpoint directly.
-The math verifier requires a boxed final answer. DAPO prompts request this
-format; we append the same instruction to the AIME evaluation prompts.
-
-```python
-data_volume = modal.Volume.from_name("example-miles-grpo-data", create_if_missing=True)
-results_volume = modal.Volume.from_name(
-    "example-miles-grpo-results-v2", create_if_missing=True, version=2
-)
-download_image = (
-    modal.Image.debian_slim(python_version="3.12")
-    .uv_pip_install("huggingface-hub==0.34.4")
-    .env({"HF_XET_HIGH_PERFORMANCE": "1"})
-)
-SOURCES = [
-    ("Qwen/Qwen3-4B", "model", "1cfa9a7208912126459214e8b04321603b3df60c"),
-    ("zhuzilin/dapo-math-17k", "dataset", "2e65612930298bde4c5d58fd97b3f23a483aaff9"),
-    ("zhuzilin/aime-2024", "dataset", "1c625e328db94ec7ef7ff169016b097c468d60b9"),
-]
-
-
-@app.function(image=download_image, volumes={DATA: data_volume}, timeout=20 * MINUTES)
-def download():
-    from huggingface_hub import snapshot_download
-
-    for repo_id, repo_type, revision in SOURCES:
-        snapshot_download(
-            repo_id=repo_id,
-            repo_type=repo_type,
-            revision=revision,
-            local_dir=DATA / repo_id.split("/")[-1],
-        )
-    aime = DATA / "aime-2024"
-    with (
-        (aime / "aime-2024.jsonl").open() as source,
-        (aime / "aime-2024-boxed.jsonl").open("w") as prepared,
-    ):
-        for line in source:
-            sample = json.loads(line)
-            sample["prompt"][-1]["content"] += (
-                "\n\nPlease reason step by step, and put your final answer within \\boxed{}."
-            )
-            prepared.write(json.dumps(sample) + "\n")
-    data_volume.commit()
-
-
-```
-
-## Define the container image
-
-A [Modal Image](https://modal.com/docs/guide/images) lets us use the Miles
-release image, which includes PyTorch, SGLang, FlashAttention, and Ray.
-
-```python
 image = (
-    modal.Image.from_registry(
-        "radixark/miles:v0.1.1@sha256:6355834f16bacd35d5d40c43f142e3758376f7b2e8d678bccfe870c092bd96bf"
+    modal.Image.debian_slim(python_version="3.12")
+    .apt_install("git")
+    .uv_pip_install(
+        "modal==1.5.5",
+        "tinker==0.24.1",
+        "numpy==2.4.6",
+        "transformers[chat-template]==5.17.0",
+        "swegym @ git+https://github.com/SWE-Gym/SWE-Bench-Package.git@16dd480cce9b27bf111a362d280881c6def5d2a7",
     )
-    .entrypoint([])
-    .run_commands(
-        f"git clone --depth 1 --branch v0.1.1 https://github.com/radixark/miles.git {MILES}",
-        f"cd {MILES} && git checkout {MILES_COMMIT} && pip install --no-deps -e .",
-    )
-    .env(
-        {
-            "PYTHONPATH": f"{MILES}:/root/Megatron-LM",
-            "PYTHONUNBUFFERED": "1",
-            "NCCL_NVLS_ENABLE": "0",
-        }
-    )
+    .add_local_dir(Path(__file__).parent / "helpers", "/root/helpers")
 )
 
-```
-
-## Configure our training recipe
-
-These settings adapt the Miles [Qwen3-4B recipe](https://github.com/radixark/miles/blob/v0.1.1/scripts/run_qwen3_4b.py)
-to FSDP with thinking enabled. SGLang generates eight answers per question;
-the `math` reward checks them against the labels. GRPO uses the relative
-rewards within each group to update the model with FSDP, then Miles sends
-the weights back to SGLang.
-Truncated importance sampling (TIS) corrects for differences between training
-and inference log probabilities.
-
-We cap generated responses at 8,192 tokens for both training and evaluation;
-prompt tokens are additional. This bounds generation time, but can cut off
-long solutions. The results below track correctness and truncation together.
-
-The colocated engines exchange CUDA tensors through IPC. We disable
-expandable allocator segments because their IPC path requires `pidfd_getfd`.
-
-```python
-def training_args(
-    run_dir: Path, num_rollout: int, eval_samples: int, smoke_test: bool = False
-) -> list[str]:
-    batch_size = 8 if smoke_test else 32
-    return shlex.split(
-        f"""
-        --train-backend fsdp
-        --hf-checkpoint {DATA}/Qwen3-4B
-        --ref-load {DATA}/Qwen3-4B
-        --prompt-data {DATA}/dapo-math-17k/dapo-math-17k.jsonl
-        --input-key prompt --label-key label
-        --apply-chat-template --rollout-shuffle --balance-data
-        --apply-chat-template-kwargs '{{"enable_thinking": true}}'
-        --rm-type math
-        --num-rollout {num_rollout}
-        --rollout-batch-size {batch_size} --n-samples-per-prompt 8
-        --rollout-max-response-len 8192 --rollout-temperature 1
-        --global-batch-size {batch_size * 8}
-        --eval-interval 10
-        --eval-prompt-data aime {DATA}/aime-2024/aime-2024-boxed.jsonl
-        --n-samples-per-eval-prompt {eval_samples}
-        --eval-max-response-len 8192 --eval-top-p 1
-        --advantage-estimator grpo --use-tis --tis-clip 2.0 --tis-clip-low 0.0
-        --use-kl-loss --kl-loss-coef 0 --kl-loss-type low_var_kl
-        --kl-coef 0 --entropy-coef 0
-        --eps-clip 0.2 --eps-clip-high 0.28
-        --optimizer adam --lr 1e-6 --lr-decay-style constant
-        --weight-decay 0.1 --adam-beta1 0.9 --adam-beta2 0.98
-        --rollout-num-gpus-per-engine 1
-        --sglang-decode-log-interval 1000
-        --sglang-mem-fraction-static 0.75
-        --sglang-attention-backend fa3 --sglang-chunked-prefill-size 4096
-        --update-weight-buffer-size 536870912
-        --gradient-checkpointing --attn-implementation flash_attention_2
-        --train-env-vars '{{"PYTORCH_CUDA_ALLOC_CONF":"expandable_segments:False"}}'
-        --use-dynamic-batch-size --max-tokens-per-gpu 32768
-        --actor-num-nodes {N_NODES} --actor-num-gpus-per-node {GPUS_PER_NODE}
-        --colocate --use-fault-tolerance
-        --save {run_dir}/checkpoints --save-interval 10
-        --use-tensorboard --tb-project-name miles --tb-experiment-name {run_dir.name}
-        """
-    )
+with image.imports():
+    import tinker
+    from helpers.dataset import load_tasks
+    from helpers.environments import Environments
+    from helpers.job import TrainingJob
+    from helpers.training import Log, atomic_json
+    from transformers import AutoTokenizer
 
 
-```
-
-## Start training
-
-Clustered Functions schedule both nodes together and enable RDMA networking with a decorator.
-Rank zero starts the Ray head and launches training once all 16 GPUs join.
-
-`ray start` returns after starting background processes. The worker waits
-on a Queue so its Function stays alive until the head finishes training.
-Each run uses its own partition; single-use containers release Ray on exit.
-A Volume v2 shares the checkpoint files across all training ranks.
-
-```python
-completion_queue = modal.Queue.from_name(
-    "example-miles-grpo-completion", create_if_missing=True
-)
+app = modal.App("example-swe-gym-training")
 
 
 @app.function(
     image=image,
-    gpu=f"H100:{GPUS_PER_NODE}",
-    cpu=32,
-    memory=262144,
-    volumes={DATA: data_volume, RESULTS: results_volume},
-    timeout=TRAINING_TIMEOUT,
-    single_use_containers=True,
+    cpu=4,
+    memory=8192,
+    timeout=25 * 60,
 )
-@modal.clustered(size=N_NODES, rdma=True)
-def train(
-    run_id: str,
-    num_rollout: int,
-    eval_samples: int,
+def run_training(
+    clients: int, steps: int, groups_per_batch: int, smoke_test: bool = False
+):
+    argv = [
+        "--clients",
+        str(clients),
+        "--steps",
+        str(steps),
+        "--groups-per-batch",
+        str(groups_per_batch),
+    ]
+    if smoke_test:
+        argv.append("--smoke-test")
+    main(argv)
+
+
+@app.local_entrypoint()
+def test(
+    clients: int = 1,
+    steps: int = 1,
+    groups_per_batch: int = 1,
     smoke_test: bool = False,
 ):
-    import ray
-
-    cluster = modal.Cluster.from_context()
-    rank = cluster.container_rank()
-    ips = cluster.container_ips(family="ipv4")
-    head_ip = ips[0]
-    node_ip = ips[rank]
-    run_dir = RESULTS / run_id
-    env = {
-        **os.environ,
-        "MASTER_ADDR": head_ip,
-        "RAY_ADDRESS": f"{head_ip}:6379",
-        "TENSORBOARD_DIR": str(run_dir / "tensorboard"),
-    }
-    start = [
-        "ray",
-        "start",
-        f"--node-ip-address={node_ip}",
-        f"--num-gpus={GPUS_PER_NODE}",
-        "--num-cpus=32",
-        "--disable-usage-stats",
-    ]
-    succeeded = False
-    try:
-        run_dir.mkdir(parents=True, exist_ok=True)
-        data_volume.reload()
-        if rank == 0:
-            subprocess.run(start + ["--head", "--port=6379"], env=env, check=True)
-        else:
-            deadline = time.monotonic() + 180
-            while True:
-                try:
-                    with socket.create_connection((head_ip, 6379), timeout=2):
-                        break
-                except OSError:
-                    if time.monotonic() > deadline:
-                        raise TimeoutError("Ray head did not start within 180 seconds")
-                    time.sleep(1)
-            subprocess.run(start + [f"--address={head_ip}:6379"], env=env, check=True)
-            if not completion_queue.get(partition=run_id, timeout=TRAINING_TIMEOUT):
-                raise RuntimeError(
-                    "Miles training failed on the head node; see the App logs"
-                )
-            results_volume.commit()
-            return
-
-        ray.init(address=f"{head_ip}:6379")
-        deadline = time.monotonic() + 180
-        while sum(n["Alive"] for n in ray.nodes()) < N_NODES:
-            if time.monotonic() > deadline:
-                raise TimeoutError("The second Ray node did not join")
-            time.sleep(1)
-        resources = ray.cluster_resources()
-        expected_gpus = N_NODES * GPUS_PER_NODE
-        if resources.get("GPU") != expected_gpus:
-            raise RuntimeError(
-                f"Expected {expected_gpus} GPUs in the Ray cluster, got {resources}"
-            )
-        print(f"Ray cluster ready: {resources}", flush=True)
-        ray.shutdown()
-
-        subprocess.run(
-            [
-                "python",
-                str(MILES / "train.py"),
-                *training_args(run_dir, num_rollout, eval_samples, smoke_test),
-            ],
-            cwd=MILES,
-            env=env,
-            check=True,
-        )
-        results_volume.commit()
-        succeeded = True
-        return str(run_dir)
-    finally:
-        if rank == 0:
-            completion_queue.put(succeeded, partition=run_id)
-
-
-```
-
-Submit training asynchronously so it survives a detached CLI disconnection.
-Waiting on the result also surfaces errors while the terminal is connected.
-
-```python
-@app.local_entrypoint()
-def main(num_rollout: int = 100, eval_samples: int = 4, smoke_test: bool = False):
-    if smoke_test:
-        num_rollout, eval_samples = 1, 1
-    if num_rollout < 1 or eval_samples < 1:
-        raise ValueError("num-rollout and eval-samples must be positive")
-    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}"
-    print(f"Run ID: {run_id}")
-    download.remote()
-    result = train.spawn(run_id, num_rollout, eval_samples, smoke_test).get()
-    print(f"Results saved to {result} in Volume {results_volume.name}")
-
-
-```
-
-## Inspect the results
-
-Download the TensorBoard events using the run ID printed by the script:
-
-```bash
-mkdir -p /tmp/miles-grpo/RUN_ID
-modal volume get example-miles-grpo-results-v2 RUN_ID/tensorboard /tmp/miles-grpo/RUN_ID
-uvx tensorboard --logdir /tmp/miles-grpo/RUN_ID
-```
-
-Once you open the local TensorBoard URL printed by the command, you can inspect:
-
-* `rollout/episode_raw_reward`: fraction of correct answers in each training batch.
-* `eval/aime`: mean correctness on the fixed AIME problems.
-* `rollout/truncated_ratio`: fraction of training responses that reach the token limit.
-* `eval/aime-truncated_ratio`: fraction of evaluation responses that reach the token limit.
-* `perf/rollout_time`, `perf/train_time`: time spent generating and updating the model.
-
-## Results
-
-The default 100-update run completed in 173 minutes on two nodes with eight
-H200s each, including startup, evaluation, checkpoint saving, and cleanup,
-with the image and inputs cached. Generation averaged 66 seconds per update;
-training averaged 19 seconds after the first update's 64-second compilation
-and training pass. Most of the runtime was spent generating solutions.
-These measurements used H200s; the Function requests H100s, so runtime on
-other allocations may differ.
-
-We evaluate on all 30 AIME 2024 problems before training and every 10 updates,
-sampling four answers per problem. The score is mean answer correctness,
-not the fraction of problems solved at least once (pass@4). The 120 answers
-share 30 problems, so they are not 120 independent test questions.
-
-| Completed updates | AIME correct answers | Responses cut off at 8K |
-| --- | --- | --- |
-| 0 | 42/120 (35.0%) | 87/120 (72.5%) |
-| 10 | 41/120 (34.2%) | 88/120 (73.3%) |
-| 20 | 49/120 (40.8%) | 86/120 (71.7%) |
-| 30 | 44/120 (36.7%) | 82/120 (68.3%) |
-| 40 | 50/120 (41.7%) | 78/120 (65.0%) |
-| 50 | 54/120 (45.0%) | 71/120 (59.2%) |
-| 60 | 49/120 (40.8%) | 78/120 (65.0%) |
-| 70 | 54/120 (45.0%) | 75/120 (62.5%) |
-| 80 | 54/120 (45.0%) | 71/120 (59.2%) |
-| 90 | 57/120 (47.5%) | 67/120 (55.8%) |
-| 100 | 56/120 (46.7%) | 68/120 (56.7%) |
-
-AIME correctness rose from 35.0% to 46.7%, with a peak of 47.5% at update 90.
-Training reward averaged 56.6% over the first ten batches and 70.9% over the
-last ten. Each training batch contains different problems, so individual
-batch rewards fluctuate.
-
-The response budget matters for this thinking model. AIME truncation fell
-from 72.5% to 56.7%; training truncation averaged 48.7% over the first ten
-batches and 25.2% over the last ten. These results show improvement within
-an 8K response budget in one run; they do not establish the effect at longer
-response lengths or across random seeds. More than half of the final AIME
-responses still reached the limit. Increasing the two response limits in
-`training_args` allows longer solutions at the cost of more generation time
-and training memory.
-
-## Export a checkpoint for inference
-
-During training, checkpoints are saved using PyTorch's distributed checkpoint
-format. We convert the saved model shards into Hugging Face weights on CPU:
-
-```bash
-modal run 14_clusters/miles_grpo.py::export --run-id RUN_ID
-modal run 14_clusters/miles_grpo.py::export --run-id RUN_ID --iteration 10
-```
-
-```python
-@app.function(
-    image=image,
-    cpu=8,
-    memory=65536,
-    volumes={DATA: data_volume, RESULTS: results_volume},
-    timeout=20 * MINUTES,
-)
-def export(run_id: str, iteration: int = 0):
-    if iteration < 0:
-        raise ValueError(
-            "iteration must be zero (latest) or a positive saved iteration"
-        )
-    checkpoints = RESULTS / run_id / "checkpoints"
-    if iteration == 0:
-        iteration = int((checkpoints / "latest_checkpointed_iteration.txt").read_text())
-    checkpoint = checkpoints / f"iter_{iteration:07d}"
-    output = RESULTS / run_id / "huggingface" / checkpoint.name
-    subprocess.run(
-        [
-            "python",
-            str(MILES / "tools/convert_fsdp_to_hf.py"),
-            "--input-dir",
-            str(checkpoint),
-            "--output-dir",
-            str(output),
-            "--origin-hf-dir",
-            str(DATA / "Qwen3-4B"),
-        ],
-        cwd=MILES,
-        check=True,
+    secret = "spindle-synmon-smoke" if smoke_test else "spindle-synmon"
+    run_training.with_options(secrets=[modal.Secret.from_name(secret)]).remote(
+        clients, steps, groups_per_batch, smoke_test
     )
-    results_volume.commit()
-    print(f"Hugging Face model saved to {output}")
-    return str(output)
+
+
+if __name__ == "__main__":
+    main()
 
 ```

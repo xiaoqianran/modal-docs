@@ -1,426 +1,417 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 提高法学硕士的数学水平
+# 训练编码代理
 
-此示例训练 [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
-解决 [DAPO-math-17k](https://huggingface.co/datasets/zhuzilin/dapo-math-17k) 中的问题
-[里程](https://github.com/radixark/miles) 和团体相关政策
-优化（GRPO）。
+此示例使用强化学习来训练编码代理
+[SWE-Gym](https://github.com/SWE-Gym/SWE-Gym) 使用
+[Spindle](https://modal.com/docs/guide/spindle)，Modal 的 Tinker 兼容 API。
 
-我们使用【集群函数进行分布式训练】(https://modal.com/docs/guide/multi-node-training)
-在两个节点上，每个节点有八个 H100 GPU。
+在推出期间，代理会读取存储库问题并使用 bash 工具来
+检查和编辑[模态沙箱](https://modal.com/docs/guide/sandboxes)中的文件。
 
-![100 次更新中的训练奖励、AIME 正确性、步数计时和响应截断](https://modal-cdn.com/cdnbot/qwen3-4b-fsdp-8k-100-updates-labeled_4c365b52.png)
+这个例子的灵感来自
+[ProRL-Agent-Server 的 SWE-Gym 配方](https://github.com/NVIDIA-NeMo/ProRL-Agent-Server/tree/6a1ead6bfac054fce6c1e62d1a77b330d96c58db/examples/swegym_slime_grpo)。
+因此，为了简单起见，我们将在 SWE-Gym 的 31 个任务子集上使用组相对策略优化 (GRPO) 来训练我们的模型，但是当您
+准备好训练一个更通用的编码代理了！
 
-使用以下命令运行此示例：
+Spindle 的多租户后端支持多个 LoRA 训练作业共享
+计算，我们将利用它在单个训练器节点上运行并发训练作业。
 
-```bash
-modal run --detach 14_clusters/miles_grpo.py
+我们的 SWE-Gym 使用此配方运行的一些图：
+
+![SWE-Gym 八个客户的平均奖励和整批时间](https://modal-cdn.com/examples/swe-gym/qwen3-5-9b-reward-time-17676ad259b6f588.png)
+
+## 连接到训练服务器
+
+有关如何部署 Spindle 服务器的信息，请参阅[设置指南](/docs/guide/spindle)。
+获得服务器的 URL 和生成的 API 密钥后，请设置它们：
+
+```shell
+export TINKER_BASE_URL='https://your-server-url.modal.run'
+export TINKER_API_KEY='your-api-key'
 ```
 
-默认运行 100 次训练更新；我们的跑步花了大约三个小时
-两个八 GPU H200 节点，缓存图像和输入。
+```python
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "modal==1.5.5",
+#   "tinker==0.24.1",
+#   "numpy==2.4.6",
+#   "transformers[chat-template]==5.17.0",
+#   "swegym @ git+https://github.com/SWE-Gym/SWE-Bench-Package.git@16dd480cce9b27bf111a362d280881c6def5d2a7",
+# ]
+# ///
+```
 
 ```python
+import argparse
 import json
 import os
-import shlex
-import socket
-import subprocess
 import time
-import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+```
+
+## 选择训练配方
+在我们的 GRPO 配方中，我们将在多轮 RL 的 20 轮中允许 128k 最大上下文长度，批量大小为 32 组，每组 8 个提示。
+通过 DAPO 式过滤，每次尝试都获得相同奖励的组将被替换，因为它们不提供策略梯度信号。
+
+在我们的异步 RL 配方中，推出和评分工作人员将数据样本生成到队列中，供训练器循环使用。推广工作人员提交样本
+向我们的采样服务器发出请求，评分工作人员启动沙箱来执行代理代码以确定奖励，并且训练器循环调用我们的训练器
+服务器的端点（`forward_backward`和`optim_step`）用这些生成的部署和奖励来更新策略权重。
+
+可以调整 `rollout_workers` 和 `grading_workers` 参数以提供更多并行性，`completed_group_buffer` 表示队列的大小
+训练循环消耗的。请注意，这些都位于*客户端*（即，在 Tinker SDK 内），与任何服务器端并发无关。
+
+下面我们详细介绍了本次运行的完整训练配置：
+
+```python
+MODEL = "Qwen/Qwen3.5-9B"
+MODEL_REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+
+TRAINING = {
+    "context_tokens": 131_072,
+    "turn_tokens": 8192,
+    "max_turns": 20,
+    "group_size": 8,
+    "groups_per_batch": 32,
+    "minibatch_groups": 8,
+    "temperature": 1.0,
+    "kl_coef": 1e-4,
+    "seed": 4242,
+    "rollout_workers": 64,
+    "inflight_groups": 32,
+    "grading_workers": 64,
+    "grading_queue_size": 64,
+    "completed_group_buffer": 8,
+    "filter_mixed_rewards": True,
+    "prefetch": True,
+}
+
+SMOKE_TRAINING = {
+    "context_tokens": 4096,
+    "turn_tokens": 512,
+    "max_turns": 2,
+    "group_size": 2,
+    "filter_mixed_rewards": False,
+    "prefetch": False,
+}
+
+```
+
+## 定义奖励函数
+`load_tasks()` 帮助器从 SkyRL SWE-Gym 数据集中选择 31 个问题（要使用更大的子集，请更改 `helpers/dataset.py` 中的任务选择
+和`helpers/task_ids.json`）。每次尝试后，我们都会在新的沙箱中应用代理的补丁并运行任务的测试。如果补丁奖励为1
+解决问题，否则为 0。您可以在以下位置找到评分代码
+[此帮助文件](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/rollouts.py)。
+
+## 创建LoRA训练客户端
+
+将 Hugging Face 模型名称传递为 `base_model` 让服务器选择其配方。
+每个作业都有自己的 32 级适配器和优化器状态，​​但共享相同的多 LoRA 训练器节点。
+
+```python
+def create_training_client(service, base_model, checkpoint=None):
+    trainer = service.create_lora_training_client(
+        base_model=base_model, rank=32, train_unembed=False
+    )
+    if checkpoint:
+        trainer.load_state_with_optimizer(checkpoint["checkpoint"]).result(timeout=3600)
+    return trainer
+
+
+```
+
+## 发布采样权重
+
+每个小组都需要针对所有八次尝试及其工具轮换制定固定策略。
+命名的采样检查点允许正在进行的尝试继续使用这些检查点
+训练时的权重会更新适配器。
+
+```python
+def publish_policy(trainer, service, name):
+    receipt = trainer.save_weights_for_sampler(name=name).result(timeout=3600)
+    return service.create_sampling_client(model_path=receipt.path)
+```
+
+## 异步 RL 循环
+
+因为我们的 Spindle 服务器和 Tinker SDK 都支持异步操作作为一流的原语，所以我们将展示如何使用 Tinker SDK 实现异步 RL 循环，这将允许我们交错
+长时间的多轮代码执行部署以及训练器更新。高级想法是将推出生产、分级和训练分成单独的线程，所有这些都可以同时运行并通过队列相互通信。
+
+### 推出一代
+
+在循环的“生产者”一侧，我们将为每个问题生成推出，使用
+每个任务的采样检查点相同。 `generate_rollout()` 运行完整的多轮代理循环：
+对命令进行采样，在沙箱中运行它，并将输出反馈给模型。
+
+```python
+rollouts = [
+    rollout_pool.submit(
+        generate_rollout,
+        task,
+        sampler,
+        tokenizer,
+        environments,
+        cfg,
+        log,
+        {**identity, "attempt": attempt},
+    )
+    for attempt in range(cfg["group_size"])
+]
+```
+
+### 推出分级
+
+每次尝试完成后，我们会将其发送到评分池以计算奖励。 `grade_rollout()` 适用
+将其补丁放在新的沙箱中并运行测试。如果满足则获得 1 的奖励
+解决问题，否则为 0。推出工作人员可以开始新的尝试
+这些测试运行。
+
+```python
+graded = [
+    graders.submit(grade_rollout, future.result(), task, environments, log)
+    for future in as_completed(rollouts)
+]
+completed_groups.put(
+    {
+        "episodes": [future.result() for future in graded],
+        "policy_version": version,
+    }
+)
+```
+
+### 培训师政策更新
+
+培训师从`completed_groups`队列中拉出组。我们使用 DAPO 式过滤（仅保留具有混合奖励的组）和一步式策略滞后（将超过当前策略的出版物的组删除）。
+
+```python
+chosen = []
+while len(chosen) < cfg["groups_per_batch"]:
+    group = completed_groups.get()
+    rewards = [episode["reward"] for episode in group["episodes"]]
+    if 0 < sum(rewards) < len(rewards) and version - group["policy_version"] <= 1:
+        chosen.append(group)
+```
+
+最后，我们将批次拆分为小批次并更新适配器。 `prepare_minibatch()`
+计算组相对优势并参考对数概率、掩码提示/工具
+令牌，并通过小批量的生成令牌计数进行标准化。然后我们发送给训练器来更新策略，这就完成了“循环”！
+
+```python
+for minibatch in batched(chosen, cfg["minibatch_groups"]):
+    data = prepare_minibatch(minibatch, reference, cfg["kl_coef"])
+    forward = trainer.forward_backward(
+        data,
+        "ppo",
+        loss_fn_config={"clip_low_threshold": 0.8, "clip_high_threshold": 1.28},
+    )
+    optimizer = trainer.optim_step(
+        types.AdamParams(learning_rate=1e-6, grad_clip_norm=1.0)
+    )
+    forward.result(timeout=7200)
+    optimizer.result(timeout=7200)
+
+trainer.save_state(name).result(timeout=3600)
+sampler = publish_policy(trainer, service, name)
+version += 1
+```
+
+新的推出组使用更新的采样器；已经在逃亡的团体保留他们的
+原来的检查站。这些片段显示了核心循环。我们将上述所有部分编译成一个 `TrainingJob` 类，该类还处理检查点、超时和关闭。你可以找到实现
+[这里](https://github.com/modal-labs/modal-examples/blob/main/06_training/swe-gym/helpers/job.py)。
+
+## 启动训练作业驱动程序为每个 LoRA 客户端创建一个 `TrainingJob` 并同时运行它们。
+默认情况下，八个作业共享 Spindle 服务器和计算。
+
+使用以下命令运行示例：
+
+```shell
+uv run --python 3.12 --script 06_training/swe-gym/swe_gym.py
+```
+
+默认情况下，此脚本运行 8 个客户端，每个客户端 100 个批次。
+使用 `--clients` 和 `--steps` 更改这些默认值。
+
+每个完成的批次都会打印作业、步骤、平均奖励和检查点路径。
+摘要默认保存在本地`/tmp/swe-gym-results/events.jsonl`。
+使用 `--output` 选择不同的目录。
+要了解单个尝试，您还可以检查其工具轮换、修补和测试
+根据`/tmp/swe-gym-results/episodes/`进行报告。
+
+```python
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--clients", type=int, default=8)
+    parser.add_argument("--steps", type=int, default=100)
+    parser.add_argument(
+        "--groups-per-batch", type=int, default=TRAINING["groups_per_batch"]
+    )
+    parser.add_argument("--hours", type=float, default=24)
+    parser.add_argument("--output", type=Path, default=Path("/tmp/swe-gym-results"))
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--smoke-test", action="store_true")
+    args = parser.parse_args(argv)
+    if args.smoke_test:
+        args.clients, args.steps, args.groups_per_batch = 1, 2, 1
+    if min(args.clients, args.steps, args.groups_per_batch, args.hours) <= 0:
+        parser.error("clients, steps, groups-per-batch, and hours must be positive")
+    if args.output.exists() and any(args.output.iterdir()) and not args.resume:
+        parser.error(
+            "Use a new output directory or --resume to preserve existing results"
+        )
+    cfg = {
+        **TRAINING,
+        "steps": args.steps,
+        "groups_per_batch": args.groups_per_batch,
+        "inflight_groups": min(TRAINING["inflight_groups"], args.groups_per_batch),
+        "completed_group_buffer": min(
+            TRAINING["completed_group_buffer"], args.groups_per_batch
+        ),
+    }
+    if args.smoke_test:
+        cfg.update(SMOKE_TRAINING)
+    base_model = "swe-gym-smoke" if args.smoke_test else MODEL
+    log = Log(args.output)
+    atomic_json(
+        args.output / "config.json",
+        {
+            **cfg,
+            "model": MODEL,
+            "revision": MODEL_REVISION,
+            "preset": base_model,
+            "clients": args.clients,
+        },
+    )
+    tasks = load_tasks()
+    if args.smoke_test:
+        tasks = [t for t in tasks if t["instance_id"] == "facebookresearch__hydra-1560"]
+    environments = Environments()
+
+    headers = {}
+    if os.environ.get("MODAL_PROXY_TOKEN_ID") and os.environ.get(
+        "MODAL_PROXY_TOKEN_SECRET"
+    ):
+        headers = {
+            "Modal-Key": os.environ["MODAL_PROXY_TOKEN_ID"],
+            "Modal-Secret": os.environ["MODAL_PROXY_TOKEN_SECRET"],
+        }
+    service = tinker.ServiceClient(
+        base_url=os.environ["TINKER_BASE_URL"],
+        api_key=os.environ["TINKER_API_KEY"],
+        default_headers=headers,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION)
+    reference = service.create_sampling_client(base_model=base_model)
+    jobs = []
+    for client in range(args.clients):
+        checkpoint_file = args.output / f"train-job{client}-checkpoint.json"
+        checkpoint = (
+            json.loads(checkpoint_file.read_text())
+            if args.resume and checkpoint_file.exists()
+            else None
+        )
+        start_step = checkpoint["step"] + 1 if checkpoint else 0
+        if start_step >= args.steps:
+            continue
+        trainer = create_training_client(service, base_model, checkpoint)
+        job = TrainingJob(
+            client,
+            trainer,
+            service,
+            tokenizer,
+            environments,
+            tasks,
+            cfg,
+            log,
+            reference,
+        )
+        jobs.append((job, start_step))
+
+    deadline = time.time() + args.hours * 3600
+
+    phase = f"run-{time.time_ns()}"
+    with ThreadPoolExecutor(args.clients) as pool:
+        futures = [
+            pool.submit(job.run, phase, deadline, start_step)
+            for job, start_step in jobs
+        ]
+        for future in futures:
+            future.result()
+
+
+```
+
+## 附录
+
+我们包含以下代码用于测试目的。
+
+```python
 import modal
 
-app = modal.App("example-miles-grpo")
-MINUTES = 60  # seconds
-TRAINING_TIMEOUT = 12 * 60 * MINUTES
-N_NODES = 2
-GPUS_PER_NODE = 8
-DATA = Path("/data")
-RESULTS = Path("/results")
-MILES = Path("/opt/miles")
-MILES_COMMIT = "2806267d060d51b1d3b62f85a1f9b145047aeef9"  # v0.1.1
-
-```
-
-## 下载模型和数据集我们在训练之前下载模型和数据集，这样就不会浪费
-GPU 时间。 [模态卷](https://modal.com/docs/guide/volumes) 缓存它们
-用于后续运行。 FSDP 直接加载 Hugging Face 检查点。
-数学验证者需要一个盒装的最终答案。 DAPO 提示请求此
-格式；我们将相同的指令附加到 AIME 评估提示中。
-
-```python
-data_volume = modal.Volume.from_name("example-miles-grpo-data", create_if_missing=True)
-results_volume = modal.Volume.from_name(
-    "example-miles-grpo-results-v2", create_if_missing=True, version=2
-)
-download_image = (
-    modal.Image.debian_slim(python_version="3.12")
-    .uv_pip_install("huggingface-hub==0.34.4")
-    .env({"HF_XET_HIGH_PERFORMANCE": "1"})
-)
-SOURCES = [
-    ("Qwen/Qwen3-4B", "model", "1cfa9a7208912126459214e8b04321603b3df60c"),
-    ("zhuzilin/dapo-math-17k", "dataset", "2e65612930298bde4c5d58fd97b3f23a483aaff9"),
-    ("zhuzilin/aime-2024", "dataset", "1c625e328db94ec7ef7ff169016b097c468d60b9"),
-]
-
-
-@app.function(image=download_image, volumes={DATA: data_volume}, timeout=20 * MINUTES)
-def download():
-    from huggingface_hub import snapshot_download
-
-    for repo_id, repo_type, revision in SOURCES:
-        snapshot_download(
-            repo_id=repo_id,
-            repo_type=repo_type,
-            revision=revision,
-            local_dir=DATA / repo_id.split("/")[-1],
-        )
-    aime = DATA / "aime-2024"
-    with (
-        (aime / "aime-2024.jsonl").open() as source,
-        (aime / "aime-2024-boxed.jsonl").open("w") as prepared,
-    ):
-        for line in source:
-            sample = json.loads(line)
-            sample["prompt"][-1]["content"] += (
-                "\n\nPlease reason step by step, and put your final answer within \\boxed{}."
-            )
-            prepared.write(json.dumps(sample) + "\n")
-    data_volume.commit()
-
-
-```
-
-## 定义容器镜像
-
-[模态图像](https://modal.com/docs/guide/images) 让我们可以使用里程
-发布镜像，其中包括 PyTorch、SGLang、FlashAttention 和 Ray。
-
-```python
 image = (
-    modal.Image.from_registry(
-        "radixark/miles:v0.1.1@sha256:6355834f16bacd35d5d40c43f142e3758376f7b2e8d678bccfe870c092bd96bf"
+    modal.Image.debian_slim(python_version="3.12")
+    .apt_install("git")
+    .uv_pip_install(
+        "modal==1.5.5",
+        "tinker==0.24.1",
+        "numpy==2.4.6",
+        "transformers[chat-template]==5.17.0",
+        "swegym @ git+https://github.com/SWE-Gym/SWE-Bench-Package.git@16dd480cce9b27bf111a362d280881c6def5d2a7",
     )
-    .entrypoint([])
-    .run_commands(
-        f"git clone --depth 1 --branch v0.1.1 https://github.com/radixark/miles.git {MILES}",
-        f"cd {MILES} && git checkout {MILES_COMMIT} && pip install --no-deps -e .",
-    )
-    .env(
-        {
-            "PYTHONPATH": f"{MILES}:/root/Megatron-LM",
-            "PYTHONUNBUFFERED": "1",
-            "NCCL_NVLS_ENABLE": "0",
-        }
-    )
+    .add_local_dir(Path(__file__).parent / "helpers", "/root/helpers")
 )
 
-```
-
-## 配置我们的训练配方
-
-这些设置适应 Miles [Qwen3-4B 配方](https://github.com/radixark/miles/blob/v0.1.1/scripts/run_qwen3_4b.py)
-启用思维的 FSDP。 SGLang 每个问题生成八个答案；
-`math` 奖励会根据标签检查它们。 GRPO 使用相对
-每个组内奖励用 FSDP 更新模型，然后 Miles 发送
-权重返回 SGLang。
-截断重要性抽样 (TIS) 可纠正训练之间的差异
-和推理对数概率。
-
-对于训练和评估，我们将生成的响应限制为 8,192 个标记；
-提示标记是额外的。这限制了生成时间，但可以切断
-长解决方案。下面的结果同时跟踪正确性和截断。
-
-位于同一位置的引擎通过 IPC 交换 CUDA 张量。我们禁用
-可扩展的分配器段，因为它们的 IPC 路径需要`pidfd_getfd`。
-
-```python
-def training_args(
-    run_dir: Path, num_rollout: int, eval_samples: int, smoke_test: bool = False
-) -> list[str]:
-    batch_size = 8 if smoke_test else 32
-    return shlex.split(
-        f"""
-        --train-backend fsdp
-        --hf-checkpoint {DATA}/Qwen3-4B
-        --ref-load {DATA}/Qwen3-4B
-        --prompt-data {DATA}/dapo-math-17k/dapo-math-17k.jsonl
-        --input-key prompt --label-key label
-        --apply-chat-template --rollout-shuffle --balance-data
-        --apply-chat-template-kwargs '{{"enable_thinking": true}}'
-        --rm-type math
-        --num-rollout {num_rollout}
-        --rollout-batch-size {batch_size} --n-samples-per-prompt 8
-        --rollout-max-response-len 8192 --rollout-temperature 1
-        --global-batch-size {batch_size * 8}
-        --eval-interval 10
-        --eval-prompt-data aime {DATA}/aime-2024/aime-2024-boxed.jsonl
-        --n-samples-per-eval-prompt {eval_samples}
-        --eval-max-response-len 8192 --eval-top-p 1
-        --advantage-estimator grpo --use-tis --tis-clip 2.0 --tis-clip-low 0.0
-        --use-kl-loss --kl-loss-coef 0 --kl-loss-type low_var_kl
-        --kl-coef 0 --entropy-coef 0
-        --eps-clip 0.2 --eps-clip-high 0.28
-        --optimizer adam --lr 1e-6 --lr-decay-style constant
-        --weight-decay 0.1 --adam-beta1 0.9 --adam-beta2 0.98
-        --rollout-num-gpus-per-engine 1
-        --sglang-decode-log-interval 1000
-        --sglang-mem-fraction-static 0.75
-        --sglang-attention-backend fa3 --sglang-chunked-prefill-size 4096
-        --update-weight-buffer-size 536870912
-        --gradient-checkpointing --attn-implementation flash_attention_2
-        --train-env-vars '{{"PYTORCH_CUDA_ALLOC_CONF":"expandable_segments:False"}}'
-        --use-dynamic-batch-size --max-tokens-per-gpu 32768
-        --actor-num-nodes {N_NODES} --actor-num-gpus-per-node {GPUS_PER_NODE}
-        --colocate --use-fault-tolerance
-        --save {run_dir}/checkpoints --save-interval 10
-        --use-tensorboard --tb-project-name miles --tb-experiment-name {run_dir.name}
-        """
-    )
+with image.imports():
+    import tinker
+    from helpers.dataset import load_tasks
+    from helpers.environments import Environments
+    from helpers.job import TrainingJob
+    from helpers.training import Log, atomic_json
+    from transformers import AutoTokenizer
 
 
-```
-
-## 开始训练
-
-集群函数将两个节点一起调度，并通过装饰器启用 RDMA 网络。
-等级 0 启动 Ray 头，并在所有 16 个 GPU 加入后启动训练。
-
-`ray start` 启动后台进程后返回。工人正在等待
-在队列上，因此其功能保持活动状态，直到头部完成训练。
-每次运行都使用自己的分区；一次性容器在退出时释放 Ray。
-Volume v2 在所有训练等级之间共享检查点文件。
-
-```python
-completion_queue = modal.Queue.from_name(
-    "example-miles-grpo-completion", create_if_missing=True
-)
+app = modal.App("example-swe-gym-training")
 
 
 @app.function(
     image=image,
-    gpu=f"H100:{GPUS_PER_NODE}",
-    cpu=32,
-    memory=262144,
-    volumes={DATA: data_volume, RESULTS: results_volume},
-    timeout=TRAINING_TIMEOUT,
-    single_use_containers=True,
+    cpu=4,
+    memory=8192,
+    timeout=25 * 60,
 )
-@modal.clustered(size=N_NODES, rdma=True)
-def train(
-    run_id: str,
-    num_rollout: int,
-    eval_samples: int,
+def run_training(
+    clients: int, steps: int, groups_per_batch: int, smoke_test: bool = False
+):
+    argv = [
+        "--clients",
+        str(clients),
+        "--steps",
+        str(steps),
+        "--groups-per-batch",
+        str(groups_per_batch),
+    ]
+    if smoke_test:
+        argv.append("--smoke-test")
+    main(argv)
+
+
+@app.local_entrypoint()
+def test(
+    clients: int = 1,
+    steps: int = 1,
+    groups_per_batch: int = 1,
     smoke_test: bool = False,
 ):
-    import ray
-
-    cluster = modal.Cluster.from_context()
-    rank = cluster.container_rank()
-    ips = cluster.container_ips(family="ipv4")
-    head_ip = ips[0]
-    node_ip = ips[rank]
-    run_dir = RESULTS / run_id
-    env = {
-        **os.environ,
-        "MASTER_ADDR": head_ip,
-        "RAY_ADDRESS": f"{head_ip}:6379",
-        "TENSORBOARD_DIR": str(run_dir / "tensorboard"),
-    }
-    start = [
-        "ray",
-        "start",
-        f"--node-ip-address={node_ip}",
-        f"--num-gpus={GPUS_PER_NODE}",
-        "--num-cpus=32",
-        "--disable-usage-stats",
-    ]
-    succeeded = False
-    try:
-        run_dir.mkdir(parents=True, exist_ok=True)
-        data_volume.reload()
-        if rank == 0:
-            subprocess.run(start + ["--head", "--port=6379"], env=env, check=True)
-        else:
-            deadline = time.monotonic() + 180
-            while True:
-                try:
-                    with socket.create_connection((head_ip, 6379), timeout=2):
-                        break
-                except OSError:
-                    if time.monotonic() > deadline:
-                        raise TimeoutError("Ray head did not start within 180 seconds")
-                    time.sleep(1)
-            subprocess.run(start + [f"--address={head_ip}:6379"], env=env, check=True)
-            if not completion_queue.get(partition=run_id, timeout=TRAINING_TIMEOUT):
-                raise RuntimeError(
-                    "Miles training failed on the head node; see the App logs"
-                )
-            results_volume.commit()
-            return
-
-        ray.init(address=f"{head_ip}:6379")
-        deadline = time.monotonic() + 180
-        while sum(n["Alive"] for n in ray.nodes()) < N_NODES:
-            if time.monotonic() > deadline:
-                raise TimeoutError("The second Ray node did not join")
-            time.sleep(1)
-        resources = ray.cluster_resources()
-        expected_gpus = N_NODES * GPUS_PER_NODE
-        if resources.get("GPU") != expected_gpus:
-            raise RuntimeError(
-                f"Expected {expected_gpus} GPUs in the Ray cluster, got {resources}"
-            )
-        print(f"Ray cluster ready: {resources}", flush=True)
-        ray.shutdown()
-
-        subprocess.run(
-            [
-                "python",
-                str(MILES / "train.py"),
-                *training_args(run_dir, num_rollout, eval_samples, smoke_test),
-            ],
-            cwd=MILES,
-            env=env,
-            check=True,
-        )
-        results_volume.commit()
-        succeeded = True
-        return str(run_dir)
-    finally:
-        if rank == 0:
-            completion_queue.put(succeeded, partition=run_id)
-
-
-```
-
-异步提交训练，以便它能够在独立的 CLI 断开连接后继续存在。
-连接终端时等待结果也会出现错误。
-
-```python
-@app.local_entrypoint()
-def main(num_rollout: int = 100, eval_samples: int = 4, smoke_test: bool = False):
-    if smoke_test:
-        num_rollout, eval_samples = 1, 1
-    if num_rollout < 1 or eval_samples < 1:
-        raise ValueError("num-rollout and eval-samples must be positive")
-    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}"
-    print(f"Run ID: {run_id}")
-    download.remote()
-    result = train.spawn(run_id, num_rollout, eval_samples, smoke_test).get()
-    print(f"Results saved to {result} in Volume {results_volume.name}")
-
-
-```
-
-## 检查结果
-
-使用脚本打印的运行 ID 下载 TensorBoard 事件：
-
-```bash
-mkdir -p /tmp/miles-grpo/RUN_ID
-modal volume get example-miles-grpo-results-v2 RUN_ID/tensorboard /tmp/miles-grpo/RUN_ID
-uvx tensorboard --logdir /tmp/miles-grpo/RUN_ID
-```
-
-打开命令打印的本地 TensorBoard URL 后，您可以检查：
-
-* `rollout/episode_raw_reward`：每个训练批次中正确答案的比例。
-* `eval/aime`：已修复 AIME 问题的平均正确性。
-* `rollout/truncated_ratio`：达到令牌限制的训练响应分数。
-* `eval/aime-truncated_ratio`：达到令牌限制的评估响应的比例。
-* `perf/rollout_time`、`perf/train_time`：生成和更新模型所花费的时间。
-
-## 结果
-
-默认的 100 次更新运行在 173 分钟内完成，在两个节点上有 8 个更新
-每个 H200，包括启动、评估、检查点保存和清理，
-缓存图像和输入。一代人平均每次更新需要 66 秒；
-首次更新的 64 秒编译后，训练平均耗时 19 秒
-和训练通过。大部分运行时间都花在生成解决方案上。
-这些测量使用了 H200；该函数请求 H100，因此运行时
-其他分配可能有所不同。
-
-我们在训练前和每 10 次更新之前评估所有 30 个 AIME 2024 问题，
-每个问题抽取四个答案。分数是平均答案正确率，
-不是至少解决一次的问题的比例（pass@4）。 120 个答案
-共享 30 道题，因此它们不是 120 道独立测试题。
-
-|已完成更新 |艾梅正确答案 |回复在 8K 时中断 |
-| ---| ---| ---|
-| 0 | 42/120 (35.0%) | 87/120 (72.5%) |
-| 10 | 10 41/120 (34.2%) | 88/120 (73.3%) |
-| 20 | 49/120 (40.8%) | 86/120 (71.7%) |
-| 30| 44/120 (36.7%) | 82/120 (68.3%) || 40 | 40 50/120 (41.7%) | 78/120 (65.0%) |
-| 50 | 50 54/120 (45.0%) | 71/120 (59.2%) |
-| 60| 49/120 (40.8%) | 78/120 (65.0%) |
-| 70 | 70 54/120 (45.0%) | 75/120 (62.5%) |
-| 80| 54/120 (45.0%) | 71/120 (59.2%) |
-| 90 | 90 57/120 (47.5%) | 67/120 (55.8%) |
-| 100 | 100 56/120 (46.7%) | 68/120 (56.7%) |
-
-AIME 正确率从 35.0% 上升至 46.7%，更新 90 时达到峰值 47.5%。
-前十批的训练奖励平均为 56.6%，之后的训练奖励为 70.9%
-最后十个。每个训练批次包含不同的问题，因此个体
-批次奖励波动。
-
-响应预算对于这种思维模型很重要。 AIME截断下降
-从 72.5% 降至 56.7%；前十名训练截断率平均为 48.7%
-过去 10 批次增加了 25.2%。这些结果表明改进
-一次运行 8K 响应预算；他们没有更长时间地确定效果
-响应长度或随机种子。最终AIME过半
-响应仍然达到了极限。增加两个响应极限
-`training_args` 允许更长的解决方案，但代价是更多的生成时间
-和训练记忆力。
-
-## 导出检查点以进行推理
-
-训练期间，使用 PyTorch 的分布式检查点保存检查点
-格式。我们将保存的模型碎片转换为 CPU 上的 Hugging Face 权重：
-
-```bash
-modal run 14_clusters/miles_grpo.py::export --run-id RUN_ID
-modal run 14_clusters/miles_grpo.py::export --run-id RUN_ID --iteration 10
-```
-
-```python
-@app.function(
-    image=image,
-    cpu=8,
-    memory=65536,
-    volumes={DATA: data_volume, RESULTS: results_volume},
-    timeout=20 * MINUTES,
-)
-def export(run_id: str, iteration: int = 0):
-    if iteration < 0:
-        raise ValueError(
-            "iteration must be zero (latest) or a positive saved iteration"
-        )
-    checkpoints = RESULTS / run_id / "checkpoints"
-    if iteration == 0:
-        iteration = int((checkpoints / "latest_checkpointed_iteration.txt").read_text())
-    checkpoint = checkpoints / f"iter_{iteration:07d}"
-    output = RESULTS / run_id / "huggingface" / checkpoint.name
-    subprocess.run(
-        [
-            "python",
-            str(MILES / "tools/convert_fsdp_to_hf.py"),
-            "--input-dir",
-            str(checkpoint),
-            "--output-dir",
-            str(output),
-            "--origin-hf-dir",
-            str(DATA / "Qwen3-4B"),
-        ],
-        cwd=MILES,
-        check=True,
+    secret = "spindle-synmon-smoke" if smoke_test else "spindle-synmon"
+    run_training.with_options(secrets=[modal.Secret.from_name(secret)]).remote(
+        clients, steps, groups_per_batch, smoke_test
     )
-    results_volume.commit()
-    print(f"Hugging Face model saved to {output}")
-    return str(output)
+
+
+if __name__ == "__main__":
+    main()
 
 ```

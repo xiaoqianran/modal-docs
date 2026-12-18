@@ -59,7 +59,7 @@ def main():
 * `process_job` 是执行实际作业处理的模态函数。
   要在 Modal 上部署 `process_job` 功能，请运行
   `modal deploy my_job_queue.py`。
-* `submit_job` 通过首先查找已部署的`process_job` 来提交新作业
+* `submit_job` 通过首先查找部署的 `process_job` 来提交新作业
   函数，然后使用作业数据调用`.spawn()`。它返回唯一的 ID
   生成的函数调用。
 * `get_job_result` 尝试检索先前提交的作业的结果
@@ -73,13 +73,9 @@ def main():
 * `.spawn()` 的结果可通过 `FunctionCall.get()` 访问，最多可达
   完成后7天。在此期限之后，我们将返回过期的响应。
 
-[文档 OCR Web 应用程序](/docs/examples/doc_ocr_webapp) 是一个使用
-这个图案。
-
 ## 与 Web 框架集成
 
-您可以轻松地将作业队列模式与 FastAPI 等 Web 框架集成。
-这是一个示例，假设您已经部署了 `process_job`
+您可以轻松地将作业队列模式与 FastAPI 等 Web 框架集成。这是一个示例，假设您已经部署了 `process_job`
 带有 `modal deploy` 的莫代尔如上所述。如果您没有，这个例子将不起作用
 尚未部署您的应用程序。
 
@@ -129,10 +125,9 @@ def fastapi_app():
 * `/result/{call_id}`端点允许客户端轮询作业的
   使用作业 ID 的结果。如果作业尚未完成，则返回 202
   状态代码指示作业仍在处理中。如果工作
-过期后，它会返回 404 状态代码以指示未找到该作业。
+  过期后，它会返回 404 状态代码以指示未找到该作业。
 
 您可以通过使用 `modal serve` 来尝试此应用程序：
-
 ```shell
 modal serve my_job_queue_endpoint.py
 ```

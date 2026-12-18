@@ -24,7 +24,7 @@ reference image pool.
 Run this example:
 
 ```shell
-uv run --python 3.12 --script 06_gpu_and_ml/paint_flowers/paint_flowers.py
+uv run --python 3.12 --script 06_training/paint-flowers/paint_flowers.py
 ```
 
 ## Set up

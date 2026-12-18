@@ -1,6 +1,6 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 维护一个健康的、准备好服务请求的温暖沙箱池
+# 维护一个健康的、准备好服务请求的温暖沙盒池
 
 这个例子演示了如何构建一个“暖”池
 [模态沙箱](https://modal.com/docs/guide/sandbox)，并部署一个
@@ -15,7 +15,7 @@
 存储对暖沙箱的引用以及维护池的功能
 通过添加和删除沙箱、检查当前大小等。
 
-池会跟踪每个沙盒的生存时间，并且始终会返回
+池会跟踪每个沙箱的生存时间，并且总是会返回
 剩下足够时间的沙盒。
 
 每个沙盒都配置有一个
@@ -27,7 +27,7 @@
 * `example-sandbox-pool`是主App，包含维护的所有控制逻辑
   池，公开索取沙箱的方法等。
 * `example-sandbox-pool-sandboxes` 包含所有实际的沙箱，除此之外别无其他。
-该实现借鉴了 [pawalt](https://github.com/pawalt) 的 [沙箱池
+该实现借鉴了 [pawalt](https://github.com/pawalt) 的 [沙盒池
 示例要点](https://gist.github.com/pawalt/7a505c38bba75cafae0780a5dd40e8b8)。 🙏
 
 ```python
@@ -65,7 +65,7 @@ READINESS_PROBE_TIMEOUT_SECONDS = 10
 ```
 
 在此示例中，沙箱存在 5 分钟，我们假设它们用于
-2 分钟，这意味着如果沙箱剩余时间少于 2 分钟，则会被视为
+2 分钟，这意味着如果沙箱剩余时间少于 2 分钟，则视为
 过期太快，将被终止。
 
 您需要根据您的用例调整这些值。我们不设定`idle_timeout`：根据定义，池化沙箱是空闲的，因此它将终止它们
@@ -90,7 +90,7 @@ pool_queue = modal.Queue.from_name(POOL_QUEUE_NAME, create_if_missing=True)
 
 ```
 
-Modal 不会暴露沙盒的剩余生命周期，因此我们自己跟踪它。
+Modal 不会暴露沙箱的剩余生命周期，因此我们自己跟踪它。
 `expires_at` 是近似值：它是在 `create` 返回后计算的，并且仅
 考虑了挂钟超时，而不是沙盒可能死亡的其他原因。
 
@@ -326,7 +326,7 @@ def maintain_pool():
 ### 部署应用程序这还会运行 `maintain_pool` 函数以确保池的大小正确
 无需等待第一次计划的维护运行。
 
-使用 `python 13_sandboxes/sandbox_pool.py deploy` 运行它。
+使用 `python 03_sandboxes/sandbox_pool.py deploy` 运行它。
 
 ```python
 def deploy():
@@ -343,7 +343,7 @@ def deploy():
 
 ### 检查池的当前状态
 
-使用 `python 13_sandboxes/sandbox_pool.py check` 运行它。
+使用 `python 03_sandboxes/sandbox_pool.py check` 运行它。
 
 ```python
 def check():
@@ -365,7 +365,7 @@ def check():
 其实现方式就像您想从 Python 后端调用该函数一样
 使用 Modal SDK 的应用程序，即使用 `.from_name()` 获取 Function 等。
 
-使用 `python 13_sandboxes/sandbox_pool.py claim` 运行它。
+使用 `python 03_sandboxes/sandbox_pool.py claim` 运行它。
 
 ```python
 def claim() -> None:
@@ -375,12 +375,12 @@ def claim() -> None:
 
 ```
 
-### 运行沙盒池的演示。
+### 运行沙箱池的演示。
 
 其实现方式就像您想从 Python 后端调用该函数一样
 使用 Modal SDK 的应用程序，即使用 `.from_name()` 获取 Function 等。
 
-使用 `python 13_sandboxes/sandbox_pool.py demo` 运行它。
+使用 `python 03_sandboxes/sandbox_pool.py demo` 运行它。
 
 ```python
 def demo():

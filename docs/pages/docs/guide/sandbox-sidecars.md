@@ -24,12 +24,8 @@ Sidecars ideal for:
 * Credentials injection, by running a proxy in a separate, trusted container
   from the primary application, and letting that proxy inject credentials
   or other secrets before passing on network calls to external services. The
-  [credential proxy example](/docs/examples/sidecar_secrets_injection) uses
-  a Modal [Secret](/docs/guide/secrets) that is injected only in the sidecar.
-* Monitoring and filtering outbound traffic, by [routing the Sandbox's HTTPS
-  traffic through a proxy Sidecar](#routing-https-traffic-through-a-sidecar)
-  with your own rules. The [traffic routing example](/docs/examples/sidecar_traffic_routing)
-  shows a mitmproxy-based request filter.
+  [Harbor proxy example](/docs/examples/harbor_sidecar_proxy) stores its
+  credentials in a Modal [Secret](/docs/guide/secrets) that is mounted only on the Sidecar.
 * Splitting out complex multi-service applications over separate containers,
   such as databases, caches or worker processes, similar to Docker Compose. The
   [Redis example](/docs/examples/sidecar_redis) shows the pattern.
@@ -617,9 +613,7 @@ The Sidecar receives a raw TLS stream and must read the destination hostname
 from the `ClientHello`'s SNI. The original destination IP is not forwarded, so
 mechanisms such as `SO_ORIGINAL_DST` do not work. To read or rewrite HTTP
 requests, terminate TLS in the proxy using a certificate authority that the
-Sandbox trusts. See the [Sidecar traffic routing
-example](/docs/examples/sidecar_traffic_routing) for a complete mitmproxy-based
-request filter.
+Sandbox trusts.
 
 Only TCP traffic to port 443 from the main container is relayed. Egress from the
 proxy Sidecar itself, and from any other Sidecars, is not relayed and follows

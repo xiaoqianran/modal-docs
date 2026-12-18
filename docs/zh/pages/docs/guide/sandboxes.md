@@ -137,7 +137,7 @@ func main() {
 
 沙箱是通过参数配置的
 [`Sandbox.create`](/docs/sdk/py/latest/Sandbox#create)。参考`Sandbox.create`
-有关沙盒配置的完整文档，或参阅
+有关沙箱配置的完整文档，或参见
 [JavaScript](/docs/sdk/js/latest/Sandbox) 和 [Go](/docs/sdk/go/latest/Sandbox)
 SDK 参考。
 
@@ -561,9 +561,8 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, nil)
 
 </Callout>
 
-## 使用入口点运行沙箱
-
-在大多数情况下，沙箱被视为可以运行任意命令的通用容器命令。但是，在某些情况下，您可能想要运行单个命令或脚本
+## 使用入口点运行沙箱在大多数情况下，沙箱被视为可以运行任意命令的通用容器
+命令。但是，在某些情况下，您可能想要运行单个命令或脚本
 作为沙盒的入口点。您可以通过将命令参数传递给
 沙箱构造函数：
 
@@ -611,10 +610,9 @@ sb, err := mc.Sandboxes.Create(ctx, app, image, &modal.SandboxCreateParams{
 {/片段} </CodeTabs>
 
 此功能对于运行您想要的长期服务最有用
-继续在后台运行。请参阅我们的 [Jupyter 笔记本示例](/docs/examples/jupyter_sandbox)
-更具体的例子。
-## 从其他代码引用沙箱
+继续在后台运行。
 
+## 从其他代码引用沙箱
 如果您有正在运行的沙箱，则可以使用 `from_id` 方法引用它。这会返回一个
 惰性句柄，在第一个操作之前不执行任何网络 I/O。检查
 无论沙盒是否仍在运行，请调用 [`Sandbox.status()`](/docs/guide/sandbox-lifecycle#states)。
@@ -685,8 +683,7 @@ fmt.Println(string(stdout))
 
 {/片段} </CodeTabs>
 
-一个常见的用例是保持沙箱池可用于执行任务
-当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
+一个常见的用例是保持沙箱池可用于执行任务当它们进来时。您可以保留“开放”沙箱的`object_id`列表，并且
 重用它们，在使用它们的任何函数中关闭`object_id`。
 
 ## 命名沙箱
@@ -772,7 +769,9 @@ sb2 = await modal.Sandbox.from_name.aio("my-app", "my-name")
 assert sb1.object_id == sb2.object_id # sb1 and sb2 refer to the same Sandbox
 ```
 
-{/片段}{#snippet javascript()}
+{/片段}
+
+{#snippet javascript()}
 
 ```javascript notest
 const app = await modal.apps.fromName("my-app", { createIfMissing: true });
@@ -801,9 +800,7 @@ sb2, err := mc.Sandboxes.FromName(ctx, "my-app", "my-name", nil)
 fmt.Println(sb1.SandboxID == sb2.SandboxID)
 ```
 
-{/片段} </CodeTabs>
-
-沙箱名称只能包含字母数字字符、短划线、句点和下划线，并且必须
+{/片段} </CodeTabs>沙箱名称只能包含字母数字字符、短划线、句点和下划线，并且必须
 少于 64 个字符。
 
 ## 标记
@@ -845,7 +842,6 @@ for sandbox in modal.Sandbox.list(
 ```
 
 {/片段}
-
 {#snippet python\_async()}
 
 ```python fixture:sb_app
@@ -956,7 +952,8 @@ for sandbox := range it {
 
 当您使用 SDK 中的沙箱句柄与沙箱交互时（例如，
 调用`exec()`），它打开与远程沙箱的直接连接并保持
-它为后续命令打开。此连接和相关资源是一旦它们闲置一段时间就会自动清理，所以你通常
+它为后续命令打开。此连接和相关资源是
+一旦它们闲置一段时间就会自动清理，所以你通常
 不需要自己管理它们。
 
 但是，如果您的客户管理大量沙箱，您可以释放

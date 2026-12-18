@@ -14,7 +14,7 @@ and check out our
 [LLM Engineer's Almanac](https://modal.com/llm-almanac).
 
 Our examples repository also includes scripts for running clients and load-testing for OpenAI-compatible APIs
-[here](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/llm-serving/openai_compatible).
+[here](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible).
 
 ## Set up the container image
 
@@ -246,7 +246,7 @@ something like `https://your-workspace-name--example-vllm-inference-server.us-ea
 To interact with the API programmatically in Python, we recommend the `openai` library.
 
 See the `client.py` script in the examples repository
-[here](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/llm-serving/openai_compatible)
+[here](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)
 to take it for a spin:
 
 ```bash
@@ -362,7 +362,7 @@ async def _send_request(
 ```
 
 We also include a basic example of a load-testing setup using
-`locust` in the `load_test.py` script [here](https://github.com/modal-labs/modal-examples/tree/main/06_gpu_and_ml/llm-serving/openai_compatible):
+`locust` in the `load_test.py` script [here](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible):
 
 ```bash
 modal run openai_compatible/load_test.py
