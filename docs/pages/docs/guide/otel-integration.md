@@ -18,6 +18,8 @@ The Modal OpenTelemetry Integration will forward the following metrics to your p
 
 * `modal.cpu.utilization`
 * `modal.memory.usage`
+* `modal.disk.usage`
+* `modal.disk.limit`
 * `modal.gpu.memory.usage`
 * `modal.gpu.compute.utilization`
 * `modal.gpu.power.usage`

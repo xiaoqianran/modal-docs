@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "817936d98549fcc585a30b98488e461897fb1301",
-      "translatedAt": "2026-12-18T12:25:19.273Z",
-      "bytes": 30732
+      "hash": "e874501c3845e88868454e816525143e2c751777",
+      "translatedAt": "2026-12-19T11:47:59.030Z",
+      "bytes": 30833
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -547,9 +547,9 @@
       "bytes": 5178
     },
     "docs/guide/audit-logs.md": {
-      "hash": "6a857aa89f955dde1a307f2cbf571f6d9d3d367f",
-      "translatedAt": "2026-12-17T12:47:56.254Z",
-      "bytes": 35282
+      "hash": "082898b9322a2a82cd024701103b8bc9aa8bcd89",
+      "translatedAt": "2026-12-19T11:48:15.265Z",
+      "bytes": 35545
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -712,9 +712,9 @@
       "bytes": 3654
     },
     "docs/guide/otel-integration.md": {
-      "hash": "9d18baf6ef5208a739c503907780819a7f299e07",
-      "translatedAt": "2026-11-25T17:02:07.945Z",
-      "bytes": 4857
+      "hash": "8015fdaa8fc421f1aca9be73db1cf121d1d365e7",
+      "translatedAt": "2026-12-19T11:48:04.658Z",
+      "bytes": 4912
     },
     "docs/guide/parametrized-functions.md": {
       "hash": "01029b4bbd39749ef18f6334f063f0b203be71ac",
@@ -1881,9 +1881,9 @@
       "bytes": 7601
     },
     "docs/guide/supported-models.md": {
-      "hash": "92d0a249f37280830d1298d28022e5d89413e9ce",
-      "translatedAt": "2026-11-24T17:27:16.825Z",
-      "bytes": 4567
+      "hash": "891b28812a1c852eea005cbab797ceb2cfcfea71",
+      "translatedAt": "2026-12-19T11:48:08.169Z",
+      "bytes": 3244
     },
     "docs/guide/google-sso.md": {
       "hash": "9c4b2e2952685e66408edecdd73934cc4543e0a5",
@@ -2026,9 +2026,9 @@
       "bytes": 589
     },
     "docs/guide/model-api-pricing.md": {
-      "hash": "b4a0c1841a437da6f1b20da67b32af56a129318c",
-      "translatedAt": "2026-12-16T02:09:30.536Z",
-      "bytes": 2450
+      "hash": "08e8c5fc20071d146fe64a42419bbbfde39f728e",
+      "translatedAt": "2026-12-19T11:48:01.577Z",
+      "bytes": 2583
     },
     "brand.md": {
       "hash": "4ebc254c32ae4a21c10e99b3dd3ee9f59589beeb",
@@ -2166,9 +2166,9 @@
       "bytes": 10136
     },
     "docs/examples/llm_inference_quickstart.md": {
-      "hash": "576db24b50bb1e963c598ee35c15324bc5739a71",
-      "translatedAt": "2026-12-13T21:14:02.874Z",
-      "bytes": 17395
+      "hash": "9db9ff5f50a6c343347e02eecf2dc6736589ceb2",
+      "translatedAt": "2026-12-19T11:47:53.551Z",
+      "bytes": 17596
     },
     "docs/guide/account.md": {
       "hash": "f103aef13fc4e00c77edef6ce54b10e1f7a7ba51",
@@ -2204,13 +2204,18 @@
       "hash": "eec5bf2bc5e3328e994a64cfc8ffa1275ee1c3d6",
       "translatedAt": "2026-12-18T12:26:26.966Z",
       "bytes": 9936
+    },
+    "docs/examples/llm_endpoint.md": {
+      "hash": "711647472bc49b857be3832e81c1f4b0adb987b3",
+      "translatedAt": "2026-12-19T11:47:48.193Z",
+      "bytes": 10810
     }
   },
-  "updatedAt": "2026-12-18T12:27:06.771Z",
+  "updatedAt": "2026-12-19T11:48:15.265Z",
   "stats": {
-    "translated": 38,
-    "skipped": 392,
+    "translated": 7,
+    "skipped": 424,
     "failed": 0,
-    "total": 430
+    "total": 431
   }
 }

@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-18T12:24:54.929Z",
+  "fetchedAt": "2026-12-19T11:47:45.385Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 386,
-  "ok": 386,
+  "totalUrls": 387,
+  "ok": 387,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 31326,
+      "bytes": 31414,
       "stub": false
     },
     {
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 8971,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 8971,
@@ -438,11 +438,19 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/examples/llm_endpoint.md",
+      "source": "https://modal.com/docs/examples/llm_endpoint.md",
+      "finalUrl": "https://modal.com/docs/examples/llm_endpoint.md",
+      "path": "docs/examples/llm_endpoint.md",
+      "bytes": 11022,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/examples/llm_inference_quickstart.md",
       "source": "https://modal.com/docs/examples/llm_inference_quickstart.md",
       "finalUrl": "https://modal.com/docs/examples/llm_inference_quickstart.md",
       "path": "docs/examples/llm_inference_quickstart.md",
-      "bytes": 17432,
+      "bytes": 17622,
       "stub": false
     },
     {
@@ -690,7 +698,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 41526,
+      "bytes": 41904,
       "stub": false
     },
     {
@@ -1066,7 +1074,7 @@
       "source": "https://modal.com/docs/guide/model-api-pricing.md",
       "finalUrl": "https://modal.com/docs/guide/model-api-pricing.md",
       "path": "docs/guide/model-api-pricing.md",
-      "bytes": 4708,
+      "bytes": 4937,
       "stub": false
     },
     {
@@ -1146,7 +1154,7 @@
       "source": "https://modal.com/docs/guide/otel-integration.md",
       "finalUrl": "https://modal.com/docs/guide/otel-integration.md",
       "path": "docs/guide/otel-integration.md",
-      "bytes": 5137,
+      "bytes": 5179,
       "stub": false
     },
     {
@@ -1458,7 +1466,7 @@
       "source": "https://modal.com/docs/guide/supported-models.md",
       "finalUrl": "https://modal.com/docs/guide/supported-models.md",
       "path": "docs/guide/supported-models.md",
-      "bytes": 7559,
+      "bytes": 5079,
       "stub": false
     },
     {

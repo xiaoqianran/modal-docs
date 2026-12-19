@@ -21,15 +21,16 @@ Modal 在经过调整的推理引擎上运行模型
 
 要通过模型 API 使用模型，您需要使用
 [代理令牌](https://modal.com/docs/guide/webhook-proxy-auth)。
-所以第一步是设置一个。
-创建一个代理令牌，允许它出现在您运行此示例的环境中，
-并将其 ID 和密钥导出为环境变量：
+创建代理令牌并将其 ID 和密钥导出为环境变量。
 
 ```bash
 modal workspace proxy-tokens create
-modal workspace proxy-tokens allow wk-... <environment-name>
 export MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-...
 ```
+
+如果您的工作区使用[RBAC](https://modal.com/docs/guide/rbac#proxy-tokens)，
+授予对您的环境的令牌访问权限
+`modal workspace proxy-tokens allow "$MODAL_PROXY_TOKEN_ID" <environment-name>`。
 
 此示例是在您的计算机上运行的脚本。
 [`uv`](https://docs.astral.sh/uv/) 从下面的元数据安装其依赖项。
@@ -59,8 +60,8 @@ MINUTES = 60  # seconds
 ```
 
 ## 创建模型 API
-Create a Model API from the [Model APIs dashboard](https://modal.com/model-apis),
-or from the CLI with `--shared` and the model's ID.
+从[模型 API 仪表板](https://modal.com/model-apis) 创建模型 API，
+或者从 CLI 使用 `--shared` 和模型 ID。
 在此示例中，我们使用 [GLM 5.4](https://modal.com/library/zai/glm-5-4)：
 
 ```bash
@@ -76,8 +77,8 @@ MODEL_API_NAME = "example-glm-5-4"
 
 ```
 
-A Model API lives in an Environment until you stop it,
-so the first run of this example creates it and later runs reuse it.
+模型 API 存在于环境中，直到您停止它，
+因此，此示例的第一次运行会创建它，稍后运行会重用它。
 将其保留在原处无需任何成本。您只需在调用时付费。
 
 ```python
@@ -172,7 +173,7 @@ Tokens: 28 in, 58 out
 ## 流式传输回复
 
 传递`stream=True`以获取生成的令牌。
-推理首先在`reasoning_content`中进行，然后是`content`中的答案。
+推理首先在 `reasoning_content` 中进行，然后是`content` 中的答案。
 
 ```python
 def stream(client, model: str):
@@ -275,7 +276,7 @@ a partly cloudy sky, with a brick building visible in the foreground.
 
 ## 视频输入
 
-视频的工作方式相同，有一个 `video_url` 部分。
+视频的工作方式相同，但有一个 `video_url` 部分。
 我们发送一个短片并询问其中发生了什么。
 
 ```python
@@ -502,10 +503,13 @@ That's a difference of about 61°F.
 * **移动到专用容量。** [端点](https://modal.com/docs/guide/endpoints)
   在为您保留的 GPU 上提供模型或您自己的微调权重，
   按计算而不是代币计费。
-  本示例中的客户端代码保持不变。只是网址不同。
+  您可以将本示例中的客户端代码与端点重用
+  基本 URL 和模型名称。
   端点是一个模态应用程序，因此您可以
   [查看其生成源码](https://modal.com/docs/guide/endpoints#view-the-generated-source)
   并将其复制到您自己的应用程序中以自定义服务代码。
+  请参阅[此示例](https://modal.com/docs/examples/llm_endpoint)
+  有关创建和测试端点的更多信息。
 
 ## 清理
 

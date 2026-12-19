@@ -52,6 +52,7 @@ https://modal.com/docs/examples/hp_sweep_gpt.md
 https://modal.com/docs/examples/image_to_image.md
 https://modal.com/docs/examples/image_to_video.md
 https://modal.com/docs/examples/liquidai_embeddings_server.md
+https://modal.com/docs/examples/llm_endpoint.md
 https://modal.com/docs/examples/llm_inference.md
 https://modal.com/docs/examples/llm_inference_quickstart.md
 https://modal.com/docs/examples/long-training.md
