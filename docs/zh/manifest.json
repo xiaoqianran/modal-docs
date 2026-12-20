@@ -677,9 +677,9 @@
       "bytes": 1083
     },
     "docs/guide/memory-snapshots.md": {
-      "hash": "1691ba80af19d14af25bd818e9c3183ca818e46c",
-      "translatedAt": "2026-11-12T14:59:09.307Z",
-      "bytes": 13690
+      "hash": "5d0297554a31f28836b258ce076026349248d927",
+      "translatedAt": "2026-12-20T11:54:51.559Z",
+      "bytes": 14121
     },
     "docs/guide/model-weights.md": {
       "hash": "b902e73f6ca0c8128056ad71d2c38d02df404e28",
@@ -2211,10 +2211,10 @@
       "bytes": 10810
     }
   },
-  "updatedAt": "2026-12-19T11:48:15.265Z",
+  "updatedAt": "2026-12-20T11:54:51.560Z",
   "stats": {
-    "translated": 7,
-    "skipped": 424,
+    "translated": 1,
+    "skipped": 430,
     "failed": 0,
     "total": 431
   }

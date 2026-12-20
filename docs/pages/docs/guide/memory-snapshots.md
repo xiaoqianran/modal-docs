@@ -159,6 +159,15 @@ We anticipate improvements here in future drivers.
 
 For instance, use of graphics capabilities prior to snapshotting will generally cause failures.
 
+#### GPU Memory Snapshots create memory spikes which can exceed a `limit`, if one is set.
+
+During snapshotting GPU vRAM is offloaded into host memory, spiking container memory usage.
+If an optional memory limit is set for the Function, this limit must be higher than peak
+memory usage during snapshot and restore.
+
+If your container logs "killed after running out of memory at its memory limit", increase
+or remove the memory limit.
+
 #### GPU Memory Snapshots do not speed up model loading from storage
 
 Memory Snapshots use the same high-performance distributed filesystem

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T11:47:45.385Z",
+  "fetchedAt": "2026-12-20T11:54:39.068Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 387,
   "ok": 387,
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 8971,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 8971,
@@ -1058,7 +1058,7 @@
       "source": "https://modal.com/docs/guide/memory-snapshots.md",
       "finalUrl": "https://modal.com/docs/guide/memory-snapshots.md",
       "path": "docs/guide/memory-snapshots.md",
-      "bytes": 14841,
+      "bytes": 15275,
       "stub": false
     },
     {
