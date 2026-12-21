@@ -65,7 +65,12 @@ CloudBucketMount allows customers to fulfill [data residency](/docs/guide/data-r
 
 ## Persistent Sandboxes
 
-<Callout variant="alpha" private>
+<Callout variant="alpha">
+
+Persistent Sandboxes have different rate limits and total Sandbox limits from
+[regular Sandboxes](/docs/guide/sandbox-scale#sandbox-scheduling). Please
+[contact us](https://modal.com/slack) if you need an increase.
+
 </Callout>
 
 A Persistent Sandbox is a [Sandbox](/docs/guide/sandboxes) that you can pause and resume. Pausing ends the current session and snapshots its filesystem. Resuming starts a new container from that snapshot, possibly on a different host. The Sandbox keeps the same identity and configuration across sessions.

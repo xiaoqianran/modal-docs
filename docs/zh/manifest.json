@@ -2131,9 +2131,9 @@
       "bytes": 6601
     },
     "docs/guide/sandbox-persistence.md": {
-      "hash": "50de4b0f725f1d3ad1494beb6be495b8bc471317",
-      "translatedAt": "2026-12-18T12:26:31.836Z",
-      "bytes": 14382
+      "hash": "c143dab609032c00f8010f2cffd9cf1ead46a042",
+      "translatedAt": "2026-12-21T14:50:07.506Z",
+      "bytes": 14561
     },
     "docs/guide/sandbox-security-and-isolation.md": {
       "hash": "9576cb0b4ccc1def86480130281f0732a0e17ea7",
@@ -2211,7 +2211,7 @@
       "bytes": 10810
     }
   },
-  "updatedAt": "2026-12-20T11:54:51.560Z",
+  "updatedAt": "2026-12-21T14:50:07.506Z",
   "stats": {
     "translated": 1,
     "skipped": 430,
