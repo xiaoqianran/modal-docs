@@ -6,15 +6,14 @@
 
 ## 精选
 
-- [部署 LLM 推理](https://modal.com/docs/examples/llm_inference.md)：使用 OpenAI API 的直接替代品运行大型语言模型
-- [大规模部署vibe编码](https://modal.com/docs/examples/modal-vibe.md)：为数千用户构建AI编码平台
+- [LLM 推理入门](https://modal.com/docs/examples/llm_inference_quickstart.md)：使用兼容 OpenAI 的模型 API 运行开放权重模型，并且只需为您使用的代币付费
+- [在专用 GPU 上扩展 LLM 推理](https://modal.com/docs/examples/llm_endpoint.md)：部署具有开箱即用优化服务的开放权重模型，并根据需求进行扩展
+- [使用 Linux 桌面构建计算机使用代理](https://modal.com/docs/examples/computer_use_linux_desktop.md)：使用多模式模型在沙箱中控制 Linux 桌面- [大规模部署vibe编码](https://modal.com/docs/examples/modal-vibe.md)：为数千用户构建AI编码平台
 - [使用 ESMFold2 设计蛋白质结合剂](https://modal.com/docs/examples/esmfold2_binder_design.md)：并行提出并评估数千个结合剂
-- [优化每秒令牌数](https://modal.com/docs/examples/vllm_throughput.md)：最大化批量 LLM 处理中的吞吐量
 - [使用 Parakeet 流式传输音频转录](https://modal.com/docs/examples/streaming_parakeet.md)：使用流式语音转文本模型将实时音频转换为文本
 - [使用 Flux Kontext 编辑图像](https://modal.com/docs/examples/image_to_image.md)：使用 SotA 扩散模型转换图像
 - [使用 Boltz-2 折叠蛋白质](https://modal.com/docs/examples/boltz_predict.md)：使用 SotA 开源模型根据序列预测分子结构和结合亲和力
 - [Serverless WebRTC](https://modal.com/docs/examples/webrtc_yolo.md)：实时流式传输网络摄像头镜头上的 YOLO 检测
-- [在模态沙箱中运行 Claude 代码](https://modal.com/docs/examples/sandbox_agent.md)：运行在安全沙箱内编写和执行代码的 AI 编码代理
 - [低延迟SGLang](https://modal.com/docs/examples/sglang_low_latency.md)：运行交互式语言模型应用程序
 - [使用 Kyutai STT 转录语音](https://modal.com/docs/examples/streaming_kyutai_stt.md)：以语音速度传输转录文本
 - [明星自定义音乐视频](https://modal.com/docs/examples/music-video-gen.md)：在你的脸上微调一个Wan2.1视频模型并并行运行它
@@ -45,12 +44,14 @@
 - [让法学硕士更擅长数学](https://modal.com/docs/examples/miles_grpo.md)：在两个 8×H100 节点上使用 Miles 和 GRPO 在 DAPO-math-17k 上训练 Qwen3-4B
 
 ## 语言建模
+- [LLM 推理入门](https://modal.com/docs/examples/llm_inference_quickstart.md)：使用兼容 OpenAI 的模型 API 运行开放权重模型，并且只需为您使用的代币付费
+- [在专用 GPU 上扩展 LLM 推理](https://modal.com/docs/examples/llm_endpoint.md)：部署具有开箱即用优化服务的开放权重模型，并根据需求进行扩展
 - [部署 LLM 推理](https://modal.com/docs/examples/llm_inference.md)：使用 OpenAI API 的直接替代品运行大型语言模型
 - [优化每秒令牌数](https://modal.com/docs/examples/vllm_throughput.md)：最大化批量 LLM 处理中的吞吐量
 - [低延迟SGLang](https://modal.com/docs/examples/sglang_low_latency.md)：运行交互式语言模型应用程序
 - [用代码画花](https://modal.com/docs/examples/paint_flowers.md)：使用RL训练模型用代码画水彩花
 - [训练编码代理](https://modal.com/docs/examples/swe_gym.md)：使用 Modal 的 Tinker 兼容 API Spindle 在 SWE-Gym 上训练编码代理
-- [让法学硕士更擅长数学](https://modal.com/docs/examples/miles_grpo.md)：在两个 8×H100 节点上使用 Miles 和 GRPO 在 DAPO-math-17k 上训练 Qwen3-4B
+- [让 LLM 更擅长数学](https://modal.com/docs/examples/miles_grpo.md)：在 DAPO-math-17k 上使用 Miles 和 GRPO 在两个 8×H100 节点上训练 Qwen3-4B
 - [并行化超参数扫描](https://modal.com/docs/examples/hp_sweep_gpt.md)：在 Modal 上并行运行大规模超参数扫描
 - [使用 TEI 嵌入文档](https://modal.com/docs/examples/amazon_embeddings.md)：使用 Amazon 的文本嵌入推理 (TEI) 大规模生成文本嵌入
 
@@ -66,13 +67,15 @@
 
 ## 音频
 
-- [使用 Parakeet 流式传输音频转录](https://modal.com/docs/examples/streaming_parakeet.md)：使用流式语音转文本模型将实时音频转换为文本- [使用 Kyutai STT 转录语音](https://modal.com/docs/examples/streaming_kyutai_stt.md)：以语音速度传输转录文本
+- [使用 Parakeet 流式传输音频转录](https://modal.com/docs/examples/streaming_parakeet.md)：使用流式语音转文本模型将实时音频转换为文本
+- [使用 Kyutai STT 转录语音](https://modal.com/docs/examples/streaming_kyutai_stt.md)：以语音速度传输转录文本
 - [制作音乐](https://modal.com/docs/examples/generate_music.md)：使用 ACE-Step 将提示变成音乐
 - [对领域词汇进行微调 Whisper](https://modal.com/docs/examples/fine_tune_asr.md)：通过微调提高专业词汇上 Whisper 转录的准确性
 - [使用 Chatterbox 部署 TTS API](https://modal.com/docs/examples/chatterbox_tts.md)：使用 Chatterbox 提供文本转语音服务，以从文本生成自然音频
 
 ## 模态沙箱
 
+- [使用 Linux 桌面构建计算机使用代理](https://modal.com/docs/examples/computer_use_linux_desktop.md)：使用多模式模型在沙箱中控制 Linux 桌面
 - [大规模部署vibe编码](https://modal.com/docs/examples/modal-vibe.md)：为数千用户构建AI编码平台
 - [在模态沙箱中运行 Claude 代码](https://modal.com/docs/examples/sandbox_agent.md)：运行在安全沙箱内编写和执行代码的 AI 编码代理
 - [安全运行不受信任的 Node.js、Ruby、PHP 等](https://modal.com/docs/examples/safe_code_execution.md)：在沙箱内以您选择的语言执行任意代码

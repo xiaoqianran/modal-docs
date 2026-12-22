@@ -227,6 +227,16 @@ type SandboxPaused struct {
 }
 ```
 
+## 沙箱终止错误
+
+当 Sandbox 终止时，会返回 SandboxTermulatedError。
+
+```go
+type SandboxTerminatedError struct {
+	Exception string
+}
+```
+
 ## 沙箱超时错误
 
 当Sandbox操作超过允许的时间限制时，返回SandboxTimeoutError。

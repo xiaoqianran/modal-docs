@@ -5,7 +5,9 @@ OutboundPolicy is a Sandbox's route-based outbound network policy.
 Routes are evaluated in order, and the first route that matches decides
 what happens to the traffic: it goes to its original destination. The last
 route must be the policy's only OutboundRouteAny, which matches all traffic
-no other route matched and either lets it through or blocks it.
+no other route matched and either lets it through or blocks it. A policy
+ending with a block will filter DNS: Requests get NXDOMAIN unless
+a TLS or HTTPS route matches the name.
 
 ```go
 policy := modal.OutboundPolicy{

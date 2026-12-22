@@ -11,13 +11,13 @@ Modal's RBAC system operates at two levels:
 
 ## Workspace Roles
 
-Modal [Workspaces](/docs/guide/workspaces) organize Modal Apps and other resources for a group of users. These roles control access at the level of the entire Workspace.
+Modal [Workspaces](/docs/guide/workspaces) organize Apps and other resources for a group of users. [Workspace Roles](/docs/guide/workspace-roles) determine what users can do across the Workspace, such as creating Environments or viewing invoices.
 
-All Workspace Members have one of three Roles that determine their overall permissions:
+New members start with **Member** unless you choose a [custom default role](/docs/guide/workspace-roles#default-role-for-new-members).
 
-* **Owner** — Full read-write access to everything in the Workspace, including billing, Workspace management, and all Environments. Can assign any Role to other members.
-* **Manager** — Same as Owner, but cannot modify the Owner Role.
-* **Member** — Can deploy and manage Apps, but cannot access billing, Workspace management, or other Workspace settings.
+Permissions from direct and group assignments add up. For example, suppose a developer has **Viewer** access in a restricted production Environment. If they join a group with **Billing viewer**, they can also view invoices. They still can't deploy to production.
+
+**Owners** and **Managers** can administer the Workspace and always have **Contributor** access in every Environment. Only Owners can grant or revoke the **Owner** role.
 
 ## Environment Roles
 

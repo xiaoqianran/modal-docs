@@ -4,10 +4,13 @@
 
 沙箱出站流量的有序规则。
 
-每个连接都由第一个匹配的 `OutboundRoute` 处理
+每个连接都由第一个匹配的`OutboundRoute`处理
 它，并前往原来的目的地。最后一条路线必须是
 `OutboundRoute.any`，与之前的路线不匹配的所有内容相匹配
 要么让它通过，要么用 `block()` 阻止它。
+
+以 `.block()` 结尾的策略将过滤 DNS：请求获取 NXDOMAIN 除非
+`tls` 或 `https` 路由与名称匹配。
 
 ```ts
 const secret = await modal.secrets.fromName("api-token");

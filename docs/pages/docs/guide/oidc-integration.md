@@ -1,10 +1,14 @@
-# Using OIDC to authenticate with external services
+# Using OIDC to authenticate to external services
 
 Your Functions in Modal may need to access external resources like S3 buckets.
 Traditionally, you would need to store long-lived credentials in Modal Secrets
 and reference those Secrets in your function code. With the Modal OIDC
 integration, you can instead use automatically-generated identity
 tokens to authenticate to external services.
+
+This guide covers Modal Functions and Sandboxes calling external services. To
+authenticate external workloads such as CI jobs or Kubernetes pods *into* Modal,
+see [Using OIDC to authenticate to Modal](/docs/guide/oidc-trusts).
 
 ## How it works
 

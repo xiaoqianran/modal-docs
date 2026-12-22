@@ -173,6 +173,14 @@ A persistent Sandbox's session has stopped and the Sandbox can be resumed.
 class SandboxPaused extends Error
 ```
 
+## SandboxTerminatedError
+
+The Sandbox has been terminated.
+
+```typescript
+class SandboxTerminatedError extends Error
+```
+
 ## SandboxTimeoutError
 
 Sandbox operations that exceed the allowed time limit.

@@ -15,6 +15,15 @@ type ContainerProcess struct {
 }
 ```
 
+## 进程ID
+
+```go
+ProcessID() string
+```
+
+ProcessID 返回要传递给 `ProcessService.Get` 的进程 ID。
+这不是来宾操作系统中进程的 PID。
+
 ## 等等
 
 ```go

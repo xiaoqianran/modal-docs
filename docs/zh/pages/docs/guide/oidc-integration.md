@@ -8,6 +8,10 @@ Modal 中的函数可能需要访问 S3 存储桶等外部资源。
 集成，您可以使用自动生成的身份
 用于向外部服务进行身份验证的令牌。
 
+本指南涵盖了调用外部服务的模态函数和沙箱。至
+对外部工作负载进行身份验证，例如 CI 作业或 Kubernetes Pod *进入* Modal，
+请参阅[使用 OIDC 进行 Modal 身份验证](/docs/guide/oidc-trusts)。
+
 ## 它是如何工作的
 
 [OIDC](https://auth0.com/docs/authenticate/protocols/openid-connect-protocol) 是
@@ -23,7 +27,6 @@ OIDC 集成有两个组件：发现文档和生成的
 [权利要求](https://developer.okta.com/blog/2017/07/25/oidc-primer-part-1) 和[钥匙](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets)
 我们用来签署令牌。发现文档始终托管在`/.well-known/openid-configuration`，并且
 您可以在<https://oidc.modal.com/.well-known/openid-configuration>查看我们的。
-
 生成的令牌由 Modal 使用中描述的密钥进行签名 [JWT](https://jwt.io/)
 发现文档。这些令牌包含函数的完整身份
 在 `sub` 声明中，他们使用自定义声明来使此信息更加详细
@@ -70,7 +73,6 @@ sb = modal.Sandbox.create(app=app, include_oidc_identity_token=True)
 声明与相应的沙盒不同。
 
 ### 应用名称格式
-
 默认情况下，可以使用任意名称创建模态应用程序。然而，当使用
 OIDC，App名称有更严格的字符集。具体来说，必须是64
 字符或更少，并且只能包含字母数字字符、破折号、句点、
@@ -135,16 +137,16 @@ $ modal run oidc-token-test.py
 ### 步骤 1：配置 AWS 以信任 Modal 的 OIDC 提供商
 
 我们需要让 AWS 接受 Modal 身份令牌。为此，我们需要添加
-Modal 的 OIDC 提供商作为我们的 AWS 账户中的可信实体。
+Modal 的 OIDC 提供商作为我们 AWS 账户中的可信实体。
 
 ```bash
 aws iam create-open-id-connect-provider \
     --url https://oidc.modal.com \
     --client-id-list oidc.modal.com
 ```
-
 这将触发 AWS 拉取我们的 [JSON Web 密钥集 (JWKS)](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets)
 并用它来验证 Modal 签署的任何令牌的签名。
+
 ### 步骤 2：创建可供模态函数使用的 IAM 策略
 
 让我们创建一个简单的 IAM 策略，允许列出 S3 存储桶中的对象。
@@ -167,7 +169,8 @@ aws iam create-open-id-connect-provider \
 
 现在，我们可以创建使用此策略的 IAM 角色。访问 IAM 控制台
 创建这个角色。如果您使用 CLI 添加此策略，请更新
-OIDC 提供商 ARN 与 [第 1 步](#step-1-configure-aws-to-trust-modals-oidc-provider) 中创建的 ARN 相匹配。请务必将工作区 ID 占位符替换为您自己的占位符。您可以找到您的工作区 ID
+OIDC 提供商 ARN 与 [第 1 步](#step-1-configure-aws-to-trust-modals-oidc-provider) 中创建的 ARN 相匹配。
+请务必将工作区 ID 占位符替换为您自己的占位符。您可以找到您的工作区 ID
 在 https://modal.com/settings/workspaces 或通过 `modal token info` CLI。
 
 ```json
@@ -205,6 +208,7 @@ IAM 角色只能由工作区中的函数承担。您还可以进一步
 
 AWS 开发工具包内置了对 OIDC 令牌的支持，因此您可以将它们用作
 如下：
+
 ```python notest
 import boto3
 
@@ -313,4 +317,4 @@ def hello():
 OIDC 集成的用途不仅仅限于 AWS。用同样的图案，
 您可以配置自动访问[Vault](https://developer.hashicorp.com/vault/docs/auth/jwt)，
 [GCP](https://cloud.google.com/identity-platform/docs/web/oidc)、[Azure](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc) 等。
-目前，OIDC 验证的容器映像拉取仅支持 AWS ECR。
+目前，OIDC 验证的容器镜像拉取仅支持 AWS ECR。

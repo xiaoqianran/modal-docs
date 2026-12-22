@@ -14,9 +14,9 @@ user can inspect the run in their Modal dashboard, and standard usage charges
 apply to their Workspace, without granting access to `production`.
 
 To authenticate your own CI jobs and other workloads to Modal, see
-[Using OIDC to authenticate with Modal](/docs/guide/oidc-trusts). If you need
+[Using OIDC to authenticate to Modal](/docs/guide/oidc-trusts). If you need
 a Modal Function or Sandbox to authenticate to an external service such as AWS,
-see the [OIDC integration guide](/docs/guide/oidc-integration).
+see [Using OIDC to authenticate to external services](/docs/guide/oidc-integration).
 
 ## Key concepts
 

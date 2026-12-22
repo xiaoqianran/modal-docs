@@ -16,7 +16,7 @@
 同步调用受到更严格的平台限制：
 
 * 任一时间排队等待容器的同步输入不得超过 2,000 个。
-* 系统中任何时刻（排队或运行）的同步输入总数不得超过 25,000 个。
+* 任何时候系统中（排队或运行）的同步输入总数不得超过 25,000 个。
 
 相比之下，最多可以有 100 万个输入排队等待异步执行，因此当您有大量输入需要处理时，异步方法是更好的选择。
 
@@ -44,8 +44,8 @@
 
 主要的 [`modal.Function`](/docs/sdk/py/latest/Function) 调用方法在 2x2 矩阵中占据以下位置：
 
-|          |同步|异步 |
-| -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+|          |同步|异步|
+| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 |单数| [`Function.remote()`](/docs/sdk/py/latest/Function#remote) | [`Function.spawn()`](/docs/sdk/py/latest/Function#spawn) |
 |批量| [`Function.map()`](/docs/sdk/py/latest/Function#map) | [`Function.spawn_map()`](/docs/sdk/py/latest/Function#spawn_map) |
 
@@ -64,19 +64,11 @@ def main():
     assert res == 4
 ```
 
-相关的 [`Function.remote_gen()`](/docs/sdk/py/latest/Function#remote_gen) 方法也同步发送输入，但当远程 Function 是一个将结果返回给调用者的生成器时，它会起作用：
+<Callout variant="info">
 
-```python
-@app.function()
-def g(x: int) -> int:
-    for n in range(4):
-        yield x ** n
+生成器函数和 [`Function.remote_gen()`](/docs/sdk/py/latest/Function#remote_gen) 已弃用。请参阅我们的[迁移指南](/docs/guide/migrate-generators)，将现有代码更新到模态服务器或`modal.Queue`。
 
-@app.local_entrypoint()
-def main():
-    res = g.remote_gen(2)
-    assert list(res) == [1, 2, 4, 8]
-```
+</Callout>
 
 ### `Function.spawn`
 
@@ -113,7 +105,7 @@ def fetch_result(fc_id):
     return fc.get()
 ```
 
-由于它提供了更高的可扩展性和耐用性，对于计算密集型应用程序，尤其是那些需要高扇出或复杂编排的应用程序，[`Function.spawn()`](/docs/sdk/py/latest/Function#spawn) 通常是比 [`Function.remote()`](/docs/sdk/py/latest/Function#remote) 更好的选择。
+由于它提供了更高的可扩展性和耐用性，对于计算密集型应用程序，尤其是那些需要高扇出或复杂编排的应用程序，[`Function.spawn()`](/docs/sdk/py/latest/Function#spawn) 通常比 [`Function.remote()`](/docs/sdk/py/latest/Function#remote) 更好。
 
 ### `Function.map`
 
@@ -147,7 +139,7 @@ def load_inputs(filenames):
 def spawn_batch(filenames):
     f.spawn_map(load_inputs(filenames))
 ```
-由于异步调用的平台限制较高，[`Function.spawn_map`](/docs/sdk/py/latest/Function#spawn_map) 会尽快发送整个可迭代的输入，从而最大限度地利用 Modal 的弹性计算。
+由于异步调用的平台限制较高，因此 [`Function.spawn_map`](/docs/sdk/py/latest/Function#spawn_map) 会尽快发送整个可迭代的输入，从而最大限度地利用 Modal 的弹性计算。
 
 到目前为止，[`Function.spawn_map()`](/docs/sdk/py/latest/Function#spawn_map) 不会返回 FunctionCall 句柄，因此当前仅当 Function 具有副作用（例如将其结果写入持久存储）时才有用。今后这一点将会得到改善。
 

@@ -44,29 +44,20 @@ them in byte chunks (which is more efficient for compression).
 You can still return other content types like large files in streams, but they
 are not guaranteed to arrive as real-time events.
 
-## Streaming responses with `.remote`
+## Streaming responses from a GPU container
 
-A Modal Function wrapping a generator function body can have its response passed
-directly into a `StreamingResponse`. This is particularly useful if you want to
-do some GPU processing in one Modal Function that is called by a CPU-based web
-endpoint Modal Function.
+To stream a response produced by a GPU container, use a
+[Modal Server](/docs/guide/servers). The Server runs a web application that
+returns a `StreamingResponse`, and Modal's proxy forwards each chunk to the
+client as the container produces it.
 
-```python
-@app.function(gpu="any")
-def fake_video_render():
-    for i in range(10):
-        yield f"data: finished processing some data from GPU {i}\n\n".encode()
-        time.sleep(1)
+<Callout variant="info">
 
+Streaming from a GPU Function through `Function.remote_gen()` is deprecated.
+Consult our [migration guide](/docs/guide/migrate-generators#streaming-responses-and-long-lived-sessions)
+to move existing code to a Modal Server.
 
-@app.function(image=modal.Image.debian_slim().pip_install("fastapi[standard]"))
-@modal.fastapi_endpoint()
-def hook():
-    from fastapi.responses import StreamingResponse
-    return StreamingResponse(
-        fake_video_render.remote_gen(), media_type="text/event-stream"
-    )
-```
+</Callout>
 
 ## Streaming responses with `.map` and `.starmap`
 

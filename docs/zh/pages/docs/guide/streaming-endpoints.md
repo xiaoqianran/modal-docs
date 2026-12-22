@@ -33,40 +33,31 @@ def stream_me():
 ```
 
 如果您提供此 Web 功能并使用 `curl` 点击它，您将看到 10 个 SSE
-事件在约 5 秒的时间内逐渐出现在您的终端中。
+事件在大约 5 秒的时间内逐渐出现在您的终端中。
 
 ```shell
 curl --no-buffer https://modal-labs--example-streaming-stream-me.modal.run
-```在此示例中，`text/event-stream` 的 MIME 类型很重要，因为它告诉我们
+````text/event-stream` 的 MIME 类型在此示例中很重要，因为它告诉我们
 下游 Web 服务器立即返回响应，而不是缓冲
 它们以字节块的形式存在（这对于压缩来说更有效）。
 
 您仍然可以返回其他内容类型，例如流中的大文件，但它们
 不保证作为实时事件到达。
 
-## 使用 `.remote` 流式传输响应
+## 从 GPU 容器流式传输响应
 
-包装生成器函数体的模态函数可以传递其响应
-直接进入`StreamingResponse`。如果您想要的话，这特别有用
-在一个由基于 CPU 的 Web 调用的模态函数中进行一些 GPU 处理
-端点模态函数。
+要流式传输 GPU 容器生成的响应，请使用
+[模态服务器](/docs/guide/servers)。服务器运行一个 Web 应用程序
+返回一个`StreamingResponse`，Modal 的代理将每个块转发到
+客户端作为容器生成它。
 
-```python
-@app.function(gpu="any")
-def fake_video_render():
-    for i in range(10):
-        yield f"data: finished processing some data from GPU {i}\n\n".encode()
-        time.sleep(1)
+<Callout variant="info">
+不推荐通过 `Function.remote_gen()` 从 GPU 函数进行流式传输。
+请参阅我们的[迁移指南](/docs/guide/migrate-generators#streaming-responses-and-long-lived-sessions)
+将现有代码移动到模态服务器。
 
+</Callout>
 
-@app.function(image=modal.Image.debian_slim().pip_install("fastapi[standard]"))
-@modal.fastapi_endpoint()
-def hook():
-    from fastapi.responses import StreamingResponse
-    return StreamingResponse(
-        fake_video_render.remote_gen(), media_type="text/event-stream"
-    )
-```
 ## 使用 `.map` 和 `.starmap` 流式传输响应
 
 您还可以将模态函数并行化与流响应结合起来，

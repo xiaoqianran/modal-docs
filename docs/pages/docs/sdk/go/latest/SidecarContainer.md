@@ -44,7 +44,8 @@ If image is nil, mounts an empty directory.
 
 SidecarMountImageParams holds options for `SidecarContainer.MountImage`.
 
-* `ExperimentalEncryptionKey` (`[]byte`): ExperimentalEncryptionKey is a customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `EncryptionKey` (`[]byte`): EncryptionKey is a customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `ExperimentalEncryptionKey` (`[]byte`): Deprecated: Use EncryptionKey instead.
 
 ## Poll
 
@@ -99,7 +100,8 @@ SidecarSnapshotDirectoryParams holds options for `SidecarContainer.SnapshotDirec
 
 * `Timeout` (`time.Duration`): Timeout is the overall budget for the snapshot call. Zero means the default (55 seconds). If it elapses before a snapshot completes, a TimeoutError is returned.
 * `TTL` (`time.Duration`): TTL is the lifetime of the resulting image. Zero (or omitted) means use the default of 30 days, as a hard cutoff measured from creation. A positive value sets a custom lifetime; sub-second values are rejected. Pass `NoExpiryTTL` to retain the image indefinitely. See `NoExpiryTTL`.
-* `ExperimentalEncryptionKey` (`[]byte`): ExperimentalEncryptionKey is a customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `EncryptionKey` (`[]byte`): EncryptionKey is a customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `ExperimentalEncryptionKey` (`[]byte`): Deprecated: Use EncryptionKey instead.
 
 ## SnapshotFilesystem
 

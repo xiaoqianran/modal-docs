@@ -13,6 +13,15 @@ type ContainerProcess struct {
 }
 ```
 
+## ProcessID
+
+```go
+ProcessID() string
+```
+
+ProcessID returns the process ID to pass to `ProcessService.Get`.
+This is not the process's PID in the guest OS.
+
 ## Wait
 
 ```go

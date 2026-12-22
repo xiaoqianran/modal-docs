@@ -4,15 +4,15 @@ Curated Modal examples by category. The interactive version of this page lives a
 
 ## Featured
 
-- [Deploy LLM inference](https://modal.com/docs/examples/llm_inference.md): Run large language models with a drop-in replacement for the OpenAI API
+- [Getting started with LLM inference](https://modal.com/docs/examples/llm_inference_quickstart.md): Run open-weight models with OpenAI-compatible Model APIs and pay only for the tokens you use
+- [Scale LLM inference on dedicated GPUs](https://modal.com/docs/examples/llm_endpoint.md): Deploy open-weight models with optimized serving out of the box and scale with demand
+- [Build a computer-use agent with a Linux desktop](https://modal.com/docs/examples/computer_use_linux_desktop.md): Use a multimodal model to control a Linux desktop in a Sandbox
 - [Deploy vibe coding at scale](https://modal.com/docs/examples/modal-vibe.md): Build an AI coding platform for thousands of users
 - [Design protein binders with ESMFold2](https://modal.com/docs/examples/esmfold2_binder_design.md): Propose and evaluate thousands of binders in parallel
-- [Optimize tokens per second](https://modal.com/docs/examples/vllm_throughput.md): Maximize throughput in batch LLM processing
 - [Stream audio transcriptions with Parakeet](https://modal.com/docs/examples/streaming_parakeet.md): Turn live audio into text with a streaming speech-to-text model
 - [Edit images with Flux Kontext](https://modal.com/docs/examples/image_to_image.md): Transform images with SotA diffusion models
 - [Fold proteins with Boltz-2](https://modal.com/docs/examples/boltz_predict.md): Predict molecular structures and binding affinities from sequences with SotA open source models
 - [Serverless WebRTC](https://modal.com/docs/examples/webrtc_yolo.md): Stream YOLO detections on webcam footage in real time
-- [Run Claude Code in a Modal Sandbox](https://modal.com/docs/examples/sandbox_agent.md): Run an AI coding agent that writes and executes code inside a secure Sandbox
 - [Low latency SGLang](https://modal.com/docs/examples/sglang_low_latency.md): Run interactive language model applications
 - [Transcribe speech with Kyutai STT](https://modal.com/docs/examples/streaming_kyutai_stt.md): Stream transcripts at the speed of speech
 - [Star in custom music videos](https://modal.com/docs/examples/music-video-gen.md): Fine-tune a Wan2.1 video model on your face and run it in parallel
@@ -44,6 +44,8 @@ Curated Modal examples by category. The interactive version of this page lives a
 
 ## Language modeling
 
+- [Getting started with LLM inference](https://modal.com/docs/examples/llm_inference_quickstart.md): Run open-weight models with OpenAI-compatible Model APIs and pay only for the tokens you use
+- [Scale LLM inference on dedicated GPUs](https://modal.com/docs/examples/llm_endpoint.md): Deploy open-weight models with optimized serving out of the box and scale with demand
 - [Deploy LLM inference](https://modal.com/docs/examples/llm_inference.md): Run large language models with a drop-in replacement for the OpenAI API
 - [Optimize tokens per second](https://modal.com/docs/examples/vllm_throughput.md): Maximize throughput in batch LLM processing
 - [Low latency SGLang](https://modal.com/docs/examples/sglang_low_latency.md): Run interactive language model applications
@@ -73,6 +75,7 @@ Curated Modal examples by category. The interactive version of this page lives a
 
 ## Modal Sandboxes
 
+- [Build a computer-use agent with a Linux desktop](https://modal.com/docs/examples/computer_use_linux_desktop.md): Use a multimodal model to control a Linux desktop in a Sandbox
 - [Deploy vibe coding at scale](https://modal.com/docs/examples/modal-vibe.md): Build an AI coding platform for thousands of users
 - [Run Claude Code in a Modal Sandbox](https://modal.com/docs/examples/sandbox_agent.md): Run an AI coding agent that writes and executes code inside a secure Sandbox
 - [Safely run untrusted Node.js, Ruby, PHP, and more](https://modal.com/docs/examples/safe_code_execution.md): Execute arbitrary code in your language of choice inside a Sandbox

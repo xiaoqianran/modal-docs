@@ -9,8 +9,10 @@ class Sandbox {
   get stdout(): ModalReadStream<string>;
   get stderr(): ModalReadStream<string>;
   get logs(): SandboxLogsManager; // Access persisted entrypoint logs emitted by this Sandbox. Use `fetch()` to read logs from a UTC time range and `tail()` to read the most recent logs. This is separate from `stdout` and `stderr`, which expose the Sandbox's live output streams.
+  get events(): SandboxEvents; // Namespace for fetching exec, TCP, and HTTP activity in a Sandbox.
   get filesystem(): SandboxFilesystem;
   get experimentalSidecars(): SidecarService; // Operations for managing sidecar containers that run alongside the Sandbox's main container. EXPERIMENTAL: the API is subject to change.
+  get processes(): ProcessService; // Access processes started with `Sandbox.exec`.
 }
 ```
 
@@ -64,7 +66,7 @@ Optional parameters for `client.sandboxes.create()`.
 * `readinessProbe?` (`Probe`): Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts.
 * `name?` (`string`): Optional name for the Sandbox. Unique within an App.
 * `tags?` (`Record<string, string>`): Tags to attach to the Sandbox. Filterable via `client.sandboxes.list`.
-* `experimentalOptions?` (`Record<string, any>`): Optional experimental options. Values must be booleans or strings, except as noted. For persistent Sandboxes, set `drain_timeout_secs` to a whole number to choose how many seconds running exec commands may finish when the Sandbox pauses at its session or idle timeout. New exec commands are refused meanwhile. It defaults to 60.
+* `experimentalOptions?` (`Record<string, any>`): Optional experimental options.
 * `customDomain?` (`string`): If set, connections to this Sandbox will be subdomains of this domain rather than the default. This requires prior manual setup by Modal and is only available for Enterprise customers.
 * `includeOidcIdentityToken?` (`boolean`): If true, the sandbox will receive a MODAL\_IDENTITY\_TOKEN env var for OIDC-based auth (e.g. to AWS, GCP).
 * `experimentalEnableSnapshot?` (`boolean`): Enable memory snapshots.
@@ -270,11 +272,17 @@ async experimentalPause(
 ): Promise<void>
 ```
 
-Stop the Sandbox's current container, keeping its state so it can be
-resumed. Running commands may finish first, for up to
-`params.drainTimeoutMs`.
+Save the Sandbox's state and stop its current session.
 
-Only supported for experimental persistent Sandboxes.
+Only supported for persistent Sandboxes, which are created with
+`experimentalPersistent: true`. If the Sandbox is already paused, this
+method has no effect.
+
+Running exec commands have up to the Sandbox's `drain_timeout_secs` to
+finish. Call `experimentalResume()` to resume a paused Sandbox.
+
+By default, returns when the pause request is accepted. Pass
+`wait: true` to wait until the session being paused has fully stopped.
 
 EXPERIMENTAL: the API is subject to change.
 
@@ -282,7 +290,7 @@ EXPERIMENTAL: the API is subject to change.
 
 Optional parameters for `Sandbox.experimentalPause()`.
 
-* `drainTimeoutMs?` (`number`): How long running exec commands may finish before the Sandbox pauses. New exec commands are refused meanwhile. Must be a multiple of 1000ms. Defaults to the Sandbox's own drain timeout: the `drain_timeout_secs` experimental option it was created with, or 60 seconds.
+* `wait?` (`boolean`): Wait for the session to stop before returning. Defaults to false.
 
 ## experimentalResume
 
@@ -373,7 +381,8 @@ Mount an `Image` at a path in the Sandbox filesystem.
 
 Optional parameters for `Sandbox.mountImage()`.
 
-* `experimentalEncryptionKey?` (`Uint8Array`): Experimental customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `encryptionKey?` (`Uint8Array`): Customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `experimentalEncryptionKey?` (`Uint8Array`)
 
 ## poll
 
@@ -441,6 +450,9 @@ Set tags (key-value pairs) on the Sandbox. Tags can be used to filter results in
 
 Setting tags replaces the Sandbox's entire tag set; passing an empty object clears all tags.
 
+Tags can only be set while the Sandbox is running. Once the Sandbox has terminated, its tags
+can still be read with `getTags` but can no longer be changed.
+
 ## snapshotDirectory
 
 ```typescript
@@ -468,7 +480,8 @@ Optional parameters for `Sandbox.snapshotDirectory()`.
 
 * `timeoutMs?` (`number`): Overall budget for the snapshot call, in milliseconds. Defaults to 55000. If it elapses before a snapshot completes, the call is cancelled and an error is thrown.
 * `ttlMs?` (`number | null`): Lifetime of the resulting image in milliseconds, as a hard cutoff measured from creation. Defaults to 30 days. Pass `null` to retain the image indefinitely.
-* `experimentalEncryptionKey?` (`Uint8Array`): Experimental customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `encryptionKey?` (`Uint8Array`): Customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `experimentalEncryptionKey?` (`Uint8Array`)
 
 **Returns:** Promise that resolves to an `Image`
 
@@ -496,6 +509,29 @@ Optional parameters for `Sandbox.snapshotFilesystem()`.
 * `ttlMs?` (`number | null`): Lifetime of the resulting image in milliseconds, as a hard cutoff measured from creation. Defaults to 30 days. Pass `null` to retain the image indefinitely.
 
 **Returns:** Promise that resolves to an `Image`
+
+## status
+
+```typescript
+async status(): Promise<SandboxStatus>
+```
+
+Get a snapshot of the Sandbox's lifecycle status.
+
+Prefer the predicates on the returned `SandboxStatus` (`isRunning` and
+`terminatedWithError`) for lifecycle decisions. To check for a specific state or termination
+reason, compare `state` or `terminationReason`; they hold the closest value this version of the
+SDK recognizes. For display and logging, use `stateName` and `terminationReasonName`, which
+hold the values as reported.
+
+Can be called after `detach()`.
+
+```ts
+const status = await sb.status();
+if (status.terminationReason === "preempted") {
+  sb = await modal.sandboxes.create(app, image); // Retry on a new host
+}
+```
 
 ## terminate
 
@@ -587,6 +623,75 @@ a Sandbox without one is ready once it starts.
 **Raises:**
 
 * `TimeoutError`: If readiness is not reported before `timeoutMs`.
+
+## Sandbox.events
+
+Namespace for fetching exec, TCP, and HTTP activity in a Sandbox.
+
+### fetch
+
+```typescript
+async *fetch(
+  params: SandboxEventFetchParams = {},
+): AsyncIterable<SandboxEvent>
+```
+
+Fetch Sandbox events in a time range, oldest first.
+
+Each result reflects the event's latest known state when it was fetched.
+Recent events may not appear yet.
+
+Events correspond to command executions, HTTP requests, or TCP connections.
+Exec events capture only the first argument passed to `exec()`. HTTP paths
+exclude query strings.
+
+**Parameters** (`SandboxEventFetchParams`)
+
+Filters and time range for fetching Sandbox events.
+
+* `since?` (`Date`): Inclusive start. Defaults to when the Sandbox was created.
+* `until?` (`Date`): Exclusive end. Defaults to the current time.
+* `eventType?` (`SandboxEventType`): Include only events of this type.
+* `eventState?` (`SandboxEventState`): Include only events in this state.
+
+```typescript
+import { ModalClient } from "modal";
+
+const client = new ModalClient();
+const sandbox = await client.sandboxes.fromId("sb-...");
+for await (const event of sandbox.events.fetch({
+  since: new Date(Date.now() - 60 * 60 * 1_000),
+  eventType: "exec",
+  eventState: "completed",
+})) {
+  if (event.type === "exec") console.log(event.command, event.exitCode);
+}
+```
+
+### tail
+
+```typescript
+async *tail(
+  params: SandboxEventTailParams = {},
+): AsyncIterable<SandboxEvent>
+```
+
+Fetch up to `count` of the most recent matching Sandbox events, oldest first.
+This does not follow new events.
+
+**Parameters** (`SandboxEventTailParams`)
+
+Filters and count for fetching the most recent Sandbox events.
+
+* `count?` (`number`): Maximum number of events, between 1 and 1,000. Defaults to 100.
+* `eventType?` (`SandboxEventType`): Include only events of this type.
+* `eventState?` (`SandboxEventState`): Include only events in this state.
+
+```typescript
+for await (const event of sandbox.events.tail({ count: 10, eventType: "http" })) {
+  if (event.type === "http") console.log(event.method, event.path, event.statusCode);
+}
+```
 
 ## Sandbox.experimentalSidecars
 
@@ -982,3 +1087,41 @@ for await (const entry of sandbox.logs.tail({ entries: 20 })) {
   process.stdout.write(entry.message);
 }
 ```
+
+## Sandbox.processes
+
+Access processes started with `Sandbox.exec`.
+
+### get
+
+```typescript
+get(
+  idOrName: string,
+  params?: ProcessGetParams & { mode?: "text" },
+): Promise<ContainerProcess<string>>
+get(
+  idOrName: string,
+  params: ProcessGetParams & { mode: "binary" },
+): Promise<ContainerProcess<Uint8Array>>
+get(idOrName: string, params?: ProcessGetParams): Promise<ContainerProcess>
+```
+
+Recover a process started with `Sandbox.exec` in this Sandbox.
+
+You can recover a process for up to 600 seconds after it exits, as long as
+the Sandbox is still running.
+
+Save the Sandbox's `sandboxId` and the process ID from
+`ContainerProcess.processId` when you start the process.
+In another program, use the saved IDs:
+
+```ts
+const sandbox = await client.sandboxes.fromId(savedSandboxId);
+const process = await sandbox.processes.get(savedProcessId);
+```
+
+**Parameters** (`ProcessGetParams`)
+
+Options for `ProcessService.get()`.
+
+* `mode?` (`StreamMode`): Output and input mode; defaults to text, as for Sandbox.exec().

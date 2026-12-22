@@ -13,7 +13,9 @@ type Sandbox struct {
 	Stderr               io.ReadCloser
 	Filesystem           *SandboxFilesystem  // Filesystem provides high-level filesystem operations for this Sandbox.
 	ExperimentalSidecars SidecarService      // ExperimentalSidecars provides operations on Sandbox Sidecar containers. EXPERIMENTAL: the API is subject to change.
+	Processes            ProcessService      // Processes provides access to processes started with [Sandbox.Exec].
 	Logs                 *SandboxLogsManager // Logs provides access to entrypoint logs emitted by this Sandbox.
+	Events               *SandboxEvents      // Events provides access to exec, TCP, and HTTP activity in this Sandbox.
 }
 ```
 
@@ -34,35 +36,36 @@ SandboxCreateParams 是用于创建模态沙箱的选项。
 * `CPU` (`float64`)：部分物理核心中的 CPU 请求。模态沙箱支持超出 CPU 请求的突发，因此大多数用户不需要指定请求。
 * `CPULimit` (`float64`)：分数物理 CPU 核心的硬限制。零意味着没有限制。* `MemoryMiB` (`int`)：MiB 中的内存请求。模态沙箱支持超出内存请求的突发，因此大多数用户不需要指定请求。
 * `MemoryLimitMiB` (`int`)：MiB 中的硬内存限制。零意味着没有限制。
-* `Runtime` (`SandboxRuntime`)：沙盒执行的运行时，或取消设置以让模态选择。
-* `GPU` (`string`)：沙箱的 GPU 预留（例如“A100”、“T4:2”、“A100-80GB:4”）。
-* `GPUs` (`[]string`)：按优先顺序为沙箱预留 GPU。不能与 GPU 一起使用。
+* `Runtime` (`SandboxRuntime`)：沙箱执行的运行时，或取消设置以让模态选择。
+* `GPU` (`string`)：沙盒的 GPU 预留（例如“A100”、“T4:2”、“A100-80GB:4”）。
+* `GPUs` (`[]string`)：按优先顺序为沙箱保留 GPU。不能与 GPU 一起使用。
 * `Timeout` (`time.Duration`)：沙箱的最长生命周期。默认为 5 分钟。如果您通过零，您将获得默认的 5 分钟。
-* `IdleTimeout` (`time.Duration`)：沙盒在终止之前可以空闲的时间。
+* `IdleTimeout` (`time.Duration`)：沙箱在终止之前可以空闲的时间。
 * `Workdir` (`string`)：沙盒的工作目录。
 * `Command` (`[]string`)：启动时在沙盒中运行的命令。
 * `Env` (`map[string]string`): 在沙盒中设置的环境变量。
 * `Secrets` (`[]*Secret`)：作为环境变量注入沙箱的秘密。
 * `Volumes` (`map[string]*Volume`)：卷的挂载点。
-* `CloudBucketMounts` (`map[string]*CloudBucketMount`)：云存储桶的挂载点。
+* `CloudBucketMounts` (`map[string]*CloudBucketMount`)：云桶挂载点。
 * `PTY` (`bool`)：为沙盒入口点命令启用 PTY。启用后，所有输出（进程中的 stdout 和 stderr）都会多路复用到 stdout，并且 stderr 流实际上为空。
-* `EncryptedPorts` (`[]int`)：通过 TLS 加密隧道进入沙盒的加密端口列表。
-* `H2Ports` (`[]int`)：使用 HTTP/2 隧道进入沙盒的加密端口列表。
-* `UnencryptedPorts` (`[]int`)：无需加密即可隧道进入沙盒的端口列表。
+* `EncryptedPorts` (`[]int`)：通过 TLS 加密隧道进入沙箱的加密端口列表。
+* `H2Ports` (`[]int`)：使用 HTTP/2 隧道进入沙箱的加密端口列表。
+* `UnencryptedPorts` (`[]int`)：无需加密即可隧道进入沙箱的端口列表。
 * `BlockNetwork` (`bool`): 是否阻止沙箱的所有网络访问。
-* `OutboundCIDRAllowlist` (`*Allowlist`): 允许沙盒访问的CIDR。非 nil 启用白名单模式； nil 表示开放访问。不能与 BlockNetwork 一起使用。已弃用：改为使用 OutboundPolicy 和 OutboundRouteIP。 OutboundCIDRAllowlist 将在未来版本中删除。
+* `OutboundCIDRAllowlist` (`*Allowlist`): 允许沙箱访问的CIDR。非 nil 启用白名单模式； nil 表示开放访问。不能与 BlockNetwork 一起使用。已弃用：改为使用 OutboundPolicy 和 OutboundRouteIP。 OutboundCIDRAllowlist 将在未来版本中删除。
 * `OutboundDomainAllowlist` (`*Allowlist`): 允许沙箱访问的域名（支持通配符前缀，如\*.example.com）。非 nil 启用白名单模式； nil 表示开放访问。不能与 BlockNetwork 一起使用。已弃用：改为使用 OutboundPolicy 和 OutboundRouteTLS，或使用 OutboundRouteHTTPS 来实现 HTTPS 特定功能。 OutboundDomainAllowlist 将在未来版本中删除。
 * `InboundCIDRAllowlist` (`[]string`)：允许入站连接到沙盒的 CIDR 列表（加密隧道和连接令牌）。如果为空，则允许所有 IP。
 * `I6PN` (`bool`)：启用私有 IPv6 网络 (i6pn)，以便同一工作区中的沙箱可以通过其 i6pn.modal.local 地址相互访问。将组中的每个沙箱固定到同一特定区域。不能与 BlockNetwork 一起使用。
 * `Cloud` (`string`)：运行沙箱的云提供商。
-* `Regions` (`[]string`)：运行沙盒的区域。
+* `Regions` (`[]string`)：运行沙箱的区域。
 * `Verbose` (`bool`)：启用详细日志记录。
 * `Proxy` (`*Proxy`)：引用在此沙箱前面使用的模态代理。
 * `ReadinessProbe` (`*Probe`)：用于确定沙盒何时准备就绪的探针。如果未配置，沙箱在启动时就已准备就绪。
 * `Name` (`string`)：沙箱的可选名称。在应用程序中是独一无二的。
-* `Tags` (`map[string]string`)：附加到沙箱的标签。可通过 SandboxList 进行过滤。* `ExperimentalOptions` (`map[string]any`)：实验选项。除非另有说明，值必须是布尔值或字符串。将“enable\_exit\_snapshot”设置为 true 可在沙箱退出时捕获文件系统快照，并可使用 Sandbox.ExperimentalGetExitSnapshot 进行检索。对于持久性沙箱，将“drain\_timeout\_secs”设置为 int，以选择当沙箱在会话或空闲超时时暂停时，运行 exec 命令可以完成多少秒；同时拒绝新的执行命令。默认为 60。
+* `Tags` (`map[string]string`)：附加到沙箱的标签。可通过 SandboxList 进行过滤。
+* `ExperimentalOptions` (`map[string]any`)：实验选项。将“enable\_exit\_snapshot”设置为 true 可在沙箱退出时捕获文件系统快照，并可使用 Sandbox.ExperimentalGetExitSnapshot 进行检索。
 * `CustomDomain` (`string`): 如果非空，则到此沙箱的连接将是此域的子域而不是默认的。这需要 Modal 事先手动设置，并且仅适用于企业客户。
-* `IncludeOidcIdentityToken` (`bool`)：如果为 true，沙箱将收到一个 MODAL\_IDENTITY\_TOKEN env var，用于基于 OIDC 的身份验证（例如，发送到 AWS、GCP）。
+* `IncludeOidcIdentityToken` (`bool`)：如果为 true，沙箱将收到一个 MODAL\_IDENTITY\_TOKEN env var，用于基于 OIDC 的身份验证（例如到 AWS、GCP）。
 * `ExperimentalEnableSnapshot` (`bool`): 启用内存快照。
 * `ExperimentalPersistent` (`bool`)
 * `ExperimentalOutboundPolicy` (`*ExperimentalOutboundPolicy`)：用于替换沙箱出站 HTTPS 请求中标头的配置。策略引用的机密在沙箱外部解析，并且对工作负载永远不可见。已弃用：将 OutboundPolicy 与设置 HeaderReplacements 的 OutboundRouteHTTPS 路由结合使用。 ExperimentalOutboundPolicy 将在 0.13.0 版本中删除。
@@ -76,7 +79,7 @@ SandboxCreateParams 是用于创建模态沙箱的选项。
 FromID(ctx context.Context, sandboxID string, params *SandboxFromIDParams) (*Sandbox, error)
 ```
 
-FromID 从先前创建的沙箱的沙箱 ID 构造一个沙箱句柄，由 `sandbox.SandboxID` 检索
+FromID 根据先前创建的沙箱的沙箱 ID 构造一个沙箱句柄，由 `sandbox.SandboxID` 检索
 
 **参数** (`SandboxFromIDParams`)
 
@@ -95,7 +98,7 @@ FromName(ctx context.Context, appName, name string, params *SandboxFromNameParam
 FromName 从已部署的应用程序中按名称获取正在运行的沙箱。
 
 如果未找到具有给定名称的正在运行的沙箱，则引发 NotFoundError，
-除非设置了 IncludeTermulated，在这种情况下，最近创建的
+除非设置了 IncludeTermminate，在这种情况下，最近创建的
 即使沙箱已终止，也会返回具有该名称的沙箱。
 沙箱的名称是传递给 `App.CreateSandbox` 的 `Name` 参数。
 
@@ -114,9 +117,7 @@ SandboxFromNameParams 是用于按名称查找已部署的 Sandbox 对象的选�
 ExperimentalFromSnapshot(ctx context.Context, snapshot *SandboxSnapshot, params *SandboxExperimentalFromSnapshotParams) (*Sandbox, error)
 ```
 
-ExperimentalFromSnapshot 从内存快照恢复沙箱。
-
-恢复的目标是从中获取快照的同一后端。一个V1
+ExperimentalFromSnapshot 从内存快照恢复沙箱。恢复的目标是从中获取快照的同一后端。一个V1
 快照恢复为 V1 沙箱，V2 快照恢复为 V2 沙箱。
 
 实验性：API 可能会发生变化。
@@ -134,10 +135,10 @@ SandboxExperimentalFromSnapshotParams 是 SandboxService.ExperimentalFromSnapsho
 ```go
 List(ctx context.Context, params *SandboxListParams) (iter.Seq2[*Sandbox, error], error)
 ```
+
 列表列出了当前环境（或提供的应用程序 ID）的沙箱，可以选择按标签进行过滤。
 
 **参数** (`SandboxListParams`)
-
 SandboxListParams 是列出沙箱的选项。
 
 * `AppID` (`string`): 按App ID过滤
@@ -154,7 +155,9 @@ CreateConnectToken 创建一个用于与沙箱建立 HTTP 连接的令牌。
 
 **参数** (`SandboxCreateConnectTokenParams`)
 
-SandboxCreateConnectTokenParams 是 CreateConnectToken 的可选参数。* `UserMetadata` (`string`)：可选的用户提供的元数据字符串，在将请求转发到沙箱时将由代理添加到标头中。
+SandboxCreateConnectTokenParams 是 CreateConnectToken 的可选参数。
+
+* `UserMetadata` (`string`)：可选的用户提供的元数据字符串，在将请求转发到沙箱时将由代理添加到标头中。
 * `Port` (`int`)：使用此令牌时请求路由到的容器端口。默认为 8080。
 
 ## 分离
@@ -179,6 +182,7 @@ Exec 在沙箱中运行命令并返回进程句柄。
 **参数** (`SandboxExecParams`)
 
 SandboxExecParams 定义在沙箱中执行命令的选项。
+
 * `Stdout` (`StdioBehavior`): Stdout 定义是否通过管道传输或忽略标准输出。
 * `Stderr` (`StdioBehavior`): Stderr 定义是管道还是忽略标准错误。
 * `Workdir` (`string`): Workdir 是运行命令的工作目录。
@@ -227,10 +231,16 @@ SandboxExperimentalGetExitSnapshotParams 是 Sandbox.ExperimentalGetExitSnapshot
 ExperimentalPause(ctx context.Context, params *SandboxExperimentalPauseParams) error
 ```
 
-ExperimentalPause 停止 Sandbox 的当前容器，保持其状态
-它可以恢复。运行命令可能会先完成，最多持续
-params.DrainTimeout。
-仅支持实验性持久沙箱。
+ExperimentalPause 保存沙盒的状态并停止其当前会话。
+
+仅支持持久沙箱，其创建方式为
+ExperimentalPersistent 设置为 true。如果沙箱已经暂停，则此
+方法没有效果。
+运行 exec 命令最多需要沙箱的排出\_超时\_秒才能完成。
+调用 ExperimentalResume 恢复暂停的沙箱。
+
+默认情况下，当接受暂停请求时返回。设置参数。等待
+等到正在暂停的会话完全停止。
 
 实验性：API 可能会发生变化。
 
@@ -238,7 +248,7 @@ params.DrainTimeout。
 
 SandboxExperimentalPauseParams 是 Sandbox.ExperimentalPause 的选项。
 
-* `DrainTimeout` (`time.Duration`)：在沙盒暂停之前运行的 exec 命令可以完成多长时间。同时拒绝新的执行命令。必须是整数秒。默认为沙箱自己的耗尽超时：创建时使用的“drain\_timeout\_secs”实验选项，或 1 分钟。
+* `Wait` (`bool`): 等待会话停止后再返回。默认为 false。
 
 ## 实验简历
 
@@ -246,7 +256,7 @@ SandboxExperimentalPauseParams 是 Sandbox.ExperimentalPause 的选项。
 ExperimentalResume(ctx context.Context, params *SandboxExperimentalResumeParams) error
 ```
 
-ExperimentalResume 从保存的状态恢复暂停的沙盒。
+ExperimentalResume 从保存的状态恢复暂停的沙箱。
 
 仅支持实验性持久沙箱。
 
@@ -308,7 +318,7 @@ ExperimentalUpdateOutboundPolicy 替换正在运行的沙箱的出站策略。
 制定一项政策，包括您想要保留的任何现有规则。
 
 只有使用 ExperimentalOutboundPolicy 创建的沙箱才能以这种方式更新。
-一旦设置了沙箱的出站策略，它也会失败
+一旦设置了沙盒的出站策略，它也会失败
 Sandbox.SetOutboundPolicy。
 
 已弃用：改用 Sandbox.SetOutboundPolicy。 ExperimentalUpdateOutboundPolicy 将在版本 0.13.0 中删除。
@@ -332,7 +342,7 @@ SandboxGetTagsParams 是 Sandbox.GetTags 的选项。
 MountImage(ctx context.Context, path string, image *Image, params *SandboxMountImageParams) error
 ```
 
-MountImage 在沙盒文件系统中的路径上安装图像。
+MountImage 在沙箱文件系统中的路径上安装图像。
 
 如果 image 为零，则安装一个空目录。
 
@@ -340,7 +350,8 @@ MountImage 在沙盒文件系统中的路径上安装图像。
 
 SandboxMountImageParams 是 Sandbox.MountImage 的选项。
 
-* `ExperimentalEncryptionKey` (`[]byte`)：ExperimentalEncryptionKey 是客户提供的用于解密图像的加密密钥。使用加密快照的相同密钥。
+* `EncryptionKey` (`[]byte`)：EncryptionKey 是客户提供的用于解密图像的加密密钥。使用加密快照的相同密钥。
+* `ExperimentalEncryptionKey` (`[]byte`)：已弃用：改用 EncryptionKey。
 
 ## 民意调查
 
@@ -392,7 +403,7 @@ InboundCIDRAllowlist 未更改。建立了新的联系
 允许 TLS 解密或使用 ExperimentalOutboundPolicy, false
 否则。
 
-使用 BlockNetwork 创建的沙箱失败。一旦沙盒出站
+使用 BlockNetwork 创建的沙箱失败。一旦沙箱出站
 策略是这样设置的，其出站允许列表和实验性出站
 策略无法再更新，也无法再进行内存快照。
 
@@ -406,6 +417,9 @@ InboundCIDRAllowlist 未更改。建立了新的联系
 SetTags(ctx context.Context, tags map[string]string, params *SandboxSetTagsParams) error
 ```
 SetTags 在沙盒上设置键值标签。标签可用于过滤 SandboxList 中的结果。
+
+标签只能在沙箱运行时设置。一旦沙盒终止，它的标签
+仍然可以使用 GetTags 读取，但不能再更改。
 
 **参数** (`SandboxSetTagsParams`)
 
@@ -430,8 +444,9 @@ SnapshotDirectory 从正在运行的沙箱中的目录创建快照并创建新�
 SandboxSnapshotDirectoryParams 配置 `Sandbox.SnapshotDirectory` 调用。
 
 * `Timeout` (`time.Duration`)：超时是快照调用的总体预算。零表示默认值（55 秒）。如果在快照完成之前超时，则会返回 TimeoutError。
-* `TTL` (`time.Duration`)：TTL 是结果图像的生命周期。零（或省略）表示使用默认的 30 天，作为从创建开始测量的硬截止时间。正值设置自定义生命周期；亚秒值被拒绝。通过`NoExpiryTTL`无限期保留图像。参见`NoExpiryTTL`。
-* `ExperimentalEncryptionKey` (`[]byte`)：ExperimentalEncryptionKey 是客户提供的加密密钥，用于加密生成的快照。安装映像时需要相同的密钥。 Modal 不保留密钥。
+* `TTL` (`time.Duration`)：TTL 是生成图像的生命周期。零（或省略）表示使用默认的 30 天，作为从创建开始测量的硬截止时间。正值设置自定义生命周期；亚秒值被拒绝。通过`NoExpiryTTL`可无限期保留图像。参见`NoExpiryTTL`。
+* `EncryptionKey` (`[]byte`)：EncryptionKey 是客户提供的加密密钥，用于加密生成的快照。安装映像时需要相同的密钥。 Modal 不保留密钥。
+* `ExperimentalEncryptionKey` (`[]byte`)：已弃用：改用 EncryptionKey。
 
 ## 快照文件系统
 
@@ -446,10 +461,34 @@ SnapshotFilesystem 拍摄沙盒文件系统的快照。
 截止时间是从创建开始测量的，并且调用有 55 秒的超时时间。
 有关两者的控制，请参阅`SandboxSnapshotFilesystemParams`。
 
-**参数** (`SandboxSnapshotFilesystemParams`)SandboxSnapshotFilesystemParams 配置 `Sandbox.SnapshotFilesystem` 调用。
+**参数** (`SandboxSnapshotFilesystemParams`)
+
+SandboxSnapshotFilesystemParams 配置 `Sandbox.SnapshotFilesystem` 调用。
 
 * `Timeout` (`time.Duration`)：超时是快照调用的总体预算。零表示默认值（55 秒）。如果在快照完成之前超时，则会返回 TimeoutError。
-* `TTL` (`time.Duration`)：TTL 是生成图像的生命周期。零（或省略）表示使用默认的 30 天，作为从创建开始测量的硬截止时间。正值设置自定义生命周期；亚秒值被拒绝。通过`NoExpiryTTL`无限期保留图像。参见`NoExpiryTTL`。
+* `TTL` (`time.Duration`)：TTL 是结果图像的生命周期。零（或省略）表示使用默认的 30 天，作为从创建开始测量的硬截止时间。正值设置自定义生命周期；亚秒值被拒绝。通过`NoExpiryTTL`无限期保留图像。参见`NoExpiryTTL`。
+
+## 状态
+
+```go
+Status(ctx context.Context, params *SandboxStatusParams) (*SandboxStatus, error)
+```
+
+状态返回沙箱生命周期状态的快照。
+
+首选返回的 SandboxStatus 上的谓词（IsRunning 和
+TermatedWithError）用于生命周期决策。检查特定状态或
+终止原因，比较 State 或 TerminationReason；他们拥有最亲近的
+此版本的 SDK 可以识别的值。对于显示和记录，请使用
+StateName 和 TerminationReasonName，保存报告的值。
+
+Status可以在Detach之后调用。
+
+**参数** (`SandboxStatusParams`)
+
+SandboxStatusParams 是 Sandbox.Status 的选项。
+
+*没有可配置选项。*
 
 ## 终止
 
@@ -460,9 +499,10 @@ Terminate(ctx context.Context, params *SandboxTerminateParams) (int, error)
 终止会停止沙箱。
 
 **参数** (`SandboxTerminateParams`)
-SandboxTerminateParams 是终止选项。
 
-* `Wait` (`bool`): Wait，当为true时，将等待Sandbox终止并返回退出代码。
+SandboxTerminateParams 是终止的选项。
+
+* `Wait` (`bool`): Wait，为true时，将等待Sandbox终止并返回退出代码。
 
 ## 隧道
 
@@ -511,10 +551,10 @@ Sandbox.SetOutboundPolicy。
 **参数** (`SandboxUpdateNetworkPolicyParams`)
 
 SandboxUpdateNetworkPolicyParams 是 Sandbox.UpdateNetworkPolicy 的选项。
+
 每个维度都是独立的： nil *Allowlist 离开该维度
 不变，而非零值取代它（空条目会阻止所有
 出口；允许所有条目（例如“0.0.0.0/0”或“*”允许所有内容）。
-
 目前，必须提供两个维度（底层传输不
 尚不支持部分更新）。这一要求将在一段时间内放宽
 未来的版本。
@@ -552,6 +592,83 @@ SandboxWaitUntilReadyParams 是 Sandbox.WaitUntilReady 的选项。
 
 *没有可配置选项。*
 
+## 沙箱.事件
+
+事件提供对此沙箱中的 exec、TCP 和 HTTP 活动的访问。
+
+### 获取
+
+```go
+Fetch(ctx context.Context, params *SandboxEventFetchParams) (iter.Seq2[SandboxEvent, error], error)
+```
+
+Fetch 获取某个时间范围内的沙盒事件，最早的事件在前。
+
+每个结果都反映了事件在获取时的最新已知状态。
+最近发生的事件可能还没有出现。 Exec 事件仅捕获第一个参数
+传递到`Sandbox.Exec`。 HTTP 路径不包括查询字符串。
+
+例如，要检查过去一小时内已完成的执行事件：
+
+```go
+since := time.Now().Add(-time.Hour)
+events, err := sandbox.Events.Fetch(ctx, &modal.SandboxEventFetchParams{
+    Since:      &since,
+    EventType:  modal.SandboxEventTypeExec,
+    EventState: modal.SandboxEventStateCompleted,
+})
+if err != nil {
+    return err
+}
+for event, err := range events {
+    if err != nil {
+        return err
+    }
+    if exec, ok := event.(modal.SandboxExecEvent); ok && exec.ExitCode != nil {
+        fmt.Println(exec.Command, *exec.ExitCode)
+    }
+}
+```
+
+**参数** (`SandboxEventFetchParams`)
+* `Since` (`*time.Time`)：Since 包含在内，默认为创建沙箱时。
+* `Until` (`*time.Time`): Until 是独占的，默认为当前时间。
+* `EventType` (`SandboxEventType`)：EventType 按活动类型过滤。零值包括所有类型。
+* `EventState` (`SandboxEventState`): EventState 按状态过滤。零值包括所有状态。
+
+### 尾巴
+
+```go
+Tail(ctx context.Context, params *SandboxEventTailParams) (iter.Seq2[SandboxEvent, error], error)
+```
+
+Tail 获取最近匹配的沙盒事件的计数，最旧的事件
+首先。它不跟随新事件。
+
+例如，要检查最近 10 个 HTTP 事件：
+
+```go
+events, err := sandbox.Events.Tail(ctx, &modal.SandboxEventTailParams{
+    Count:     10,
+    EventType: modal.SandboxEventTypeHTTP,
+})
+if err != nil {
+    return err
+}
+for event, err := range events {
+    if err != nil {
+        return err
+    }
+    if http, ok := event.(modal.SandboxHTTPEvent); ok && http.StatusCode != nil {
+        fmt.Println(http.Method, http.Path, *http.StatusCode)
+    }
+}
+```
+
+**参数** (`SandboxEventTailParams`)* `Count` (`int`)：Count 是要返回的最大事件数（最多 1,000）。默认为 100。
+* `EventType` (`SandboxEventType`)：EventType 按活动类型过滤。零值包括所有类型。
+* `EventState` (`SandboxEventState`): EventState 按状态过滤。零值包括所有状态。
+
 ## Sandbox.ExperimentalSidecars
 
 ExperimentalSidecars 提供对 Sandbox Sidecar 容器的操作。
@@ -568,17 +685,17 @@ Create(ctx context.Context, name string, image *Image, params *SidecarCreatePara
 在传递给 Create 之前已经通过调用 `Image.Build` 来构建。
 
 **参数** (`SidecarCreateParams`)
-
 SidecarCreateParams 保存用于创建 sidecar 容器的选项。
 
 * `Command` (`[]string`)：启动时在 sidecar 容器中运行的命令。
 * `Env` (`map[string]string`): Env 是在 sidecar 容器中设置的环境变量。
 * `Secrets` (`[]*Secret`)：作为环境变量注入 sidecar 容器的秘密。
 * `Workdir` (`string`): Workdir 设置 sidecar 容器的工作目录。
-* `Volumes` (`map[string]*Volume`)：要挂载到 sidecar 容器中的卷，由挂载路径指定。* `CloudBucketMounts` (`map[string]*CloudBucketMount`)：CloudBucketMounts 挂载到 sidecar 容器中，由挂载路径指定。不支持 GPU 沙箱。
+* `Volumes` (`map[string]*Volume`)：要挂载到 sidecar 容器中的卷，由挂载路径指定。
+* `CloudBucketMounts` (`map[string]*CloudBucketMount`)：CloudBucketMounts 挂载到 sidecar 容器中，由挂载路径键入。不支持 GPU 沙箱。
 * `OutboundCIDRAllowlist` (`*Allowlist`)：OutboundCIDRAllowlist 将 sidecar 的出站流量限制到这些 CIDR。独立于主容器； nil 表示允许所有 CIDR。具有空条目的非零允许列表会阻止所有外部出口，同时保留与主容器的连接。
 * `OutboundDomainAllowlist` (`*Allowlist`)：OutboundDomainAllowlist 将 sidecar 的出站 TLS 连接（端口 443）限制到这些 SNI 域。支持通配符前缀 (\*.example.com)。独立于主容器。
-* `IncludeOidcIdentityToken` (`bool`): IncludeOidcIdentityToken 为 sidecar 提供 MODAL\_IDENTITY\_TOKEN 环境变量，用于基于 OIDC 的身份验证（例如，到 AWS、GCP）。该令牌标识 sidecar 容器本身，而不是主容器。不支持 GPU 沙盒； Create 为它们返回一个 InvalidError 。
+* `IncludeOidcIdentityToken` (`bool`): IncludeOidcIdentityToken 为 sidecar 提供一个 MODAL\_IDENTITY\_TOKEN 环境变量，用于基于 OIDC 的身份验证（例如，到 AWS、GCP）。该令牌标识 sidecar 容器本身，而不是主容器。不支持 GPU 沙盒； Create 为它们返回一个 InvalidError 。
 * `Proxy` (`*Proxy`)：代理通过模态代理路由 sidecar 的出站流量，为其提供独立于主容器的自己的静态出站 IP。不支持 GPU 沙盒； Create 为它们返回一个 InvalidError 。* `PTY` (`bool`): PTY 设置是否为 sidecar 容器启用 PTY。
 * `ExperimentalMemoryReserveConsumeMiB` (`int`): ExperimentalMemoryReserveConsumeMiB 是内存，以 MiB 为单位，sidecar 从 Sandbox 的 sidecar 内存预留中消耗（vm\_sidecar\_memory\_reserve\_mib 实验选项）；零消耗掉剩下的一切。被沙箱忽略而没有保留。实验性的。
 
@@ -668,7 +785,7 @@ ListFiles(ctx context.Context, remotePath string, params *SandboxFilesystemListF
 
 ListFiles 列出 Sandbox 目录中的文件和目录。
 
-RemotePath 必须是沙箱中目录的绝对路径。
+RemotePath 必须是沙盒中目录的绝对路径。
 返回按名称排序的 `FileInfo` 对象切片。
 
 如果路径不存在则返回`SandboxFilesystemNotFoundError`，
@@ -696,7 +813,7 @@ RemotePath 必须是沙盒中的绝对路径。
 
 如果父级不存在则返回 `SandboxFilesystemNotFoundError` 并且
 CreateParents 为 false，`SandboxFilesystemPathAlreadyExistsError` 如果
-路径已经存在，`SandboxFilesystemNotADirectoryError` 如果路径
+路径已存在，`SandboxFilesystemNotADirectoryError` 如果路径
 组件不是目录，`SandboxFilesystemPermissionError`如果
 不允许创建，或者 `InvalidError` 如果安装不允许
 支持这个操作。
@@ -873,7 +990,7 @@ RemotePath 必须是沙盒中文件的绝对路径。
 如果需要，将创建父目录。远程文件被覆盖
 如果它已经存在。
 
-如果父组件为 则返回 `SandboxFilesystemNotADirectoryError`
+如果父组件为 `SandboxFilesystemNotADirectoryError`，则返回
 RemotePath 不是目录， `SandboxFilesystemIsADirectoryError` 如果
 RemotePath 指向一个目录，或者`SandboxFilesystemPermissionError`
 如果写权限被拒绝。
@@ -909,7 +1026,7 @@ SandboxLogFetchParams 是用于获取沙箱日志的选项。
 
 * `Until` (`*time.Time`)：直到时间范围结束。它默认为当前时间。
 * `Source` (`LogSource`)：源按 stdout、stderr 或系统过滤日志。零值包括所有来源。
-* `SearchText` (`string`)：SearchText 通过搜索文本过滤沙盒日志。
+* `SearchText` (`string`)：SearchText 通过搜索文本过滤沙箱日志。
 
 ### 尾巴
 
@@ -917,7 +1034,7 @@ SandboxLogFetchParams 是用于获取沙箱日志的选项。
 Tail(ctx context.Context, params *LogTailParams) (iter.Seq2[LogEntry, error], error)
 ```
 
-Tail 获取最新的沙箱入口点日志。
+Tail 获取最新的沙盒入口点日志。
 
 该序列按时间顺序生成 `LogEntry` 值。
 
@@ -927,3 +1044,35 @@ LogTailParams 是用于获取最新日志的选项。
 
 * `Entries` (`int`): Entries 是要返回的日志条目数。默认为 100。
 * `Source` (`LogSource`)：源按 stdout、stderr 或系统过滤日志。零值包括所有来源。
+
+## 沙箱.进程
+
+进程提供对以 `Sandbox.Exec` 启动的进程的访问。
+
+### 获取
+
+```go
+Get(ctx context.Context, idOrName string, params *ProcessGetParams) (*ContainerProcess, error)
+```
+
+Get 恢复此沙箱中以 `Sandbox.Exec` 启动的进程。
+
+进程退出后最多可以恢复 600 秒，只要
+沙盒仍在运行。
+
+保存 `ContainerProcess.ProcessID` 中的沙箱 ID 和进程 ID
+当你开始这个过程时。在另一个程序中，使用保存的 ID：
+
+```go
+sandbox, err := client.Sandboxes.FromID(ctx, savedSandboxID, nil)
+if err != nil {
+	return err
+}
+process, err := sandbox.Processes.Get(ctx, savedProcessID, nil)
+```
+
+**参数** (`ProcessGetParams`)
+
+ProcessGetParams 保存用于恢复进程的选项。
+
+*没有可配置选项。*

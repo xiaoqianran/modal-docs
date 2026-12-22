@@ -11,7 +11,9 @@ type Sandbox struct {
 	Stderr               io.ReadCloser
 	Filesystem           *SandboxFilesystem  // Filesystem provides high-level filesystem operations for this Sandbox.
 	ExperimentalSidecars SidecarService      // ExperimentalSidecars provides operations on Sandbox Sidecar containers. EXPERIMENTAL: the API is subject to change.
+	Processes            ProcessService      // Processes provides access to processes started with [Sandbox.Exec].
 	Logs                 *SandboxLogsManager // Logs provides access to entrypoint logs emitted by this Sandbox.
+	Events               *SandboxEvents      // Events provides access to exec, TCP, and HTTP activity in this Sandbox.
 }
 ```
 
@@ -60,7 +62,7 @@ SandboxCreateParams are options for creating a Modal Sandbox.
 * `ReadinessProbe` (`*Probe`): Probe used to determine when the Sandbox is ready. If not configured, the Sandbox is ready when it starts.
 * `Name` (`string`): Optional name for the Sandbox. Unique within an App.
 * `Tags` (`map[string]string`): Tags to attach to the Sandbox. Filterable via SandboxList.
-* `ExperimentalOptions` (`map[string]any`): Experimental options. Values must be bool or string, except as noted. Set "enable\_exit\_snapshot" to true to capture a filesystem snapshot when the Sandbox exits, retrievable with Sandbox.ExperimentalGetExitSnapshot. For persistent Sandboxes, set "drain\_timeout\_secs" to an int to choose how many seconds running exec commands may finish when the Sandbox pauses at its session or idle timeout; new exec commands are refused meanwhile. It defaults to 60.
+* `ExperimentalOptions` (`map[string]any`): Experimental options. Set "enable\_exit\_snapshot" to true to capture a filesystem snapshot when the Sandbox exits, retrievable with Sandbox.ExperimentalGetExitSnapshot.
 * `CustomDomain` (`string`): If non-empty, connections to this Sandbox will be subdomains of this domain rather than the default. This requires prior manual setup by Modal and is only available for Enterprise customers.
 * `IncludeOidcIdentityToken` (`bool`): If true, the sandbox will receive a MODAL\_IDENTITY\_TOKEN env var for OIDC-based auth (e.g. to AWS, GCP).
 * `ExperimentalEnableSnapshot` (`bool`): Enable memory snapshots.
@@ -231,11 +233,17 @@ SandboxExperimentalGetExitSnapshotParams are options for Sandbox.ExperimentalGet
 ExperimentalPause(ctx context.Context, params *SandboxExperimentalPauseParams) error
 ```
 
-ExperimentalPause stops the Sandbox's current container, keeping its state so
-it can be resumed. Running commands may finish first, for up to
-params.DrainTimeout.
+ExperimentalPause saves the Sandbox's state and stops its current session.
 
-Only supported for experimental persistent Sandboxes.
+Only supported for persistent Sandboxes, which are created with
+ExperimentalPersistent set to true. If the Sandbox is already paused, this
+method has no effect.
+
+Running exec commands have up to the Sandbox's drain\_timeout\_secs to finish.
+Call ExperimentalResume to resume a paused Sandbox.
+
+By default, returns when the pause request is accepted. Set params.Wait to
+wait until the session being paused has fully stopped.
 
 EXPERIMENTAL: the API is subject to change.
 
@@ -243,7 +251,7 @@ EXPERIMENTAL: the API is subject to change.
 
 SandboxExperimentalPauseParams are options for Sandbox.ExperimentalPause.
 
-* `DrainTimeout` (`time.Duration`): How long running exec commands may finish before the Sandbox pauses. New exec commands are refused meanwhile. Must be a whole number of seconds. Defaults to the Sandbox's own drain timeout: the "drain\_timeout\_secs" experimental option it was created with, or 1 minute.
+* `Wait` (`bool`): Wait for the session to stop before returning. Defaults to false.
 
 ## ExperimentalResume
 
@@ -347,7 +355,8 @@ If image is nil, mounts an empty directory.
 
 SandboxMountImageParams are options for Sandbox.MountImage.
 
-* `ExperimentalEncryptionKey` (`[]byte`): ExperimentalEncryptionKey is a customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `EncryptionKey` (`[]byte`): EncryptionKey is a customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `ExperimentalEncryptionKey` (`[]byte`): Deprecated: Use EncryptionKey instead.
 
 ## Poll
 
@@ -416,6 +425,9 @@ SetTags(ctx context.Context, tags map[string]string, params *SandboxSetTagsParam
 
 SetTags sets key-value tags on the Sandbox. Tags can be used to filter results in SandboxList.
 
+Tags can only be set while the Sandbox is running. Once the Sandbox has terminated, its tags
+can still be read with GetTags but can no longer be changed.
+
 **Parameters** (`SandboxSetTagsParams`)
 
 SandboxSetTagsParams are options for Sandbox.SetTags.
@@ -440,7 +452,8 @@ SandboxSnapshotDirectoryParams configures a `Sandbox.SnapshotDirectory` call.
 
 * `Timeout` (`time.Duration`): Timeout is the overall budget for the snapshot call. Zero means the default (55 seconds). If it elapses before a snapshot completes, a TimeoutError is returned.
 * `TTL` (`time.Duration`): TTL is the lifetime of the resulting image. Zero (or omitted) means use the default of 30 days, as a hard cutoff measured from creation. A positive value sets a custom lifetime; sub-second values are rejected. Pass `NoExpiryTTL` to retain the image indefinitely. See `NoExpiryTTL`.
-* `ExperimentalEncryptionKey` (`[]byte`): ExperimentalEncryptionKey is a customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `EncryptionKey` (`[]byte`): EncryptionKey is a customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `ExperimentalEncryptionKey` (`[]byte`): Deprecated: Use EncryptionKey instead.
 
 ## SnapshotFilesystem
 
@@ -461,6 +474,28 @@ SandboxSnapshotFilesystemParams configures a `Sandbox.SnapshotFilesystem` call.
 
 * `Timeout` (`time.Duration`): Timeout is the overall budget for the snapshot call. Zero means the default (55 seconds). If it elapses before a snapshot completes, a TimeoutError is returned.
 * `TTL` (`time.Duration`): TTL is the lifetime of the resulting image. Zero (or omitted) means use the default of 30 days, as a hard cutoff measured from creation. A positive value sets a custom lifetime; sub-second values are rejected. Pass `NoExpiryTTL` to retain the image indefinitely. See `NoExpiryTTL`.
+
+## Status
+
+```go
+Status(ctx context.Context, params *SandboxStatusParams) (*SandboxStatus, error)
+```
+
+Status returns a snapshot of the Sandbox's lifecycle status.
+
+Prefer the predicates on the returned SandboxStatus (IsRunning and
+TerminatedWithError) for lifecycle decisions. To check for a specific state or
+termination reason, compare State or TerminationReason; they hold the closest
+value this version of the SDK recognizes. For display and logging, use
+StateName and TerminationReasonName, which hold the values as reported.
+
+Status can be called after Detach.
+
+**Parameters** (`SandboxStatusParams`)
+
+SandboxStatusParams are options for Sandbox.Status.
+
+*No configurable options.*
 
 ## Terminate
 
@@ -564,6 +599,86 @@ a Sandbox without one is ready once it starts.
 SandboxWaitUntilReadyParams are options for Sandbox.WaitUntilReady.
 
 *No configurable options.*
+
+## Sandbox.Events
+
+Events provides access to exec, TCP, and HTTP activity in this Sandbox.
+
+### Fetch
+
+```go
+Fetch(ctx context.Context, params *SandboxEventFetchParams) (iter.Seq2[SandboxEvent, error], error)
+```
+
+Fetch fetches Sandbox events in a time range, oldest first.
+
+Each result reflects the event's latest known state when fetched.
+Recent events may not appear yet. Exec events capture only the first argument
+passed to `Sandbox.Exec`. HTTP paths exclude query strings.
+
+For example, to inspect completed exec events from the last hour:
+
+```go
+since := time.Now().Add(-time.Hour)
+events, err := sandbox.Events.Fetch(ctx, &modal.SandboxEventFetchParams{
+    Since:      &since,
+    EventType:  modal.SandboxEventTypeExec,
+    EventState: modal.SandboxEventStateCompleted,
+})
+if err != nil {
+    return err
+}
+for event, err := range events {
+    if err != nil {
+        return err
+    }
+    if exec, ok := event.(modal.SandboxExecEvent); ok && exec.ExitCode != nil {
+        fmt.Println(exec.Command, *exec.ExitCode)
+    }
+}
+```
+
+**Parameters** (`SandboxEventFetchParams`)
+
+* `Since` (`*time.Time`): Since is inclusive and defaults to when the Sandbox was created.
+* `Until` (`*time.Time`): Until is exclusive and defaults to the current time.
+* `EventType` (`SandboxEventType`): EventType filters by kind of activity. The zero value includes all types.
+* `EventState` (`SandboxEventState`): EventState filters by state. The zero value includes all states.
+
+### Tail
+
+```go
+Tail(ctx context.Context, params *SandboxEventTailParams) (iter.Seq2[SandboxEvent, error], error)
+```
+
+Tail fetches up to Count of the most recent matching Sandbox events, oldest
+first. It does not follow new events.
+
+For example, to inspect the last 10 HTTP events:
+
+```go
+events, err := sandbox.Events.Tail(ctx, &modal.SandboxEventTailParams{
+    Count:     10,
+    EventType: modal.SandboxEventTypeHTTP,
+})
+if err != nil {
+    return err
+}
+for event, err := range events {
+    if err != nil {
+        return err
+    }
+    if http, ok := event.(modal.SandboxHTTPEvent); ok && http.StatusCode != nil {
+        fmt.Println(http.Method, http.Path, *http.StatusCode)
+    }
+}
+```
+
+**Parameters** (`SandboxEventTailParams`)
+
+* `Count` (`int`): Count is the maximum number of events to return (up to 1,000). It defaults to 100.
+* `EventType` (`SandboxEventType`): EventType filters by kind of activity. The zero value includes all types.
+* `EventState` (`SandboxEventState`): EventState filters by state. The zero value includes all states.
 
 ## Sandbox.ExperimentalSidecars
 
@@ -950,3 +1065,35 @@ LogTailParams are options for fetching the most recent logs.
 
 * `Entries` (`int`): Entries is the number of log entries to return. It defaults to 100.
 * `Source` (`LogSource`): Source filters logs by stdout, stderr, or system. The zero value includes all sources.
+
+## Sandbox.Processes
+
+Processes provides access to processes started with `Sandbox.Exec`.
+
+### Get
+
+```go
+Get(ctx context.Context, idOrName string, params *ProcessGetParams) (*ContainerProcess, error)
+```
+
+Get recovers a process started with `Sandbox.Exec` in this Sandbox.
+
+You can recover a process for up to 600 seconds after it exits, as long as
+the Sandbox is still running.
+
+Save the Sandbox ID and the process ID from `ContainerProcess.ProcessID`
+when you start the process. In another program, use the saved IDs:
+
+```go
+sandbox, err := client.Sandboxes.FromID(ctx, savedSandboxID, nil)
+if err != nil {
+	return err
+}
+process, err := sandbox.Processes.Get(ctx, savedProcessID, nil)
+```
+
+**Parameters** (`ProcessGetParams`)
+
+ProcessGetParams holds options for recovering a process.
+
+*No configurable options.*

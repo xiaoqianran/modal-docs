@@ -78,9 +78,9 @@ in your IdP, then retry the push.
 
 ## Assign an Environment Role to a group
 
-User groups work with [Role-Based Access Control
-(RBAC)](/docs/guide/rbac) at the Environment level. Groups do not receive a
-Workspace Role and do not change who can manage Workspace settings or billing.
+You can assign [Workspace Roles](/docs/guide/rbac#workspace-roles) and
+Environment Roles to the same group. For example, **Billing viewer** lets
+group members view invoices without changing their Environment access.
 
 Environment Roles for groups can only be assigned in Restricted Environments.
 You can manage them from either the **Groups** tab in Members settings or

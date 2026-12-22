@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-21T14:49:53.830Z",
+  "fetchedAt": "2026-12-22T13:48:33.559Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 387,
-  "ok": 387,
+  "totalUrls": 409,
+  "ok": 409,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 31414,
+      "bytes": 33225,
       "stub": false
     },
     {
@@ -234,7 +234,7 @@
       "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
-      "bytes": 8971,
+      "bytes": 9630,
       "stub": false
     },
     {
@@ -242,7 +242,7 @@
       "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
-      "bytes": 8971,
+      "bytes": 9630,
       "stub": false
     },
     {
@@ -370,7 +370,7 @@
       "source": "https://modal.com/docs/examples/finetune_yolo.md",
       "finalUrl": "https://modal.com/docs/examples/finetune_yolo.md",
       "path": "docs/examples/finetune_yolo.md",
-      "bytes": 12347,
+      "bytes": 13085,
       "stub": false
     },
     {
@@ -914,7 +914,7 @@
       "source": "https://modal.com/docs/guide/function-invocation-methods.md",
       "finalUrl": "https://modal.com/docs/guide/function-invocation-methods.md",
       "path": "docs/guide/function-invocation-methods.md",
-      "bytes": 9559,
+      "bytes": 9413,
       "stub": false
     },
     {
@@ -1130,7 +1130,7 @@
       "source": "https://modal.com/docs/guide/oauth-clients.md",
       "finalUrl": "https://modal.com/docs/guide/oauth-clients.md",
       "path": "docs/guide/oauth-clients.md",
-      "bytes": 10626,
+      "bytes": 10645,
       "stub": false
     },
     {
@@ -1138,7 +1138,15 @@
       "source": "https://modal.com/docs/guide/oidc-integration.md",
       "finalUrl": "https://modal.com/docs/guide/oidc-integration.md",
       "path": "docs/guide/oidc-integration.md",
-      "bytes": 11317,
+      "bytes": 11543,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/guide/oidc-trusts.md",
+      "source": "https://modal.com/docs/guide/oidc-trusts.md",
+      "finalUrl": "https://modal.com/docs/guide/oidc-trusts.md",
+      "path": "docs/guide/oidc-trusts.md",
+      "bytes": 8480,
       "stub": false
     },
     {
@@ -1226,7 +1234,7 @@
       "source": "https://modal.com/docs/guide/rbac.md",
       "finalUrl": "https://modal.com/docs/guide/rbac.md",
       "path": "docs/guide/rbac.md",
-      "bytes": 14711,
+      "bytes": 14907,
       "stub": false
     },
     {
@@ -1306,7 +1314,7 @@
       "source": "https://modal.com/docs/guide/sandbox-persistence.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-persistence.md",
       "path": "docs/guide/sandbox-persistence.md",
-      "bytes": 16520,
+      "bytes": 19936,
       "stub": false
     },
     {
@@ -1458,7 +1466,7 @@
       "source": "https://modal.com/docs/guide/streaming-endpoints.md",
       "finalUrl": "https://modal.com/docs/guide/streaming-endpoints.md",
       "path": "docs/guide/streaming-endpoints.md",
-      "bytes": 4532,
+      "bytes": 4312,
       "stub": false
     },
     {
@@ -1514,7 +1522,7 @@
       "source": "https://modal.com/docs/guide/user-groups.md",
       "finalUrl": "https://modal.com/docs/guide/user-groups.md",
       "path": "docs/guide/user-groups.md",
-      "bytes": 6075,
+      "bytes": 6087,
       "stub": false
     },
     {
@@ -1555,6 +1563,14 @@
       "finalUrl": "https://modal.com/docs/guide/webhooks.md",
       "path": "docs/guide/webhooks.md",
       "bytes": 15802,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/guide/workspace-roles.md",
+      "source": "https://modal.com/docs/guide/workspace-roles.md",
+      "finalUrl": "https://modal.com/docs/guide/workspace-roles.md",
+      "path": "docs/guide/workspace-roles.md",
+      "bytes": 7107,
       "stub": false
     },
     {
@@ -1698,7 +1714,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Client.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Client.md",
       "path": "docs/sdk/go/latest/Client.md",
-      "bytes": 2815,
+      "bytes": 2842,
       "stub": false
     },
     {
@@ -1730,7 +1746,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/ContainerProcess.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/ContainerProcess.md",
       "path": "docs/sdk/go/latest/ContainerProcess.md",
-      "bytes": 629,
+      "bytes": 787,
       "stub": false
     },
     {
@@ -1746,7 +1762,15 @@
       "source": "https://modal.com/docs/sdk/go/latest/Errors.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Errors.md",
       "path": "docs/sdk/go/latest/Errors.md",
-      "bytes": 4893,
+      "bytes": 5060,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/ExecOutputReader.md",
+      "source": "https://modal.com/docs/sdk/go/latest/ExecOutputReader.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/ExecOutputReader.md",
+      "path": "docs/sdk/go/latest/ExecOutputReader.md",
+      "bytes": 515,
       "stub": false
     },
     {
@@ -1930,7 +1954,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/OutboundPolicy.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/OutboundPolicy.md",
       "path": "docs/sdk/go/latest/OutboundPolicy.md",
-      "bytes": 1372,
+      "bytes": 1486,
       "stub": false
     },
     {
@@ -1994,7 +2018,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Profile.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Profile.md",
       "path": "docs/sdk/go/latest/Profile.md",
-      "bytes": 1061,
+      "bytes": 1682,
       "stub": false
     },
     {
@@ -2026,7 +2050,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/Sandbox.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Sandbox.md",
       "path": "docs/sdk/go/latest/Sandbox.md",
-      "bytes": 39271,
+      "bytes": 43567,
       "stub": false
     },
     {
@@ -2038,11 +2062,51 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxEvent.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxEvent.md",
+      "path": "docs/sdk/go/latest/SandboxEvent.md",
+      "bytes": 212,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxEventState.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxEventState.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxEventState.md",
+      "path": "docs/sdk/go/latest/SandboxEventState.md",
+      "bytes": 185,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxEventType.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxEventType.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxEventType.md",
+      "path": "docs/sdk/go/latest/SandboxEventType.md",
+      "bytes": 192,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxExecEvent.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxExecEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxExecEvent.md",
+      "path": "docs/sdk/go/latest/SandboxExecEvent.md",
+      "bytes": 462,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/sdk/go/latest/SandboxGroupStats.md",
       "source": "https://modal.com/docs/sdk/go/latest/SandboxGroupStats.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxGroupStats.md",
       "path": "docs/sdk/go/latest/SandboxGroupStats.md",
       "bytes": 634,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxHTTPEvent.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxHTTPEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxHTTPEvent.md",
+      "path": "docs/sdk/go/latest/SandboxHTTPEvent.md",
+      "bytes": 598,
       "stub": false
     },
     {
@@ -2062,6 +2126,38 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxState.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxState.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxState.md",
+      "path": "docs/sdk/go/latest/SandboxState.md",
+      "bytes": 1321,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxStatus.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxStatus.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxStatus.md",
+      "path": "docs/sdk/go/latest/SandboxStatus.md",
+      "bytes": 2625,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxTCPEvent.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxTCPEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxTCPEvent.md",
+      "path": "docs/sdk/go/latest/SandboxTCPEvent.md",
+      "bytes": 491,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/go/latest/SandboxTerminationReason.md",
+      "source": "https://modal.com/docs/sdk/go/latest/SandboxTerminationReason.md",
+      "finalUrl": "https://modal.com/docs/sdk/go/latest/SandboxTerminationReason.md",
+      "path": "docs/sdk/go/latest/SandboxTerminationReason.md",
+      "bytes": 2925,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/sdk/go/latest/Secret.md",
       "source": "https://modal.com/docs/sdk/go/latest/Secret.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/Secret.md",
@@ -2074,7 +2170,7 @@
       "source": "https://modal.com/docs/sdk/go/latest/SidecarContainer.md",
       "finalUrl": "https://modal.com/docs/sdk/go/latest/SidecarContainer.md",
       "path": "docs/sdk/go/latest/SidecarContainer.md",
-      "bytes": 16603,
+      "bytes": 16717,
       "stub": false
     },
     {
@@ -2130,7 +2226,7 @@
       "source": "https://modal.com/docs/sdk/go/releases.md",
       "finalUrl": "https://modal.com/docs/sdk/go/releases.md",
       "path": "docs/sdk/go/releases.md",
-      "bytes": 36454,
+      "bytes": 39200,
       "stub": false
     },
     {
@@ -2282,7 +2378,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/ContainerProcess.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/ContainerProcess.md",
       "path": "docs/sdk/js/latest/ContainerProcess.md",
-      "bytes": 268,
+      "bytes": 405,
       "stub": false
     },
     {
@@ -2298,7 +2394,15 @@
       "source": "https://modal.com/docs/sdk/js/latest/Errors.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Errors.md",
       "path": "docs/sdk/js/latest/Errors.md",
-      "bytes": 3757,
+      "bytes": 3880,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/ExecOutputStream.md",
+      "source": "https://modal.com/docs/sdk/js/latest/ExecOutputStream.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/ExecOutputStream.md",
+      "path": "docs/sdk/js/latest/ExecOutputStream.md",
+      "bytes": 478,
       "stub": false
     },
     {
@@ -2466,7 +2570,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/ModalClient.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/ModalClient.md",
       "path": "docs/sdk/js/latest/ModalClient.md",
-      "bytes": 2784,
+      "bytes": 2812,
       "stub": false
     },
     {
@@ -2506,7 +2610,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/OutboundPolicy.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/OutboundPolicy.md",
       "path": "docs/sdk/js/latest/OutboundPolicy.md",
-      "bytes": 1596,
+      "bytes": 1716,
       "stub": false
     },
     {
@@ -2530,7 +2634,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Profile.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Profile.md",
       "path": "docs/sdk/js/latest/Profile.md",
-      "bytes": 872,
+      "bytes": 1458,
       "stub": false
     },
     {
@@ -2562,7 +2666,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/Sandbox.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Sandbox.md",
       "path": "docs/sdk/js/latest/Sandbox.md",
-      "bytes": 36411,
+      "bytes": 40344,
       "stub": false
     },
     {
@@ -2574,11 +2678,51 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxEvent.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxEvent.md",
+      "path": "docs/sdk/js/latest/SandboxEvent.md",
+      "bytes": 169,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxEventState.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxEventState.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxEventState.md",
+      "path": "docs/sdk/js/latest/SandboxEventState.md",
+      "bytes": 124,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxEventType.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxEventType.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxEventType.md",
+      "path": "docs/sdk/js/latest/SandboxEventType.md",
+      "bytes": 138,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxExecEvent.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxExecEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxExecEvent.md",
+      "path": "docs/sdk/js/latest/SandboxExecEvent.md",
+      "bytes": 501,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/sdk/js/latest/SandboxGroupStats.md",
       "source": "https://modal.com/docs/sdk/js/latest/SandboxGroupStats.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxGroupStats.md",
       "path": "docs/sdk/js/latest/SandboxGroupStats.md",
       "bytes": 599,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxHTTPEvent.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxHTTPEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxHTTPEvent.md",
+      "path": "docs/sdk/js/latest/SandboxHTTPEvent.md",
+      "bytes": 726,
       "stub": false
     },
     {
@@ -2598,6 +2742,38 @@
       "stub": false
     },
     {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxState.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxState.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxState.md",
+      "path": "docs/sdk/js/latest/SandboxState.md",
+      "bytes": 947,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxStatus.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxStatus.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxStatus.md",
+      "path": "docs/sdk/js/latest/SandboxStatus.md",
+      "bytes": 2339,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxTCPEvent.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxTCPEvent.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxTCPEvent.md",
+      "path": "docs/sdk/js/latest/SandboxTCPEvent.md",
+      "bytes": 504,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/sdk/js/latest/SandboxTerminationReason.md",
+      "source": "https://modal.com/docs/sdk/js/latest/SandboxTerminationReason.md",
+      "finalUrl": "https://modal.com/docs/sdk/js/latest/SandboxTerminationReason.md",
+      "path": "docs/sdk/js/latest/SandboxTerminationReason.md",
+      "bytes": 1615,
+      "stub": false
+    },
+    {
       "url": "https://modal.com/docs/sdk/js/latest/Secret.md",
       "source": "https://modal.com/docs/sdk/js/latest/Secret.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/Secret.md",
@@ -2610,7 +2786,7 @@
       "source": "https://modal.com/docs/sdk/js/latest/SidecarContainer.md",
       "finalUrl": "https://modal.com/docs/sdk/js/latest/SidecarContainer.md",
       "path": "docs/sdk/js/latest/SidecarContainer.md",
-      "bytes": 14406,
+      "bytes": 14448,
       "stub": false
     },
     {
@@ -2674,7 +2850,7 @@
       "source": "https://modal.com/docs/sdk/js/releases.md",
       "finalUrl": "https://modal.com/docs/sdk/js/releases.md",
       "path": "docs/sdk/js/releases.md",
-      "bytes": 34261,
+      "bytes": 37090,
       "stub": false
     },
     {

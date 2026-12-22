@@ -59,7 +59,8 @@ async mountImage(
 **参数** (`SidecarMountImageParams`)
 
 `SidecarContainer.mountImage()` 的可选参数。
-* `experimentalEncryptionKey?` (`Uint8Array`)：用于解密图像的实验性客户提供的加密密钥。使用加密快照的相同密钥。
+* `encryptionKey?` (`Uint8Array`)：客户提供的用于解密图像的加密密钥。使用加密快照的相同密钥。
+* `experimentalEncryptionKey?` (`Uint8Array`)
 
 ## 民意调查
 
@@ -95,7 +96,7 @@ async snapshotDirectory(
 ): Promise<Image>
 ```
 
-从正在运行的 Sidecar 容器中的目录创建快照并创建新的 `Image`。
+从正在运行的 Sidecar 容器中的目录拍摄快照并创建新的 `Image`。
 
 生成的图像保留`ttlMs`（默认：30 天），
 作为从创建开始衡量的硬性界限——使用不会扩展
@@ -114,7 +115,8 @@ async snapshotDirectory(
 `SidecarContainer.snapshotDirectory()` 的可选参数。
 
 * `timeoutMs?` (`number`)：快照调用的总体预算，以毫秒为单位。默认为 55000。如果在快照完成之前就过去了，则调用将被取消并引发错误。
-* `ttlMs?` (`number | null`)：生成图像的生命周期（以毫秒为单位），作为从创建时测量的硬截止。默认为 30 天。通过`null`可无限期保留图像。* `experimentalEncryptionKey?` (`Uint8Array`)：实验性客户提供的加密密钥，用于加密生成的快照。安装映像时需要相同的密钥。 Modal 不保留密钥。
+* `ttlMs?` (`number | null`)：生成图像的生命周期（以毫秒为单位），作为从创建时测量的硬截止。默认为 30 天。通过`null`无限期保留图像。* `encryptionKey?` (`Uint8Array`)：客户提供的加密密钥，用于加密生成的快照。安装映像时需要相同的密钥。 Modal 不保留密钥。
+* `experimentalEncryptionKey?` (`Uint8Array`)
 
 **返回：** 解析为 `Image` 的 Promise
 
@@ -133,7 +135,7 @@ async snapshotFilesystem(
 `SidecarContainer.snapshotFilesystem()` 的可选参数。
 
 * `timeoutMs?` (`number`)：快照调用的总体预算，以毫秒为单位。默认为 55000。
-* `ttlMs?` (`number | null`)：生成图像的生命周期（以毫秒为单位）。默认为 30 天。通过`null`无期限。
+* `ttlMs?` (`number | null`)：生成图像的生命周期（以毫秒为单位）。默认为 30 天。通过`null`无有效期限制。
 
 ## 终止
 
@@ -198,7 +200,7 @@ async copyFromLocal(localPath: string, remotePath: string): Promise<void>
 * `SandboxFilesystemIsADirectoryError`: `remotePath` 指向一个目录。
 * `SandboxFilesystemPermissionError`：沙盒中的写入权限被拒绝。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
-* `Error`：`localPath`不存在、是目录或无法读取（`ENOENT`、`EISDIR`、`EACCES`）。
+* `Error`: `localPath`不存在、是目录或无法读取(`ENOENT`、`EISDIR`、`EACCES`)。
 
 ### 复制到本地
 
@@ -208,7 +210,7 @@ async copyToLocal(remotePath: string, localPath: string): Promise<void>
 
 将文件从沙箱复制到本地路径。
 
-`remotePath` 必须是沙箱中文件的绝对路径。
+`remotePath` 必须是沙盒中文件的绝对路径。
 如果需要，会创建 `localPath` 的父目录。本地文件
 如果已经存在则被覆盖。
 
@@ -229,7 +231,7 @@ async listFiles(remotePath: string): Promise<FileInfo[]>
 
 列出 Sandbox 目录中的文件和目录。
 
-`remotePath` 必须是沙盒中目录的绝对路径。
+`remotePath` 必须是沙箱中目录的绝对路径。
 返回按名称排序的 `FileInfo` 对象数组。
 
 **加薪：*** `SandboxFilesystemNotFoundError`：路径不存在。
@@ -250,7 +252,7 @@ async makeDirectory(
 
 `remotePath` 必须是沙盒中的绝对路径。
 
-当 `createParents` 为 `true`（默认值）时，任何缺失的父级
+当 `createParents` 为 `true`（默认）时，任何缺失的父级
 创建目录并且调用是幂等的（如果
 目录已存在）。当`createParents`为`false`时，立即数
 父级必须已存在，并且路径不得已存在。
@@ -261,7 +263,7 @@ async makeDirectory(
 * `SandboxFilesystemPathAlreadyExistsError`：路径已存在，`createParents`为`false`。
 * `SandboxFilesystemNotADirectoryError`：路径组件不是目录。
 * `SandboxFilesystemPermissionError`：不允许创建。
-* `InvalidError`：安装座不支持该操作。
+* `InvalidError`：挂载不支持该操作。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
 
 ### 读取字节
@@ -272,7 +274,7 @@ async readBytes(remotePath: string): Promise<Uint8Array>
 
 从沙盒中读取文件并以字节形式返回其内容。
 
-`remotePath` 必须是沙盒中文件的绝对路径。
+`remotePath` 必须是沙箱中文件的绝对路径。
 
 **加薪：**
 
@@ -289,7 +291,7 @@ async readText(remotePath: string): Promise<string>
 
 从沙盒中读取文件并将其内容作为 UTF-8 字符串返回。
 
-`remotePath` 必须是沙盒中文件的绝对路径。
+`remotePath` 必须是沙箱中文件的绝对路径。
 
 **加薪：**
 
@@ -314,11 +316,11 @@ async remove(
 是一个目录，`recursive`是`false`（默认），它被删除
 仅当为空时。当`recursive`为`true`时，目录及其所有内容
 内容被删除。并非所有安装都支持递归删除 -
-`CloudBucketMount`不支持。
+`CloudBucketMount` 不支持。
 
 **加薪：**
 
-* `SandboxFilesystemNotFoundError`: 路径不存在。
+* `SandboxFilesystemNotFoundError`：路径不存在。
 * `SandboxFilesystemDirectoryNotEmptyError`: `recursive` 是 `false` 并且目录不为空。
 * `SandboxFilesystemPermissionError`：不允许拆除。
 * `InvalidError`：安装座不支持该操作。
@@ -337,7 +339,7 @@ async stat(remotePath: string): Promise<FileInfo>
 
 **加薪：**
 
-* `SandboxFilesystemNotFoundError`: 路径不存在。
+* `SandboxFilesystemNotFoundError`：路径不存在。
 * `SandboxFilesystemNotADirectoryError`：路径的非叶组件不是目录。
 * `SandboxFilesystemPermissionError`：路径组件不可搜索。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
@@ -398,7 +400,7 @@ async writeBytes(
 
 * `TypeError`：`data` 不是 `Uint8Array`、`ArrayBuffer` 或 `Buffer`。
 * `SandboxFilesystemNotADirectoryError`：`remotePath`的父组件不是目录。
-* `SandboxFilesystemIsADirectoryError`: `remotePath` 指向一个目录。
+* `SandboxFilesystemIsADirectoryError`：`remotePath`指向一个目录。
 * `SandboxFilesystemPermissionError`：写权限被拒绝。
 * `SandboxFilesystemError`：命令因任何其他原因失败。
 

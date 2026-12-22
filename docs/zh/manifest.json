@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "e874501c3845e88868454e816525143e2c751777",
-      "translatedAt": "2026-12-19T11:47:59.030Z",
-      "bytes": 30833
+      "hash": "9b21b9fd95ce39f7b679ac44e1cc6a4df417ae6d",
+      "translatedAt": "2026-12-22T13:48:57.633Z",
+      "bytes": 32618
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -132,9 +132,9 @@
       "bytes": 18575
     },
     "docs/examples.md": {
-      "hash": "63fff15a542d886f63889ae1187c89a6aa672118",
-      "translatedAt": "2026-12-18T12:25:00.816Z",
-      "bytes": 8536
+      "hash": "aac32228e849bb844398d28bc19c51ae5a70e914",
+      "translatedAt": "2026-12-22T13:48:37.300Z",
+      "bytes": 9176
     },
     "docs/examples/agent.md": {
       "hash": "2404a235f1df82b90fd8a9a3dec6fb998fe1e69d",
@@ -257,9 +257,9 @@
       "bytes": 8287
     },
     "docs/examples/finetune_yolo.md": {
-      "hash": "6c05db4fff5dbf952849eae76d0d47a1855a997f",
-      "translatedAt": "2026-10-24T10:43:50.092Z",
-      "bytes": 12210
+      "hash": "ceb9bbe7d66a8694c526d0ffc9e5593e6da88481",
+      "translatedAt": "2026-12-22T13:48:43.045Z",
+      "bytes": 12953
     },
     "docs/examples/fine_tune_asr.md": {
       "hash": "89b8f11bddc6956257a6234e99a61cf53e678674",
@@ -702,9 +702,9 @@
       "bytes": 5266
     },
     "docs/guide/oidc-integration.md": {
-      "hash": "1407d014935a6de69195834b73bc3870581c23b7",
-      "translatedAt": "2026-11-12T14:59:06.473Z",
-      "bytes": 11144
+      "hash": "fa1144ca13f5a5e0cce633258bc2d1d663e72c1e",
+      "translatedAt": "2026-12-22T13:48:58.888Z",
+      "bytes": 11381
     },
     "docs/guide/okta-sso.md": {
       "hash": "560135416ac12b46dbb92923bf2c5b4c9ecb55ec",
@@ -792,9 +792,9 @@
       "bytes": 9316
     },
     "docs/guide/rbac.md": {
-      "hash": "2636b74a805c439dd397d68314d375d9bd09b3f0",
-      "translatedAt": "2026-12-15T01:17:46.450Z",
-      "bytes": 11909
+      "hash": "a4ef52a0e4f62f1a94e761357eb68bb9d59ca84f",
+      "translatedAt": "2026-12-22T13:49:09.043Z",
+      "bytes": 12098
     },
     "docs/guide/sandbox-spawn.md": {
       "hash": "b78c2a2c57f47ad6b69cbc6faa7733a82b90ed39",
@@ -852,9 +852,9 @@
       "bytes": 9933
     },
     "docs/guide/streaming-endpoints.md": {
-      "hash": "f8e54f1455fd9c3daabd639462a12704cff9b98e",
-      "translatedAt": "2026-12-18T12:26:51.431Z",
-      "bytes": 4305
+      "hash": "e6a9ef1859f6a5145a29259cd7a54038f265ee47",
+      "translatedAt": "2026-12-22T13:49:11.879Z",
+      "bytes": 4103
     },
     "docs/guide/timeouts.md": {
       "hash": "89a61e17769d1c30cb0b0edffeacdf7460c379a5",
@@ -932,9 +932,9 @@
       "bytes": 768
     },
     "docs/sdk/go/latest/Client.md": {
-      "hash": "7240ea1af7dbb1f9563388a5074a2cc0cb6d050f",
-      "translatedAt": "2026-12-02T01:58:31.959Z",
-      "bytes": 2763
+      "hash": "0f0d9fadcea953b65bc11b3844a5ff0be732b5b0",
+      "translatedAt": "2026-12-22T13:49:20.743Z",
+      "bytes": 2791
     },
     "docs/sdk/go/latest/ClsInstance.md": {
       "hash": "20ec68a6f983d146c1cca3642129f08f9609f5cb",
@@ -942,9 +942,9 @@
       "bytes": 292
     },
     "docs/sdk/go/latest/ContainerProcess.md": {
-      "hash": "9b9e2eb030de76ab2c7a37474675ddcef1b43a5d",
-      "translatedAt": "2026-08-08T18:30:14.895Z",
-      "bytes": 596
+      "hash": "d1f6432b2772819fec052a33df71152fb7a9e49d",
+      "translatedAt": "2026-12-22T13:49:21.278Z",
+      "bytes": 753
     },
     "docs/sdk/go/latest/FileInfo.md": {
       "hash": "dee7fc07b24db038c6929e8f1a86b6a7c193e4aa",
@@ -962,9 +962,9 @@
       "bytes": 1969
     },
     "docs/sdk/go/latest/Errors.md": {
-      "hash": "8e0a4f577ee42c28032c4ec8e16edc20a417cd90",
-      "translatedAt": "2026-12-02T01:58:33.723Z",
-      "bytes": 4591
+      "hash": "5f50f5a6c8df3987682263189a9cb334fc80415b",
+      "translatedAt": "2026-12-22T13:49:22.544Z",
+      "bytes": 4743
     },
     "docs/sdk/go/latest/FileWatchEvent.md": {
       "hash": "3fc7df2dddf812f63c937ba0176dbba139a14c0d",
@@ -992,9 +992,9 @@
       "bytes": 493
     },
     "docs/sdk/go/latest/Profile.md": {
-      "hash": "7f337542db76b1e463a9364fb1a4a5ab14bf63db",
-      "translatedAt": "2026-12-02T01:58:37.679Z",
-      "bytes": 1055
+      "hash": "a0684cd4a88adb629fba6f2b30f26d847ed37d8c",
+      "translatedAt": "2026-12-22T13:49:23.187Z",
+      "bytes": 1676
     },
     "docs/sdk/go/latest/Function.md": {
       "hash": "09a8bcbf581de4300102184e946f2af7c707465c",
@@ -1067,9 +1067,9 @@
       "bytes": 665
     },
     "docs/sdk/go/latest/SidecarContainer.md": {
-      "hash": "64d0cd92080c5747e208a72ef11a3202307a46d8",
-      "translatedAt": "2026-09-11T11:03:55.609Z",
-      "bytes": 15820
+      "hash": "1d08a0dcf4b44fb926414026107026693aa9c9f1",
+      "translatedAt": "2026-12-22T13:49:34.939Z",
+      "bytes": 15924
     },
     "docs/sdk/js/latest/ClsInstance.md": {
       "hash": "0a7561f5b7aa425570cc9ce3d2f2d2e5aafb8079",
@@ -1082,9 +1082,9 @@
       "bytes": 1663
     },
     "docs/sdk/js/latest/ContainerProcess.md": {
-      "hash": "8a6be6e7f7cbf2baa280995af75be2092bfd658d",
-      "translatedAt": "2026-08-08T18:30:25.932Z",
-      "bytes": 254
+      "hash": "e9c3e2b10be16aed65d0b6d7e43d76992fe8aaa8",
+      "translatedAt": "2026-12-22T13:49:41.371Z",
+      "bytes": 391
     },
     "docs/sdk/js/latest/FileInfo.md": {
       "hash": "87f3da4e5475d244613b9661ddfdc15cf4191564",
@@ -1097,9 +1097,9 @@
       "bytes": 115
     },
     "docs/sdk/js/latest/Errors.md": {
-      "hash": "d58434165b21503a09b464236a592505c6e80a6c",
-      "translatedAt": "2026-12-02T01:59:18.277Z",
-      "bytes": 3536
+      "hash": "2607b7613354d3b078406db0dcce444df8e5e40b",
+      "translatedAt": "2026-12-22T13:49:42.467Z",
+      "bytes": 3641
     },
     "docs/sdk/js/latest/FileWatchEventType.md": {
       "hash": "5d1dff97d46ba0667569aca22abe147952a22180",
@@ -1142,9 +1142,9 @@
       "bytes": 3895
     },
     "docs/sdk/js/latest/ModalClient.md": {
-      "hash": "916f40afeb19cb013ab81dd6fe5351a1b864dc6e",
-      "translatedAt": "2026-12-02T01:59:22.601Z",
-      "bytes": 2717
+      "hash": "52fbcd5a8b4c8e3107c69eb8677befb68af46c05",
+      "translatedAt": "2026-12-22T13:49:43.745Z",
+      "bytes": 2745
     },
     "docs/sdk/js/latest/ModalReadStream.md": {
       "hash": "dd8fd315e48209985876b5ac6ec1b92c6eb39750",
@@ -1162,9 +1162,9 @@
       "bytes": 520
     },
     "docs/sdk/js/latest/Profile.md": {
-      "hash": "822403c9b163f396dad2e130cea1a5eec493a46c",
-      "translatedAt": "2026-12-02T01:59:23.532Z",
-      "bytes": 849
+      "hash": "f0744359dc446a5a3c711f01a66ad3d1efc44c2a",
+      "translatedAt": "2026-12-22T13:49:44.684Z",
+      "bytes": 1435
     },
     "docs/sdk/js/latest/Proxy.md": {
       "hash": "ea14beff250c661d9c5a809a8de6bce981636fc3",
@@ -1177,9 +1177,9 @@
       "bytes": 387
     },
     "docs/sdk/go/latest/Sandbox.md": {
-      "hash": "234226927ba8db6fc34ef1072e35d3905dce451a",
-      "translatedAt": "2026-12-02T01:59:15.140Z",
-      "bytes": 37195
+      "hash": "ca3e1042f9dde3e2a32542098b87979e1337c3d7",
+      "translatedAt": "2026-12-22T13:49:40.453Z",
+      "bytes": 41307
     },
     "docs/sdk/js/latest/SandboxCreateConnectCredentials.md": {
       "hash": "3a241f9c55b1cc27ef8fb24efac48822d5a5c243",
@@ -1222,9 +1222,9 @@
       "bytes": 4402
     },
     "docs/sdk/js/latest/SidecarContainer.md": {
-      "hash": "5db03495b14a6cf156d25dbbe9abd846b130e46a",
-      "translatedAt": "2026-09-11T11:04:40.010Z",
-      "bytes": 13579
+      "hash": "12d492a390cc3baed0e5fbcf5c7583c726fef45e",
+      "translatedAt": "2026-12-22T13:50:06.405Z",
+      "bytes": 13627
     },
     "docs/sdk/py/changelog.md": {
       "hash": "98b30dd4a33c8356e1486e5a47d99d0f7e3e5dd7",
@@ -1257,9 +1257,9 @@
       "bytes": 1120
     },
     "docs/sdk/js/latest/Sandbox.md": {
-      "hash": "67687f3e1c334ae4196cad16385ab516450b33d9",
-      "translatedAt": "2026-12-02T02:00:06.111Z",
-      "bytes": 34215
+      "hash": "a5af20cfc31196e2fc6749d442f274d4e87a12a3",
+      "translatedAt": "2026-12-22T13:50:09.281Z",
+      "bytes": 38042
     },
     "docs/sdk/py/latest/Environment.md": {
       "hash": "3c687a38a5ad7f9bdfaa5ab72176061f354b6b7b",
@@ -1477,9 +1477,9 @@
       "bytes": 32968
     },
     "docs/guide/function-invocation-methods.md": {
-      "hash": "71733471918e68c0584de211907560d93f2c455a",
-      "translatedAt": "2026-08-20T06:56:39.259Z",
-      "bytes": 8367
+      "hash": "c52657dd7db66e5eb7db8b2e61678b9185eafe55",
+      "translatedAt": "2026-12-22T13:48:48.542Z",
+      "bytes": 8236
     },
     "docs/guide/functions.md": {
       "hash": "235a0d63da71da9075aca151d4ee3d69cc83bd4c",
@@ -1528,9 +1528,9 @@
       "bytes": 1225
     },
     "docs/sdk/go/releases.md": {
-      "hash": "fadab28bc802daee3cad5616aaf2f7d9d4cd6270",
-      "translatedAt": "2026-12-02T01:59:16.901Z",
-      "bytes": 34923
+      "hash": "d8c5334328c661675699fac1baf9b872eb734a7e",
+      "translatedAt": "2026-12-22T13:49:54.295Z",
+      "bytes": 37647
     },
     "docs/sdk/js/latest/FunctionAutoscalerSettings.md": {
       "hash": "4d2ac7408bf7821f8ff2fe04159b66c6d5143a6a",
@@ -1561,9 +1561,9 @@
       "error": "HTTP 429"
     },
     "docs/sdk/js/releases.md": {
-      "hash": "7e1e4aa195ab639a06bd8b991565b5c5ff37150e",
-      "translatedAt": "2026-12-02T01:59:57.650Z",
-      "bytes": 32631
+      "hash": "036b23c178aec4af13cc259b2239e0d730f878b4",
+      "translatedAt": "2026-12-22T13:50:24.105Z",
+      "bytes": 35455
     },
     "docs/guide/entra-sso.md": {
       "hash": "48d4354505882102b16c97c84c2a4f36d826092f",
@@ -1591,9 +1591,9 @@
       "bytes": 2182
     },
     "docs/guide/user-groups.md": {
-      "hash": "289043c959a47853da37928a60a93be63bf7da1e",
-      "translatedAt": "2026-12-03T06:53:31.130Z",
-      "bytes": 5617
+      "hash": "660fe2fe164861abdae5497cdbc94ec21af526c1",
+      "translatedAt": "2026-12-22T13:49:15.298Z",
+      "bytes": 5624
     },
     "docs/guide/getting-started.md": {
       "hash": "e609bcf69c16d4e0c279138f715763f36e43865b",
@@ -2066,9 +2066,9 @@
       "bytes": 774
     },
     "docs/sdk/go/latest/OutboundPolicy.md": {
-      "hash": "d59c7d1ca71c98f0893d3bfbf022014cb84a25ff",
-      "translatedAt": "2026-12-02T01:58:35.468Z",
-      "bytes": 1351
+      "hash": "83e193629e268fed189ce7d39e1e76afb921d952",
+      "translatedAt": "2026-12-22T13:49:22.910Z",
+      "bytes": 1459
     },
     "docs/sdk/go/latest/OutboundRoute.md": {
       "hash": "57348ad7c7687ec78cd7998b3c66fb9dc45f9fec",
@@ -2106,9 +2106,9 @@
       "bytes": 618
     },
     "docs/sdk/js/latest/OutboundPolicy.md": {
-      "hash": "17d6930a850bea80192065166cd1c0acb58e52be",
-      "translatedAt": "2026-12-02T01:59:22.696Z",
-      "bytes": 1501
+      "hash": "31cc9afaccf565a0f2cb5fd577244f5779d4e93b",
+      "translatedAt": "2026-12-22T13:49:44.254Z",
+      "bytes": 1618
     },
     "docs/sdk/js/latest/OutboundRoute.md": {
       "hash": "170d0d0dec0273cbe274dfdeed48814107305b14",
@@ -2131,9 +2131,9 @@
       "bytes": 6601
     },
     "docs/guide/sandbox-persistence.md": {
-      "hash": "c143dab609032c00f8010f2cffd9cf1ead46a042",
-      "translatedAt": "2026-12-21T14:50:07.506Z",
-      "bytes": 14561
+      "hash": "4e54c7d2aa0d2d4bd21878a4f6fc1b4e4449791e",
+      "translatedAt": "2026-12-22T13:49:19.602Z",
+      "bytes": 17276
     },
     "docs/guide/sandbox-security-and-isolation.md": {
       "hash": "9576cb0b4ccc1def86480130281f0732a0e17ea7",
@@ -2201,21 +2201,131 @@
       "bytes": 15081
     },
     "docs/guide/oauth-clients.md": {
-      "hash": "eec5bf2bc5e3328e994a64cfc8ffa1275ee1c3d6",
-      "translatedAt": "2026-12-18T12:26:26.966Z",
-      "bytes": 9936
+      "hash": "bd9f7632a2413c00ed4733cddbf63764f17ca5f5",
+      "translatedAt": "2026-12-22T13:48:56.051Z",
+      "bytes": 9960
     },
     "docs/examples/llm_endpoint.md": {
       "hash": "711647472bc49b857be3832e81c1f4b0adb987b3",
       "translatedAt": "2026-12-19T11:47:48.193Z",
       "bytes": 10810
+    },
+    "docs/guide/oidc-trusts.md": {
+      "hash": "c1f364d09cbd2775abd3bdca5c45ece09c7fb649",
+      "translatedAt": "2026-12-22T13:49:07.079Z",
+      "bytes": 7419
+    },
+    "docs/guide/workspace-roles.md": {
+      "hash": "9f82c0c657f2adfd7a03cc5ceee7a3d5bf9bdc4e",
+      "translatedAt": "2026-12-22T13:49:22.098Z",
+      "bytes": 6778
+    },
+    "docs/sdk/go/latest/ExecOutputReader.md": {
+      "hash": "7fba5573815f8aa345d5f81f283d97db068a434d",
+      "translatedAt": "2026-12-22T13:49:22.448Z",
+      "bytes": 520
+    },
+    "docs/sdk/go/latest/SandboxEvent.md": {
+      "hash": "98f4e7d3a94478918494b4e987188dcc6ea11fca",
+      "translatedAt": "2026-12-22T13:49:23.703Z",
+      "bytes": 226
+    },
+    "docs/sdk/go/latest/SandboxEventState.md": {
+      "hash": "872ddad89d14132b8cd5049aad2d7a0953a39b95",
+      "translatedAt": "2026-12-22T13:49:24.204Z",
+      "bytes": 179
+    },
+    "docs/sdk/go/latest/SandboxEventType.md": {
+      "hash": "0db889d6c4dc8a54f0d205c90b43dfe0bf786780",
+      "translatedAt": "2026-12-22T13:49:24.593Z",
+      "bytes": 187
+    },
+    "docs/sdk/go/latest/SandboxExecEvent.md": {
+      "hash": "d19402a94275e5c198b0dc093d92200e58f492be",
+      "translatedAt": "2026-12-22T13:49:24.890Z",
+      "bytes": 451
+    },
+    "docs/sdk/go/latest/SandboxHTTPEvent.md": {
+      "hash": "8aaa8755e443654d49d717c67b7f313767050f94",
+      "translatedAt": "2026-12-22T13:49:25.717Z",
+      "bytes": 593
+    },
+    "docs/sdk/go/latest/SandboxState.md": {
+      "hash": "7d31218c4094dc0db9ab1ba27283903a40504860",
+      "translatedAt": "2026-12-22T13:49:26.266Z",
+      "bytes": 1253
+    },
+    "docs/sdk/go/latest/SandboxStatus.md": {
+      "hash": "11c6eb25bf6f664406edf09ea4a38e369aea4477",
+      "translatedAt": "2026-12-22T13:49:26.706Z",
+      "bytes": 2550
+    },
+    "docs/sdk/go/latest/SandboxTCPEvent.md": {
+      "hash": "2ba248aad3ac7df71b497c8538af2295a29cbbc6",
+      "translatedAt": "2026-12-22T13:49:27.031Z",
+      "bytes": 490
+    },
+    "docs/sdk/go/latest/SandboxTerminationReason.md": {
+      "hash": "38165292f2f2fffd970c465d54416ab041883f52",
+      "translatedAt": "2026-12-22T13:49:28.087Z",
+      "bytes": 2757
+    },
+    "docs/sdk/js/latest/ExecOutputStream.md": {
+      "hash": "c662028ac0025489cfb6a61cf82823e16c2c61ae",
+      "translatedAt": "2026-12-22T13:49:42.747Z",
+      "bytes": 475
+    },
+    "docs/sdk/js/latest/SandboxEvent.md": {
+      "hash": "2578ac32141f49129ab9408a8f5f09816fa28685",
+      "translatedAt": "2026-12-22T13:49:54.680Z",
+      "bytes": 163
+    },
+    "docs/sdk/js/latest/SandboxEventState.md": {
+      "hash": "eff757ba06e9e671a0c00a6f0941e3d4ed644331",
+      "translatedAt": "2026-12-22T13:49:55.139Z",
+      "bytes": 119
+    },
+    "docs/sdk/js/latest/SandboxEventType.md": {
+      "hash": "9c64e39fdbf4f8a510652fb151d9b95fb9db0c23",
+      "translatedAt": "2026-12-22T13:49:55.578Z",
+      "bytes": 126
+    },
+    "docs/sdk/js/latest/SandboxExecEvent.md": {
+      "hash": "02e2b648a524491171481b143ee6c249dc55874f",
+      "translatedAt": "2026-12-22T13:49:55.923Z",
+      "bytes": 492
+    },
+    "docs/sdk/js/latest/SandboxHTTPEvent.md": {
+      "hash": "6522665721a5c5f0e69bc7476c9aa7d9ae3f0280",
+      "translatedAt": "2026-12-22T13:49:56.163Z",
+      "bytes": 714
+    },
+    "docs/sdk/js/latest/SandboxState.md": {
+      "hash": "2ad7a8a5ed34fc327b01082324f523cdad7c18d4",
+      "translatedAt": "2026-12-22T13:49:56.731Z",
+      "bytes": 905
+    },
+    "docs/sdk/js/latest/SandboxStatus.md": {
+      "hash": "e197eba88e47470809e497b8783c9ef831411c42",
+      "translatedAt": "2026-12-22T13:49:57.108Z",
+      "bytes": 2255
+    },
+    "docs/sdk/js/latest/SandboxTCPEvent.md": {
+      "hash": "2e50725eeaa72cbfb2dee510ac7dba8ff31e4bb1",
+      "translatedAt": "2026-12-22T13:49:57.358Z",
+      "bytes": 496
+    },
+    "docs/sdk/js/latest/SandboxTerminationReason.md": {
+      "hash": "8956d9212ab0e45d2fbbb3d4b0e1d0cb90bf7014",
+      "translatedAt": "2026-12-22T13:49:58.093Z",
+      "bytes": 1483
     }
   },
-  "updatedAt": "2026-12-21T14:50:07.506Z",
+  "updatedAt": "2026-12-22T13:50:24.105Z",
   "stats": {
-    "translated": 1,
-    "skipped": 430,
+    "translated": 48,
+    "skipped": 405,
     "failed": 0,
-    "total": 431
+    "total": 453
   }
 }

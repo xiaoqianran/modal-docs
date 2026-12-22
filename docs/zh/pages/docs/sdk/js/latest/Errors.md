@@ -38,7 +38,7 @@ class ExecutionError extends Error
 
 函数执行超出允许的时间限制。
 
-`FunctionCall.get()` 抛出 `TimeoutError`
+`FunctionCall.get()` 投掷 `TimeoutError`
 相反，当函数完成之前`timeoutMs`过去时。匹配那个
 带有 `instanceof FunctionTimeoutError` 的情况已被弃用并将停止
 在未来的版本中工作。
@@ -170,6 +170,14 @@ class SandboxFilesystemPermissionError extends SandboxFilesystemError
 
 ```typescript
 class SandboxPaused extends Error
+```
+
+## 沙箱终止错误
+
+沙盒已终止。
+
+```typescript
+class SandboxTerminatedError extends Error
 ```
 
 ## 沙箱超时错误

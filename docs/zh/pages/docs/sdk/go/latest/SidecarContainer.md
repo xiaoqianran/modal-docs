@@ -44,7 +44,8 @@ MountImage 在此 Sidecar 容器的文件系统中的路径上安装 Image。
 **参数** (`SidecarMountImageParams`)
 
 SidecarMountImageParams 包含 `SidecarContainer.MountImage` 的选项。
-* `ExperimentalEncryptionKey` (`[]byte`)：ExperimentalEncryptionKey 是客户提供的用于解密图像的加密密钥。使用加密快照的相同密钥。
+* `EncryptionKey` (`[]byte`)：EncryptionKey 是客户提供的用于解密图像的加密密钥。使用加密快照的相同密钥。
+* `ExperimentalEncryptionKey` (`[]byte`)：已弃用：改用 EncryptionKey。
 
 ## 民意调查
 
@@ -97,9 +98,9 @@ SnapshotDirectory 从正在运行的 Sidecar 容器中的目录创建快照并�
 
 SidecarSnapshotDirectoryParams 包含 `SidecarContainer.SnapshotDirectory` 的选项。
 
-* `Timeout` (`time.Duration`)：超时是快照调用的总体预算。零表示默认值（55 秒）。如果在快照完成之前时间已过，则返回 TimeoutError。
-* `TTL` (`time.Duration`)：TTL 是结果图像的生命周期。零（或省略）表示使用默认的 30 天，作为从创建开始测量的硬截止时间。正值设置自定义生命周期；亚秒值被拒绝。通过`NoExpiryTTL`无限期保留图像。参见`NoExpiryTTL`。
-* `ExperimentalEncryptionKey` (`[]byte`)：ExperimentalEncryptionKey 是客户提供的加密密钥，用于加密生成的快照。安装映像时需要相同的密钥。 Modal 不保留密钥。
+* `Timeout` (`time.Duration`)：超时是快照调用的总体预算。零表示默认值（55 秒）。如果在快照完成之前超时，则会返回 TimeoutError。* `TTL` (`time.Duration`)：TTL 是生成图像的生命周期。零（或省略）表示使用默认的 30 天，作为从创建开始测量的硬截止时间。正值设置自定义生命周期；亚秒值被拒绝。通过`NoExpiryTTL`无限期保留图像。参见`NoExpiryTTL`。
+* `EncryptionKey` (`[]byte`)：EncryptionKey 是客户提供的加密密钥，用于加密生成的快照。安装映像时需要相同的密钥。 Modal 不保留密钥。
+* `ExperimentalEncryptionKey` (`[]byte`)：已弃用：改用 EncryptionKey。
 
 ## 快照文件系统
 
@@ -111,7 +112,7 @@ SnapshotFilesystem 将此 Sidecar 容器的文件系统快照到镜像中。
 
 **参数** (`SidecarSnapshotFilesystemParams`)
 
-SidecarSnapshotFilesystemParams 配置`SidecarContainer.SnapshotFilesystem` 调用。
+SidecarSnapshotFilesystemParams 配置 `SidecarContainer.SnapshotFilesystem` 调用。
 
 * `Timeout` (`time.Duration`)：超时是快照调用的总体预算。零表示默认值（55 秒）。
 * `TTL` (`time.Duration`)：TTL 是结果图像的生命周期。零表示 30 天；通过`NoExpiryTTL`无限期保留图像。
@@ -124,11 +125,11 @@ Terminate(ctx context.Context, params *SidecarTerminateParams) (int, error)
 
 Terminate 停止 sidecar 容器。
 
-返回的退出代码仅在 Wait 为 true 时才有意义。
+返回的退出代码仅当 Wait 为 true 时才有意义。
 
 **参数** (`SidecarTerminateParams`)
 
-SidecarTerminateParams 包含 `SidecarContainer.Terminate` 的选项。
+SidecarTerminateParams 保存 `SidecarContainer.Terminate` 的选项。
 
 * `Wait` (`bool`): 等待，当为true时，将等待sidecar容器终止。
 
@@ -174,9 +175,9 @@ RemotePath 必须是沙盒中文件的绝对路径。
 如果需要，将创建父目录。远程文件被覆盖
 如果它已经存在。
 
-如果父组件为 `SandboxFilesystemNotADirectoryError`，则返回
+如果父组件为 则返回 `SandboxFilesystemNotADirectoryError`
 RemotePath 不是目录， `SandboxFilesystemIsADirectoryError` 如果
-RemotePath 指向一个目录，`SandboxFilesystemPermissionError` if
+RemotePath 指向一个目录， `SandboxFilesystemPermissionError` if
 写入权限被拒绝，或者如果 localPath 不存在，则出现 \*os.PathError
 存在、是目录或无法读取。
 
@@ -215,7 +216,7 @@ ListFiles(ctx context.Context, remotePath string, params *SandboxFilesystemListF
 
 ListFiles 列出 Sandbox 目录中的文件和目录。
 
-RemotePath 必须是沙箱中目录的绝对路径。
+RemotePath 必须是沙盒中目录的绝对路径。
 返回按名称排序的 `FileInfo` 对象切片。
 
 如果路径不存在则返回`SandboxFilesystemNotFoundError`，
@@ -241,9 +242,11 @@ RemotePath 必须是沙盒中的绝对路径。
 当 params.CreateParents 为 true 时（params 为 nil 时默认），任何
 创建了缺少的父目录并且调用是幂等的（成功
 如果该目录已经存在）。如果为 false，则直接父级必须
-已存在且路径不得已存在。如果父级不存在则返回 `SandboxFilesystemNotFoundError` 并且
+已存在且路径不得已存在。
+
+如果父级不存在则返回 `SandboxFilesystemNotFoundError` 并且
 CreateParents 为 false，`SandboxFilesystemPathAlreadyExistsError` 如果
-路径已经存在，`SandboxFilesystemNotADirectoryError` 如果路径
+路径已存在，`SandboxFilesystemNotADirectoryError` 如果路径
 组件不是目录，`SandboxFilesystemPermissionError`如果
 不允许创建，或者 `InvalidError` 如果安装不允许
 支持这个操作。
@@ -261,8 +264,8 @@ ReadBytes(ctx context.Context, remotePath string, params *SandboxFilesystemReadP
 ```
 
 ReadBytes 从沙盒中读取文件并以字节形式返回其内容。
-
 RemotePath 必须是沙盒中文件的绝对路径。
+
 如果路径不存在则返回`SandboxFilesystemNotFoundError`，
 `SandboxFilesystemIsADirectoryError` 如果路径指向一个目录，
 `SandboxFilesystemFileTooLargeError` 如果文件超出读取大小限制，
@@ -280,12 +283,11 @@ SandboxFilesystemReadParams 保存 `SandboxFilesystem.ReadBytes` 和 `SandboxFil
 ReadText(ctx context.Context, remotePath string, params *SandboxFilesystemReadParams) (string, error)
 ```
 
-ReadText 从沙盒中读取文件并以 UTF-8 字符串形式返回其内容。
+ReadText 从 Sandbox 中读取文件并以 UTF-8 字符串形式返回其内容。
 
-RemotePath 必须是沙盒中文件的绝对路径。
-
-如果路径不存在则返回`SandboxFilesystemNotFoundError`，
-`SandboxFilesystemIsADirectoryError` 如果路径指向一个目录，`SandboxFilesystemFileTooLargeError` 如果文件超出读取大小限制，
+RemotePath 必须是沙盒中文件的绝对路径。如果路径不存在则返回`SandboxFilesystemNotFoundError`，
+`SandboxFilesystemIsADirectoryError` 如果路径指向一个目录，
+`SandboxFilesystemFileTooLargeError` 如果文件超出读取大小限制，
 或 `SandboxFilesystemPermissionError` 如果读取权限被拒绝。
 
 **参数** (`SandboxFilesystemReadParams`)
@@ -322,11 +324,10 @@ SandboxFilesystemRemoveParams 保存 `SandboxFilesystem.Remove` 的可选参数�
 
 ```go
 Stat(ctx context.Context, remotePath string, params *SandboxFilesystemStatParams) (*FileInfo, error)
-```
+```Stat 返回沙箱中单个文件、目录或符号链接的元数据。
 
-Stat 返回沙箱中单个文件、目录或符号链接的元数据。
-
-RemotePath 必须是沙盒中的绝对路径。如果remotePath是符号链接，返回的 `FileInfo` 描述了符号链接本身，而不是
+RemotePath 必须是沙盒中的绝对路径。如果remotePath是
+符号链接，返回的 `FileInfo` 描述了符号链接本身，而不是
 它指向的目标。
 
 如果路径不存在则返回`SandboxFilesystemNotFoundError`，
@@ -380,7 +381,6 @@ RemotePath 必须是沙盒中的绝对路径。如果它指向一个
 `InvalidError` 如果文件系统不支持观看。
 
 **参数** (`SandboxFilesystemWatchParams`)
-
 SandboxFilesystemWatchParams 保存 `SandboxFilesystem.Watch` 的可选参数。
 
 * `Filter` (`[]FileWatchEventType`)
@@ -397,10 +397,9 @@ WriteBytes 将二进制内容写入沙箱中的文件。
 
 RemotePath 必须是沙盒中文件的绝对路径。
 如果需要，将创建父目录。远程文件被覆盖
-如果它已经存在。
-
-如果父组件为 `SandboxFilesystemNotADirectoryError`，则返回
-RemotePath 不是目录， `SandboxFilesystemIsADirectoryError` 如果RemotePath 指向一个目录，或者`SandboxFilesystemPermissionError`
+如果它已经存在。如果父组件为 `SandboxFilesystemNotADirectoryError`，则返回
+RemotePath 不是目录，`SandboxFilesystemIsADirectoryError` 如果
+RemotePath 指向一个目录，或者`SandboxFilesystemPermissionError`
 如果写权限被拒绝。
 
 **参数** (`SandboxFilesystemWriteParams`)
@@ -427,6 +426,7 @@ RemotePath 指向一个目录，或者`SandboxFilesystemPermissionError`
 如果写权限被拒绝。
 
 **参数** (`SandboxFilesystemWriteParams`)
+
 SandboxFilesystemWriteParams 保存 `SandboxFilesystem.WriteBytes` 和 `SandboxFilesystem.WriteText` 的可选参数。
 
 *没有可配置选项。*

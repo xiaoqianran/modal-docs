@@ -59,7 +59,8 @@ Mount an `Image` at a path in this Sidecar container's filesystem.
 
 Optional parameters for `SidecarContainer.mountImage()`.
 
-* `experimentalEncryptionKey?` (`Uint8Array`): Experimental customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `encryptionKey?` (`Uint8Array`): Customer-supplied encryption key used to decrypt the image. Use the same key that encrypted the snapshot.
+* `experimentalEncryptionKey?` (`Uint8Array`)
 
 ## poll
 
@@ -118,7 +119,8 @@ Optional parameters for `SidecarContainer.snapshotDirectory()`.
 
 * `timeoutMs?` (`number`): Overall budget for the snapshot call, in milliseconds. Defaults to 55000. If it elapses before a snapshot completes, the call is cancelled and an error is thrown.
 * `ttlMs?` (`number | null`): Lifetime of the resulting image in milliseconds, as a hard cutoff measured from creation. Defaults to 30 days. Pass `null` to retain the image indefinitely.
-* `experimentalEncryptionKey?` (`Uint8Array`): Experimental customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `encryptionKey?` (`Uint8Array`): Customer-supplied encryption key used to encrypt the resulting snapshot. The same key is required when mounting the image. Modal does not persist the key.
+* `experimentalEncryptionKey?` (`Uint8Array`)
 
 **Returns:** Promise that resolves to an `Image`
 

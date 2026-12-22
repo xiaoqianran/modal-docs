@@ -48,6 +48,7 @@ new ModalClient(params?: ModalClientParams)
 
 * `tokenId?` (`string`)
 * `tokenSecret?` (`string`)
+* `accessToken?` (`string`)
 * `oauthRefreshToken?` (`string`)：Modal 令牌端点返回的 OAuth 刷新令牌。
 * `oauthClientId?` (`string`)：模态颁发的 OAuth 客户端 ID，带有 `oc-` 前缀。* `oauthJwtKey?` (`string`)：编码为 PEM 的未加密 RSA 私钥，带有文字或转义换行符。
 * `environment?` (`string`)

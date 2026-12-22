@@ -227,6 +227,16 @@ type SandboxPaused struct {
 }
 ```
 
+## SandboxTerminatedError
+
+SandboxTerminatedError is returned when a Sandbox has been terminated.
+
+```go
+type SandboxTerminatedError struct {
+	Exception string
+}
+```
+
 ## SandboxTimeoutError
 
 SandboxTimeoutError is returned when Sandbox operations exceed the allowed time limit.

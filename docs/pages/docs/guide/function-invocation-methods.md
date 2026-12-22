@@ -66,19 +66,11 @@ def main():
     assert res == 4
 ```
 
-The related [`Function.remote_gen()`](/docs/sdk/py/latest/Function#remote_gen) method also sends the input synchronously, but it works when the remote Function is a generator that yields results back to the caller:
+<Callout variant="info">
 
-```python
-@app.function()
-def g(x: int) -> int:
-    for n in range(4):
-        yield x ** n
+Generator Functions and [`Function.remote_gen()`](/docs/sdk/py/latest/Function#remote_gen) are deprecated. Consult our [migration guide](/docs/guide/migrate-generators) to update existing code to Modal Servers or `modal.Queue`.
 
-@app.local_entrypoint()
-def main():
-    res = g.remote_gen(2)
-    assert list(res) == [1, 2, 4, 8]
-```
+</Callout>
 
 ### `Function.spawn`
 

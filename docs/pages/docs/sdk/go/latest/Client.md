@@ -43,6 +43,7 @@ ClientParams defines credentials and options for initializing the Modal client.
 
 * `TokenID` (`string`)
 * `TokenSecret` (`string`)
+* `AccessToken` (`string`)
 * `OAuthCredentials` (`*OAuthCredentialsParams`): OAuthCredentials overrides profile credentials when non-nil. It must contain a refresh token, client ID, and JWT key.
 * `Environment` (`string`)
 * `Config` (`*config`)

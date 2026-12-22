@@ -7,7 +7,9 @@ OutboundPolicy 是Sandbox 基于路由的出站网络策略。
 路由按顺序评估，第一个匹配的路由决定
 流量会发生什么情况：它会前往其原始目的地。最后一个
 路由必须是策略的唯一 OutboundRouteAny，它匹配所有流量
-没有其他路线匹配，要么允许它通过，要么阻止它。
+没有其他路线匹配，要么允许它通过，要么阻止它。一项政策
+以块结尾将过滤 DNS：请求获取 NXDOMAIN 除非
+TLS 或 HTTPS 路由与名称匹配。
 
 ```go
 policy := modal.OutboundPolicy{
