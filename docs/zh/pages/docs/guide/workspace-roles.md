@@ -27,7 +27,7 @@
 | **管理自己的环境** — 创建[环境](/docs/guide/environments)。对于您创建的环境，您可以[限制访问](/docs/guide/rbac#setting-up-restricted-environments)、更改设置、预算和角色，或将其删除。 |会员、经理、所有者 |
 | **管理代理身份验证令牌** — 创建、更新和删除[代理身份验证令牌](/docs/guide/webhook-proxy-auth) 并选择它们适用的环境。                                                                                        |会员、经理、所有者 || **管理自定义域** — 添加和删除[自定义域](/docs/guide/webhook-urls#custom-domains)。                                                                                                                                             |会员、经理、所有者 |
 
-某些权限（例如**查看审核日志**）也取决于您的计划。
+某些权限（例如**管理自定义域**）也取决于您的计划。
 
 服务用户可以通过 SDK 或 CLI 使用权限，但无法登录
 到仪表板。对于[计费报告](/docs/guide/billing#generate-billing-reports)，

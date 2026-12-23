@@ -492,9 +492,9 @@
       "bytes": 4690
     },
     "docs/guide/budgets.md": {
-      "hash": "7d82a5802394f6c16c1ec6881687b0b9c9348faf",
-      "translatedAt": "2026-11-26T16:42:53.623Z",
-      "bytes": 3155
+      "hash": "4455ee2062f0dc44ecd28908a6a43d33bf1ed268",
+      "translatedAt": "2026-12-23T13:30:05.015Z",
+      "bytes": 3282
     },
     "docs/guide/billing.md": {
       "hash": "0c0b3787ad9e7a89befb26be169dc8583b61dad5",
@@ -542,14 +542,14 @@
       "bytes": 3836
     },
     "docs/guide/datadog-integration.md": {
-      "hash": "8598b0ab2dd6d1f388cb2634507b31217cf7e527",
-      "translatedAt": "2026-11-25T17:01:49.836Z",
-      "bytes": 5178
+      "hash": "fbf344686ddb54d8f5736f9a52624161e724e6fd",
+      "translatedAt": "2026-12-23T13:30:08.306Z",
+      "bytes": 5201
     },
     "docs/guide/audit-logs.md": {
-      "hash": "082898b9322a2a82cd024701103b8bc9aa8bcd89",
-      "translatedAt": "2026-12-19T11:48:15.265Z",
-      "bytes": 35545
+      "hash": "4ff8f4629b4e98bc55eb1232053134dc445a9735",
+      "translatedAt": "2026-12-23T13:30:53.949Z",
+      "bytes": 35482
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -632,9 +632,9 @@
       "bytes": 2234
     },
     "docs/guide/gpu.md": {
-      "hash": "c067b9d8df33ee44eddd6ac6c694c7087146e0ae",
-      "translatedAt": "2026-12-08T18:00:35.347Z",
-      "bytes": 7612
+      "hash": "e66ff927c4c735f2aeda22658aecd6fc29258354",
+      "translatedAt": "2026-12-23T13:30:12.984Z",
+      "bytes": 7847
     },
     "docs/guide/job-queue.md": {
       "hash": "0416dc718b22b33bbfdca772f8b9c008152fb400",
@@ -712,9 +712,9 @@
       "bytes": 3654
     },
     "docs/guide/otel-integration.md": {
-      "hash": "8015fdaa8fc421f1aca9be73db1cf121d1d365e7",
-      "translatedAt": "2026-12-19T11:48:04.658Z",
-      "bytes": 4912
+      "hash": "880d2ee0471a1704d8d077325f0b138342348984",
+      "translatedAt": "2026-12-23T13:30:17.075Z",
+      "bytes": 4931
     },
     "docs/guide/parametrized-functions.md": {
       "hash": "01029b4bbd39749ef18f6334f063f0b203be71ac",
@@ -792,9 +792,9 @@
       "bytes": 9316
     },
     "docs/guide/rbac.md": {
-      "hash": "a4ef52a0e4f62f1a94e761357eb68bb9d59ca84f",
-      "translatedAt": "2026-12-22T13:49:09.043Z",
-      "bytes": 12098
+      "hash": "f7832d4a1b6a16a3c015cf73871efa3fd258d304",
+      "translatedAt": "2026-12-23T13:30:22.071Z",
+      "bytes": 12293
     },
     "docs/guide/sandbox-spawn.md": {
       "hash": "b78c2a2c57f47ad6b69cbc6faa7733a82b90ed39",
@@ -837,9 +837,9 @@
       "bytes": 26991
     },
     "docs/guide/service-users.md": {
-      "hash": "cd32541709c05efb066488d61d6af1c2cce95e8f",
-      "translatedAt": "2026-12-03T06:53:22.775Z",
-      "bytes": 4382
+      "hash": "11746391265ef6541d0817bd0a03d250e84ad2fe",
+      "translatedAt": "2026-12-23T13:30:34.609Z",
+      "bytes": 4650
     },
     "docs/guide/slack-notifications.md": {
       "hash": "3ab96311fbc0c0111222de73112ec3ae24a65ff0",
@@ -862,9 +862,9 @@
       "bytes": 2115
     },
     "docs/guide/security.md": {
-      "hash": "ae158590f18c6a041a19aebd4d12a9e63a1229ff",
-      "translatedAt": "2026-12-11T23:11:47.994Z",
-      "bytes": 13270
+      "hash": "aa77f55e87d1dbb0e881ac2d1063614f67b517b3",
+      "translatedAt": "2026-12-23T13:30:32.515Z",
+      "bytes": 13481
     },
     "docs/guide/tunnels.md": {
       "hash": "55d9ff7fb0dc64ff0583f3705220a864517950e5",
@@ -922,9 +922,9 @@
       "bytes": 15414
     },
     "docs/guide/workspaces.md": {
-      "hash": "b0bc06ba564fa502f083bbf50d1cdb1cd2b1a2ab",
-      "translatedAt": "2026-10-21T11:35:47.592Z",
-      "bytes": 5732
+      "hash": "a6b0aa46a3f1779015a589c2820efc47e385a54c",
+      "translatedAt": "2026-12-23T13:30:39.592Z",
+      "bytes": 6092
     },
     "docs/sdk/go/latest/CloudBucketMount.md": {
       "hash": "295dfc449a1b611601c168c2fede1a970df19732",
@@ -2216,8 +2216,8 @@
       "bytes": 7419
     },
     "docs/guide/workspace-roles.md": {
-      "hash": "9f82c0c657f2adfd7a03cc5ceee7a3d5bf9bdc4e",
-      "translatedAt": "2026-12-22T13:49:22.098Z",
+      "hash": "fa213ad206ee977ee9686d39bac81da77262b171",
+      "translatedAt": "2026-12-23T13:30:36.348Z",
       "bytes": 6778
     },
     "docs/sdk/go/latest/ExecOutputReader.md": {
@@ -2321,10 +2321,10 @@
       "bytes": 1483
     }
   },
-  "updatedAt": "2026-12-22T13:50:24.105Z",
+  "updatedAt": "2026-12-23T13:30:53.949Z",
   "stats": {
-    "translated": 48,
-    "skipped": 405,
+    "translated": 10,
+    "skipped": 443,
     "failed": 0,
     "total": 453
   }

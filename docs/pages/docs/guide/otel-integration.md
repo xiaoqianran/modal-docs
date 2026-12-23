@@ -8,7 +8,7 @@ any observability provider that supports the OpenTelemetry HTTP APIs.
 
 This integration allows you to:
 
-1. Export Modal audit logs to your provider
+1. Export Modal audit logs to your provider (Enterprise plan only)
 2. Export Modal Function logs to your provider
 3. Export container metrics to your provider
 

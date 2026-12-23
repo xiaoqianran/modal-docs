@@ -102,11 +102,15 @@ To switch the Workspace associated with CLI commands, use
 
 ## Administering Workspace membership
 
-Workspaces have three different levels of access privileges:
+Access privileges within a Workspace come from
+[Workspace Roles](/docs/guide/workspace-roles). The built-in roles are:
 
 * Owner
 * Manager
 * Member
+* Billing viewer
+
+You can also create custom roles, and a user can hold more than one role.
 
 A user that creates a Workspace is automatically set as the **Owner** for that
 Workspace. The owner can assign any other roles within the Workspace, as well as
@@ -115,9 +119,14 @@ remove other members of the Workspace.
 A **Manager** within a Workspace can assign all roles except **Owner** and can
 also remove other members of the Workspace.
 
-A **Member** of a Workspace cannot assign any access privileges within the
-Workspace but can otherwise perform any action like running and deploying Apps
-and modifying Secrets.
+A **Member** of a Workspace can create Environments and service users, but
+cannot assign Workspace Roles or remove other members.
+
+The **Billing viewer** role adds permission to view Workspace billing.
+
+Whichever Workspace Role they hold, users can run and deploy Apps and modify
+Secrets in any Environment where they have
+[Contributor access](/docs/guide/rbac#environment-roles).
 
 As an Owner or Manager you can administer the access privileges of other
 members on the `Workspace Management` tab in [settings](/settings/workspace-management).

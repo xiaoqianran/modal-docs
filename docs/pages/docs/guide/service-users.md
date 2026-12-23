@@ -6,11 +6,13 @@ For enhanced security, by default a Service User has no access to any of the Env
 
 All Service Users must be explicitly granted access to any Environments that they interact with. A Service User may hold either a **Viewer** or a **Contributor** role in a given Environment, though this may change as Modal's authentication model evolves. See [Role-Based Access Control](/docs/guide/rbac) for a more in depth discussion of these Roles.
 
+Service Users can also hold [Workspace Roles](/docs/guide/workspace-roles) for Workspace-level permissions, such as **Billing viewer** to generate billing reports.
+
 ## Create a Service User
 
 ### Using the Dashboard
 
-You will need workspace owner or manager privileges to create service users.
+You will need the **Manage own service users** permission to create service users. The **Member**, **Manager**, and **Owner** [Workspace Roles](/docs/guide/workspace-roles) include it.
 
 To create a service user in the Dashboard:
 

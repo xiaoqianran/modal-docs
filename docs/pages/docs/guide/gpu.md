@@ -205,6 +205,11 @@ def run():
     )
 ```
 
+## Graphics processing and profiling
+
+By default, functionality specifically related to graphics processing and profiling is not enabled on Modal GPUs.
+If you have a workload that requires these capabilities, and you have an [Enterprise plan](/pricing), please reach out to <support@modal.com>.
+
 ## Examples and more resources
 
 For more information about GPUs in general, check out our [GPU Glossary](/gpu-glossary/readme).

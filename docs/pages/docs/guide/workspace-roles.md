@@ -29,7 +29,7 @@ The table lists the [built-in roles](#built-in-roles) that grant each permission
 | **Manage proxy auth tokens** — Create, update, and delete [proxy auth tokens](/docs/guide/webhook-proxy-auth) and choose which Environments they apply to.                                                                                        | Member, Manager, Owner         |
 | **Manage custom domains** — Add and remove [custom domains](/docs/guide/webhook-urls#custom-domains).                                                                                                                                             | Member, Manager, Owner         |
 
-Some permissions, such as **View audit logs**, also depend on your plan.
+Some permissions, such as **Manage custom domains**, also depend on your plan.
 
 Service users can use permissions through the SDK or CLI, but can't sign in
 to the dashboard. For [billing reports](/docs/guide/billing#generating-billing-reports),

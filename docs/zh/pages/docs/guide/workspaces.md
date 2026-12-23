@@ -38,7 +38,7 @@ Modal 资源的主要组织单位
 
 </Callout>
 
-![工作区创建界面视图](https://modal-cdn.com/cdnbot/create-new-workspace-viewk0ka46_7_800f2053.webp)
+![工作空间创建界面视图](https://modal-cdn.com/cdnbot/create-new-workspace-viewk0ka46_7_800f2053.webp)
 
 1. 从[GitHub组织](https://docs.github.com/en/organizations)创建。允许 GitHub 组织的成员自动加入工作区。
 
@@ -102,11 +102,15 @@ Modal 资源的主要组织单位
 
 ## 管理工作区成员资格
 
-工作空间具有三种不同级别的访问权限：
+工作空间内的访问权限来自
+[工作区角色](/docs/guide/workspace-roles)。内置角色有：
 
 * 业主
 * 经理
 * 会员
+* 计费查看器
+
+您还可以创建自定义角色，一个用户可以拥有多个角色。
 
 创建工作区的用户会自动设置为该工作区的 **所有者**
 工作区。所有者可以分配工作区中的任何其他角色，以及
@@ -115,14 +119,19 @@ Modal 资源的主要组织单位
 工作空间中的**经理**可以分配除**所有者**之外的所有角色，并且可以
 还删除工作区的其他成员。
 
-工作空间的**成员**不能在工作空间内分配任何访问权限
-工作区，但可以执行任何操作，例如运行和部署应用程序
-并修改 Secret。
+工作空间的**成员**可以创建环境和服务用户，但是
+无法分配工作区角色或删除其他成员。
+**账单查看者** 角色添加查看工作区账单的权限。
+
+无论他们拥有哪个工作空间角色，用户都可以运行和部署应用程序并修改
+他们拥有的任何环境中的秘密
+[贡献者访问](/docs/guide/rbac#environment-roles)。
 
 作为所有者或经理，您可以管理其他人的访问权限
 [设置](/settings/workspace-management) 中的 `Workspace Management` 选项卡上的成员。
 
 <Callout variant="info">
+
 Modal 支持[基于角色的访问控制 (RBAC)](/docs/guide/rbac)，以便对工作区和环境级别的权限进行更精细的控制。
 
 </Callout>

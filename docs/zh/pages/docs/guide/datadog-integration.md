@@ -10,13 +10,14 @@
 
 这种集成使您能够：
 
-1.导出Datadog中的Modal审核日志
+1. 在Datadog中导出Modal审核日志（仅限企业版）
 2. 将模态函数、沙盒和服务器日志导出到 Datadog
 3. 将模态函数、沙盒和服务器指标导出到 Datadog
 
 ## 安装集成
 
-连接此集成会在您的 Datadog 帐户中创建一个 API 密钥，该密钥需要 Datadog 组织所有者权限。如果您不是组织所有者，请要求组织所有者
+连接此集成会在您的 Datadog 帐户中创建一个 API 密钥，该密钥
+需要 Datadog 组织所有者权限。如果您不是组织所有者，请要求组织所有者
 完成连接。
 
 1. 打开[模态图块](https://app.datadoghq.com/integrations?integrationId=modal)（或欧盟图块[此处](https://app.datadoghq.eu/integrations?integrationId=modal)）

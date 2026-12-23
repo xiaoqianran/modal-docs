@@ -1,9 +1,5 @@
 # Audit Logs
 
-<Callout variant="gated-feature">
-Audit logs are available on the <a href="/pricing" target="_blank" rel="noopener">Enterprise plan</a>. Contact <a href="mailto:sales@modal.com">sales@modal.com</a> for more information.
-</Callout>
-
 Audit logs give your workspace an append-only record of the sensitive
 actions that change its state — who did what, when, to which resource, and
 from where. They are designed for compliance reviews, incident
@@ -14,6 +10,10 @@ Audit logs are viewable within the <a href="/settings/audit-logs" target="_blank
 You can also read them programmatically with the
 [CLI](/docs/cli/latest/workspace#modal-workspace-audit-logs) or the
 [Python SDK](/docs/sdk/py/latest/Workspace#audit_logs).
+
+On the [Enterprise plan](/pricing), audit logs can also be forwarded to
+[Datadog](/docs/guide/datadog-integration) or an
+[OpenTelemetry](/docs/guide/otel-integration) provider.
 
 <center>
 <video controls autoplay muted playsinline>

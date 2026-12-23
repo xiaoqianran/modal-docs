@@ -64,12 +64,12 @@ A Restricted Environment with a **No Access** default can still be the Workspace
 
 [Service users](/docs/guide/service-users) are programmatic identities authenticated with API tokens. They are useful for CI/CD pipelines, deployment bots, and other machine-to-machine communication needs.
 
-Unlike human users, service users do not have a Workspace-level role; their access is controlled entirely through Environment Roles.
+[Environment Roles](#environment-roles) control which Environments a service user can access. To let a service user do something at the Workspace level, such as generate billing reports, assign it a [Workspace Role](/docs/guide/workspace-roles). Service users cannot be Managers or Owners.
 
 | Use case                                     | Recommended identity                               | How access works                                                                                                                        |
 | -------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Interactive development or manual management | Human user                                         | Access is based on the user's Workspace Role, plus any Environment Role for restricted Environments                                     |
-| Automation in CI/CD or deployment workflows  | Service user authenticated with a service token    | Access is based only on the service user's Environment Role                                                                             |
+| Automation in CI/CD or deployment workflows  | Service user authenticated with a service token    | Access is based on the service user's Environment Roles, plus any Workspace Roles assigned to it                                        |
 | Deploying to an Environment                  | Human user or service user with Contributor access | Deploying requires **Contributor** access to the target Environment; grant the service user that Role on each Environment it deploys to |
 
 This makes service users the recommended way to let automation deploy to a specific Environment without granting broad Workspace permissions.

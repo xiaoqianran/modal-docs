@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T13:48:33.559Z",
+  "fetchedAt": "2026-12-23T13:30:03.664Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 409,
   "ok": 409,
@@ -698,7 +698,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 41904,
+      "bytes": 41850,
       "stub": false
     },
     {
@@ -722,7 +722,7 @@
       "source": "https://modal.com/docs/guide/budgets.md",
       "finalUrl": "https://modal.com/docs/guide/budgets.md",
       "path": "docs/guide/budgets.md",
-      "bytes": 3353,
+      "bytes": 3507,
       "stub": false
     },
     {
@@ -794,7 +794,7 @@
       "source": "https://modal.com/docs/guide/datadog-integration.md",
       "finalUrl": "https://modal.com/docs/guide/datadog-integration.md",
       "path": "docs/guide/datadog-integration.md",
-      "bytes": 5492,
+      "bytes": 5515,
       "stub": false
     },
     {
@@ -970,7 +970,7 @@
       "source": "https://modal.com/docs/guide/gpu.md",
       "finalUrl": "https://modal.com/docs/guide/gpu.md",
       "path": "docs/guide/gpu.md",
-      "bytes": 8144,
+      "bytes": 8440,
       "stub": false
     },
     {
@@ -1162,7 +1162,7 @@
       "source": "https://modal.com/docs/guide/otel-integration.md",
       "finalUrl": "https://modal.com/docs/guide/otel-integration.md",
       "path": "docs/guide/otel-integration.md",
-      "bytes": 5179,
+      "bytes": 5202,
       "stub": false
     },
     {
@@ -1234,7 +1234,7 @@
       "source": "https://modal.com/docs/guide/rbac.md",
       "finalUrl": "https://modal.com/docs/guide/rbac.md",
       "path": "docs/guide/rbac.md",
-      "bytes": 14907,
+      "bytes": 15064,
       "stub": false
     },
     {
@@ -1418,7 +1418,7 @@
       "source": "https://modal.com/docs/guide/security.md",
       "finalUrl": "https://modal.com/docs/guide/security.md",
       "path": "docs/guide/security.md",
-      "bytes": 17687,
+      "bytes": 17408,
       "stub": false
     },
     {
@@ -1434,7 +1434,7 @@
       "source": "https://modal.com/docs/guide/service-users.md",
       "finalUrl": "https://modal.com/docs/guide/service-users.md",
       "path": "docs/guide/service-users.md",
-      "bytes": 4630,
+      "bytes": 4903,
       "stub": false
     },
     {
@@ -1570,7 +1570,7 @@
       "source": "https://modal.com/docs/guide/workspace-roles.md",
       "finalUrl": "https://modal.com/docs/guide/workspace-roles.md",
       "path": "docs/guide/workspace-roles.md",
-      "bytes": 7107,
+      "bytes": 7113,
       "stub": false
     },
     {
@@ -1578,7 +1578,7 @@
       "source": "https://modal.com/docs/guide/workspaces.md",
       "finalUrl": "https://modal.com/docs/guide/workspaces.md",
       "path": "docs/guide/workspaces.md",
-      "bytes": 6064,
+      "bytes": 6418,
       "stub": false
     },
     {

@@ -7,7 +7,7 @@ Modal budgets let you cap usage at both the Workspace and Environment level:
 * **Environment budget**: a monthly cap for compute usage in a specific
   Environment.
 
-Only Workspace **Owners** and **Managers** can set, edit, or remove budgets. See [Workspace roles](/docs/guide/workspaces#administering-workspace-membership) for role details.
+Workspace **Owners**, **Managers**, and users with the **Manage billing** permission can set, edit, or remove budgets. Users with the **Manage own environments** permission can also do so for Environments they created. See [Workspace Roles](/docs/guide/workspace-roles) for details.
 
 ## When to use each budget
 
@@ -50,9 +50,10 @@ If you do not set a custom spend limit, Modal uses the cycle's usage limit
 minus credits. For example, if your usage limit is `$100` and you have `$30`
 in credits, the default spend limit is `$70`.
 
-Workspace Owners and Managers can set, edit, or reset the spend limit
-on the [Usage & Billing](/settings/usage) page. Use **Reset to default** to
-clear a custom value and return to the cycle's usage limit minus credits.
+Workspace Owners, Managers, and users with the **Manage billing** permission
+can set, edit, or reset the spend limit on the
+[Usage & Billing](/settings/usage) page. Use **Reset to default** to clear a
+custom value and return to the cycle's usage limit minus credits.
 
 ## Environment budgets
 
