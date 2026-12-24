@@ -407,3 +407,4 @@ https://modal.com/docs/sdk/py/latest/types.md
 https://modal.com/docs/sdk/py/latest/web_server.md
 https://modal.com/docs/sdk/py/latest/wsgi_app.md
 https://modal.com/docs/sdk/py/releases.md
+https://modal.com/pricing.md

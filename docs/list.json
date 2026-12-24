@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-23T13:30:03.664Z",
+  "fetchedAt": "2026-12-24T13:37:59.233Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 409,
-  "ok": 409,
+  "totalUrls": 410,
+  "ok": 410,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 33225,
+      "bytes": 33320,
       "stub": false
     },
     {
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 9630,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 9630,
@@ -314,7 +314,7 @@
       "source": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
       "finalUrl": "https://modal.com/docs/examples/computer_use_linux_desktop.md",
       "path": "docs/examples/computer_use_linux_desktop.md",
-      "bytes": 17599,
+      "bytes": 17633,
       "stub": false
     },
     {
@@ -370,7 +370,7 @@
       "source": "https://modal.com/docs/examples/finetune_yolo.md",
       "finalUrl": "https://modal.com/docs/examples/finetune_yolo.md",
       "path": "docs/examples/finetune_yolo.md",
-      "bytes": 13085,
+      "bytes": 13134,
       "stub": false
     },
     {
@@ -394,7 +394,7 @@
       "source": "https://modal.com/docs/examples/harbor_sidecar_proxy.md",
       "finalUrl": "https://modal.com/docs/examples/harbor_sidecar_proxy.md",
       "path": "docs/examples/harbor_sidecar_proxy.md",
-      "bytes": 10315,
+      "bytes": 10343,
       "stub": false
     },
     {
@@ -442,7 +442,7 @@
       "source": "https://modal.com/docs/examples/llm_endpoint.md",
       "finalUrl": "https://modal.com/docs/examples/llm_endpoint.md",
       "path": "docs/examples/llm_endpoint.md",
-      "bytes": 11022,
+      "bytes": 11056,
       "stub": false
     },
     {
@@ -450,7 +450,7 @@
       "source": "https://modal.com/docs/examples/llm_inference_quickstart.md",
       "finalUrl": "https://modal.com/docs/examples/llm_inference_quickstart.md",
       "path": "docs/examples/llm_inference_quickstart.md",
-      "bytes": 17622,
+      "bytes": 17653,
       "stub": false
     },
     {
@@ -538,7 +538,7 @@
       "source": "https://modal.com/docs/examples/paint_flowers.md",
       "finalUrl": "https://modal.com/docs/examples/paint_flowers.md",
       "path": "docs/examples/paint_flowers.md",
-      "bytes": 8301,
+      "bytes": 8755,
       "stub": false
     },
     {
@@ -698,7 +698,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 41850,
+      "bytes": 42228,
       "stub": false
     },
     {
@@ -866,7 +866,7 @@
       "source": "https://modal.com/docs/guide/endpoints.md",
       "finalUrl": "https://modal.com/docs/guide/endpoints.md",
       "path": "docs/guide/endpoints.md",
-      "bytes": 9072,
+      "bytes": 9102,
       "stub": false
     },
     {
@@ -914,7 +914,7 @@
       "source": "https://modal.com/docs/guide/function-invocation-methods.md",
       "finalUrl": "https://modal.com/docs/guide/function-invocation-methods.md",
       "path": "docs/guide/function-invocation-methods.md",
-      "bytes": 9413,
+      "bytes": 9396,
       "stub": false
     },
     {
@@ -1130,7 +1130,7 @@
       "source": "https://modal.com/docs/guide/oauth-clients.md",
       "finalUrl": "https://modal.com/docs/guide/oauth-clients.md",
       "path": "docs/guide/oauth-clients.md",
-      "bytes": 10645,
+      "bytes": 10726,
       "stub": false
     },
     {
@@ -1138,7 +1138,7 @@
       "source": "https://modal.com/docs/guide/oidc-integration.md",
       "finalUrl": "https://modal.com/docs/guide/oidc-integration.md",
       "path": "docs/guide/oidc-integration.md",
-      "bytes": 11543,
+      "bytes": 11544,
       "stub": false
     },
     {
@@ -1354,7 +1354,7 @@
       "source": "https://modal.com/docs/guide/sandbox-snapshots.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-snapshots.md",
       "path": "docs/guide/sandbox-snapshots.md",
-      "bytes": 36537,
+      "bytes": 36527,
       "stub": false
     },
     {
@@ -1450,7 +1450,7 @@
       "source": "https://modal.com/docs/guide/spindle.md",
       "finalUrl": "https://modal.com/docs/guide/spindle.md",
       "path": "docs/guide/spindle.md",
-      "bytes": 6605,
+      "bytes": 6634,
       "stub": false
     },
     {
@@ -1538,7 +1538,7 @@
       "source": "https://modal.com/docs/guide/webhook-proxy-auth.md",
       "finalUrl": "https://modal.com/docs/guide/webhook-proxy-auth.md",
       "path": "docs/guide/webhook-proxy-auth.md",
-      "bytes": 3604,
+      "bytes": 3851,
       "stub": false
     },
     {
@@ -3275,6 +3275,14 @@
       "finalUrl": "https://modal.com/docs/sdk/py/releases.md",
       "path": "docs/sdk/py/releases.md",
       "bytes": 95726,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/pricing.md",
+      "source": "https://modal.com/pricing.md",
+      "finalUrl": "https://modal.com/pricing.md",
+      "path": "pricing.md",
+      "bytes": 13188,
       "stub": false
     }
   ],

@@ -48,7 +48,7 @@ Modal 选择兼容的服务配方并开始配置。命令
 使用 CLI 创建 [代理令牌](/docs/guide/webhook-proxy-auth)：
 
 ```bash
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-endpoint-token
 ```
 
 在启用了 RBAC 的工作区中，使用以下命令授予新令牌访问权限
@@ -59,7 +59,7 @@ modal workspace proxy-tokens create
 可以调用 Endpoints 上的文本生成模型
 通过 OpenAI 兼容的聊天完成 (`/v1/chat/completions`)，
 完成 (`/v1/completions`) 和响应 (`/v1/responses`) API 或
-Anthropic-compatible Messages API (`/v1/messages`).嵌入模型可以是
+与人类兼容的消息 API (`/v1/messages`)。嵌入模型可以是
 通过 OpenAI 兼容的 Embeddings API (`/v1/embeddings`) 调用。
 
 ### URL 和型号名称
@@ -67,7 +67,7 @@ Anthropic-compatible Messages API (`/v1/messages`).嵌入模型可以是
 端点的基本 URL 是其主机名，创建后显示在仪表板中
 并在`modal endpoint info`；例如，
 `https://my-endpoint.us-west.modal.direct`。将 `model` 设置为
-value shown in the dashboard's request examples. If you create an Endpoint with
+仪表板请求示例中显示的值。如果您使用以下命令创建端点
 `--name`，将该名称用作`model`。您还可以找回
 通过 OpenAI 兼容模型 API：
 

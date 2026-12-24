@@ -13,7 +13,7 @@
 - Modal 的平台针对 AI 用例进行了优化，但它可以支持
   通用云工作流程。
 - Modal 是一个无服务器平台，这意味着您只需为使用的资源付费。
-  容器在闲置时可缩放至零，并在需要时在几秒钟内启动。
+  容器在空闲时可缩放至零，并在需要时在几秒钟内启动。
 - Modal 提供 Python、Go 和 JavaScript/TypeScript 官方 SDK，以及
   用于与平台交互的功能齐全的 CLI。
 
@@ -461,3 +461,7 @@
 ## 品牌
 
 - [徽标、品牌颜色和新闻图片](https://modal.com/brand.md)
+
+## 定价
+
+- [计划、计算费率和模型 API 代币费率](https://modal.com/pricing.md)

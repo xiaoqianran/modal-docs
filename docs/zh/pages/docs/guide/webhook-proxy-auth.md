@@ -4,9 +4,13 @@
 
 使用代理令牌可防止未经授权的客户端访问您的[模型 API](/docs/guide/model-apis)、[端点](/docs/guide/endpoints)、[服务器](/docs/guide/servers) 和 [Web Functions](/docs/guide/webhooks)。代理令牌可以在 [仪表板设置](/settings/proxy-auth-tokens) 中或使用 [`modal workspace proxy-tokens`](/docs/cli/latest/workspace#modal-workspace-proxy-tokens) CLI 创建。
 
-## 认证模型
+为您的令牌指定一个描述您使用它的位置的名称，例如 `Production CI`。名称最多可包含 64 个字符。不推荐使用空白名称和以 `wk-` 开头的名称。
 
-模型 API 始终需要代理令牌。默认情况下，端点和服务器需要身份验证。要接受公共流量，请将 `--unauthenticated` 传递给 `modal endpoint create` 或在 [`@app.server()`](/docs/sdk/py/latest/App#server) 装饰器中设置 `unauthenticated=True`：
+```bash
+modal workspace proxy-tokens create --name example-proxy-token
+```
+
+## 认证模型模型 API 始终需要代理令牌。默认情况下，端点和服务器需要身份验证。要接受公共流量，请将 `--unauthenticated` 传递给 `modal endpoint create` 或在 [`@app.server()`](/docs/sdk/py/latest/App#server) 装饰器中设置 `unauthenticated=True`：
 
 ```python notest
 @app.server()
@@ -34,12 +38,11 @@ def private():
     return "hello friend"
 ```
 
-`public` 端点可以被互联网上的任何客户端命中：
+`public` 端点可以被互联网上的任何客户端访问：
 
 ```bash
 curl https://public-url--goes-here.modal.run
 ```
-
 `private`端点不能：
 
 ```bash
@@ -50,6 +53,7 @@ curl --fail-with-body https://private-url--goes-here.modal.run
 ```
 
 ## 验证请求
+
 代理令牌由令牌 ID / 令牌秘密对组成。通过在 HTTP 标头中传递该对来验证请求。它们可以作为单独的 `Modal-Key` 和 `Modal-Secret` 标头发送：
 
 ```bash
@@ -83,4 +87,5 @@ curl -H "Authorization: Bearer $TOKEN_ID.$TOKEN_SECRET" \
 
 * **工作空间默认值** 设置适用于每个环境的默认值，除非环境覆盖它。
 * 每个环境都可以**继承**工作区默认值，或显式**阻止**或**允许**未经身份验证的 URL。
+
 当阻止生效时，如果不需要代理身份验证，`modal deploy`、`modal endpoint create` 或通过仪表板创建端点将失败。

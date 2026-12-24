@@ -68,7 +68,7 @@ def main():
 
 <Callout variant="info">
 
-Generator Functions and [`Function.remote_gen()`](/docs/sdk/py/latest/Function#remote_gen) are deprecated. Consult our [migration guide](/docs/guide/migrate-generators) to update existing code to Modal Servers or `modal.Queue`.
+Generator Functions and [`Function.remote_gen()`](/docs/sdk/py/latest/Function#remote_gen) are deprecated. Consult our [migration guide](/docs/guide/migrate-generators) to update existing code to Modal Servers.
 
 </Callout>
 

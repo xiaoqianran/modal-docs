@@ -38,7 +38,7 @@ modal secret create spindle-api TINKER_API_KEY="$TINKER_API_KEY"
 Spindle 服务器需要 [Modal Proxy Token](/docs/guide/webhook-proxy-auth)：
 
 ```bash
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-spindle-token
 modal workspace proxy-tokens allow <token-id> "$MODAL_ENVIRONMENT"
 ```
 

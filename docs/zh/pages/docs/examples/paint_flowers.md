@@ -15,11 +15,10 @@
 作为参考池。在每次推出期间，草图都会以 PNG 格式呈现
 [模态沙箱](https://modal.com/docs/guide/sandboxes) 和
 [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) 将每个与
-参考图像池。
+参考图像池。![奖励曲线](https://modal-cdn.com/cdnbot/flower-reward1maaxmni_1df0871b.webp)
 
-![奖励曲线](https://modal-cdn.com/cdnbot/flower-reward1maaxmni_1df0871b.webp)
-
-<video controls autoplay muted loop style="display: block; margin: 0 auto;"><source src="https://modal-cdn.com/example-paint_flowers.mp4" type="video/mp4">
+<video controls autoplay muted loop style="display: block; margin: 0 auto;">
+<source src="https://modal-cdn.com/example-paint_flowers.mp4" type="video/mp4">
 </video>
 
 运行这个例子：
@@ -32,8 +31,21 @@ uv run --python 3.12 --script 06_training/paint-flowers/paint_flowers.py
 
 该脚本需要在本地安装一些依赖项。我们包括
 遵循[内联脚本元数据](https://peps.python.org/pep-0723/)，以便
-[`uv`](https://docs.astral.sh/uv/)等工具可以自动安装这些
+像[`uv`](https://docs.astral.sh/uv/)这样的工具可以自动安装这些
 依赖关系。
+
+向法官端点发出的请求需要
+[代理令牌](https://modal.com/docs/guide/webhook-proxy-auth)。
+创建一个并使用 `modal-dojo set-proxy-auth` 保存：
+
+```shell
+modal workspace proxy-tokens create
+modal-dojo set-proxy-auth
+```
+
+如果您的工作区使用 [RBAC](https://modal.com/docs/guide/rbac#proxy-tokens)，
+授予对您的环境的令牌访问权限
+`modal workspace proxy-tokens allow wk-... <environment-name>`。
 
 ```python
 # /// script
@@ -89,6 +101,7 @@ base_model = Qwen3_5_4B()
 
 使用参考池中现有的物种和调色板颜色，我们创建了一个
 用于训练模型的提示的[数据集](https://dojo.modal.dev/guides/dataset#creating-a-custom-dataset)。
+
 ```python
 SPECIES = ["hibiscus"]
 PALETTES = [
@@ -160,7 +173,7 @@ def deploy_judge():
     print("deploying judges...")
     judge = Endpoint.launch(
         Qwen3_6_27B(),
-        unauthenticated=True,
+        endpoint_name="example-paint-flowers-judge",
         recreate_if_existing=True,
     )
     launch_hpsv3()
@@ -267,13 +280,13 @@ if __name__ == "__main__":
 
 ## 监控运行情况
 
-要跟踪运行进度，您可以使用以下命令部署本机[仪表板](https://dojo.modal.dev/guides/dashboard)：
+要跟踪运行进度，您可以使用以下方式部署本机[仪表板](https://dojo.modal.dev/guides/dashboard)：
 
 ```shell
 modal-dojo setup
 ```
 
 它为您提供奖励曲线、分数/优势分布、轨迹和步骤计时的实时视图。请注意，这是
-只是一个 [Modal App](https://modal.com/docs/guide/apps)，因此它跟踪范围为您的运行
+只是一个 [Modal App](https://modal.com/docs/guide/apps)，因此它跟踪范围内的运行
 [环境](https://modal.com/docs/guide/environments#environments)。此外，它
 [日志](https://dojo.modal.dev/guides/metric#dashboard-only) 库发出的所有指标。

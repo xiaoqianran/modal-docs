@@ -24,7 +24,7 @@ Modal 在经过调整的推理引擎上运行模型
 创建代理令牌并将其 ID 和密钥导出为环境变量。
 
 ```bash
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-inference-token
 export MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-...
 ```
 

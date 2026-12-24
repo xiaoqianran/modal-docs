@@ -30,12 +30,13 @@ OIDC 集成有两个组件：发现文档和生成的
 生成的令牌由 Modal 使用中描述的密钥进行签名 [JWT](https://jwt.io/)
 发现文档。这些令牌包含函数的完整身份
 在 `sub` 声明中，他们使用自定义声明来使此信息更加详细
-交通方便。请参阅我们的[发现文档](https://oidc.modal.com/.well-known/openid-configuration)
+交通便利。请参阅我们的[发现文档](https://oidc.modal.com/.well-known/openid-configuration)
 获取完整的索赔清单。
 
-生成的令牌会通过 `MODAL_IDENTITY_TOKEN` 自动注入到函数的容器中
-环境变量。该环境变量包含初始令牌并且不会更新。
-对于定期刷新的令牌，请改为读取路径位于 `MODAL_IDENTITY_TOKEN_FILE` 中的文件。
+生成的令牌会自动注入到您的函数的容器中。每个令牌的有效期为
+默认 48 小时。在令牌过期之前，Modal 会向路径位于
+`MODAL_IDENTITY_TOKEN_FILE` 环境变量，因此每次进行身份验证时都从该文件中读取令牌。
+`MODAL_IDENTITY_TOKEN` 环境变量包含初始令牌并且不会更新。
 
 以下是令牌中可能包含哪些声明的示例：
 
@@ -69,10 +70,12 @@ sb = modal.Sandbox.create(app=app, include_oidc_identity_token=True)
 ```
 
 然后，该代币可通过相同的 `MODAL_IDENTITY_TOKEN` 环境在沙箱或 Sidecar 中使用
-变量。 Sidecar的身份令牌是为其容器颁发的，因此它的`container_id`
+变量。沙盒和 Sidecar 无法获得 `MODAL_IDENTITY_TOKEN_FILE`，因此请从以下位置读取令牌
+`MODAL_IDENTITY_TOKEN`。 Sidecar的身份令牌是为其容器颁发的，因此它的`container_id`
 声明与相应的沙盒不同。
 
 ### 应用名称格式
+
 默认情况下，可以使用任意名称创建模态应用程序。然而，当使用
 OIDC，App名称有更严格的字符集。具体来说，必须是64
 字符或更少，并且只能包含字母数字字符、破折号、句点、
@@ -101,7 +104,8 @@ jwt_image = modal.Image.debian_slim().pip_install("pyjwt")
 def jwt_return_func():
     import jwt
 
-    token = os.environ["MODAL_IDENTITY_TOKEN"]
+    with open(os.environ["MODAL_IDENTITY_TOKEN_FILE"]) as f:
+        token = f.read()
     claims = jwt.decode(token, options={"verify_signature": False})
     print(json.dumps(claims, indent=2))
 
@@ -135,7 +139,6 @@ $ modal run oidc-token-test.py
 现在我们可以匹配这些声明来配置我们的 OIDC 策略。
 
 ### 步骤 1：配置 AWS 以信任 Modal 的 OIDC 提供商
-
 我们需要让 AWS 接受 Modal 身份令牌。为此，我们需要添加
 Modal 的 OIDC 提供商作为我们 AWS 账户中的可信实体。
 
@@ -144,6 +147,7 @@ aws iam create-open-id-connect-provider \
     --url https://oidc.modal.com \
     --client-id-list oidc.modal.com
 ```
+
 这将触发 AWS 拉取我们的 [JSON Web 密钥集 (JWKS)](https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets)
 并用它来验证 Modal 签署的任何令牌的签名。
 
@@ -167,7 +171,7 @@ aws iam create-open-id-connect-provider \
 
 ### 步骤 3：创建可由 Modal Functions 代入的 IAM 角色
 
-现在，我们可以创建使用此策略的 IAM 角色。访问 IAM 控制台
+现在，我们可以创建一个使用此策略的 IAM 角色。访问 IAM 控制台
 创建这个角色。如果您使用 CLI 添加此策略，请更新
 OIDC 提供商 ARN 与 [第 1 步](#step-1-configure-aws-to-trust-modals-oidc-provider) 中创建的 ARN 相匹配。
 请务必将工作区 ID 占位符替换为您自己的占位符。您可以找到您的工作区 ID
@@ -199,7 +203,6 @@ OIDC 提供商 ARN 与 [第 1 步](#step-1-configure-aws-to-trust-modals-oidc-pr
 注意我们如何使用`workspace_id`来限制角色的范围。这意味着
 IAM 角色只能由工作区中的函数承担。您还可以进一步
 通过指定环境、应用程序或函数名称来限制这一点。
-
 理想情况下，我们将使用自定义声明来进行角色限制。不幸的是，AWS
 不支持[匹配自定义声明](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-wif)，
 所以我们使用 `sub` 声明来代替。
@@ -218,21 +221,11 @@ boto3_image = modal.Image.debian_slim().pip_install("boto3")
 
 # Trade a Modal OIDC token for AWS credentials
 def get_s3_client(role_arn):
-    sts_client = boto3.client("sts")
-
-    # Assume role with Web Identity
-    credential_response = sts_client.assume_role_with_web_identity(
-        RoleArn=role_arn, RoleSessionName="OIDCSession", WebIdentityToken=os.environ["MODAL_IDENTITY_TOKEN"]
-    )
-
-    # Extract credentials
-    credentials = credential_response["Credentials"]
-    return boto3.client(
-        "s3",
-        aws_access_key_id=credentials["AccessKeyId"],
-        aws_secret_access_key=credentials["SecretAccessKey"],
-        aws_session_token=credentials["SessionToken"],
-    )
+    # boto3 calls AssumeRoleWithWebIdentity with the token in the file
+    # and rereads the file each time it renews the credentials
+    os.environ["AWS_ROLE_ARN"] = role_arn
+    os.environ["AWS_WEB_IDENTITY_TOKEN_FILE"] = os.environ["MODAL_IDENTITY_TOKEN_FILE"]
+    return boto3.Session().client("s3")
 
 # List the contents of an S3 bucket
 @app.function(image=boto3_image)
@@ -317,4 +310,4 @@ def hello():
 OIDC 集成的用途不仅仅限于 AWS。用同样的图案，
 您可以配置自动访问[Vault](https://developer.hashicorp.com/vault/docs/auth/jwt)，
 [GCP](https://cloud.google.com/identity-platform/docs/web/oidc)、[Azure](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc) 等。
-目前，OIDC 验证的容器镜像拉取仅支持 AWS ECR。
+目前，OIDC 验证的容器映像拉取仅支持 AWS ECR。

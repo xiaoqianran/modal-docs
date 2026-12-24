@@ -32,9 +32,10 @@ in the `sub` claim, and they use custom claims to make this information more
 easily accessible. See our [discovery document](https://oidc.modal.com/.well-known/openid-configuration)
 for a full list of claims.
 
-Generated tokens are automatically injected into your Function's containers via the `MODAL_IDENTITY_TOKEN`
-environment variable. This environment variable contains the initial token and is not updated.
-For a periodically refreshed token, read the file whose path is in `MODAL_IDENTITY_TOKEN_FILE` instead.
+Generated tokens are automatically injected into your Function's containers. Each token is valid for
+48 hours by default. Before a token expires, Modal writes a new one to the file whose path is in the
+`MODAL_IDENTITY_TOKEN_FILE` environment variable, so read the token from that file each time you authenticate.
+The `MODAL_IDENTITY_TOKEN` environment variable contains the initial token and is not updated.
 
 Below is an example of what claims might be included in a token:
 
@@ -68,7 +69,8 @@ sb = modal.Sandbox.create(app=app, include_oidc_identity_token=True)
 ```
 
 The token is then available inside the Sandbox or Sidecar via the same `MODAL_IDENTITY_TOKEN` environment
-variable. The Sidecar's identity token is issued for its container, so its `container_id`
+variable. Sandboxes and Sidecars don't get `MODAL_IDENTITY_TOKEN_FILE`, so read the token from
+`MODAL_IDENTITY_TOKEN`. The Sidecar's identity token is issued for its container, so its `container_id`
 claim differs from the corresponding Sandbox's.
 
 ### App name format
@@ -101,7 +103,8 @@ jwt_image = modal.Image.debian_slim().pip_install("pyjwt")
 def jwt_return_func():
     import jwt
 
-    token = os.environ["MODAL_IDENTITY_TOKEN"]
+    with open(os.environ["MODAL_IDENTITY_TOKEN_FILE"]) as f:
+        token = f.read()
     claims = jwt.decode(token, options={"verify_signature": False})
     print(json.dumps(claims, indent=2))
 
@@ -219,21 +222,11 @@ boto3_image = modal.Image.debian_slim().pip_install("boto3")
 
 # Trade a Modal OIDC token for AWS credentials
 def get_s3_client(role_arn):
-    sts_client = boto3.client("sts")
-
-    # Assume role with Web Identity
-    credential_response = sts_client.assume_role_with_web_identity(
-        RoleArn=role_arn, RoleSessionName="OIDCSession", WebIdentityToken=os.environ["MODAL_IDENTITY_TOKEN"]
-    )
-
-    # Extract credentials
-    credentials = credential_response["Credentials"]
-    return boto3.client(
-        "s3",
-        aws_access_key_id=credentials["AccessKeyId"],
-        aws_secret_access_key=credentials["SecretAccessKey"],
-        aws_session_token=credentials["SessionToken"],
-    )
+    # boto3 calls AssumeRoleWithWebIdentity with the token in the file
+    # and rereads the file each time it renews the credentials
+    os.environ["AWS_ROLE_ARN"] = role_arn
+    os.environ["AWS_WEB_IDENTITY_TOKEN_FILE"] = os.environ["MODAL_IDENTITY_TOKEN_FILE"]
+    return boto3.Session().client("s3")
 
 # List the contents of an S3 bucket
 @app.function(image=boto3_image)

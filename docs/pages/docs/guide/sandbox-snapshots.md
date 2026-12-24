@@ -691,7 +691,7 @@ snapshot2, _ := sandbox2.ExperimentalSnapshot(ctx, nil)
 * Open TCP connections will be closed automatically when a Snapshot is taken, and will need to be reopened when the Snapshot is restored.
 * Snapshotting a Sandbox will currently cause it to terminate. We intend to remove this limitation soon.
 * Sandboxes created with memory snapshots enabled or restored from Snapshots cannot run with GPUs.
-* It is not possible to snapshot a Sandbox while an exec command is still running. Furthermore, any background processes launched by an exec call will not be properly restored after a snapshot.
+* On gVisor, restoring a snapshot terminates all processes started by `exec`, including detached background processes. Start long-running services from the Sandbox entrypoint instead.
 * A Sandbox created with memory snapshots enabled can only be restored on the same exact instance type that the original Sandbox was run on. Given Modal's diverse fleet of capacity, this can sometimes lead to scheduling delays.
 * A Sandbox created with memory snapshots enabled cannot pin its region, and a Sandbox restored from a Memory Snapshot is scheduled wherever the original instance type is available.
 

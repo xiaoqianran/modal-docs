@@ -22,7 +22,7 @@ OAuth 2.0 允许服务代表用户在 Modal 中执行操作，例如部署
 
 ## 关键概念
 
-|概念 |这意味着什么 |
+|概念|这意味着什么 |
 | ------------ | ------------------------------------------------------------------------------------------------ |
 | OAuth 客户端 |用户授权访问 Modal 的服务。                           |
 |工作空间 |用户授予服务访问权限的 Modal 资源的集合。 |
@@ -62,12 +62,15 @@ OAuth 2.0 允许服务代表用户在 Modal 中执行操作，例如部署
 只有您持有的私钥，Modal 会根据公钥检查它们
 你注册。
 
-使用 OpenSSL 生成 2048 位 RSA 密钥对：
+使用 OpenSSL 生成 3072 位 RSA 密钥对：
 
 ```bash
-openssl genrsa -out private-key.pem 2048
+openssl genrsa -out private-key.pem 3072
 openssl rsa -in private-key.pem -pubout -out public-key.pem
 ```
+
+密钥必须至少为 3072 位。 Modal 拒绝较小的签名
+键。
 
 将 `private-key.pem` 保密，例如在您的秘密管理器中。你会
 在下一步中向 Modal 注册 `public-key.pem`。
@@ -77,8 +80,8 @@ openssl rsa -in private-key.pem -pubout -out public-key.pem
 <Callout variant="gated-feature">
 OAuth 客户端注册可在<a href="/pricing">团队和企业计划</a>上使用。访问<a href="/settings/plans">工作空间设置</a>进行升级。
 </Callout>
-
 要在仪表板中注册客户端：
+
 1. 转到您的工作区 [OAuth 客户端设置页面](/settings/oauth-clients)
 2. 点击**注册客户端**
 3. 填写下面描述的字段
@@ -221,8 +224,8 @@ export MODAL_OAUTH_JWT_KEY="$(cat private-key.pem)"
 
 客户端断言是您使用私钥签名的 JWT。 SDK
 为每个请求创建一个，因此您只需在需要时自己创建一个
-调用令牌并撤销端点。|领域|要求|
-| -------------- | -------------------------------------------------------------------------------------------------- |
+调用令牌并撤销端点。|领域|要求 |
+| -------------- | --------------------------------------------------------------------------------------------------- |
 | `alg`（标题）| `RS256` 或 `PS256`。                                                                     |
 | `kid`（标题）|签名密钥的 [JWK 指纹](https://datatracker.ietf.org/doc/html/rfc7638)。 |
 | `iss`、`sub` |您的客户 ID。                                                                         |
@@ -257,7 +260,7 @@ client_assertion = jwt.encode(
 
 ## 管理或撤销访问权限
 
-授权将在用户最后一次批准后 365 天到期，并且在以下情况下停止工作：
+授权将在用户上次批准后 365 天后过期，并且在以下情况下停止工作：
 用户离开工作区。资助结束后，将用户发送至
 再次授权流程以获得新的刷新令牌。
 

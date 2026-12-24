@@ -40,7 +40,7 @@ Modal 为您的开放权重模型设置推理服务器并给出
 创建代理令牌并将其 ID 和密钥导出为环境变量。
 
 ```bash
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-llm-endpoint-token
 export MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-...
 ```
 
@@ -161,7 +161,7 @@ def wait_for_endpoint():
 
 30秒后，我们停止发送请求并等待剩余的时间
 回复。我们通过除以输出总数来计算吞吐量
-令牌按经过的时间计算，包括等待最后回复的时间。
+按经过的时间计算令牌，包括等待最后回复的时间。
 
 ```python
 PROMPTS = [

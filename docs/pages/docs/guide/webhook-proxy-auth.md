@@ -2,6 +2,12 @@
 
 Use Proxy Tokens to prevent unauthorized clients from reaching your [Model APIs](/docs/guide/model-apis), [Endpoints](/docs/guide/endpoints), [Servers](/docs/guide/servers), and [Web Functions](/docs/guide/webhooks). Proxy Tokens can be created in the [Dashboard settings](/settings/proxy-auth-tokens) or with the [`modal workspace proxy-tokens`](/docs/cli/latest/workspace#modal-workspace-proxy-tokens) CLI.
 
+Give your token a name that describes where you use it, like `Production CI`. Names can be up to 64 characters. Blank names and names starting with `wk-` are deprecated.
+
+```bash
+modal workspace proxy-tokens create --name example-proxy-token
+```
+
 ## Authentication models
 
 Model APIs always require a Proxy Token. Endpoints and Servers require authentication by default. To accept public traffic instead, pass `--unauthenticated` to `modal endpoint create` or set `unauthenticated=True` in the [`@app.server()`](/docs/sdk/py/latest/App#server) decorator:

@@ -3,7 +3,7 @@
 # 在沙箱中使用 Linux 桌面构建计算机使用代理
 
 计算机使用代理以与人相同的方式操作计算机：
-它查看屏幕，然后单击、键入、拖动等等。
+它查看屏幕，然后单击、键入、拖动等。
 
 此示例仅使用 Modal 从头开始​​构建计算机使用代理。
 它有两个部分：
@@ -32,7 +32,7 @@
 并将其存储在模态 [Secret](https://modal.com/docs/guide/secrets) 中：
 
 ```bash
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-computer-use-token
 modal workspace proxy-tokens allow wk-... <environment-name>
 modal secret create example-proxy-token \
   MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-...
@@ -318,7 +318,7 @@ def wait_for_endpoint() -> str:
 模型 API 与 OpenAI 兼容，因此聊天完成请求
 来自标准库的就是我们需要的所有客户端。
 每个请求都包含说明、迄今为止的任务和一张屏幕截图。
-我们要求返回 JSON 对象，并在模型繁忙时重试。
+我们请求返回 JSON 对象，如果模型繁忙则重试。
 
 ```python
 def ask_model(url: str, system: str, prompt: str, png: bytes) -> dict:

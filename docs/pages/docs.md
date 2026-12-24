@@ -475,3 +475,7 @@ The docs are organized into three main sections:
 ## Brand
 
 - [Logo, Brand Colors, and Press Images](https://modal.com/brand.md)
+
+## Pricing
+
+- [Plans, Compute Rates, and Model API Token Rates](https://modal.com/pricing.md)

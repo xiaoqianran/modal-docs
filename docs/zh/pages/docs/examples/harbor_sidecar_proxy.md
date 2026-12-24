@@ -66,7 +66,7 @@ OpenAI 兼容的 LLM 端点默认受 [代理
 [Modal Secret](https://modal.com/docs/guide/secrets) 仅安装在Sidecar，因此沙箱中运行的不受信任的代码永远看不到它们：
 
 ```shell
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-harbor-token
 modal workspace proxy-tokens allow <token-id> main
 modal secret create example-proxy-token \
   MODAL_PROXY_TOKEN_ID=<token-id> MODAL_PROXY_TOKEN_SECRET=<token-secret>

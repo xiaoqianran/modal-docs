@@ -46,7 +46,7 @@ token in the wizard. Then click Create Endpoint.
 Create a [Proxy Token](/docs/guide/webhook-proxy-auth) with the CLI:
 
 ```bash
-modal workspace proxy-tokens create
+modal workspace proxy-tokens create --name example-endpoint-token
 ```
 
 In Workspaces with RBAC enabled, grant the new token access with

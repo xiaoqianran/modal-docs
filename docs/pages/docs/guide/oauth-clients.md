@@ -64,12 +64,15 @@ A client has no client secret. Instead, it signs its requests with an RSA
 private key that only you hold, and Modal checks them against the public key
 you register.
 
-Generate a 2048-bit RSA key pair with OpenSSL:
+Generate a 3072-bit RSA key pair with OpenSSL:
 
 ```bash
-openssl genrsa -out private-key.pem 2048
+openssl genrsa -out private-key.pem 3072
 openssl rsa -in private-key.pem -pubout -out public-key.pem
 ```
+
+The key must be at least 3072 bits. Modal rejects signatures from smaller
+keys.
 
 Keep `private-key.pem` secret, for example in your secrets manager. You will
 register `public-key.pem` with Modal in the next step.
