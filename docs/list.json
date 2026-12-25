@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-24T13:37:59.233Z",
+  "fetchedAt": "2026-12-25T13:28:43.545Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 410,
-  "ok": 410,
+  "totalUrls": 416,
+  "ok": 416,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 33320,
+      "bytes": 33832,
       "stub": false
     },
     {
@@ -262,11 +262,67 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples/basic_web.md",
-      "source": "https://modal.com/docs/examples/basic_web.md",
-      "finalUrl": "https://modal.com/docs/examples/basic_web.md",
-      "path": "docs/examples/basic_web.md",
-      "bytes": 10419,
+      "url": "https://modal.com/docs/examples/basic_functions.md",
+      "source": "https://modal.com/docs/examples/basic_functions.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_functions.md",
+      "path": "docs/examples/basic_functions.md",
+      "bytes": 1224,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_gpus.md",
+      "source": "https://modal.com/docs/examples/basic_gpus.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_gpus.md",
+      "path": "docs/examples/basic_gpus.md",
+      "bytes": 882,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_images.md",
+      "source": "https://modal.com/docs/examples/basic_images.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_images.md",
+      "path": "docs/examples/basic_images.md",
+      "bytes": 1334,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_sandboxes.md",
+      "source": "https://modal.com/docs/examples/basic_sandboxes.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_sandboxes.md",
+      "path": "docs/examples/basic_sandboxes.md",
+      "bytes": 1051,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_schedules.md",
+      "source": "https://modal.com/docs/examples/basic_schedules.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_schedules.md",
+      "path": "docs/examples/basic_schedules.md",
+      "bytes": 675,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_secrets.md",
+      "source": "https://modal.com/docs/examples/basic_secrets.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_secrets.md",
+      "path": "docs/examples/basic_secrets.md",
+      "bytes": 777,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_servers.md",
+      "source": "https://modal.com/docs/examples/basic_servers.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_servers.md",
+      "path": "docs/examples/basic_servers.md",
+      "bytes": 1165,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples/basic_volumes.md",
+      "source": "https://modal.com/docs/examples/basic_volumes.md",
+      "finalUrl": "https://modal.com/docs/examples/basic_volumes.md",
+      "path": "docs/examples/basic_volumes.md",
+      "bytes": 1104,
       "stub": false
     },
     {
@@ -402,7 +458,7 @@
       "source": "https://modal.com/docs/examples/hello_world.md",
       "finalUrl": "https://modal.com/docs/examples/hello_world.md",
       "path": "docs/examples/hello_world.md",
-      "bytes": 4076,
+      "bytes": 1044,
       "stub": false
     },
     {
@@ -654,19 +710,11 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples/webscraper.md",
-      "source": "https://modal.com/docs/examples/webscraper.md",
-      "finalUrl": "https://modal.com/docs/examples/webscraper.md",
-      "path": "docs/examples/webscraper.md",
-      "bytes": 10697,
-      "stub": false
-    },
-    {
       "url": "https://modal.com/docs/guide",
       "source": "https://modal.com/docs/guide",
       "finalUrl": "https://modal.com/docs/guide.md",
       "path": "docs/guide.md",
-      "bytes": 3680,
+      "bytes": 3862,
       "stub": false
     },
     {
@@ -994,7 +1042,7 @@
       "source": "https://modal.com/docs/guide/intro.md",
       "finalUrl": "https://modal.com/docs/guide/intro.md",
       "path": "docs/guide/intro.md",
-      "bytes": 3680,
+      "bytes": 3862,
       "stub": false
     },
     {
@@ -1322,7 +1370,7 @@
       "source": "https://modal.com/docs/guide/sandbox-resources.md",
       "finalUrl": "https://modal.com/docs/guide/sandbox-resources.md",
       "path": "docs/guide/sandbox-resources.md",
-      "bytes": 9638,
+      "bytes": 9619,
       "stub": false
     },
     {
@@ -1474,7 +1522,7 @@
       "source": "https://modal.com/docs/guide/supported-models.md",
       "finalUrl": "https://modal.com/docs/guide/supported-models.md",
       "path": "docs/guide/supported-models.md",
-      "bytes": 5079,
+      "bytes": 4831,
       "stub": false
     },
     {

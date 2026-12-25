@@ -66,7 +66,10 @@ Developing with Modal is easy because you don't have to set up any infrastructur
 …and you can start running jobs right away. Check out some of our simple getting started examples:
 
 * [Hello, world!](/docs/examples/hello_world)
-* [A simple web scraper](/docs/examples/webscraper)
+* [Run a Function in parallel](/docs/examples/basic_functions)
+* [Run code on a GPU](/docs/examples/basic_gpus)
+* [Serve HTTP requests](/docs/examples/basic_servers)
+* [Run untrusted code in a Sandbox](/docs/examples/basic_sandboxes)
 
 And when you're ready for something fancier, explore our [full library of examples](/docs/examples), like:
 

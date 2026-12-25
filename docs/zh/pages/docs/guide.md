@@ -7,7 +7,7 @@ Modal 是一个 AI 基础设施平台，可让您：
 * 使用开放权重或自定义模型，以亚秒级冷启动运行低延迟[推理](/docs/examples/llm_inference)
 * 横向扩展[批处理作业](/docs/guide/batch-processing) 以大规模并行运行
 * [训练或微调](/docs/guide/training-quickstart) 在最新 GPU 上开放权重或自定义模型
-* 启动数千个隔离且安全的[沙箱](/docs/guide/sandboxes)来执行人工智能生成的代码
+* 启动数千个隔离且安全的[沙箱](/docs/guide/sandboxes) 来执行人工智能生成的代码
 
 您可以获得[完整的无服务器执行和定价](/pricing)，因为我们托管所有内容并按秒使用收费。
 
@@ -67,7 +67,11 @@ Python 是构建 Modal 应用程序和实现 Modal 函数的主要语言，但�
 ...您可以立即开始运行作业。查看我们的一些简单的入门示例：
 
 * [你好，世界！](/docs/examples/hello_world)
-* [一个简单的网络抓取工具](/docs/examples/webscraper)
+* [并行运行函数](/docs/examples/basic_functions)
+* [在 GPU 上运行代码](/docs/examples/basic_gpus)
+* [服务 HTTP 请求](/docs/examples/basic_servers)
+* [在沙箱中运行不受信任的代码](/docs/examples/basic_sandboxes)
+
 当您准备好接受更奇特的东西时，请探索我们的[完整示例库](/docs/examples)，例如：
 
 * [运行您自己的 LLM 推理](/docs/examples/llm_inference)

@@ -30,7 +30,14 @@ https://modal.com/docs/examples
 https://modal.com/docs/examples.md
 https://modal.com/docs/examples/algolia_indexer.md
 https://modal.com/docs/examples/amazon_embeddings.md
-https://modal.com/docs/examples/basic_web.md
+https://modal.com/docs/examples/basic_functions.md
+https://modal.com/docs/examples/basic_gpus.md
+https://modal.com/docs/examples/basic_images.md
+https://modal.com/docs/examples/basic_sandboxes.md
+https://modal.com/docs/examples/basic_schedules.md
+https://modal.com/docs/examples/basic_secrets.md
+https://modal.com/docs/examples/basic_servers.md
+https://modal.com/docs/examples/basic_volumes.md
 https://modal.com/docs/examples/blender_video.md
 https://modal.com/docs/examples/boltz_predict.md
 https://modal.com/docs/examples/chai1.md
@@ -79,7 +86,6 @@ https://modal.com/docs/examples/text_to_image.md
 https://modal.com/docs/examples/vllm_throughput.md
 https://modal.com/docs/examples/web_job_queue_wrapper.md
 https://modal.com/docs/examples/webrtc_yolo.md
-https://modal.com/docs/examples/webscraper.md
 https://modal.com/docs/guide
 https://modal.com/docs/guide/account.md
 https://modal.com/docs/guide/apps.md

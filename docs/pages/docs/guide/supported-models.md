@@ -30,7 +30,6 @@ For entries shown as model IDs, pass the ID to `modal endpoint create --model`.
 | [GLM 5.3](/library/zai/glm-5-3-nvfp4)                                                              | Text               |
 | [GLM 5.3 Flash](/library/zai/glm-5-3-flash)                                                        | Text, Image        |
 | [GPT-OSS 120B](/library/openai/gpt-oss-120b)                                                       | Text               |
-| [Inkling 2 Small](/library/thinking-machines/inkling-2-small)                                      | Text, Image        |
 | [Inkling NVFP4](/library/thinking-machines/inkling)                                                | Text, Image, Audio |
 | [Kimi K2.6 NVFP4](/library/moonshot/kimi-k2-6-nvfp4)                                               | Text               |
 | [Kimi K3](/library/moonshot/kimi-k3)                                                               | Text, Image        |
@@ -52,4 +51,3 @@ For entries shown as model IDs, pass the ID to `modal endpoint create --model`.
 | [Qwen3.6 35B A3B FP8](/library/qwen/qwen3-6-35b-a3b-fp8)                                           | Text, Image        |
 | [Qwen3.8 27B](/library/qwen/qwen3-8-27b)                                                           | Text               |
 | [Qwen3.8 Flash Next FP8](/library/qwen/qwen3-8-flash-next-fp8)                                     | Text, Image        |
-| [Step 5 Preview](/library/stepfun/step-5-preview)                                                  | Text, Image        |

@@ -29,24 +29,22 @@
 | [GLM 5.3](/library/zai/glm-5-3-nvfp4) |文字|
 | [GLM 5.3 Flash](/library/zai/glm-5-3-flash) |文字、图像|
 | [GPT-OSS 120B](/library/openai/gpt-oss-120b) |文字|
-| [Inkling 2 Small](/library/thinking-machines/inkling-2-small) |文字、图像|
 | [Inkling NVFP4](/library/thinking-machines/inkling) |文本、图像、音频 |
 | [Kimi K2.6 NVFP4](/library/moonshot/kimi-k2-6-nvfp4) |文字|
 | [Kimi K3](/library/moonshot/kimi-k3) |文字、图像|
-| [缪斯微光 30B BF16](/library/meta/muse-glimmer-30b-bf16) |文字|| [Nemotron 3.5 Lightning 30B A3B NVFP4](/library/nvidia/nemotron-3-5-lightning-30b-a3b-nvfp4) |文字|
-| [Nemotron 3.5 Super VL 120B A12B NVFP4](/library/nvidia/nemotron-3-5-super-vl-120b-a12b-nvfp4) |文字、图像|
+| [缪斯微光 30B BF16](/library/meta/muse-glimmer-30b-bf16) |文字|
+| [Nemotron 3.5 Lightning 30B A3B NVFP4](/library/nvidia/nemotron-3-5-lightning-30b-a3b-nvfp4) |文字|| [Nemotron 3.5 Super VL 120B A12B NVFP4](/library/nvidia/nemotron-3-5-super-vl-120b-a12b-nvfp4) |文字、图像|
 | [NVIDIA Nemotron 3 Ultra 550B A55B NVFP4](/library/nvidia/nvidia-nemotron-3-ultra-550b-a55b-nvfp4) |文字|
 | [Qwen3 嵌入 0.6B](/library/qwen/qwen3-embedding-0-6b) |文字|
 | [Qwen3 嵌入 8B](/library/qwen/qwen3-embedding-8b) |文字|
 | [Qwen3.5 27B FP8](/library/qwen/qwen3-5-27b-fp8) |文字、图像|
 | [Qwen3.5 2B](/library/qwen/qwen3-5-2b) |文字、图像|
 | [Qwen3.5 35B A3B FP8](/library/qwen/qwen3-5-35b-a3b-fp8) |文字、图像|
-| [Qwen3.5 397B A17B FP8](/library/qwen/qwen3-5-397b-a17b-fp8) |文字、图像|| [Qwen3.5 4B](/library/qwen/qwen3-5-4b) |文字、图像|
-| [Qwen3.5 9B](/library/qwen/qwen3-5-9b) |文字、图像|
+| [Qwen3.5 397B A17B FP8](/library/qwen/qwen3-5-397b-a17b-fp8) |文字、图像|
+| [Qwen3.5 4B](/library/qwen/qwen3-5-4b) |文字、图像|| [Qwen3.5 9B](/library/qwen/qwen3-5-9b) |文字、图像|
 | [Qwen3.6 27B](/library/qwen/qwen3-6-27b) |文字、图像|
 | [Qwen3.6 27B FP8](/library/qwen/qwen3-6-27b-fp8) |文字、图像|
 | [Qwen3.6 35B A3B](/library/qwen/qwen3-6-35b-a3b) |文字、图像|
 | [Qwen3.6 35B A3B FP8](/library/qwen/qwen3-6-35b-a3b-fp8) |文字、图像|
 | [Qwen3.8 27B](/library/qwen/qwen3-8-27b) |文字|
 | [Qwen3.8 Flash Next FP8](/library/qwen/qwen3-8-flash-next-fp8) |文字、图像|
-| [第 5 步预览](/library/stepfun/step-5-preview) |文字、图像|

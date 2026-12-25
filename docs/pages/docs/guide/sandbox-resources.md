@@ -29,7 +29,7 @@ You are charged for requested resources for the lifetime of your Sandbox, regard
 whether the resources are being used.
 
 Set CPU and memory requests using the `cpu` and `memory` parameters when creating your Sandbox.
-The `cpu` parameter specifies physical CPU cores (1 core = 2 vCPUs),
+The `cpu` parameter specifies physical CPU cores,
 and `memory` specifies MiB:
 
 <CodeTabs>
