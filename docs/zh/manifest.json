@@ -2366,10 +2366,10 @@
       "bytes": 1097
     }
   },
-  "updatedAt": "2026-12-25T13:28:53.459Z",
+  "updatedAt": "2026-12-26T12:46:49.356Z",
   "stats": {
-    "translated": 14,
-    "skipped": 448,
+    "translated": 0,
+    "skipped": 462,
     "failed": 0,
     "total": 462
   }
