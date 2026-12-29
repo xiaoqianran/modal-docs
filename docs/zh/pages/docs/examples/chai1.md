@@ -72,6 +72,7 @@ def main(
     print("🧬 checking inference dependencies")
     download_inference_dependencies.remote(force=force_redownload)
 
+    use_precomputed_msas = fasta_file is None and inference_config_file is None
     if fasta_file is None:
         fasta_file = here / "data" / "chai1_default_input.fasta"
     print(f"🧬 running Chai inference on {fasta_file}")
@@ -81,6 +82,9 @@ def main(
         inference_config_file = here / "data" / "chai1_default_inference.json"
     print(f"🧬 loading Chai inference config from {inference_config_file}")
     inference_config = json.loads(Path(inference_config_file).read_text())
+    if use_precomputed_msas:
+        inference_config["use_msa_server"] = False
+        inference_config["msa_directory"] = Path("/msas")
 
     if run_id is None:
         run_id = hashlib.sha256(uuid4().bytes).hexdigest()[:8]  # short id
@@ -156,6 +160,7 @@ image = image.env(  # update the environment variables in the image to...
         "HF_XET_HIGH_PERFORMANCE": "1",  # speed up downloads
     }
 )
+image = image.add_local_dir(here / "data" / "chai1_default_msas", "/msas")
 
 ```
 
@@ -257,7 +262,7 @@ def chai1_inference(
 * 此模态函数具有不同的图像（默认！）并且不使用 GPU。莫代尔帮助你
   将基础设施组件的关注点和成本分开。
 
-* 我们在这里使用 `async` 关键字，以便我们可以运行每个模型文件的下载
+* 我们在这里使用`async`关键字，以便我们可以运行每个模型文件的下载
   作为一项单独的任务，同时进行。我们不需要担心`async`的这种使用
   传播到我们代码的其余部分——Modal 在异步运行时只启动这个函数。
 

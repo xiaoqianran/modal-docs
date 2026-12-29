@@ -172,9 +172,9 @@
       "bytes": 7622
     },
     "docs/examples/chai1.md": {
-      "hash": "8e8102b47ac411c44a719f248ce2b5f2f116348b",
-      "translatedAt": "2026-10-24T10:43:29.847Z",
-      "bytes": 10783
+      "hash": "e038515b2822ab0675317ebb1d1e6e581378d09d",
+      "translatedAt": "2026-12-29T14:50:59.658Z",
+      "bytes": 11074
     },
     "docs/examples/chatterbox_tts.md": {
       "hash": "3829ec4423f3926b98595ecc74ea1dd83a7d08f3",
@@ -547,9 +547,9 @@
       "bytes": 5201
     },
     "docs/guide/audit-logs.md": {
-      "hash": "7e6b7895de23ba944ea2aeaba167bb3cbbad763a",
-      "translatedAt": "2026-12-24T13:38:55.209Z",
-      "bytes": 35786
+      "hash": "c4dfe311692ad3f52a00d88dcf0d52c100a22286",
+      "translatedAt": "2026-12-29T14:51:36.108Z",
+      "bytes": 36108
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -2366,10 +2366,10 @@
       "bytes": 1097
     }
   },
-  "updatedAt": "2026-12-28T16:08:54.849Z",
+  "updatedAt": "2026-12-29T14:51:36.108Z",
   "stats": {
-    "translated": 0,
-    "skipped": 462,
+    "translated": 2,
+    "skipped": 460,
     "failed": 0,
     "total": 462
   }

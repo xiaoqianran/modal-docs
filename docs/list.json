@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T16:08:54.727Z",
+  "fetchedAt": "2026-12-29T14:50:57.064Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 416,
   "ok": 416,
@@ -346,7 +346,7 @@
       "source": "https://modal.com/docs/examples/chai1.md",
       "finalUrl": "https://modal.com/docs/examples/chai1.md",
       "path": "docs/examples/chai1.md",
-      "bytes": 11081,
+      "bytes": 11374,
       "stub": false
     },
     {
@@ -746,7 +746,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 42228,
+      "bytes": 42604,
       "stub": false
     },
     {
