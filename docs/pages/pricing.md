@@ -94,6 +94,7 @@ Billed per million tokens, from the first request; included compute credits do n
 | [Inkling NVFP4](https://modal.com/library/thinking-machines/inkling) | $1.20 | $0.27 | $5.00 |
 | [Kimi K3](https://modal.com/library/moonshot/kimi-k3) | $3.00 | $0.30 | $15.00 |
 | [Kimi K3.1 Pro](https://modal.com/library/moonshot/kimi-k3-1-pro) | $2.00 | $0.20 | $10.00 |
+| [Kimi K3.2 Flash](https://modal.com/library/moonshot/kimi-k3-2-flash) | $0.30 | $0.006 | $1.20 |
 | [MiniMax M4](https://modal.com/library/minimax/minimax-m4) | $0.80 | $0.05 | $3.10 |
 | [Muse Spark Open](https://modal.com/library/meta/muse-spark-open) | $1.25 | $0.15 | $4.25 |
 | [Qwen3.8-Max](https://modal.com/library/qwen/qwen3-8-max) | $2.00 | $0.25 | $6.00 |

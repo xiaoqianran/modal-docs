@@ -27,7 +27,7 @@ Run `modal environment --help` for more info.
 Workspaces can have up to 1500 Environments.
 
 Once created, Environments show up as a dropdown menu in the navbar of the
-[Modal dashboard](/apps), letting you set browse all Modal Apps, Secrets, and Storage
+[Modal dashboard](/apps), letting you browse all Modal Apps, Secrets, and Storage
 filtered by which Environment they were deployed to.
 
 Most CLI commands also support an `--env` flag letting you specify which

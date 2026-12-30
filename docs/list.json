@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-29T14:50:57.064Z",
+  "fetchedAt": "2026-12-30T13:58:51.682Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 416,
-  "ok": 416,
+  "totalUrls": 417,
+  "ok": 417,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 33832,
+      "bytes": 33923,
       "stub": false
     },
     {
@@ -258,7 +258,7 @@
       "source": "https://modal.com/docs/examples/amazon_embeddings.md",
       "finalUrl": "https://modal.com/docs/examples/amazon_embeddings.md",
       "path": "docs/examples/amazon_embeddings.md",
-      "bytes": 11426,
+      "bytes": 11427,
       "stub": false
     },
     {
@@ -354,7 +354,7 @@
       "source": "https://modal.com/docs/examples/chatterbox_tts.md",
       "finalUrl": "https://modal.com/docs/examples/chatterbox_tts.md",
       "path": "docs/examples/chatterbox_tts.md",
-      "bytes": 5152,
+      "bytes": 5154,
       "stub": false
     },
     {
@@ -378,7 +378,7 @@
       "source": "https://modal.com/docs/examples/cron_datasette.md",
       "finalUrl": "https://modal.com/docs/examples/cron_datasette.md",
       "path": "docs/examples/cron_datasette.md",
-      "bytes": 13442,
+      "bytes": 13444,
       "stub": false
     },
     {
@@ -394,7 +394,7 @@
       "source": "https://modal.com/docs/examples/dbt_duckdb.md",
       "finalUrl": "https://modal.com/docs/examples/dbt_duckdb.md",
       "path": "docs/examples/dbt_duckdb.md",
-      "bytes": 10581,
+      "bytes": 10579,
       "stub": false
     },
     {
@@ -402,7 +402,7 @@
       "source": "https://modal.com/docs/examples/esm3.md",
       "finalUrl": "https://modal.com/docs/examples/esm3.md",
       "path": "docs/examples/esm3.md",
-      "bytes": 16912,
+      "bytes": 16914,
       "stub": false
     },
     {
@@ -410,7 +410,7 @@
       "source": "https://modal.com/docs/examples/esmfold2_binder_design.md",
       "finalUrl": "https://modal.com/docs/examples/esmfold2_binder_design.md",
       "path": "docs/examples/esmfold2_binder_design.md",
-      "bytes": 11599,
+      "bytes": 11604,
       "stub": false
     },
     {
@@ -418,7 +418,7 @@
       "source": "https://modal.com/docs/examples/fine_tune_asr.md",
       "finalUrl": "https://modal.com/docs/examples/fine_tune_asr.md",
       "path": "docs/examples/fine_tune_asr.md",
-      "bytes": 20382,
+      "bytes": 20381,
       "stub": false
     },
     {
@@ -514,7 +514,7 @@
       "source": "https://modal.com/docs/examples/llm_inference.md",
       "finalUrl": "https://modal.com/docs/examples/vllm_inference.md",
       "path": "docs/examples/llm_inference.md",
-      "bytes": 13230,
+      "bytes": 13234,
       "stub": false
     },
     {
@@ -522,7 +522,7 @@
       "source": "https://modal.com/docs/examples/long-training.md",
       "finalUrl": "https://modal.com/docs/examples/long-training.md",
       "path": "docs/examples/long-training.md",
-      "bytes": 9765,
+      "bytes": 9768,
       "stub": false
     },
     {
@@ -530,7 +530,7 @@
       "source": "https://modal.com/docs/examples/ltx2_two_stage.md",
       "finalUrl": "https://modal.com/docs/examples/ltx2_two_stage.md",
       "path": "docs/examples/ltx2_two_stage.md",
-      "bytes": 6685,
+      "bytes": 6684,
       "stub": false
     },
     {
@@ -546,7 +546,7 @@
       "source": "https://modal.com/docs/examples/miles_grpo.md",
       "finalUrl": "https://modal.com/docs/examples/swe_gym.md",
       "path": "docs/examples/miles_grpo.md",
-      "bytes": 14677,
+      "bytes": 14678,
       "stub": false
     },
     {
@@ -562,7 +562,7 @@
       "source": "https://modal.com/docs/examples/modal_tailscale.md",
       "finalUrl": "https://modal.com/docs/examples/modal_tailscale.md",
       "path": "docs/examples/modal_tailscale.md",
-      "bytes": 2672,
+      "bytes": 2675,
       "stub": false
     },
     {
@@ -610,7 +610,7 @@
       "source": "https://modal.com/docs/examples/s3_bucket_mount.md",
       "finalUrl": "https://modal.com/docs/examples/s3_bucket_mount.md",
       "path": "docs/examples/s3_bucket_mount.md",
-      "bytes": 7124,
+      "bytes": 7127,
       "stub": false
     },
     {
@@ -650,7 +650,7 @@
       "source": "https://modal.com/docs/examples/sglang_low_latency.md",
       "finalUrl": "https://modal.com/docs/examples/sglang_low_latency.md",
       "path": "docs/examples/sglang_low_latency.md",
-      "bytes": 23973,
+      "bytes": 23980,
       "stub": false
     },
     {
@@ -666,7 +666,7 @@
       "source": "https://modal.com/docs/examples/streaming_parakeet.md",
       "finalUrl": "https://modal.com/docs/examples/streaming_parakeet.md",
       "path": "docs/examples/streaming_parakeet.md",
-      "bytes": 15259,
+      "bytes": 15258,
       "stub": false
     },
     {
@@ -674,7 +674,7 @@
       "source": "https://modal.com/docs/examples/swe_gym.md",
       "finalUrl": "https://modal.com/docs/examples/swe_gym.md",
       "path": "docs/examples/swe_gym.md",
-      "bytes": 14677,
+      "bytes": 14678,
       "stub": false
     },
     {
@@ -690,7 +690,7 @@
       "source": "https://modal.com/docs/examples/vllm_throughput.md",
       "finalUrl": "https://modal.com/docs/examples/vllm_throughput.md",
       "path": "docs/examples/vllm_throughput.md",
-      "bytes": 23541,
+      "bytes": 23540,
       "stub": false
     },
     {
@@ -698,7 +698,7 @@
       "source": "https://modal.com/docs/examples/web_job_queue_wrapper.md",
       "finalUrl": "https://modal.com/docs/examples/web_job_queue_wrapper.md",
       "path": "docs/examples/web_job_queue_wrapper.md",
-      "bytes": 4941,
+      "bytes": 4943,
       "stub": false
     },
     {
@@ -706,7 +706,7 @@
       "source": "https://modal.com/docs/examples/webrtc_yolo.md",
       "finalUrl": "https://modal.com/docs/examples/webrtc_yolo.md",
       "path": "docs/examples/webrtc_yolo.md",
-      "bytes": 24871,
+      "bytes": 24873,
       "stub": false
     },
     {
@@ -771,6 +771,14 @@
       "finalUrl": "https://modal.com/docs/guide/budgets.md",
       "path": "docs/guide/budgets.md",
       "bytes": 3507,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/guide/card-verification.md",
+      "source": "https://modal.com/docs/guide/card-verification.md",
+      "finalUrl": "https://modal.com/docs/guide/card-verification.md",
+      "path": "docs/guide/card-verification.md",
+      "bytes": 2172,
       "stub": false
     },
     {
@@ -922,7 +930,7 @@
       "source": "https://modal.com/docs/guide/entra-sso.md",
       "finalUrl": "https://modal.com/docs/guide/entra-sso.md",
       "path": "docs/guide/entra-sso.md",
-      "bytes": 6119,
+      "bytes": 6115,
       "stub": false
     },
     {
@@ -938,7 +946,7 @@
       "source": "https://modal.com/docs/guide/environments.md",
       "finalUrl": "https://modal.com/docs/guide/environments.md",
       "path": "docs/guide/environments.md",
-      "bytes": 2561,
+      "bytes": 2557,
       "stub": false
     },
     {
@@ -994,7 +1002,7 @@
       "source": "https://modal.com/docs/guide/google-sso.md",
       "finalUrl": "https://modal.com/docs/guide/google-sso.md",
       "path": "docs/guide/google-sso.md",
-      "bytes": 6060,
+      "bytes": 6056,
       "stub": false
     },
     {
@@ -1122,7 +1130,7 @@
       "source": "https://modal.com/docs/guide/model-api-pricing.md",
       "finalUrl": "https://modal.com/docs/guide/model-api-pricing.md",
       "path": "docs/guide/model-api-pricing.md",
-      "bytes": 4937,
+      "bytes": 5166,
       "stub": false
     },
     {
@@ -1186,7 +1194,7 @@
       "source": "https://modal.com/docs/guide/oidc-integration.md",
       "finalUrl": "https://modal.com/docs/guide/oidc-integration.md",
       "path": "docs/guide/oidc-integration.md",
-      "bytes": 11544,
+      "bytes": 11549,
       "stub": false
     },
     {
@@ -1202,7 +1210,7 @@
       "source": "https://modal.com/docs/guide/okta-sso.md",
       "finalUrl": "https://modal.com/docs/guide/okta-sso.md",
       "path": "docs/guide/okta-sso.md",
-      "bytes": 3725,
+      "bytes": 3721,
       "stub": false
     },
     {
@@ -1282,7 +1290,7 @@
       "source": "https://modal.com/docs/guide/rbac.md",
       "finalUrl": "https://modal.com/docs/guide/rbac.md",
       "path": "docs/guide/rbac.md",
-      "bytes": 15064,
+      "bytes": 15050,
       "stub": false
     },
     {
@@ -1330,7 +1338,7 @@
       "source": "https://modal.com/docs/guide/saml-sso.md",
       "finalUrl": "https://modal.com/docs/guide/saml-sso.md",
       "path": "docs/guide/saml-sso.md",
-      "bytes": 4099,
+      "bytes": 4095,
       "stub": false
     },
     {
@@ -1482,7 +1490,7 @@
       "source": "https://modal.com/docs/guide/service-users.md",
       "finalUrl": "https://modal.com/docs/guide/service-users.md",
       "path": "docs/guide/service-users.md",
-      "bytes": 4903,
+      "bytes": 4875,
       "stub": false
     },
     {
@@ -3330,7 +3338,7 @@
       "source": "https://modal.com/pricing.md",
       "finalUrl": "https://modal.com/pricing.md",
       "path": "pricing.md",
-      "bytes": 13188,
+      "bytes": 13287,
       "stub": false
     }
   ],

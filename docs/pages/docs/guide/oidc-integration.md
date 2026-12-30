@@ -263,7 +263,7 @@ You can also use OIDC to authenticate [Private Registries](/docs/guide/existing-
 
 ### Test with a sample image
 
-Create sample Dockerfile:
+Create a sample Dockerfile:
 
 ```dockerfile
 FROM python:3.11-slim
@@ -274,7 +274,7 @@ CMD ["python3"]
 Build and push the image to ECR:
 
 ```bash
-# Login with the AWS CLI
+# Log in with the AWS CLI
 aws ecr get-login-password --region [ECR_REGION] | docker login --username AWS --password-stdin [ECR_REPO_ARN]
 
 # Build the Docker Image
@@ -311,4 +311,4 @@ def hello():
 The OIDC integration can be used for much more than just AWS. With this same pattern,
 you can configure automatic access to [Vault](https://developer.hashicorp.com/vault/docs/auth/jwt),
 [GCP](https://cloud.google.com/identity-platform/docs/web/oidc), [Azure](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc), and more.
-At this time, OIDC-authenticated container image pulling is only support with AWS ECR.
+At this time, OIDC-authenticated container image pulling is only supported with AWS ECR.

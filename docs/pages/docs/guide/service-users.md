@@ -4,7 +4,7 @@ Service users are programmatic accounts that allow automated systems to interact
 
 For enhanced security, by default a Service User has no access to any of the Environments in the Workspace. Note that this differs from Workspace Members, who default to **Contributor** in all Environments.
 
-All Service Users must be explicitly granted access to any Environments that they interact with. A Service User may hold either a **Viewer** or a **Contributor** role in a given Environment, though this may change as Modal's authentication model evolves. See [Role-Based Access Control](/docs/guide/rbac) for a more in depth discussion of these Roles.
+All Service Users must be explicitly granted access to any Environments that they interact with. A Service User may hold either a **Viewer** or a **Contributor** role in a given Environment, though this may change as Modal's authentication model evolves. See [Role-Based Access Control](/docs/guide/rbac) for a more in-depth discussion of these Roles.
 
 Service Users can also hold [Workspace Roles](/docs/guide/workspace-roles) for Workspace-level permissions, such as **Billing viewer** to generate billing reports.
 
@@ -16,7 +16,7 @@ You will need the **Manage own service users** permission to create service user
 
 To create a service user in the Dashboard:
 
-1. Go to your workspace [service users settings page](/settings/workspace-management/service-users)
+1. Go to your workspace [service users settings page](/settings/tokens/service-users)
 2. Click **Create service user**
 3. Enter a name for your service user (must be lowercase alphanumeric, can contain hyphens or underscores)
 4. Click **Create**
@@ -81,7 +81,7 @@ Deleting a Service User will immediately revoke the credentials associated with 
 
 To remove a service user in the Dashboard:
 
-1. Go to the [service users settings page](/settings/workspace-management/service-users)
+1. Go to the [service users settings page](/settings/tokens/service-users)
 2. Find the service user in the table
 3. Open the row's **⋯** menu and click **Delete service user**
 

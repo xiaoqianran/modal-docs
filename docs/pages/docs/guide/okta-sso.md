@@ -30,7 +30,7 @@ until you have.
 Enabling "Require SSO" signs out all members, and only members who sign in
 through Okta can then access the Workspace. Existing API tokens keep working
 until you revoke them on the
-[Member API tokens](/settings/tokens/member-tokens) page.
+[Member tokens](/settings/tokens/member-tokens) page.
 
 ### Configuration steps
 

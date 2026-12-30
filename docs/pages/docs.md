@@ -135,6 +135,7 @@ The docs are organized into three main sections:
   - [Role-Based Access Control (RBAC)](https://modal.com/docs/guide/rbac.md)
   - [Workspace Roles](https://modal.com/docs/guide/workspace-roles.md)
   - [Billing](https://modal.com/docs/guide/billing.md)
+  - [Troubleshooting card verification](https://modal.com/docs/guide/card-verification.md)
   - [Network egress billing](https://modal.com/docs/guide/network-egress-billing.md)
   - [Budgets](https://modal.com/docs/guide/budgets.md)
   - [Your Account](https://modal.com/docs/guide/account.md)

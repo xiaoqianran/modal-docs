@@ -54,11 +54,11 @@ We'll use the 26BA4B variant, [`google/gemma-4-26B-A4B-it`](https://huggingface.
 This variant is trained with reasoning capabilities, which allow it to
 enhance the quality of its generated responses.
 It has `26B`illion parameters, of which `4B`illion are `A`ctive
-in processing of each token.
+in the processing of each token.
 
 You can swap this model out for another by changing the strings below,
 though you might also need to adjust some of the server configuration as well.
-A single H200 GPU has enough VRAM to store this 26,000,000,000 parameter model
+A single H200 GPU has enough VRAM to store this 26,000,000,000-parameter model
 along with a large KV cache.
 
 ```python

@@ -40,8 +40,8 @@ As a stand-in for an external authenticated API, we deploy a small Web
 Function that checks the `Authorization` header against a value stored in a
 Modal [Secret](https://modal.com/docs/guide/secrets).
 
-Note that this is not a tutorial on web security. This is not a production
-grade authorization scheme, please don't treat it as such.
+Note that this is not a tutorial on web security. This is not a
+production-grade authorization scheme, please don't treat it as such.
 
 ```python
 SECRET_NAME = "example-outbound-policy-api-key"

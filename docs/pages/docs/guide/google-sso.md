@@ -32,7 +32,7 @@ Sign in to Modal through Google Workspace first. Modal won't let you enable
 Enabling "Require SSO" signs out all members, and only members who sign in
 through Google Workspace can then access the Workspace. Existing API tokens keep
 working until you revoke them on the
-[Member API tokens](/settings/tokens/member-tokens) page.
+[Member tokens](/settings/tokens/member-tokens) page.
 
 ### Configuration steps
 

@@ -95,7 +95,7 @@ SSO" until you have.
 Enabling "Require SSO" signs out all members, and only members who sign in
 through your IdP can then access the Workspace. Existing API tokens keep working
 until you revoke them on the
-[Member API tokens](/settings/tokens/member-tokens) page.
+[Member tokens](/settings/tokens/member-tokens) page.
 
 ## Login URL
 

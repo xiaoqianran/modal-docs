@@ -14,8 +14,8 @@ app = modal.App("example-web-job-queue-wrapper")
 
 ```
 
-Next, we'll create a dummy backend service, in reality you may plug an a LLM or Diffusion model here.
-We'll add artificial delays to simulate a cold boot and a long-running tasks.
+Next, we'll create a dummy backend service. In reality, you may plug in an LLM or diffusion model here.
+We'll add artificial delays to simulate a cold boot and a long-running task.
 
 ```python
 @app.cls()
@@ -40,7 +40,7 @@ Then, we can define a Web Function that will submit a request to the backend ser
 as well as other API routes for polling or retrieving results.
 
 To submit jobs asynchronously, we can use ['spawn'](https://modal.com/docs/reference/modal.Function#spawn),
-which return a [`FunctionCall`](https://modal.com/docs/reference/modal.FunctionCall) object that represents
+which returns a [`FunctionCall`](https://modal.com/docs/reference/modal.FunctionCall) object that represents
 the submitted job.
 
 Then we can poll for the job's status by calling

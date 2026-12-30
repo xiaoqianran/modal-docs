@@ -80,7 +80,7 @@ We'll be downloading our data from the [Roboflow](https://roboflow.com/) compute
 
 You're also free to bring your own dataset with a config in YOLOv10-compatible yaml format.
 
-We'll be training on the medium size model, but you're free to experiment with [other model sizes](https://docs.ultralytics.com/models/yolov10/#model-variants).
+We'll be training on the medium-size model, but you're free to experiment with [other model sizes](https://docs.ultralytics.com/models/yolov10/#model-variants).
 
 ```python
 @dataclass

@@ -53,7 +53,7 @@ server_image = modal.Image.debian_slim(python_version="3.11").uv_pip_install(
 ```
 
 Here we define the image that will be used to run the server that runs in the
-Sandbox. In this simple example, we just run the built in Python HTTP server that
+Sandbox. In this simple example, we just run the built-in Python HTTP server that
 returns a directory listing.
 
 ```python

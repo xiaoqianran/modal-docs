@@ -1,6 +1,6 @@
 # Train an SLM from scratch with early-stopping grid search over hyperparameters
 
-![Split-Panel Image. Left: AI generated picture of Shakespeare. Right: SLM generated text](./shakespeare.jpg)
+![Split-Panel Image. Left: AI-generated picture of Shakespeare. Right: SLM-generated text](./shakespeare.jpg)
 
 When you want a language model that performs well on your task, there are three options,
 ordered by the degree of customization:
@@ -604,7 +604,7 @@ or on your [Modal app dashboard](https://modal.com/apps) for this app.
 
 The Gradio UI will look something like this:
 
-![Image of Gradio Web App. Top shows model selection dropdown. Left side shows input prompt textbox. Right side shows SLM generated output. Bottom has button for starting generation process](./gradio.png)
+![Image of Gradio Web App. Top shows model selection dropdown. Left side shows input prompt textbox. Right side shows SLM-generated output. Bottom has button for starting generation process](./gradio.png)
 
 ```python
 @app.function(

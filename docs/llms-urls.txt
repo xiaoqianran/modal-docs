@@ -94,6 +94,7 @@ https://modal.com/docs/guide/audit-logs.md
 https://modal.com/docs/guide/batch-processing.md
 https://modal.com/docs/guide/billing.md
 https://modal.com/docs/guide/budgets.md
+https://modal.com/docs/guide/card-verification.md
 https://modal.com/docs/guide/cloud-bucket-mounts.md
 https://modal.com/docs/guide/cold-start.md
 https://modal.com/docs/guide/concurrent-inputs.md

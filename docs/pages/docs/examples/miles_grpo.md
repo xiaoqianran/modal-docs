@@ -110,7 +110,7 @@ solves the issue, or 0 otherwise. You can find the grading code in
 ## Create a LoRA training client
 
 Pass the Hugging Face model name as `base_model` to let the server select its recipe.
-Each job gets its own rank-32 adapter and optimizer state but share the same multi-LoRA trainer node.
+Each job gets its own rank-32 adapter and optimizer state but shares the same multi-LoRA trainer node.
 
 ```python
 def create_training_client(service, base_model, checkpoint=None):
@@ -185,7 +185,7 @@ completed_groups.put(
 
 ### Trainer policy update
 
-The trainer pulls groups from the `completed_groups` queue. We use DAPO-style filtering (only keep groups with mixed rewards), and one-step off policy lag (drop groups more than one publication behind the current policy).
+The trainer pulls groups from the `completed_groups` queue. We use DAPO-style filtering (only keep groups with mixed rewards), and one-step off-policy lag (drop groups more than one publication behind the current policy).
 
 ```python
 chosen = []
