@@ -6,7 +6,7 @@ Modal 使您可以轻松地在 [GPU](/gpu-glossary/readme) 上运行代码。
 
 使用 GPU 需要存档有效的付款方式。
 
-[函数](/docs/guide/functions) 和 [沙箱](/docs/guide/sandboxes) 接受
+[函数](/docs/guide/functions) 和 [沙盒](/docs/guide/sandboxes) 接受
 相同的 GPU 选项。本页上的示例使用函数。对于沙盒
 示例，请参阅 [GPU 沙箱](/docs/guide/sandbox-resources#gpu-sandboxes)。
 
@@ -108,19 +108,19 @@ def run_deepseek():
     ...
 ```
 
-查看[此示例](/docs/examples/llm_inference)，了解如何使用 B200 最大限度地发挥 LLaMA 3.1-8B 的 vLLM 服务性能。
+了解如何在单个 B200 上[部署 LLM 推理服务器](/docs/examples/llm_inference)。
 
 在选择这款强大的 GPU 之前，请确保您了解瓶颈在哪里
 都在你的计算中。例如，运行小批量的语言模型
 （例如一次一个提示）会导致[内存瓶颈，而不是算术瓶颈](https://kipp.ly/transformer-inference-arithmetic/)。
 由于近年来算术吞吐量的增长速度快于内存吞吐量
-硬件世代，受内存限制的 GPU 作业的加速并不那么极端，
+硬件世代，受内存限制的 GPU 作业的加速并不那么极端
 可能不值得额外的费用。
 
 ### 选择升级到 B300
 
 使用 `gpu="B200+"` 允许 Modal 在 B200 或 B300 GPU 上运行请求。
-无论使用哪种 GPU，B200+ 的计费方式都是 B200。仅使用此选项
+无论使用哪种 GPU，B200+ 都按 B200 进行计费。仅使用此选项
 如果您的代码与这两种类型的 GPU 兼容。 B300需要CUDA版本
 13.1+。使用此功能可以自动访问更大的容量池。
 

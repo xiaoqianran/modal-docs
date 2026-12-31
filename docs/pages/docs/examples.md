@@ -7,13 +7,13 @@ Curated Modal examples by category. The interactive version of this page lives a
 - [Getting started with LLM inference](https://modal.com/docs/examples/llm_inference_quickstart.md): Run open-weight models with OpenAI-compatible Model APIs and pay only for the tokens you use
 - [Scale LLM inference on dedicated GPUs](https://modal.com/docs/examples/llm_endpoint.md): Deploy open-weight models with optimized serving out of the box and scale with demand
 - [Build a computer-use agent with a Linux desktop](https://modal.com/docs/examples/computer_use_linux_desktop.md): Use a multimodal model to control a Linux desktop in a Sandbox
+- [Deploy your own LLM inference server](https://modal.com/docs/examples/llm_inference.md): Serve an OpenAI-compatible model with SGLang and measure streaming latency
 - [Deploy vibe coding at scale](https://modal.com/docs/examples/modal-vibe.md): Build an AI coding platform for thousands of users
 - [Design protein binders with ESMFold2](https://modal.com/docs/examples/esmfold2_binder_design.md): Propose and evaluate thousands of binders in parallel
 - [Stream audio transcriptions with Parakeet](https://modal.com/docs/examples/streaming_parakeet.md): Turn live audio into text with a streaming speech-to-text model
 - [Edit images with Flux Kontext](https://modal.com/docs/examples/image_to_image.md): Transform images with SotA diffusion models
 - [Fold proteins with Boltz-2](https://modal.com/docs/examples/boltz_predict.md): Predict molecular structures and binding affinities from sequences with SotA open source models
 - [Serverless WebRTC](https://modal.com/docs/examples/webrtc_yolo.md): Stream YOLO detections on webcam footage in real time
-- [Low latency SGLang](https://modal.com/docs/examples/sglang_low_latency.md): Run interactive language model applications
 - [Transcribe speech with Kyutai STT](https://modal.com/docs/examples/streaming_kyutai_stt.md): Stream transcripts at the speed of speech
 - [Star in custom music videos](https://modal.com/docs/examples/music-video-gen.md): Fine-tune a Wan2.1 video model on your face and run it in parallel
 - [Make music](https://modal.com/docs/examples/generate_music.md): Turn prompts into music with ACE-Step
@@ -46,9 +46,7 @@ Curated Modal examples by category. The interactive version of this page lives a
 
 - [Getting started with LLM inference](https://modal.com/docs/examples/llm_inference_quickstart.md): Run open-weight models with OpenAI-compatible Model APIs and pay only for the tokens you use
 - [Scale LLM inference on dedicated GPUs](https://modal.com/docs/examples/llm_endpoint.md): Deploy open-weight models with optimized serving out of the box and scale with demand
-- [Deploy LLM inference](https://modal.com/docs/examples/llm_inference.md): Run large language models with a drop-in replacement for the OpenAI API
-- [Optimize tokens per second](https://modal.com/docs/examples/vllm_throughput.md): Maximize throughput in batch LLM processing
-- [Low latency SGLang](https://modal.com/docs/examples/sglang_low_latency.md): Run interactive language model applications
+- [Deploy your own LLM inference server](https://modal.com/docs/examples/llm_inference.md): Serve an OpenAI-compatible model with SGLang and measure streaming latency
 - [Paint flowers with code](https://modal.com/docs/examples/paint_flowers.md): Train a model using RL to paint watercolour flowers with code
 - [Train coding agents](https://modal.com/docs/examples/swe_gym.md): Train a coding agent on SWE-Gym with Spindle, Modal's Tinker-compatible API
 - [Make LLMs better at math](https://modal.com/docs/examples/miles_grpo.md): Train Qwen3-4B on DAPO-math-17k with Miles and GRPO on two 8×H100 nodes
@@ -57,7 +55,6 @@ Curated Modal examples by category. The interactive version of this page lives a
 
 ## Batch processing
 
-- [Optimize tokens per second](https://modal.com/docs/examples/vllm_throughput.md): Maximize throughput in batch LLM processing
 - [Wrap a web function in a job queue](https://modal.com/docs/examples/web_job_queue_wrapper.md): Serve asynchronous tasks from a web app using Modal as an infinitely scalable job queue
 - [Publish interactive datasets with Datasette](https://modal.com/docs/examples/cron_datasette.md): Use Datasette to serve dataset exploration UIs on Modal
 - [Build your own data warehouse](https://modal.com/docs/examples/dbt_duckdb.md): Use DuckDB and dbt from Modal to build a simple OLAP system

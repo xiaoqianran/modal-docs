@@ -4,10 +4,10 @@
 
 Modal 是一个 AI 基础设施平台，可让您：
 
-* 使用开放权重或自定义模型，以亚秒级冷启动运行低延迟[推理](/docs/examples/llm_inference)
+* 使用模型 API 运行 [LLM 推理](/docs/examples/llm_inference_quickstart)
 * 横向扩展[批处理作业](/docs/guide/batch-processing) 以大规模并行运行
 * [训练或微调](/docs/guide/training-quickstart) 在最新 GPU 上开放权重或自定义模型
-* 启动数千个隔离且安全的[沙箱](/docs/guide/sandboxes) 来执行人工智能生成的代码
+* 启动数千个隔离且安全的[沙箱](/docs/guide/sandboxes)来执行人工智能生成的代码
 
 您可以获得[完整的无服务器执行和定价](/pricing)，因为我们托管所有内容并按秒使用收费。
 
@@ -74,7 +74,8 @@ Python 是构建 Modal 应用程序和实现 Modal 函数的主要语言，但�
 
 当您准备好接受更奇特的东西时，请探索我们的[完整示例库](/docs/examples)，例如：
 
-* [运行您自己的 LLM 推理](/docs/examples/llm_inference)
+* [在具有端点的专用 GPU 上运行 LLM 推理](/docs/examples/llm_endpoint)
+* [部署自己的LLM推理服务器](/docs/examples/llm_inference)
 * [使用 Kyutai STT 实时转录语音](/docs/examples/streaming_kyutai_stt)
 * [微调模型以绘制花朵](/docs/examples/paint_flowers)
 * [在模态沙箱中运行 Claude 代码](/docs/examples/sandbox_agent)

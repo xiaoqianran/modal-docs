@@ -31,7 +31,7 @@ Microsoft Entra SSO 在<a href="/pricing">团队和企业计划</a>上可用。�
 启用“需要 SSO”注销所有成员，并且仅注销登录的成员
 然后可以通过 Microsoft Entra 访问 Workspace。现有 API 令牌保留
 一直工作，直到您撤销它们为止
-[会员 API 令牌](/settings/tokens/member-tokens) 页面。
+[会员令牌](/settings/tokens/member-tokens) 页面。
 
 ### 配置步骤
 #### 步骤 1：将 Modal 应用添加到 Microsoft Entra 应用程序
@@ -57,7 +57,7 @@ Microsoft Entra SSO 在<a href="/pricing">团队和企业计划</a>上可用。�
 |标识符（实体 ID）| `https://www.modal.com` |
 |回复 URL（断言消费者 URL）| `https://modal.com/api/okta/saml/sso/<workspace>` |
 |登录网址 | `https://modal.com/login/sso?workspace=<workspace>` |
-|继电器状态|留空|
+|继电器状态 |留空|
 保存配置。登录 URL 为用户提供 SP 发起的登录路径
 对于配置的工作区。
 
@@ -68,7 +68,7 @@ Microsoft Entra SSO 在<a href="/pricing">团队和企业计划</a>上可用。�
 它的“命名空间”为空。
 
 |名称 |价值|
-| ---------| -------------- |
+| --------- | -------------- |
 |电子邮件 |用户邮箱 |
 |名字 |用户名 |
 |姓氏 |用户.姓 |

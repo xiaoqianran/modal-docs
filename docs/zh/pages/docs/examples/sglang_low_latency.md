@@ -68,10 +68,10 @@ GPU = f"{GPU_TYPE}:{N_GPUS}"
 
 ```
 
-### 加载和缓存模型权重
+### 加载并缓存模型权重
 
 我们将服务【阿里巴巴Qwen 3.6 LLM】(https://qwen.ai/blog?id=qwen3.6)。
-为了降低延迟，我们选择具有 3B 个主动参数的 35B 专家混合模型采用较低精度浮点格式 (FP8)。
+为了降低延迟，我们选择具有 3B 个活动参数的 35B 专家混合模型采用较低精度浮点格式 (FP8)。
 专家稀疏性和较低精度减少了需要加载的数据量
 [从GPU RAM到SM SRAM](https://modal.com/gpu-glossary/perf/memory-bandwidth)
 在每次前传中。
@@ -277,7 +277,7 @@ speculative_env = {
 作为定义模态服务器的一部分。
 
 在这里，我们假设用户主要位于美洲北半部
-并选择为他们服务的`us`云区域。
+并选择`us`云区域为其提供服务。
 这最多会导致几十毫秒的往返时间。
 
 ```python
@@ -285,7 +285,7 @@ REGION = "us"
 
 ```
 
-与 LLM 多轮交互的延迟为
+与 LLM 进行多轮交互的延迟为
 当之前的交互回合在 KV 缓存中时，会大幅削减。
 KV缓存存储在[GPU RAM](https://modal.com/gpu-glossary/device-hardware/gpu-ram)中，
 因此它们不会在副本之间共享。
@@ -313,7 +313,8 @@ MIN_CONTAINERS = 0  # set to 1 to ensure one replica is always ready
 
 最后，我们需要决定如何扩大和缩小副本
 响应负载。如果没有自动缩放，用户的请求将排队
-当服务器过载时。即使除了排队之外，还有回复超过一定的最小数量后，每个用户通常会变慢
+当服务器过载时。即使除了排队之外，还有回复
+超过一定的最小数量后，每个用户通常会变慢
 并发请求。
 
 因此，我们为在单个容器上运行的输入数量设置了目标
@@ -335,17 +336,14 @@ TARGET_INPUTS = 10
 运行我们的服务器。
 
 关键的装饰器是：
-
 * [`@app.server`](https://modal.com/docs/guide/lifecycle-functions) 定义我们服务的核心。
-我们附加图像、请求 GPU、附加缓存卷、指定区域并配置自动缩放。
+  我们附加图像、请求 GPU、附加缓存卷、指定区域并配置自动缩放。
   这个装饰器还将我们的 python 代码转换为 HTTP 服务器（即在所有容器前面使用带有 URL 的代理）。
   包装的代码最终需要在提供的 `port` 上侦听 HTTP 连接。
   详情请参阅[参考文档](https://modal.com/docs/reference/modal.App#server)。
 
 * [`@modal.enter` 和 `@modal.exit`](https://modal.com/docs/guide/lifecycle-functions) 表示
-  启动和关闭服务器时应运行该类的哪些方法。
-
-一旦 `modal.enter` 方法退出，Modal 就会考虑一个新的副本准备好接收输入
+  启动和关闭服务器时应运行该类的哪些方法。一旦 `modal.enter` 方法退出，Modal 就会考虑一个新的副本准备好接收输入
 并且容器接受连接。
 为了确保我们在标记为准备好输入之前实际完成服务器的设置，
 我们定义一个辅助函数来检查服务器是否完成设置并
@@ -536,11 +534,11 @@ async def test(test_timeout=10 * MINUTES, prompt=None, twice=True):
 副本时可能发生的两种类型的错误
 正在启动——客户端超时，服务器响应 5XX。
 Modal 返回 [503 服务不可用状态](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
-当模态服务器没有活动副本时。
+当模态服务器没有实时副本时。
 
 我们在每个请求中包含一个标头——
 `Modal-Routing-Affinity-Key`。
-这是模态服务器的客户端使用的标头
+该标头由模态服务器的客户端使用
 确定哪些请求应路由到同一个容器
 （注意事项如下所述）。
 
@@ -555,7 +553,6 @@ Modal 返回 [503 服务不可用状态](https://developer.mozilla.org/en-US/doc
 重新平衡会话，使负载大致均匀分布，
 很像[RAID重新平衡](https://cordero.me/understanding-raid-rebalance-ensuring-optimal-performance-and-data-protection/)。
 这确保没有容器最终成为处理过多客户端请求的“热点”。
-
 ```python
 async def probe(url, messages=None, timeout=5 * MINUTES):
     if messages is None:

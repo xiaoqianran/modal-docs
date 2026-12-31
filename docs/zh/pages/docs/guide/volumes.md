@@ -107,7 +107,7 @@ sb = modal.Sandbox.create(
     volumes={"/user_data": volume.with_mount_options(sub_path="/users/user_123")},
     app=app,
 )
-# /user_data inside of the contianer is now referencing /users/user_123 in the Volume
+# /user_data inside of the container is now referencing /users/user_123 in the Volume
 sb.exec("ls", "/user_data").wait()
 ```
 
@@ -384,7 +384,7 @@ def finetune():
 
 ### 音量繁忙错误
 
-仅当卷上没有打开的文件时，您才能重新加载卷。如果你有
+仅当卷上没有打开的文件时才能重新加载卷。如果你有
 打开卷上的文件 [`.reload()`](/docs/sdk/py/latest/Volume#reload)
 操作将失败并显示“卷忙”。下面是一个简单的例子来说明如何
 可能会出现“卷忙”错误：
@@ -400,7 +400,7 @@ def reload_with_open_files():
 ```
 
 ### 无法找到有关卷错误的文件
-访问卷中的文件时，不要忘记在卷的位置前面加上
+访问卷中的文件时，不要忘记在前面添加卷的位置
 安装在容器中。
 
 在下面的示例中，卷已安装在`/data`，“hello”是
@@ -438,7 +438,7 @@ def run():
 
 Volumes v2 的行为通常与 Volumes v1 一样，并且大多数现有 API
 您习惯的 CLI 命令在版本之间的工作方式相同。
-由于文件系统实现完全不同，所以会有
+因为文件系统实现完全不同，所以会有
 一些与 v1 不同的重要性能特征
 卷。以下概述了您应该注意的主要差异。
 

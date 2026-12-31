@@ -14,10 +14,10 @@
 
 ### 使用仪表板
 
-您将需要**管理自己的服务用户**权限才能创建服务用户。 **成员**、**经理**和**所有者** [工作空间角色](/docs/guide/workspace-roles) 包括它。
+您将需要**管理自己的服务用户**权限才能创建服务用户。 **成员**、**经理**和**所有者** [工作区角色](/docs/guide/workspace-roles) 包括它。
 要在仪表板中创建服务用户：
 
-1. 进入您的工作空间[服务用户设置页面](/settings/workspace-management/service-users)
+1. 转到您的工作区[服务用户设置页面](/settings/tokens/service-users)
 2. 单击**创建服务用户**
 3. 输入服务用户的名称（必须是小写字母数字，可以包含连字符或下划线）
 4. 单击“**创建**”
@@ -73,13 +73,13 @@ export MODAL_TOKEN_SECRET=your-token-secret
 
 ```bash
 modal deploy your_app.py
-```
+```## 删除服务用户
 
-## 删除服务用户删除服务用户将立即撤销与该服务用户关联的凭据。这意味着任何使用这些凭据的程序将无法再使用 Modal 进行身份验证。删除是不可逆的。
+删除服务用户将立即撤销与该服务用户关联的凭据。这意味着任何使用这些凭据的程序将无法再使用 Modal 进行身份验证。删除是不可逆的。
 
 要在仪表板中删除服务用户：
 
-1. 进入【服务用户设置页面】(/settings/workspace-management/service-users)
+1. 进入【服务用户设置页面】(/settings/tokens/service-users)
 2.找到表中的服务用户
 3. 打开该行的**⋯**菜单，然后单击**删除服务用户**
 

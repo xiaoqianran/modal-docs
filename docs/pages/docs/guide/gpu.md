@@ -107,7 +107,7 @@ def run_deepseek():
     ...
 ```
 
-Check out [this example](/docs/examples/llm_inference) to see how you can use B200s to max out vLLM serving performance for LLaMA 3.1-8B.
+See how to [deploy an LLM inference server](/docs/examples/llm_inference) on a single B200.
 
 Before you jump for this powerful GPU, make sure you understand where the bottlenecks
 are in your computations. For example, running language models with small batch sizes

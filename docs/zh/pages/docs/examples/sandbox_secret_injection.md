@@ -1,10 +1,10 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 使用出站策略将机密注入沙盒 HTTPS 请求
+# Inject secrets into Sandbox HTTPS requests with an Outbound Policy
 
 [沙箱](https://modal.com/docs/guide/sandboxes)常用于代理
-它将运行不受信任的代码。沙盒提供了很好的安全边界
-包含不受信任的代码，但代理可能需要访问某些外部
+which will run untrusted code. The Sandbox provides a great security boundary
+to contain the untrusted code, but an agent may need to access some external
 通过网络调用 API 来完成有用的工作。如果 API 需要 API 令牌
 对于授权，我们可能不愿意将其交给运行在
 沙箱，因为它可能决定将其渗透并将其发送给某人
@@ -12,8 +12,8 @@
 
 【出境政策】(https://modal.com/docs/guide/outbound-policies)
 通过 HTTPS 路由解决了这个问题
-[注入标头](https://modal.com/docs/guide/sandbox-secret-injection) 到
-出站 HTTPS 请求在沙箱*外部*。这个秘密永远不会出现在
+[injects headers](https://modal.com/docs/guide/sandbox-secret-injection) into
+outbound HTTPS requests *outside* the Sandbox. The secret never appears in the
 沙盒环境，但我们仍然可以对我们的 API 进行授权调用。
 
 此示例代表部署了模拟天气 API 的外部 API
@@ -36,13 +36,13 @@ MINUTES = 60  # seconds
 
 ```
 
-## 部署模拟认证 API
+## Deploy a mock authenticated API
 
 作为外部经过身份验证的 API 的替代品，我们部署了一个小型 Web
 根据存储在 a 中的值检查 `Authorization` 标头的函数
-模态[秘密](https://modal.com/docs/guide/secrets)。
-请注意，这不是有关网络安全的教程。这不是一个生产
-等级授权方案，请不要这样对待。
+Modal [Secret](https://modal.com/docs/guide/secrets).
+请注意，这不是有关网络安全的教程。这不是一个
+生产级授权方案，请不要这样对待。
 
 ```python
 SECRET_NAME = "example-outbound-policy-api-key"

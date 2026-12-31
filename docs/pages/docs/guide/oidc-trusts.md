@@ -3,8 +3,7 @@
 <Callout variant="beta" />
 
 <Callout variant="gated-feature">
-Workspace Owners and Managers can create OIDC trusts if their Workspace is
-on a <a href="/pricing">Team or Enterprise plan</a>.
+Creating your first OIDC trust requires a <a href="/pricing">Team or Enterprise plan</a>.
 </Callout>
 
 OIDC trusts let a workload running outside of Modal, such as a CI job, a
@@ -45,16 +44,18 @@ To create a trust in the Dashboard:
 4. Submit the form and copy the trust ID, which starts with `ot-`. The trust ID
    is not a secret.
 
-| Field              | Description                                                                                                     |
-| ------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Name               | A label for the trust, unique within the Workspace.                                                             |
-| Issuer URL         | Must match the token's `iss` claim exactly. It must be an `https` URL with no trailing slash.                   |
-| Audience           | Must match the token's `aud` claim. Use a value specific to Modal rather than your platform's default audience. |
-| Claim conditions   | Between 1 and 16 claims that the token must match exactly, such as `repository` = `acme/deploy`.                |
-| Service user       | The Service User that the workload acts as. Select an existing one or create a new one.                         |
-| Max session length | The lifetime of the access token. The default is 1 hour and the maximum is 12 hours.                            |
+| Field              | Description                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Name               | A label for the trust, unique within the Workspace.                                                                |
+| Issuer URL         | Must match the token's `iss` claim exactly. It must be an `https` URL with no trailing slash.                      |
+| Audience           | Must match the token's `aud` claim. Use a value specific to Modal rather than your platform's default audience.    |
+| Claim conditions   | Between 1 and 16 claims that the token must match exactly, such as `repository` = `acme/deploy`.                   |
+| Service user       | The Service User that the workload acts as. Select an eligible existing one, or create one if you have permission. |
+| Max session length | The lifetime of the access token. The default is 1 hour and the maximum is 12 hours.                               |
 
-Only Workspace Owners and Workspace Managers can create trusts.
+Workspace Owners, Managers, and members with the **Manage OIDC trusts**
+(`oidc_trust_manage`) [Workspace permission](/docs/guide/workspace-roles)
+can create and manage trusts.
 
 ## Get an identity token
 

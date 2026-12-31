@@ -16,7 +16,7 @@ app = modal.App("example-web-job-queue-wrapper")
 
 ```
 
-接下来，我们将创建一个虚拟后端服务，实际上您可以在此处插入 LLM 或 Diffusion 模型。
+接下来，我们将创建一个虚拟后端服务。实际上，您可以在此处插入法学硕士或扩散模型。
 我们将添加人为延迟来模拟冷启动和长时间运行的任务。
 
 ```python
@@ -42,7 +42,7 @@ class BackendService:
 以及用于轮询或检索结果的其他 API 路由。
 
 要异步提交作业，我们可以使用 ['spawn'](https://modal.com/docs/reference/modal.Function#spawn)，
-返回一个 [`FunctionCall`](https://modal.com/docs/reference/modal.FunctionCall) 对象，表示
+它返回一个 [`FunctionCall`](https://modal.com/docs/reference/modal.FunctionCall) 对象，表示
 提交的作业。
 
 然后我们可以通过调用轮询作业的状态

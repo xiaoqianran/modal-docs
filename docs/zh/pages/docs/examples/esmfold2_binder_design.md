@@ -18,11 +18,11 @@
 3. 在序列空间中采取提高分数的步骤。
 4. 重复。
 
-在此示例中，我们将演示如何在 Modal 上实现此过程
+在这个例子中，我们将演示如何在 Modal 上实现这个过程
 使用 [ESMFold2 和 ESMC](https://biohub.ai/esm/protein/about)，最先进的模型
 在[Biohub](https://biohub.ai/)开发，可以预测生物分子复合物的结构。
 看看他们的[技术报告](https://modal-cdn.com/esmfold2_tech_report.pdf)
-了解模型是如何开发并用于设计和实验验证针对治疗相关靶标的粘合剂。
+了解如何开发模型并用于设计和实验验证针对治疗相关靶点的粘合剂。
 
 我们将从构建一个设计单个活页夹的模态函数开始；然后只用
 再写几行代码，我们将编写一个协调器函数
@@ -84,7 +84,7 @@ image = (
 ## 在模态体积上缓存权重和持久结果
 
 ESMFold2 基于 6B 参数 ESMC 编码器构建；与四个人一起
-用于最终评分的批评模型，模型权重约为 50 GB。
+用于最终评分的批评家模型，模型权重约为 50 GB。
 我们将它们缓存在[模态卷](https://modal.com/docs/guide/volumes)
 与重新下载相比，它在冷启动时提供更好的性能
 每次都来自《拥抱的脸》。
@@ -193,7 +193,7 @@ def run_sweep(
     use_scaling_critics: bool = False,
     save_filename: str = "selection.parquet",
 ) -> bytes:
-    """Fan a grid sweep across GPUs, gather results, select top designs, ave results + return parquet."""
+    """Fan a grid sweep across GPUs, gather results, select top designs, save results + return parquet."""
     import io
 
     from .binder_design.sweep import expand_sweep, select_designs

@@ -6,7 +6,7 @@ App.
 
 ## Passing function arguments
 
-The simplest and most straight-forward way is to read the data from your local
+The simplest and most straightforward way is to read the data from your local
 script and pass the data to the outermost Modal Function call:
 
 ```python

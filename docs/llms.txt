@@ -177,9 +177,7 @@ The docs are organized into three main sections:
 - Large language models (LLMs)
   - [Get started with LLM inference](https://modal.com/docs/examples/llm_inference_quickstart.md)
   - [Run LLM inference with Endpoints](https://modal.com/docs/examples/llm_endpoint.md)
-  - [Deploy an OpenAI-compatible LLM service with vLLM](https://modal.com/docs/examples/llm_inference.md)
-  - [Maximize tokens per second in batch processing with vLLM](https://modal.com/docs/examples/vllm_throughput.md)
-  - [Serve an ultra-low-latency chatbot with SGLang](https://modal.com/docs/examples/sglang_low_latency.md)
+  - [Deploy your own LLM inference server](https://modal.com/docs/examples/llm_inference.md)
   - [Deploy a stateless MCP with FastMCP](https://modal.com/docs/examples/mcp_server_stateless.md)
 - Images, video, & 3D
   - [Edit images with Flux Kontext](https://modal.com/docs/examples/image_to_image.md)

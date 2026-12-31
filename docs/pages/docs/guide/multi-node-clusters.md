@@ -105,7 +105,7 @@ For more on what you can do with inter-container networking, see the [cluster ne
 ## RDMA
 
 <Callout variant="gated-feature">
-RDMA access is available by request. To request RDMA for your Workspace, contact your Modal representative or email <a href="mailto:support@modal.com">support@modal.com</a>.
+RDMA is available to <a href="/pricing">Enterprise</a> Workspaces by request. To request RDMA for your Workspace, contact your Modal representative or email <a href="mailto:support@modal.com">support@modal.com</a>.
 </Callout>
 
 For even higher inter-node bandwidth, you can enable RDMA. The exact bandwidth depends on GPU type: B300 clusters have 6,400 Gbps networking, while other GPU types have 3,200 Gbps.

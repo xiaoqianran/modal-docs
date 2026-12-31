@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-30T13:58:51.682Z",
+  "fetchedAt": "2026-12-31T14:14:11.466Z",
   "llmsUrl": "https://modal.com/llms.txt",
-  "totalUrls": 417,
-  "ok": 417,
+  "totalUrls": 415,
+  "ok": 415,
   "failed": 0,
   "pages": [
     {
@@ -18,7 +18,7 @@
       "source": "https://modal.com/docs",
       "finalUrl": "https://modal.com/docs.md",
       "path": "docs.md",
-      "bytes": 33923,
+      "bytes": 33687,
       "stub": false
     },
     {
@@ -230,19 +230,19 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
-      "finalUrl": "https://modal.com/docs/examples.md",
-      "path": "docs/examples.md",
-      "bytes": 9630,
-      "stub": false
-    },
-    {
       "url": "https://modal.com/docs/examples",
       "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
-      "bytes": 9630,
+      "bytes": 9314,
+      "stub": false
+    },
+    {
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
+      "finalUrl": "https://modal.com/docs/examples.md",
+      "path": "docs/examples.md",
+      "bytes": 9314,
       "stub": false
     },
     {
@@ -512,9 +512,9 @@
     {
       "url": "https://modal.com/docs/examples/llm_inference.md",
       "source": "https://modal.com/docs/examples/llm_inference.md",
-      "finalUrl": "https://modal.com/docs/examples/vllm_inference.md",
+      "finalUrl": "https://modal.com/docs/examples/llm_inference.md",
       "path": "docs/examples/llm_inference.md",
-      "bytes": 13234,
+      "bytes": 9734,
       "stub": false
     },
     {
@@ -646,14 +646,6 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples/sglang_low_latency.md",
-      "source": "https://modal.com/docs/examples/sglang_low_latency.md",
-      "finalUrl": "https://modal.com/docs/examples/sglang_low_latency.md",
-      "path": "docs/examples/sglang_low_latency.md",
-      "bytes": 23980,
-      "stub": false
-    },
-    {
       "url": "https://modal.com/docs/examples/streaming_kyutai_stt.md",
       "source": "https://modal.com/docs/examples/streaming_kyutai_stt.md",
       "finalUrl": "https://modal.com/docs/examples/streaming_kyutai_stt.md",
@@ -686,14 +678,6 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples/vllm_throughput.md",
-      "source": "https://modal.com/docs/examples/vllm_throughput.md",
-      "finalUrl": "https://modal.com/docs/examples/vllm_throughput.md",
-      "path": "docs/examples/vllm_throughput.md",
-      "bytes": 23540,
-      "stub": false
-    },
-    {
       "url": "https://modal.com/docs/examples/web_job_queue_wrapper.md",
       "source": "https://modal.com/docs/examples/web_job_queue_wrapper.md",
       "finalUrl": "https://modal.com/docs/examples/web_job_queue_wrapper.md",
@@ -714,7 +698,7 @@
       "source": "https://modal.com/docs/guide",
       "finalUrl": "https://modal.com/docs/guide.md",
       "path": "docs/guide.md",
-      "bytes": 3862,
+      "bytes": 3913,
       "stub": false
     },
     {
@@ -746,7 +730,7 @@
       "source": "https://modal.com/docs/guide/audit-logs.md",
       "finalUrl": "https://modal.com/docs/guide/audit-logs.md",
       "path": "docs/guide/audit-logs.md",
-      "bytes": 42604,
+      "bytes": 42971,
       "stub": false
     },
     {
@@ -802,7 +786,7 @@
       "source": "https://modal.com/docs/guide/concurrent-inputs.md",
       "finalUrl": "https://modal.com/docs/guide/concurrent-inputs.md",
       "path": "docs/guide/concurrent-inputs.md",
-      "bytes": 6714,
+      "bytes": 6716,
       "stub": false
     },
     {
@@ -858,7 +842,7 @@
       "source": "https://modal.com/docs/guide/dataset-ingestion.md",
       "finalUrl": "https://modal.com/docs/guide/dataset-ingestion.md",
       "path": "docs/guide/dataset-ingestion.md",
-      "bytes": 4249,
+      "bytes": 4234,
       "stub": false
     },
     {
@@ -1026,7 +1010,7 @@
       "source": "https://modal.com/docs/guide/gpu.md",
       "finalUrl": "https://modal.com/docs/guide/gpu.md",
       "path": "docs/guide/gpu.md",
-      "bytes": 8440,
+      "bytes": 8394,
       "stub": false
     },
     {
@@ -1034,7 +1018,7 @@
       "source": "https://modal.com/docs/guide/high-performance-llm-inference.md",
       "finalUrl": "https://modal.com/docs/guide/high-performance-llm-inference.md",
       "path": "docs/guide/high-performance-llm-inference.md",
-      "bytes": 16759,
+      "bytes": 15974,
       "stub": false
     },
     {
@@ -1050,7 +1034,7 @@
       "source": "https://modal.com/docs/guide/intro.md",
       "finalUrl": "https://modal.com/docs/guide/intro.md",
       "path": "docs/guide/intro.md",
-      "bytes": 3862,
+      "bytes": 3913,
       "stub": false
     },
     {
@@ -1082,7 +1066,7 @@
       "source": "https://modal.com/docs/guide/local-data.md",
       "finalUrl": "https://modal.com/docs/guide/local-data.md",
       "path": "docs/guide/local-data.md",
-      "bytes": 1130,
+      "bytes": 1129,
       "stub": false
     },
     {
@@ -1098,7 +1082,7 @@
       "source": "https://modal.com/docs/guide/log-search-syntax.md",
       "finalUrl": "https://modal.com/docs/guide/log-search-syntax.md",
       "path": "docs/guide/log-search-syntax.md",
-      "bytes": 4308,
+      "bytes": 4540,
       "stub": false
     },
     {
@@ -1114,7 +1098,7 @@
       "source": "https://modal.com/docs/guide/memory-snapshots.md",
       "finalUrl": "https://modal.com/docs/guide/memory-snapshots.md",
       "path": "docs/guide/memory-snapshots.md",
-      "bytes": 15275,
+      "bytes": 15106,
       "stub": false
     },
     {
@@ -1154,7 +1138,7 @@
       "source": "https://modal.com/docs/guide/multi-node-clusters.md",
       "finalUrl": "https://modal.com/docs/guide/multi-node-clusters.md",
       "path": "docs/guide/multi-node-clusters.md",
-      "bytes": 9508,
+      "bytes": 9549,
       "stub": false
     },
     {
@@ -1162,7 +1146,7 @@
       "source": "https://modal.com/docs/guide/multi-node-training.md",
       "finalUrl": "https://modal.com/docs/guide/multi-node-training.md",
       "path": "docs/guide/multi-node-training.md",
-      "bytes": 5285,
+      "bytes": 5326,
       "stub": false
     },
     {
@@ -1186,7 +1170,7 @@
       "source": "https://modal.com/docs/guide/oauth-clients.md",
       "finalUrl": "https://modal.com/docs/guide/oauth-clients.md",
       "path": "docs/guide/oauth-clients.md",
-      "bytes": 10726,
+      "bytes": 11660,
       "stub": false
     },
     {
@@ -1202,7 +1186,7 @@
       "source": "https://modal.com/docs/guide/oidc-trusts.md",
       "finalUrl": "https://modal.com/docs/guide/oidc-trusts.md",
       "path": "docs/guide/oidc-trusts.md",
-      "bytes": 8480,
+      "bytes": 8578,
       "stub": false
     },
     {
@@ -1586,7 +1570,7 @@
       "source": "https://modal.com/docs/guide/volumes.md",
       "finalUrl": "https://modal.com/docs/guide/volumes.md",
       "path": "docs/guide/volumes.md",
-      "bytes": 25693,
+      "bytes": 25690,
       "stub": false
     },
     {
@@ -1626,7 +1610,7 @@
       "source": "https://modal.com/docs/guide/workspace-roles.md",
       "finalUrl": "https://modal.com/docs/guide/workspace-roles.md",
       "path": "docs/guide/workspace-roles.md",
-      "bytes": 7113,
+      "bytes": 7726,
       "stub": false
     },
     {

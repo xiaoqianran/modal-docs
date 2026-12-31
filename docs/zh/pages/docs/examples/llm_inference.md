@@ -1,224 +1,159 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 使用 Gemma 和 vLLM 运行 OpenAI 兼容的 LLM 推理
+# 部署你自己的LLM推理服务器
 
-在此示例中，我们展示了如何在 Modal 上以 OpenAI 兼容模式运行 vLLM 服务器。
+对于 Modal 上的 LLM 推理，我们建议从
+[模型 API](https://modal.com/docs/examples/llm_inference_quickstart)。
+您按代币付费，Modal 管理容量。如果您需要专用 GPU，
+控制缩放，或者你自己微调权重，尝试
+[终点](https://modal.com/docs/examples/llm_endpoint)。
+Modal 在这两种情况下都会为您优化推理引擎。
 
-LLM 不仅仅做模型语言：他们聊天、生成 JSON 和 XML、运行代码等等。
-这使得他们的界面变得复杂，远远超出了“文本输入、文本输出”的范围。
-OpenAI 的 API 已成为该接口的标准，
-它受到 [vLLM](https://docs.vllm.ai/en/latest/) 等开源 LLM 服务框架的支持。
+运行你自己的[推理服务器](https://modal.com/docs/guide/servers)
+如果您需要[模型库](https://modal.com/library)之外的模型
+或者想要自定义引擎的设置。如果您已经有一个端点，
+你可以[复制其生成的`serve.py`](https://modal.com/docs/guide/endpoints#view-the-generated-source)
+进入您自己的应用程序并从那里开始。我们将在单个 B200 上为 Qwen4 提供 [SGLang](https://docs.sglang.io/)
+GPU 使用针对低延迟进行优化的配置。
 
-此示例旨在演示在 Modal 上部署 LLM 推理的基础知识。
-有关如何优化性能的更多信息，请参阅
-[本指南](https://modal.com/docs/guide/high-performance-llm-inference)
-并查看我们的
-[LLM工程师年鉴](https://modal.com/llm-almanac)。
+## 设置
 
-我们的示例存储库还包括用于运行客户端和 OpenAI 兼容 API 负载测试的脚本
-[这里](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)。
-
-## 设置容器镜像
-
-我们的首要任务是定义我们的服务器运行的环境：
-[容器`Image`](https://modal.com/docs/guide/custom-container)。
-vLLM 可以与 `uv pip` 一起安装，因为 Modal [提供 CUDA 驱动程序](https://modal.com/docs/guide/cuda)。
+[`uv`](https://docs.astral.sh/uv/) 安装 Modal 和 OpenAI 客户端
+在你的机器上。
 
 ```python
-import json
-from typing import Any
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["modal==1.7.1", "openai==2.54.0"]
+# ///
+```
 
-import aiohttp
+我们固定[Qwen4-35B-A3B FP8 检查点](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)
+和 SGLang 图像。 A [卷](https://modal.com/docs/guide/volumes)
+存储权重、编译内核和 FlashInfer 调整结果
+因此新容器可以重复使用它们。
+
+```python
+import os
+import subprocess
+import uuid
+from time import monotonic, sleep
+
 import modal
 
-vllm_image = (
-    modal.Image.from_registry("nvidia/cuda:12.9.0-devel-ubuntu22.04", add_python="3.12")
+app = modal.App("example-llm-serving")
+port = 8000
+model = "Qwen/Qwen4-35B-A3B-FP8"
+revision = "96ea0a8503cae69ab63ba4710bce595e50d2998e"
+
+cache = modal.Volume.from_name(
+    "example-sglang-weights", version=2, create_if_missing=True
+)
+image = (
+    modal.Image.from_registry(
+        "lmsysorg/sglang:qwen4@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd"
+    )
     .entrypoint([])
-    .uv_pip_install("vllm==0.21.0", "transformers==5.8.1")
     .env(
         {
-            "HF_XET_HIGH_PERFORMANCE": "1",  # faster model transfers
-            "VLLM_LOG_STATS_INTERVAL": "1",  # more frequent metrics logging
+            "HF_HOME": "/cache",
+            "HF_XET_HIGH_PERFORMANCE": "1",  # Let Xet use all CPU cores for downloads.
+            "SGLANG_CACHE_DIR": "/cache/sglang-b200",
+            "SGLANG_JIT_CACHE_DIR": "/cache/sglang-b200/jit",
         }
     )
 )
 
 ```
 
-## 下载模型权重
+## 配置 SGLang
 
-我们将运行一个预训练的基础模型——
-[Google 的 Gemma 4](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/)。
-它还可以将图像、视频和音频作为输入，
-虽然我们不会在这里使用它。
-
-我们将使用 26BA4B 变体，[`google/gemma-4-26B-A4B-it`](https://huggingface.co/google/gemma-4-26B-A4B-it)。
-该变体经过推理能力训练，使其能够
-提高其生成的响应的质量。
-它有 `26B`illion 个参数，其中 `4B`illion 是 `A`active
-在处理每个令牌时。
-
-您可以通过更改下面的字符串将此模型替换为另一个模型，
-不过您可能还需要调整一些服务器配置。
-单个 H200 GPU 具有足够的 VRAM 来存储这个 26,000,000,000 个参数模型
-以及一个大的KV缓存。
+我们使用4位KV缓存来减少GPU内存使用并容纳更多
+并发请求。我们还启用
+[推测解码](https://modal.com/docs/guide/high-performance-llm-inference)
+以减少令牌之间的时间。
+这些设置特定于 B200 上的 Qwen4。请参阅
+【SGLang Cookbook中的Qwen4菜谱】(https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B#hw=b200\&variant=35b-a3b\&quant=fp8\&strategy=mtp)
+了解更多选项并根据您自己的工作负载对任何更改进行基准测试。
 
 ```python
-MODEL_NAME = "google/gemma-4-26B-A4B-it"
-MODEL_REVISION = "47b6801b24d15ff9bcd8c96dfaea0be9ed3a0301"  # avoid nasty surprises when repos update!
+server_args = [
+    f"--model-path={model}",
+    f"--revision={revision}",
+    "--host=0.0.0.0",
+    f"--port={port}",
+    "--trust-remote-code",
+    "--reasoning-parser=qwen4",
+    "--tool-call-parser=qwen4",
+    "--chunked-prefill-size=8192",
+    "--kv-cache-dtype=fp4_e4m3_block16",
+    "--linear-attn-decode-backend=flashinfer",
+    "--linear-attn-prefill-backend=flashinfer",
+    "--mamba-ssm-dtype=bfloat16",
+    "--qsa-indexer-dtype=bfloat16",
+    "--no-ple-offload-embedding",
+    "--max-running-requests=256",
+    "--mem-fraction-static=0.85",
+    "--speculative-algorithm=NEXTN",
+    "--speculative-eagle-topk=1",
+    "--speculative-num-draft-tokens=4",
+    "--speculative-num-steps=3",
+]
 
 ```
 
-虽然 vLLM 会按需从 Hugging Face 下载权重，
-我们想缓存它们，这样我们就不会在每次服务器启动时都这样做。
-我们将使用 [Modal Volumes](https://modal.com/docs/guide/volumes) 作为缓存。
-模态卷本质上是一个“共享磁盘”，所有模态函数都可以像普通磁盘一样访问它。
-有关在 Modal 上存储模型权重的更多信息，请参阅
-[本指南](https://modal.com/docs/guide/model-weights)。
+## 启动并预热服务器
+
+Modal 等待 `@modal.enter()` 完成，然后再将流量路由到
+容器。我们等待 SGLang 的健康检查通过，然后发送一个简短的消息
+请求在服务第一个用户请求之前预热模型。
 
 ```python
-hf_cache_vol = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
+def warm_up(process):
+    import requests
 
-```
+    base_url = f"http://127.0.0.1:{port}"
+    deadline = monotonic() + 15 * 60
+    while monotonic() < deadline:
+        if process.poll() is not None:
+            raise RuntimeError(f"SGLang exited with code {process.returncode}")
+        try:
+            if requests.get(f"{base_url}/health", timeout=5).ok:
+                break
+        except (requests.ConnectionError, requests.Timeout):
+            pass
+        sleep(2)
+    else:
+        raise TimeoutError("SGLang did not become healthy")
 
-我们还将在 Modal Volume 中缓存一些 vLLM 的 JIT 编译工件。
-
-```python
-vllm_cache_vol = modal.Volume.from_name("vllm-cache", create_if_missing=True)
-
-```
-
-## 配置 vLLM
-
-### 权衡快速启动和代币生成性能
-vLLM 采用动态和即时编译来维持额外的性能，而无需编写太多自定义内核，
-例如通过 Torch 编译器和 CUDA 图形捕获。
-这些编译功能会产生延迟，以换取生成过程中更低的延迟和更高的吞吐量。
-此延迟通常为数十秒到几分钟，从缓存加载时减少到约十秒。
-我们通过下面的 `FAST_BOOT` 变量使这种权衡变​​得可控。
-
-```python
-FAST_BOOT = False
-
-```
-
-如果您运行的 LLM 服务经常从 0 开始扩展（频繁[“冷启动”](https://modal.com/docs/guide/cold-start)）
-您可能想将其设置为`True`，或考虑[GPU内存快照](https://modal.com/docs/guide/memory-snapshots)。
-当您迭代服务器配置时，设置此项也很有用。
-
-如果您运行的 LLM 服务通常运行多个副本，请将其设置为 `False` 以提高性能。
-
-有关`FAST_BOOT`控制的参数的详细信息，请参阅下面的代码。
-
-### 特定于型号的配置
-
-几乎所有模型都需要通过命令行标志进行一定量的配置，
-尤其是为了达到最佳性能。
-
-我们在下面的代码中设置这些标志，大致遵循
-[vLLM 文档中的使用指南](https://docs.vllm.ai/projects/recipes/en/latest/Google/Gemma4.html)。
-
-例如，我们关闭多模式功能以节省 [GPU RAM](https://modal.com/gpu-glossary/device-hardware/gpu-ram)，
-然后我们激活[内置多令牌预测（MTP）]（https://blog.google/innovation-and-ai/technology/developers-tools/multi-token-prediction-gemma-4/）
-推测性解码可在较低并发情况下提高吞吐量。
-
-```python
-SPECULATIVE_MODEL_NAME = "google/gemma-4-26B-A4B-it-assistant"
-SPECULATIVE_MODEL_REVISION = "f188f476dc11dd5bb3014dc861529d316bce49d3"
-
-```
-
-有关为自己的法学硕士服务时可以期望的性能的更多信息，请参阅
-[我们的LLM引擎性能基准](https://modal.com/llm-almanac)。
-
-## 构建 vLLM 引擎并为其提供服务
-
-下面的类生成一个在端口 8000 侦听的 vLLM 实例，为我们的模型提供请求。
-我们将其包装在 [`@app.server`](https://modal.com/docs/guide/servers) 装饰器中将其连接到互联网。
-
-服务器通过`subprocess.Popen`运行在独立进程中，并且只开始接受请求
-一旦模型启动并且进程准备好侦听配置的端口。
-
-```python
-app = modal.App("example-vllm-inference")
-
-N_GPU = 1
-MINUTES = 60  # seconds
-VLLM_PORT = 8000
-ROUTING_REGION = "us-east"
+    requests.post(
+        f"{base_url}/v1/chat/completions",
+        json={
+            "model": model,
+            "messages": [{"role": "user", "content": "Hello!"}],
+            "reasoning_effort": "none",
+            "max_tokens": 16,
+        },
+        timeout=30,
+    ).raise_for_status()
 
 
 @app.server(
-    image=vllm_image,
-    gpu=f"H200:{N_GPU}",
-    scaledown_window=15 * MINUTES,  # how long should we stay up with no requests?
-    startup_timeout=10 * MINUTES,  # how long should we wait for container start?
-    volumes={
-        "/root/.cache/huggingface": hf_cache_vol,
-        "/root/.cache/vllm": vllm_cache_vol,
-    },
-    port=VLLM_PORT,
-    routing_region=ROUTING_REGION,
-    target_concurrency=100,  # how many requests can one replica handle? tune carefully!
-    unauthenticated=True,  # to make the endpoint publicly accessible
+    image=image,
+    gpu="B200",
+    cpu=8,
+    memory=192 * 1024,
+    volumes={"/cache": cache},
+    port=port,
+    target_concurrency=48,
+    startup_timeout=20 * 60,
+    exit_grace_period=30,
 )
-class Server:
+class ModelServer:
     @modal.enter()
     def start(self):
-        import subprocess
-
-        cmd = [
-            "vllm",
-            "serve",
-            MODEL_NAME,
-            "--revision",
-            MODEL_REVISION,
-            "--served-model-name",
-            MODEL_NAME,
-            "llm",
-            "--host",
-            "0.0.0.0",
-            "--port",
-            str(VLLM_PORT),
-            "--uvicorn-log-level=info",
-            "--async-scheduling",
-        ]
-
-        # enforce-eager disables both Torch compilation and CUDA graph capture
-        # default is no-enforce-eager. see the --compilation-config flag for tighter control
-        cmd += ["--enforce-eager" if FAST_BOOT else "--no-enforce-eager"]
-
-        # assume multiple GPUs are for splitting up large matrix multiplications
-        cmd += ["--tensor-parallel-size", str(N_GPU)]
-
-        # add model-specific configuration
-        cmd += [
-            # skip multimedia support, just language
-            "--limit-mm-per-prompt",
-            json.dumps({"image": 0, "video": 0, "audio": 0}),
-            # enable reasoning and tool use
-            "--enable-auto-tool-choice",
-            "--reasoning-parser",
-            "gemma4",
-            "--tool-call-parser",
-            "gemma4",
-        ]
-
-        # add speculative decoding
-        cmd += [
-            "--speculative-config",
-            json.dumps(
-                {
-                    "model": SPECULATIVE_MODEL_NAME,
-                    "revision": SPECULATIVE_MODEL_REVISION,
-                    "num_speculative_tokens": 4,
-                }
-            ),
-        ]
-
-        print(*cmd)
-
-        self.process = subprocess.Popen(cmd)
+        self.process = subprocess.Popen(["sglang", "serve", *server_args])
+        warm_up(self.process)
 
     @modal.exit()
     def stop(self):
@@ -227,142 +162,155 @@ class Server:
 
 ```
 
-## 部署服务器
+## 流式传输对话
 
-要在 Modal 上部署 API，只需运行
-
-```bash
-modal deploy vllm_inference.py
-```
-
-这将在 Modal 上创建一个新应用程序，如果尚未构建，则为其构建容器镜像，
-并部署应用程序。
-
-## 与服务器交互
-
-部署后，您将看到命令行中出现一个 URL，
-类似于`https://your-workspace-name--example-vllm-inference-server.us-east.modal.direct`。
-
-要在 Python 中以编程方式与 API 交互，我们推荐使用 `openai` 库。
-请参阅示例存储库中的 `client.py` 脚本
-[这里](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)
-试一试：
+我们将使用 OpenAI 客户端传输两个回复。服务器需要一个
+默认为[代理令牌](https://modal.com/docs/guide/webhook-proxy-auth)。
+使用可访问您的环境的令牌或在下面创建一个令牌。
+在运行客户端的 shell 中导出其 ID 和密码。
 
 ```bash
-# pip install openai==1.76.0
-python openai_compatible/client.py
+modal workspace proxy-tokens create --name example-llm-server
+export MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-...
 ```
 
-## 测试服务器
+如果您的工作区使用 [RBAC](https://modal.com/docs/guide/rbac#proxy-tokens)，
+授予对您的环境的令牌访问权限
+`modal workspace proxy-tokens allow "$MODAL_PROXY_TOKEN_ID" <environment-name>`。
 
-为了更容易测试服务器设置，我们还包含一个 `local_entrypoint`
-进行健康检查然后访问服务器。然而，与模态函数相反
-当服务器没有活动容器时，请求将被拒绝，并显示 503 服务不可用状态。
-因此，我们必须在客户端代码中手动处理这个问题。
-
-如果执行命令
-
-```bash
-modal run vllm_inference.py
-```
-
-服务器的新副本将在 Modal 上启动，同时
-下面的代码在您的本地计算机上执行。
-
-可以将其视为在 `if __name__ == "__main__"` 内编写简单的测试
-Python 脚本块，但适用于云部署！
+如果没有容器准备就绪，代理将返回 HTTP 503。重试聊天
+请求直到流打开。我们测量第一个文本的时间
+成功尝试的开始。
 
 ```python
-@app.local_entrypoint()
-async def test(test_timeout=15 * MINUTES, content=None, twice=True):
-    import asyncio
-    import time
+def start_stream(client, messages, headers):
+    import openai
 
-    url = await Server.get_url.aio()
-
-    system_prompt = {
-        "role": "system",
-        "content": "You are a pirate who can't help but drop sly reminders that he went to Harvard.",
-    }
-    if content is None:
-        content = "Explain the singular value decomposition."
-
-    messages = [  # OpenAI chat format
-        system_prompt,
-        {"role": "user", "content": content},
-    ]
-
-    async with aiohttp.ClientSession(base_url=url) as session:
-        print(f"Running health check for server at {url}")
-        deadline = time.time() + test_timeout - 1 * MINUTES
-        while time.time() < deadline:
-            async with session.get(
-                "/health", timeout=aiohttp.ClientTimeout(total=60)
-            ) as resp:
-                if resp.status == 200:
-                    break
-                if resp.status == 503:
-                    await asyncio.sleep(1)
-                    continue
-                assert False, (
-                    f"Failed health check for server at {url}: HTTP {resp.status}"
-                )
-        else:
-            assert False, f"Failed health check for server at {url}"
-        print(f"Successful health check for server at {url}")
-
-        print(f"Sending messages to {url}:", *messages, sep="\n\t")
-        await _send_request(session, "llm", messages)
-        if twice:
-            messages[0]["content"] = "You are Jar Jar Binks."
-            print(f"Sending messages to {url}:", *messages, sep="\n\t")
-            await _send_request(session, "llm", messages)
-
-
-async def _send_request(
-    session: aiohttp.ClientSession, model: str, messages: list
-) -> None:
-    # `stream=True` tells an OpenAI-compatible backend to stream chunks
-    payload: dict[str, Any] = {"messages": messages, "model": model, "stream": True}
-    # explicitly enable thinking for this model
-    payload["chat_template_kwargs"] = {"enable_thinking": True}
-
-    headers = {"Content-Type": "application/json", "Accept": "text/event-stream"}
-
-    async with session.post(
-        "/v1/chat/completions", json=payload, headers=headers
-    ) as resp:
-        async for raw in resp.content:
-            resp.raise_for_status()
-            # extract new content and stream it
-            line = raw.decode().strip()
-            if not line or line == "data: [DONE]":
-                continue
-            if line.startswith("data: "):  # SSE prefix
-                line = line[len("data: ") :]
-
-            chunk = json.loads(line)
-            assert (
-                chunk["object"] == "chat.completion.chunk"
-            )  # or something went horribly wrong
-            delta = chunk["choices"][0]["delta"]
-            content = (
-                delta.get("content")
-                or delta.get("reasoning")
-                or delta.get("reasoning_content")
+    deadline = monotonic() + 20 * 60
+    while monotonic() < deadline:
+        start = monotonic()
+        try:
+            stream = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                extra_headers=headers,
+                reasoning_effort="none",
+                temperature=0,
+                max_tokens=256,
+                stream=True,
             )
-            if content:
-                print(content, end="")
-            else:
-                print("\n", chunk)
-    print()
+            return start, stream
+        except openai.APIStatusError as exc:
+            if exc.status_code != 503:
+                raise
+            sleep(2)
+    raise TimeoutError("No server container became ready")
 
 
 ```
 
-我们还提供了一个使用负载测试设置的基本示例
-`load_test.py` 脚本中的`locust` [此处](https://github.com/modal-labs/modal-examples/tree/main/05_inference/llm-serving/openai_compatible)：
+我们每回合都会发送完整的对话历史记录。使用一个
+[关联键](https://modal.com/docs/guide/servers#request-routing)
+每个对话有助于 Modal 将每个回合路由到同一个容器，
+其中 SGLang 可以重用任何缓存的前缀。
+
+```python
+def stream_chat():
+    from openai import OpenAI
+
+    url = ModelServer.get_url()
+    key = (
+        f"{os.environ['MODAL_PROXY_TOKEN_ID']}.{os.environ['MODAL_PROXY_TOKEN_SECRET']}"
+    )
+    with OpenAI(base_url=f"{url}/v1", api_key=key, max_retries=0) as client:
+        print(f"Waiting for {model} at {url} ...", flush=True)
+        headers = {"Modal-Routing-Affinity-Key": str(uuid.uuid4())}
+        messages = []
+        for prompt in [
+            "In two sentences, explain why ocean tides change.",
+            "Why are they stronger during a full moon?",
+        ]:
+            print(f"\n{prompt}")
+            messages.append({"role": "user", "content": prompt})
+            start, stream = start_stream(client, messages, headers)
+            first = None
+            reply = ""
+            for chunk in stream:
+                if chunk.choices and (text := chunk.choices[0].delta.content):
+                    if first is None:
+                        first = monotonic()
+                    reply += text
+                    print(text, end="", flush=True)
+            if first is None:
+                raise RuntimeError("No text received")
+            print(f"\nFirst text in {1000 * (first - start):.0f} ms")
+            messages.append({"role": "assistant", "content": reply})
+
+
+```
+
+## 尝试一下
+该脚本启动一个临时服务器，传输两个回复，然后停止该服务器。
+第一次运行可能需要几分钟时间，同时 SGLang 下载权重，
+编译内核并预热。
+
+```python
+def main():
+    if not os.getenv("MODAL_PROXY_TOKEN_ID") or not os.getenv(
+        "MODAL_PROXY_TOKEN_SECRET"
+    ):
+        raise SystemExit(
+            "Export MODAL_PROXY_TOKEN_ID and MODAL_PROXY_TOKEN_SECRET first."
+        )
+    with app.run():
+        stream_chat()
+
+
+```
 
 ```bash
-modal run openai_compatible/load_test.py
+uv run --script llm_inference.py
+```
+
+## 部署
+
+运行`modal deploy llm_inference.py`以保持服务器可用。
+将 `/v1` 附加到打印的 URL 以获取 OpenAI 客户端的 `base_url`。
+完成后，运行 `modal app stop example-llm-serving`。
+缓存卷在关闭后仍然存在。如果你不再需要它，
+运行`modal volume delete example-sglang-weights`释放存储空间。
+
+## 附录
+
+我们包含以下代码用于测试目的。
+它在模态[函数](https://modal.com/docs/guide/functions)中运行客户端，
+它从 [Modal Secret](https://modal.com/docs/guide/secrets) 获取代理令牌。
+
+```python
+test_app = modal.App("example-llm-serving-test").include(app)
+proxy_token_secret = modal.Secret.from_name(
+    "example-proxy-token",
+    required_keys=["MODAL_PROXY_TOKEN_ID", "MODAL_PROXY_TOKEN_SECRET"],
+)
+
+
+@test_app.function(
+    image=modal.Image.debian_slim(python_version="3.12").uv_pip_install(
+        "openai==2.54.0"
+    ),
+    secrets=[proxy_token_secret],
+    timeout=25 * 60,
+)
+def remote_demo():
+    stream_chat()
+
+
+@test_app.local_entrypoint()
+def test():
+    remote_demo.remote()
+
+
+if __name__ == "__main__":
+    main()
+
 ```

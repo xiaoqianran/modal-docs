@@ -84,8 +84,8 @@ datasets are often gzipped for storage and network transmission efficiency, but 
 is hundreds of times slower than reading from a solid state drive (SSD)
 and should be done once before storage to avoid decompressing on every read against the dataset.
 
-Transformations should be performed after storing the raw dataset in `/tmp/`. Performing transformations almost always increases container disk usage and this is where the [`ephemeral_disk` parameter](/docs/sdk/py/latest/App#function) parameter becomes important. For example, a
-100 GiB raw, compressed dataset may decompress to into 500 GiB, occupying 600 GiB of container disk space.
+Transformations should be performed after storing the raw dataset in `/tmp/`. Performing transformations almost always increases container disk usage and this is where the [`ephemeral_disk` parameter](/docs/sdk/py/latest/App#function) becomes important. For example, a
+100 GiB raw, compressed dataset may decompress to 500 GiB, occupying 600 GiB of container disk space.
 
 Transformations should also typically be performed against `/tmp/`. This is because
 

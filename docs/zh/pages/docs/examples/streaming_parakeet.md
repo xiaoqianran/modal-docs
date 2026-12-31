@@ -67,7 +67,7 @@ model_cache = modal.Volume.from_name("parakeet-model-cache", create_if_missing=T
 该模型在 Modal 上的容器内远程运行。我们可以定义环境
 并在该容器的 [`Image`](https://modal.com/docs/guide/images) 中安装我们的 Python 依赖项。
 
-对于像 NeMO 这样的挑剔设置，我们建议使用 Docker Hub 中的官方 NVIDIA CUDA Docker 映像。
+对于像 NeMo 这样的挑剔设置，我们建议使用 Docker Hub 中的官方 NVIDIA CUDA Docker 映像。
 您需要使用 `add_python` 选项安装 Python 和 pip，因为图像
 默认情况下没有这些。
 
@@ -295,7 +295,7 @@ class WebServer:
 ## 从本地 Python 客户端运行转录
 
 接下来，让我们使用 [`local_entrypoint`](https://modal.com/docs/reference/modal.App#local_entrypoint) 测试模型，该模型将音频数据流式传输到服务器并打印
-当它们到达时，将转录内容发送到我们的终端。
+当转录到达时，将其发送到我们的终端。
 
 不像浏览器前端那样使用 WebSocket 端点，
 我们将使用 [`modal.Queue`](https://modal.com/docs/reference/modal.Queue)
@@ -331,7 +331,7 @@ async def main(audio_url: str = AUDIO_URL):
 以下是协调流音频和接收转录的两个函数。
 
 `send_audio` 以轻微延迟传输音频数据块，
-就好像它是从实时源（如麦克风）流式传输的。
+就好像它是从实时源（例如麦克风）流式传输的。
 `receive_text` 等待转录文本到达并打印它。
 
 ```python

@@ -32,7 +32,7 @@ Okta SSO 在<a href="/pricing">团队和企业计划</a>上可用。访问<a hre
 启用“需要 SSO”注销所有成员，并且仅注销登录的成员
 然后通过 Okta 就可以访问 Workspace。现有的 API 令牌继续有效
 直到您撤销它们为止
-[会员 API 令牌](/settings/tokens/member-tokens) 页面。
+[会员令牌](/settings/tokens/member-tokens) 页面。
 
 ### 配置步骤
 
@@ -88,7 +88,7 @@ Okta SSO 在<a href="/pricing">团队和企业计划</a>上可用。访问<a hre
 集成使用以下 SAML 属性：
 
 |名称 |价值|
-| ---------| -------------- |
+| --------- | -------------- |
 |电子邮件 |用户.电子邮件 |
 |名字 |用户.名字 |
 |姓氏 |用户.姓氏 |

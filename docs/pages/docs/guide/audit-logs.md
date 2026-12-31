@@ -59,11 +59,11 @@ Audit events may be queried using the
 
 For example:
 
-| Filter                                            | Matches                                          |
-| ------------------------------------------------- | ------------------------------------------------ |
-| `action:secret.create`                            | Every Secret created in the selected time range. |
-| `-status:success`                                 | All actions that did not succeed.                |
-| `action:volume.delete` `-actor_type:service_user` | Volume deletions by non-service users.           |
+| Filter                                          | Matches                                          |
+| ----------------------------------------------- | ------------------------------------------------ |
+| `action:secret.create`                          | Every Secret created in the selected time range. |
+| `-status:success`                               | All actions that did not succeed.                |
+| `action:volume.delete -actor_type:service_user` | Volume deletions by non-service users.           |
 
 ## Actions
 
@@ -145,6 +145,7 @@ fields may change. The rest of the event structure is stable.
 | <code>secret.<wbr />update</code>                                                           | Individual keys of an existing Secret were added, changed, or removed (via the dashboard). The added, updated, and removed key names are recorded in the event metadata; values are never recorded.                                                                 | Sep 28, 2026    |
 | <code>service\_user.<wbr />create</code>                                                     | A service user was created together with its API token. The service user's name and the id of the token issued to it are recorded in the event metadata.                                                                                                            | Sep 9, 2026     |
 | <code>service\_user.<wbr />delete</code>                                                     | A service user was deleted, revoking its API token and every environment role granted to it. The revoked token's id is recorded in the event metadata.                                                                                                              | Sep 9, 2026     |
+| <code>service\_user.<wbr />rotate</code>                                                     | A service user's API token was rotated. The old token IDs, replacement token ID, and requested grace period are recorded in the event metadata.                                                                                                                     | Dec 30, 2026    |
 | <code>token.<wbr />create</code>                                                            | An API token was created. The token's name and expiration are recorded in the event metadata.                                                                                                                                                                       | Sep 9, 2026     |
 | <code>token.<wbr />delete</code>                                                            | An API token was revoked.                                                                                                                                                                                                                                           | Mar 27, 2026    |
 | <code>token.<wbr />disable</code>                                                           | An API token was disabled.                                                                                                                                                                                                                                          | Nov 23, 2026    |

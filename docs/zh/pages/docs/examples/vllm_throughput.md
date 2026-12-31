@@ -128,7 +128,7 @@ def rechunk(lists, size: int = 1_500):
 
 对于 LLM 通话，我们使用
 [`.spawn`](https://modal.com/docs/guide/job-queue),
-立即触发 LLM 的异步执行
+这会立即触发 LLM 的异步执行
 返回 `FunctionCall` 稍后可用于 `.get` 结果
 （或`.gather`几个结果）。
 
@@ -138,7 +138,7 @@ def rechunk(lists, size: int = 1_500):
 在这种情况下，我们将 `FunctionCall` ID 转储到日志中，
 但您也可以将它们写入外部存储以供以后检索。
 
-下面的`app.function`装饰器就是我们设置这个Python函数所需的全部
+下面的`app.function`装饰器就是我们转动这个Python函数所需的全部
 进入远程模态函数！
 
 ```python
@@ -180,7 +180,7 @@ def orchestrate(lookback: int) -> list[modal.FunctionCall]:
 由LLM填写。
 
 我们还将保留一些应包含的元数据。
-但我们不确定所有这些字段都会存在（API 数据很混乱！），
+但我们不确定所有这些字段都会存在（API 数据很乱！），
 所以我们保留将它们设置为`None`的权利。
 
 ```python
@@ -240,14 +240,14 @@ vllm_cache_vol = modal.Volume.from_name("vllm-cache", create_if_missing=True)
 我们将运行 8 位浮点格式的较小模型。
 Hopper 和更高版本的 GPU 原生支持这种格式。
 为了最大化吞吐量，我们希望确保我们的推理是
-[计算限制](https://modal.com/gpu-glossary/perf/compute-bound)：
+[计算限制](https://modal.com/gpu-glossary/perf/compute-bound):
 瓶颈不是从内存加载权重/KV 缓存，
 它正在对这些值执行计算。
 粗略地说，我们希望能够组装一批
 其大小在一个数量级内
 [脊点运算强度](https://modal.com/gpu-glossary/perf/roofline-model)
 GPU 的浮点格式，即
-[FP8 数据上的 H100 SXM 张量代码约为 600](https://modal.com/gpu-glossary/perf/arithmetic-intensity)。
+[FP8 数据上的 H100 SXM Tensor Core 约为 600](https://modal.com/gpu-glossary/perf/arithmetic-intensity)。
 
 单个 H100 GPU 就足够了
 [GPU内存](https://modal.com/gpu-glossary/device-hardware/gpu-ram)
@@ -488,9 +488,7 @@ scraper_image = modal.Image.debian_slim(python_version="3.13").uv_pip_install(
     "requests==2.32.5"
 )
 
-```
-
-我们的并发性受到 SEC EDGAR API 政策的限制。
+```我们的并发性受到 SEC EDGAR API 政策的限制。
 该限制为 10 RPS，我们的目标是通过设置 `containers` 的 `max` 数量来保持在该限制以下
 将提取次数运行到 10。
 

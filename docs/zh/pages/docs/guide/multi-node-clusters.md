@@ -53,7 +53,7 @@ def train_model():
 不支持网络功能。对于 HTTP 工作负载，请使用 [服务器](https://modal.com/docs/guide/servers)。
 
 ## 自动缩放
-Modal 的 [自动缩放器](https://modal.com/docs/guide/scale) 一次处理整个集群的放大和缩小。与典型的函数一样，您可以[配置此行为](https://modal.com/docs/guide/scale#configuring-autoscaling-behavior) 来控制给定时间可以运行的集群数量。
+Modal 的 [自动缩放器](https://modal.com/docs/guide/scale) 一次处理整个集群的放大和缩小。与典型的函数一样，您可以[配置此行为](https://modal.com/docs/guide/scale#configuring-autoscaling-behavior) 来控制在给定时间可以运行的集群数量。
 
 `min_containers`、`max_containers` 和 `buffer_containers` 计算 **单个节点**，并且必须是集群大小的倍数。例如，如果您声明一个四节点集群，`min_containers=8`将告诉自动缩放器保持至少两个集群运行，总共八个容器。
 
@@ -79,8 +79,7 @@ else:
 
 ## 网络
 
-除了组调度之外，`@clustered` 装饰器还支持 Modal 的工作区专用容器间网络 [i6pn](/docs/guide/private-networking)，以便集群中的容器可以通过 TCP 或 UDP 相互通信。然后，您可以在 Modal 的网络堆栈之上使用 [Torch Distributed Elastic](https://docs.pytorch.org/docs/2.14/elastic/rendezvous.html) 等协议。专用网络可用
-[RDMA](#rdma) 是否启用。
+除了组调度之外，`@clustered` 装饰器还支持 Modal 的工作区专用容器间网络 [i6pn](/docs/guide/private-networking)，以便集群中的容器可以通过 TCP 或 UDP 相互通信。然后，您可以在 Modal 的网络堆栈之上使用 [Torch Distributed Elastic](https://docs.pytorch.org/docs/2.14/elastic/rendezvous.html) 等协议。无论是否启用 [RDMA](#rdma)，专用网络都可用。
 
 [`Cluster.container_ips()`](/docs/sdk/py/latest/Cluster#container_ips) 返回每个容器一个 IP 地址，按级别排序，用于集群内通信。
 
@@ -103,13 +102,12 @@ print(f"The main container's IP is {container_ips[0]}")
 ## RDMA
 
 <Callout variant="gated-feature">
-RDMA 访问可根据请求提供。要为您的工作区请求 RDMA，请联系您的 Modal 代表或发送电子邮件至<a href="mailto:support@modal.com">support@modal.com</a>。
+RDMA 可根据请求提供给 <a href="/pricing">Enterprise</a> 工作区。要为您的工作区请求 RDMA，请联系您的 Modal 代表或发送电子邮件至<a href="mailto:support@modal.com">support@modal.com</a>。
 </Callout>
+
 为了获得更高的节点间带宽，您可以启用 RDMA。确切的带宽取决于 GPU 类型：B300 集群具有 6,400 Gbps 网络，而其他 GPU 类型具有 3,200 Gbps。
 
-H100、H200、B200、B300 和 GB200 GPU 支持 RDMA。
-
-要使用 RDMA，请确保您的容器映像包含必要的依赖项，通常是 `libcudart.so`、`libibverbs.so.1` 和 `libmlx5.so.1` 的副本。最简单的方法是[使用 CUDA 基础映像](/docs/guide/cuda#for-more-complex-setups-use-an-officially-supported-cuda-image)，然后使用 `.apt_install` InfiniBand 库：
+H100、H200、B200、B300 和 GB200 GPU 支持 RDMA。要使用 RDMA，请确保您的容器映像包含必要的依赖项，通常是 `libcudart.so`、`libibverbs.so.1` 和 `libmlx5.so.1` 的副本。最简单的方法是[使用 CUDA 基础映像](/docs/guide/cuda#for-more-complex-setups-use-an-officially-supported-cuda-image)，然后使用 `.apt_install` InfiniBand 库：
 
 ```python
 cuda_version = "12.9.1"
@@ -121,7 +119,9 @@ image = (
     modal.Image.from_registry(f"nvidia/cuda:{tag}", add_python="3.12")
     .apt_install("libibverbs1")
 )
-```然后，将`rdma=True`传入`clustered`装饰器：
+```
+
+然后，将`rdma=True`传入`clustered`装饰器：
 
 ```python notest
 @modal.clustered(size=2, rdma=True)
@@ -144,7 +144,6 @@ def train():
 def train():
     ...
 ```
-
 <Callout variant="warning">
 
 设置 `efa_disabled` 选项可能会影响调度时间和容量的可用性。
@@ -152,6 +151,7 @@ def train():
 </Callout>
 
 要运行简单的 RDMA 性能测试，请参阅[此示例代码](https://github.com/modal-labs/multinode-training-guide/tree/main/benchmark)。
+
 ## 容错
 
 故障会传播到其他容器。如果任何单个容器上的输入失败，Modal 将终止所有剩余容器并将整个调用标记为失败，即使输入在另一个容器上成功也是如此。您可以设置[重试策略](https://modal.com/docs/guide/retries)，让 Modal 为您重试输入。

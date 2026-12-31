@@ -22,9 +22,9 @@
       "bytes": 1352
     },
     "docs.md": {
-      "hash": "b70bf4bbb3b05063004b1220b3f8553f86c08698",
-      "translatedAt": "2026-12-25T13:28:53.322Z",
-      "bytes": 33224
+      "hash": "48aa8a305d20e7f664077314cdcadeb9b6da82cd",
+      "translatedAt": "2026-12-31T14:14:22.118Z",
+      "bytes": 33057
     },
     "docs/cli/latest/config.md": {
       "hash": "b1719805b290cfb9637b59e303649176439395bd",
@@ -132,9 +132,9 @@
       "bytes": 18575
     },
     "docs/examples.md": {
-      "hash": "aac32228e849bb844398d28bc19c51ae5a70e914",
-      "translatedAt": "2026-12-22T13:48:37.300Z",
-      "bytes": 9176
+      "hash": "272e5399d3e447fdb041798caf51818738f2c353",
+      "translatedAt": "2026-12-31T14:14:13.940Z",
+      "bytes": 8876
     },
     "docs/examples/agent.md": {
       "hash": "2404a235f1df82b90fd8a9a3dec6fb998fe1e69d",
@@ -147,9 +147,9 @@
       "bytes": 5931
     },
     "docs/examples/amazon_embeddings.md": {
-      "hash": "32f78f4bf54364b320eab23b324257e484b466e6",
-      "translatedAt": "2026-08-08T18:27:56.806Z",
-      "bytes": 10958
+      "hash": "d1ce872bf5336d2ee9deac5bdda57427bd6ca764",
+      "translatedAt": "2026-12-31T14:14:15.862Z",
+      "bytes": 10963
     },
     "docs/examples/batched_whisper.md": {
       "hash": "64f0c788fe36f6ca51a2cce70ac6589f62146f9a",
@@ -177,9 +177,9 @@
       "bytes": 11074
     },
     "docs/examples/chatterbox_tts.md": {
-      "hash": "3829ec4423f3926b98595ecc74ea1dd83a7d08f3",
-      "translatedAt": "2026-12-18T12:25:11.957Z",
-      "bytes": 5027
+      "hash": "e945eee69f93171b9c9e964a4eec309764d53ac9",
+      "translatedAt": "2026-12-31T14:14:16.934Z",
+      "bytes": 5028
     },
     "docs/examples/chat_with_pdf_vision.md": {
       "hash": "5d37e4e8ea899101ad60a3a17b053fde624e9265",
@@ -202,8 +202,8 @@
       "bytes": 6859
     },
     "docs/examples/cron_datasette.md": {
-      "hash": "ce832dcc44adca623b56f4ec3c7ee82eec139a0e",
-      "translatedAt": "2026-12-10T22:19:18.586Z",
+      "hash": "6e42cd963b78a4451f82fa26d101ec487cd27904",
+      "translatedAt": "2026-12-31T14:14:18.164Z",
       "bytes": 13209
     },
     "docs/examples/deepseek_v4_flash.md": {
@@ -212,8 +212,8 @@
       "bytes": 11270
     },
     "docs/examples/dbt_duckdb.md": {
-      "hash": "58c8ff1e955166023362d5cca9bd2ead745cc46c",
-      "translatedAt": "2026-12-05T15:27:58.159Z",
+      "hash": "29079e99f4880e350fa0f1271ef6e041196369af",
+      "translatedAt": "2026-12-31T14:14:21.361Z",
       "bytes": 10316
     },
     "docs/examples/db_to_sheet.md": {
@@ -242,14 +242,14 @@
       "bytes": 5434
     },
     "docs/examples/esm3.md": {
-      "hash": "87c99b9d30c8f4f94fbbf9199ffba7afe5618ad2",
-      "translatedAt": "2026-08-08T18:28:15.503Z",
-      "bytes": 16564
+      "hash": "b73ca30ca1c4ab6ef2202afa99adac8d888afaf8",
+      "translatedAt": "2026-12-31T14:14:24.388Z",
+      "bytes": 16562
     },
     "docs/examples/esmfold2_binder_design.md": {
-      "hash": "7aae971a8ffd13124d2165e34338b19d5e970c97",
-      "translatedAt": "2026-12-18T12:25:18.817Z",
-      "bytes": 11261
+      "hash": "6eaf6e7281840460e05cfcf4b78088cb19bcb092",
+      "translatedAt": "2026-12-31T14:14:24.661Z",
+      "bytes": 11268
     },
     "docs/examples/fastrtc_flip_webcam.md": {
       "hash": "848f6a69da5445b592151465a3d3bd11f53a8f22",
@@ -257,14 +257,14 @@
       "bytes": 8287
     },
     "docs/examples/finetune_yolo.md": {
-      "hash": "96bd42d8ee0610ed76416dc021a9f9c70ff65310",
-      "translatedAt": "2026-12-24T13:38:04.371Z",
+      "hash": "8452efe9f045194be48422c4fffd9df38a5516ef",
+      "translatedAt": "2026-12-31T14:14:26.720Z",
       "bytes": 13002
     },
     "docs/examples/fine_tune_asr.md": {
-      "hash": "89b8f11bddc6956257a6234e99a61cf53e678674",
-      "translatedAt": "2026-08-08T18:28:19.166Z",
-      "bytes": 19761
+      "hash": "d8b80a18a26f969d7456b6dbe8b0ef36d7504d9f",
+      "translatedAt": "2026-12-31T14:14:27.803Z",
+      "bytes": 19800
     },
     "docs/examples/flux.md": {
       "hash": "6f219970882c241c58d95d1560619f443ecd1326",
@@ -312,14 +312,14 @@
       "bytes": 9198
     },
     "docs/examples/image_to_video.md": {
-      "hash": "1754a15b6a403d2a558c9b7ce8b91c7238b0b596",
-      "translatedAt": "2026-08-08T18:28:25.766Z",
-      "bytes": 10529
+      "hash": "585cac6b7e520aab5310ed790a5d2cca9bafa4dc",
+      "translatedAt": "2026-12-31T14:14:29.977Z",
+      "bytes": 10533
     },
     "docs/examples/hp_sweep_gpt.md": {
-      "hash": "a1b60e052745fcd77c181c32f67ea58e0914b7bb",
-      "translatedAt": "2026-12-18T12:25:29.721Z",
-      "bytes": 28727
+      "hash": "e57fb0eadb66000981cc2f84e4829c452b48991a",
+      "translatedAt": "2026-12-31T14:14:31.096Z",
+      "bytes": 28721
     },
     "docs/examples/liquidai_embeddings_server.md": {
       "hash": "dab4961fa95c38a7c9672be08754d97359894dbe",
@@ -332,9 +332,9 @@
       "bytes": 6622
     },
     "docs/examples/llm_inference.md": {
-      "hash": "709429560b088b310f3d5b93e434ef3628b51267",
-      "translatedAt": "2026-12-18T12:25:28.613Z",
-      "bytes": 12906
+      "hash": "ba57b5f726916fc0a4dfdb3d4da393bcb534cf2b",
+      "translatedAt": "2026-12-31T14:14:31.360Z",
+      "bytes": 9713
     },
     "docs/examples/llm-finetuning.md": {
       "hash": "f0ca8e337f5d2abfffce66b6d33d83c4fe7c1e7e",
@@ -342,9 +342,9 @@
       "bytes": 9263
     },
     "docs/examples/long-training.md": {
-      "hash": "64dceff43a70731950d976adc3f46c948a31c66a",
-      "translatedAt": "2026-12-18T12:25:33.184Z",
-      "bytes": 9422
+      "hash": "2f31050e1467d736848e938dca397375624ee7ef",
+      "translatedAt": "2026-12-31T14:14:33.140Z",
+      "bytes": 9427
     },
     "docs/examples/mcp_server_stateless.md": {
       "hash": "4f11346216528ca5d976ee0a1ce02c54902083dd",
@@ -362,9 +362,9 @@
       "bytes": 1008
     },
     "docs/examples/modal_tailscale.md": {
-      "hash": "d2144062b263247b0bad630108cceb322320aeb6",
-      "translatedAt": "2026-08-08T18:28:32.425Z",
-      "bytes": 2531
+      "hash": "4e0f323840aa06d8a6b9fa721727835726398c50",
+      "translatedAt": "2026-12-31T14:14:34.131Z",
+      "bytes": 2534
     },
     "docs/examples/modal-vibe.md": {
       "hash": "8d7adfad93b5d38bab8e2a4cf773dbf23c87dcdb",
@@ -402,9 +402,9 @@
       "bytes": 6350
     },
     "docs/examples/s3_bucket_mount.md": {
-      "hash": "7880a6397970a4ea2b4bd0346a2c5aa7a27bc4f9",
-      "translatedAt": "2026-08-08T18:28:39.380Z",
-      "bytes": 7113
+      "hash": "5594366954e0ba67ff199f06a24ea2abd4121b71",
+      "translatedAt": "2026-12-31T14:14:35.105Z",
+      "bytes": 7117
     },
     "docs/examples/nemotron_inference.md": {
       "hash": "d7fe807501fa305921393c68c42b52acea422542",
@@ -427,9 +427,9 @@
       "bytes": 4195
     },
     "docs/examples/sandbox_pool.md": {
-      "hash": "149a8f31d59476c80cae064661281d6a87539012",
-      "translatedAt": "2026-12-18T12:25:49.122Z",
-      "bytes": 13912
+      "hash": "1d801b5665f7c81b9de9cd597deedd94a6de7f55",
+      "translatedAt": "2026-12-31T14:14:41.159Z",
+      "bytes": 13915
     },
     "docs/examples/streaming_kyutai_stt.md": {
       "hash": "c79f23596ac9e74c3c1e7d609b986161536688fc",
@@ -452,9 +452,9 @@
       "bytes": 12874
     },
     "docs/examples/sglang_low_latency.md": {
-      "hash": "00ad30e3288822a64854395f4808b47264cb7666",
-      "translatedAt": "2026-10-03T11:29:07.881Z",
-      "bytes": 22684
+      "hash": "58ad84a4ba69060fe8fb535ebef806629bba23ed",
+      "translatedAt": "2026-12-31T14:14:43.543Z",
+      "bytes": 22686
     },
     "docs/examples/webscraper.md": {
       "hash": "1464311ae460b3abe9634b1aaa77910e9a5b904f",
@@ -462,19 +462,19 @@
       "bytes": 10388
     },
     "docs/examples/webrtc_yolo.md": {
-      "hash": "87f67594c0acd9e30603fd8813e95df273bb3c8a",
-      "translatedAt": "2026-10-30T12:37:24.523Z",
-      "bytes": 24426
+      "hash": "245ac1372a05194f34e4df9883232aeb8f31aef0",
+      "translatedAt": "2026-12-31T14:14:50.950Z",
+      "bytes": 24423
     },
     "docs/guide.md": {
-      "hash": "af7ee8848ddaedc1afc06380090e3614d6de377c",
-      "translatedAt": "2026-12-25T13:28:47.833Z",
-      "bytes": 3691
+      "hash": "866839325badab3998f423bc8e60b9609744b0ca",
+      "translatedAt": "2026-12-31T14:14:51.262Z",
+      "bytes": 3741
     },
     "docs/examples/vllm_throughput.md": {
-      "hash": "c38e02eaff55938cde87922eb362087fd44b929f",
-      "translatedAt": "2026-10-29T12:46:11.563Z",
-      "bytes": 22792
+      "hash": "3727936515cf6bc8d95498540ee12766b4f2f302",
+      "translatedAt": "2026-12-31T14:14:49.854Z",
+      "bytes": 22791
     },
     "docs/guide/async.md": {
       "hash": "2e6a8748362728d12c9f672c3beda34e9167e11a",
@@ -502,9 +502,9 @@
       "bytes": 3381
     },
     "docs/guide/cloud-bucket-mounts.md": {
-      "hash": "943ad8f2d12e225380a56f45d1277431f24293e6",
-      "translatedAt": "2026-11-26T16:43:01.482Z",
-      "bytes": 10477
+      "hash": "2e908fae656cbf6debf850d4d70fa11d74e77f40",
+      "translatedAt": "2026-12-31T14:14:55.199Z",
+      "bytes": 10481
     },
     "docs/guide/cold-start.md": {
       "hash": "b0590e73bcc485bc583a201274c86be6ac003733",
@@ -517,9 +517,9 @@
       "bytes": 1529
     },
     "docs/guide/concurrent-inputs.md": {
-      "hash": "acae32d3e7dbd46db416533f834ab7d9140c0c78",
-      "translatedAt": "2026-08-08T18:29:02.106Z",
-      "bytes": 5794
+      "hash": "62461a4fd84949c0bda9d5caaf6b109a048b9a27",
+      "translatedAt": "2026-12-31T14:14:57.891Z",
+      "bytes": 5793
     },
     "docs/guide/cron.md": {
       "hash": "8de68e1cc0224a0c1d9874d97ce828eae9c3fa0a",
@@ -537,9 +537,9 @@
       "bytes": 9572
     },
     "docs/guide/dataset-ingestion.md": {
-      "hash": "8e2512743fcbc03035242c7e0dd9bb6f2c6078c1",
-      "translatedAt": "2026-12-18T12:25:57.110Z",
-      "bytes": 3836
+      "hash": "761b5b70c3cbdcbda6b42abbfc9a3b76d3c38764",
+      "translatedAt": "2026-12-31T14:14:59.231Z",
+      "bytes": 3834
     },
     "docs/guide/datadog-integration.md": {
       "hash": "fbf344686ddb54d8f5736f9a52624161e724e6fd",
@@ -547,9 +547,9 @@
       "bytes": 5201
     },
     "docs/guide/audit-logs.md": {
-      "hash": "c4dfe311692ad3f52a00d88dcf0d52c100a22286",
-      "translatedAt": "2026-12-29T14:51:36.108Z",
-      "bytes": 36108
+      "hash": "79cee89193941cc9a1ce96a92b279247d6f8783f",
+      "translatedAt": "2026-12-31T14:15:18.854Z",
+      "bytes": 36431
     },
     "docs/guide/dicts.md": {
       "hash": "ccbc08a4039e3a864da786f48f663b33ff236e42",
@@ -592,9 +592,9 @@
       "bytes": 2020
     },
     "docs/guide/environments.md": {
-      "hash": "798b0df7dd5c82c8eab100ae00023fec65177da9",
-      "translatedAt": "2026-12-15T01:17:28.226Z",
-      "bytes": 2323
+      "hash": "2c4b1cfe8a8c77d6ca1314da771d7e3ed303ede1",
+      "translatedAt": "2026-12-31T14:15:02.585Z",
+      "bytes": 2317
     },
     "docs/guide/endpoints.md": {
       "hash": "25a7df8cec0b2c8f0ade014df3827a156178be42",
@@ -632,9 +632,9 @@
       "bytes": 2234
     },
     "docs/guide/gpu.md": {
-      "hash": "e66ff927c4c735f2aeda22658aecd6fc29258354",
-      "translatedAt": "2026-12-23T13:30:12.984Z",
-      "bytes": 7847
+      "hash": "dcf03acc45fcab7b067cdcee0609b244e6ab6a96",
+      "translatedAt": "2026-12-31T14:15:10.598Z",
+      "bytes": 7800
     },
     "docs/guide/job-queue.md": {
       "hash": "0416dc718b22b33bbfdca772f8b9c008152fb400",
@@ -642,9 +642,9 @@
       "bytes": 5306
     },
     "docs/guide/high-performance-llm-inference.md": {
-      "hash": "4c909a37c1334f559a61091bc3653027b78a9a07",
-      "translatedAt": "2026-12-18T12:26:11.542Z",
-      "bytes": 15030
+      "hash": "8dc16eff5f237944acdd9832b1d7e0aaf6a04722",
+      "translatedAt": "2026-12-31T14:15:15.926Z",
+      "bytes": 14320
     },
     "docs/guide/jupyter-notebooks.md": {
       "hash": "470ed09117faa83625128de008bbce58f24830ad",
@@ -657,9 +657,9 @@
       "bytes": 13781
     },
     "docs/guide/local-data.md": {
-      "hash": "e28be65e806b94e4dc6d425dbe9233d2efed43a5",
-      "translatedAt": "2026-08-08T18:29:24.922Z",
-      "bytes": 1076
+      "hash": "e7ec91d433bc203f1a133df24878242333a973f2",
+      "translatedAt": "2026-12-31T14:15:16.637Z",
+      "bytes": 1085
     },
     "docs/guide/lifecycle-functions.md": {
       "hash": "8ac992cd81f04a3602f356cd1fcfea237d561010",
@@ -677,9 +677,9 @@
       "bytes": 1083
     },
     "docs/guide/memory-snapshots.md": {
-      "hash": "5d0297554a31f28836b258ce076026349248d927",
-      "translatedAt": "2026-12-20T11:54:51.559Z",
-      "bytes": 14121
+      "hash": "fd880fc8b5a4ecf29b97c7c91aea72e0f7e8caa7",
+      "translatedAt": "2026-12-31T14:15:23.758Z",
+      "bytes": 13952
     },
     "docs/guide/model-weights.md": {
       "hash": "b902e73f6ca0c8128056ad71d2c38d02df404e28",
@@ -697,19 +697,19 @@
       "bytes": 4833
     },
     "docs/guide/multi-node-training.md": {
-      "hash": "2e3d0d64daf55e87b9cb4992ce1fc35f1dee7f7a",
-      "translatedAt": "2026-12-18T12:26:10.718Z",
-      "bytes": 5266
+      "hash": "3ed2dfc0755c6901bb2273811ad0626f1a03af55",
+      "translatedAt": "2026-12-31T14:15:25.052Z",
+      "bytes": 5307
     },
     "docs/guide/oidc-integration.md": {
-      "hash": "59e138b487c02d74f84330e6bf9b3e5592865410",
-      "translatedAt": "2026-12-24T13:38:30.977Z",
-      "bytes": 11387
+      "hash": "0395f44a5041bc65dd5dbb1e5d15d7c3cf3febff",
+      "translatedAt": "2026-12-31T14:15:30.653Z",
+      "bytes": 11393
     },
     "docs/guide/okta-sso.md": {
-      "hash": "560135416ac12b46dbb92923bf2c5b4c9ecb55ec",
-      "translatedAt": "2026-12-04T14:38:56.356Z",
-      "bytes": 3654
+      "hash": "c27944e0a9341c26d9f468177b86749aebfc5875",
+      "translatedAt": "2026-12-31T14:15:32.136Z",
+      "bytes": 3650
     },
     "docs/guide/otel-integration.md": {
       "hash": "880d2ee0471a1704d8d077325f0b138342348984",
@@ -777,9 +777,9 @@
       "bytes": 1259
     },
     "docs/guide/saml-sso.md": {
-      "hash": "94277fd63e81b1caba2ac6e4d1bb66fa6421d23e",
-      "translatedAt": "2026-12-04T14:39:00.809Z",
-      "bytes": 3844
+      "hash": "f408f5123d5ade769eaba9a47bc29adee7a308af",
+      "translatedAt": "2026-12-31T14:15:37.303Z",
+      "bytes": 3839
     },
     "docs/guide/sandbox-files.md": {
       "hash": "8cb82ab208f8c3f332c7a40fd62dd555d59aa9a5",
@@ -792,9 +792,9 @@
       "bytes": 9290
     },
     "docs/guide/rbac.md": {
-      "hash": "f7832d4a1b6a16a3c015cf73871efa3fd258d304",
-      "translatedAt": "2026-12-23T13:30:22.071Z",
-      "bytes": 12293
+      "hash": "1bcb424818964ab1d62cff8ab3216fcd0ef574b4",
+      "translatedAt": "2026-12-31T14:15:40.174Z",
+      "bytes": 12287
     },
     "docs/guide/sandbox-spawn.md": {
       "hash": "b78c2a2c57f47ad6b69cbc6faa7733a82b90ed39",
@@ -837,9 +837,9 @@
       "bytes": 26991
     },
     "docs/guide/service-users.md": {
-      "hash": "11746391265ef6541d0817bd0a03d250e84ad2fe",
-      "translatedAt": "2026-12-23T13:30:34.609Z",
-      "bytes": 4650
+      "hash": "b19b59b4d6e81651b50d628bba97ddb30a6c7183",
+      "translatedAt": "2026-12-31T14:15:39.589Z",
+      "bytes": 4616
     },
     "docs/guide/slack-notifications.md": {
       "hash": "3ab96311fbc0c0111222de73112ec3ae24a65ff0",
@@ -902,9 +902,9 @@
       "bytes": 8082
     },
     "docs/guide/volumes.md": {
-      "hash": "22df86038bcb72dec50547cdf51e5ab3e27a8722",
-      "translatedAt": "2026-12-18T12:27:06.770Z",
-      "bytes": 24215
+      "hash": "caee9315f1766dd307bd0c9387d3c3a25af97656",
+      "translatedAt": "2026-12-31T14:15:45.464Z",
+      "bytes": 24209
     },
     "docs/sdk/go/latest/Allowlist.md": {
       "hash": "83cf87e357688e095723ab39eb571571be393572",
@@ -1566,9 +1566,9 @@
       "bytes": 35455
     },
     "docs/guide/entra-sso.md": {
-      "hash": "48d4354505882102b16c97c84c2a4f36d826092f",
-      "translatedAt": "2026-12-04T14:38:22.701Z",
-      "bytes": 5616
+      "hash": "31c0be36c7e3f03ccda9044e71a2962d001b4e8f",
+      "translatedAt": "2026-12-31T14:15:01.700Z",
+      "bytes": 5613
     },
     "docs/examples/cursor.md": {
       "hash": "713a1f986b0574c37823251ad655dcfd5c181469",
@@ -1601,9 +1601,9 @@
       "bytes": 2921
     },
     "docs/guide/intro.md": {
-      "hash": "af7ee8848ddaedc1afc06380090e3614d6de377c",
-      "translatedAt": "2026-12-25T13:28:48.184Z",
-      "bytes": 3691
+      "hash": "866839325badab3998f423bc8e60b9609744b0ca",
+      "translatedAt": "2026-12-31T14:15:16.212Z",
+      "bytes": 3741
     },
     "docs/cli/latest/function.md": {
       "hash": "f0cec32cd9439550af2ff19e630aee6700a1d154",
@@ -1616,9 +1616,9 @@
       "bytes": 19846
     },
     "docs/guide/multi-node-clusters.md": {
-      "hash": "dafadab534407c7f99ec43a9e988b217d111e160",
-      "translatedAt": "2026-12-15T01:17:34.402Z",
-      "bytes": 8733
+      "hash": "bdaef9ab78e00137aaca33b76cf677f0a1f7d4df",
+      "translatedAt": "2026-12-31T14:15:27.761Z",
+      "bytes": 8789
     },
     "docs/sdk/go/latest/ExperimentalOutboundPolicy.md": {
       "hash": "1eda0688caf493d4f18b08cc5201c6f2aa920e60",
@@ -1671,9 +1671,9 @@
       "bytes": 1121
     },
     "docs/examples/miles_grpo.md": {
-      "hash": "53a9491274361f0e38f1c5ba9817ab8b9e9483de",
-      "translatedAt": "2026-12-18T12:25:38.892Z",
-      "bytes": 14401
+      "hash": "4243ee320cbcc5424f6bef71a52b69226b6591c8",
+      "translatedAt": "2026-12-31T14:14:35.105Z",
+      "bytes": 14444
     },
     "docs/examples/paint_flowers.md": {
       "hash": "9b5725a5fc9e140198eb5d6e834884fe98f645c9",
@@ -1686,8 +1686,8 @@
       "bytes": 2029
     },
     "docs/examples/swe_gym.md": {
-      "hash": "53a9491274361f0e38f1c5ba9817ab8b9e9483de",
-      "translatedAt": "2026-12-18T12:25:49.620Z",
+      "hash": "4243ee320cbcc5424f6bef71a52b69226b6591c8",
+      "translatedAt": "2026-12-31T14:14:44.326Z",
       "bytes": 14401
     },
     "docs/guide/spindle.md": {
@@ -1701,9 +1701,9 @@
       "bytes": 6600
     },
     "docs/examples/sandbox_secret_injection.md": {
-      "hash": "4bcb3cabc1ac29486605f39f24705748d66b2e92",
-      "translatedAt": "2026-12-09T20:30:16.435Z",
-      "bytes": 4811
+      "hash": "83c19aec06302870ea25ba9f563746fd2ba6ee3c",
+      "translatedAt": "2026-12-31T14:14:35.942Z",
+      "bytes": 4851
     },
     "docs/guide/sandbox-secret-injection.md": {
       "hash": "16d712e124c4484eedfe38bf070cb9a8bd2651f5",
@@ -1871,9 +1871,9 @@
       "error": "HTTP 429"
     },
     "docs/guide/log-search-syntax.md": {
-      "hash": "e51c1edfe3fec3453b12fc6f551305fff18d49d1",
-      "translatedAt": "2026-12-09T20:30:33.372Z",
-      "bytes": 3962
+      "hash": "47618fc81a79a8224150a46e275194c4fd34f0f1",
+      "translatedAt": "2026-12-31T14:15:19.267Z",
+      "bytes": 4074
     },
     "docs/guide/sandbox-exit-snapshots.md": {
       "hash": "58e00e969414dcd62221400ef6d464ac8653b45f",
@@ -1886,9 +1886,9 @@
       "bytes": 3091
     },
     "docs/guide/google-sso.md": {
-      "hash": "9c4b2e2952685e66408edecdd73934cc4543e0a5",
-      "translatedAt": "2026-12-04T14:38:37.415Z",
-      "bytes": 5649
+      "hash": "45d9f3924957410ba628aeb196132834220768a9",
+      "translatedAt": "2026-12-31T14:15:07.241Z",
+      "bytes": 5690
     },
     "docs/guide/programmatic-observability.md": {
       "hash": "59d42845cfa2b8beb8fe47f49dfbdede6086f189",
@@ -2026,9 +2026,9 @@
       "bytes": 589
     },
     "docs/guide/model-api-pricing.md": {
-      "hash": "08e8c5fc20071d146fe64a42419bbbfde39f728e",
-      "translatedAt": "2026-12-19T11:48:01.577Z",
-      "bytes": 2583
+      "hash": "ebad7f404a96a86c99b7afdcfff2e4a0e7557fc3",
+      "translatedAt": "2026-12-31T14:15:22.591Z",
+      "bytes": 2690
     },
     "brand.md": {
       "hash": "4ebc254c32ae4a21c10e99b3dd3ee9f59589beeb",
@@ -2181,9 +2181,9 @@
       "bytes": 16929
     },
     "docs/examples/ltx2_two_stage.md": {
-      "hash": "e60cfbf24b5ec8b5b3f5846bde4252c603154f24",
-      "translatedAt": "2026-12-18T12:25:30.967Z",
-      "bytes": 6626
+      "hash": "c6198ab561c1675ffeb23e31bd399d11a5b3dc29",
+      "translatedAt": "2026-12-31T14:14:31.708Z",
+      "bytes": 6632
     },
     "docs/examples/sandbox_agent.md": {
       "hash": "bd432cdd5f00c49b96ee735f56d2e6276ba8ed1d",
@@ -2191,19 +2191,19 @@
       "bytes": 3198
     },
     "docs/examples/web_job_queue_wrapper.md": {
-      "hash": "6a5a4d5cd51d096d992f03121b3496374234a314",
-      "translatedAt": "2026-12-18T12:25:50.860Z",
-      "bytes": 4947
+      "hash": "89fe073556de60b958fed5fc652897693a3994a3",
+      "translatedAt": "2026-12-31T14:14:44.872Z",
+      "bytes": 4955
     },
     "docs/examples/streaming_parakeet.md": {
-      "hash": "779396a2a81ddec7ef43f0e1b4a70d595d50d04c",
-      "translatedAt": "2026-12-18T12:25:51.158Z",
-      "bytes": 15081
+      "hash": "c24c15f30ef7b6a7c3f2225d511597a60e00ce1b",
+      "translatedAt": "2026-12-31T14:14:43.492Z",
+      "bytes": 15075
     },
     "docs/guide/oauth-clients.md": {
-      "hash": "9054f63fd878ef2fe22cb2d45edc0b80e464398a",
-      "translatedAt": "2026-12-24T13:38:27.966Z",
-      "bytes": 10028
+      "hash": "7255cec4c2779969113a2477447694b854092b4f",
+      "translatedAt": "2026-12-31T14:15:30.851Z",
+      "bytes": 10956
     },
     "docs/examples/llm_endpoint.md": {
       "hash": "fa7ba88607c0c7c91ffa3c19c503c4d904a5e1d9",
@@ -2211,14 +2211,14 @@
       "bytes": 10844
     },
     "docs/guide/oidc-trusts.md": {
-      "hash": "c1f364d09cbd2775abd3bdca5c45ece09c7fb649",
-      "translatedAt": "2026-12-22T13:49:07.079Z",
-      "bytes": 7419
+      "hash": "f626109614f7a1bc87bcf0914439ebdf08ee0c0d",
+      "translatedAt": "2026-12-31T14:15:34.413Z",
+      "bytes": 7502
     },
     "docs/guide/workspace-roles.md": {
-      "hash": "fa213ad206ee977ee9686d39bac81da77262b171",
-      "translatedAt": "2026-12-23T13:30:36.348Z",
-      "bytes": 6778
+      "hash": "6be8d1e8e206daed11d3608a383ed1eecd59974f",
+      "translatedAt": "2026-12-31T14:15:44.936Z",
+      "bytes": 7353
     },
     "docs/sdk/go/latest/ExecOutputReader.md": {
       "hash": "7fba5573815f8aa345d5f81f283d97db068a434d",
@@ -2321,9 +2321,9 @@
       "bytes": 1483
     },
     "pricing.md": {
-      "hash": "80ff988a6f367dd96c16331f4d306f25748e3b2e",
-      "translatedAt": "2026-12-24T13:38:52.837Z",
-      "bytes": 13210
+      "hash": "042171dfb9cc62c7cc2b3ff3c31a64e4cd5cb1b8",
+      "translatedAt": "2026-12-31T14:15:50.928Z",
+      "bytes": 13364
     },
     "docs/examples/basic_functions.md": {
       "hash": "1d70c32f935180788754320285b2f07a06df9b1a",
@@ -2373,11 +2373,11 @@
       "error": "HTTP 429"
     }
   },
-  "updatedAt": "2026-12-30T14:02:50.299Z",
+  "updatedAt": "2026-12-31T14:15:50.928Z",
   "stats": {
-    "translated": 0,
-    "skipped": 427,
-    "failed": 36,
+    "translated": 53,
+    "skipped": 410,
+    "failed": 0,
     "total": 463
   }
 }

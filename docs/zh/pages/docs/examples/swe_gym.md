@@ -185,7 +185,7 @@ completed_groups.put(
 
 ### 培训师政策更新
 
-培训师从`completed_groups`队列中拉出组。我们使用 DAPO 式过滤（仅保留具有混合奖励的组）和一步式策略滞后（将超过当前策略的出版物的组删除）。
+培训师从`completed_groups`队列中拉出组。我们使用 DAPO 式过滤（仅保留具有混合奖励的组）和一步离策略滞后（将超过当前策略的出版物的组删除）。
 
 ```python
 chosen = []

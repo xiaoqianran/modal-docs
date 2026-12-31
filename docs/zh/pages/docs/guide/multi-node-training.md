@@ -8,7 +8,7 @@
 它支持 [RDMA](/docs/guide/multi-node-clusters#rdma)。请参阅[此处](/docs/examples/swe_gym) 了解执行此操作的示例。
 
 <Callout variant="gated-feature">
-RDMA 访问可根据请求提供。要为您的工作区请求 RDMA，请联系您的 Modal 代表或发送电子邮件至<a href="mailto:support@modal.com">support@modal.com</a>。
+RDMA 可根据请求提供给 <a href="/pricing">Enterprise</a> 工作区。要为您的工作区请求 RDMA，请联系您的 Modal 代表或发送电子邮件至<a href="mailto:support@modal.com">support@modal.com</a>。
 </Callout>
 
 ## 火炬运行
@@ -150,7 +150,7 @@ async def run_head(my_ip):
             print(line, end="", flush=True)
 ```
 
-其他rank只是将Ray启动为工作节点并为其提供头节点的IP。然后，它们会在作业运行时循环以保持自身活力：
+其他rank只是将Ray启动为工作节点并为其提供头节点的IP。然后，它们会循环以在作业运行时保持自身活力：
 
 ```python
 async def run_worker(my_ip, head_ip):

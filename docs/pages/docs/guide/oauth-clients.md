@@ -30,8 +30,9 @@ see [Using OIDC to authenticate to external services](/docs/guide/oidc-integrati
 
 ## Who sets up the integration?
 
-A Workspace Owner or Manager registers an OAuth client once in your Workspace
-for your service.
+A Workspace Owner, Manager, or member with the **Manage OAuth clients**
+(`oauth_client_manage`) [Workspace permission](/docs/guide/workspace-roles)
+can register and manage OAuth clients in that Workspace.
 
 Any [Workspace](/docs/guide/workspaces) member can delegate access to your
 service.
@@ -230,7 +231,7 @@ export MODAL_OAUTH_JWT_KEY="$(cat private-key.pem)"
 
 A client assertion is a JWT that you sign with your private key. The SDKs
 create one for each request, so you only need to create one yourself when you
-call the token and revoke endpoints.
+call the token, introspection, or revocation endpoint directly.
 
 | Field          | Requirement                                                                             |
 | -------------- | --------------------------------------------------------------------------------------- |
@@ -265,6 +266,25 @@ client_assertion = jwt.encode(
     key,
 )
 ```
+
+## Introspect a token
+
+To check whether an access or refresh token is still active, send a form-encoded
+`POST` to `https://modal.com/api/oauth/introspect` with the token and fresh
+[client assertion](#client-assertions):
+
+```bash
+curl -sS https://modal.com/api/oauth/introspect \
+  --data-urlencode "token=$ACCESS_TOKEN" \
+  -d client_id=oc-12345abcd \
+  -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer \
+  --data-urlencode "client_assertion=$CLIENT_ASSERTION"
+```
+
+An active response includes `active: true`, `client_id`, `workspace_id`, and
+`token_type` (`Bearer` or `refresh_token`). When available, `exp` and `iat` are
+the expiration and issuance times in Unix seconds. An inactive or unknown token,
+or one issued to another client, returns `{"active": false}`.
 
 ## Manage or revoke access
 

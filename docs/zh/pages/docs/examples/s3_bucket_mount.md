@@ -1,25 +1,25 @@
 <!-- modal-docs: machine-translated zh-CN from English source -->
 
-# 使用 S3 中的 Parquet 文件上的 DuckDB 分析纽约黄色出租车数据
+# Analyze NYC yellow taxi data with DuckDB on Parquet files from S3
 
-此示例展示了如何使用 Modal 执行经典的数据科学任务：将表结构数据加载到云存储中，
+This example shows how to use Modal for a classic data science task: loading table-structured data into cloud stores,
 分析它，并绘制结果。
 
-特别是，我们将把纽约公共出租车行程数据作为 Parquet 文件加载到 S3 中，
+In particular, we'll load public NYC taxi ride data into S3 as Parquet files,
 然后使用 DuckDB 对其运行 SQL 查询。
 
-我们将使用 [`CloudBucketMount`](https://modal.com/docs/reference/modal.CloudBucketMount) 在 Modal 应用程序中安装 S3 存储桶。
-我们将写入该存储桶，然后从该存储桶中读取，在每种情况下都使用
-Modal 的[并行执行功能](https://modal.com/docs/guide/scale) 可同时处理多个文件。
+We'll mount the S3 bucket in a Modal app with [`CloudBucketMount`](https://modal.com/docs/reference/modal.CloudBucketMount).
+We will write to and then read from that bucket, in each case using
+Modal's [parallel execution features](https://modal.com/docs/guide/scale) to handle many files at once.
 
 ## 基本设置
 
-您需要拥有 S3 存储桶和 AWS 凭证才能运行此示例。参考文档
-对于您的凭据所需的确切 [IAM 权限](https://modal.com/docs/guide/cloud-bucket-mounts#iam-permissions)。
+You will need to have an S3 bucket and AWS credentials to run this example.参考文档
+for the exact [IAM permissions](https://modal.com/docs/guide/cloud-bucket-mounts#iam-permissions) your credentials will need.
 
-创建存储桶并配置 IAM 设置后，
-您现在需要创建一个[`Secret`](https://modal.com/docs/guide/secrets)来分享
-与您的 Modal 应用程序相关的 AWS 凭证。
+After you are done creating a bucket and configuring IAM settings,
+you now need to create a [`Secret`](https://modal.com/docs/guide/secrets) to share
+the relevant AWS credentials with your Modal apps.
 
 ```python
 from datetime import datetime
@@ -42,7 +42,7 @@ YELLOW_TAXI_DATA_PATH = MOUNT_PATH / "yellow_taxi"
 
 ```
 
-上面安装的依赖项在本地不可用。以下块指示模态
+The dependencies installed above are not available locally.以下块指示模态
 仅将它们导入容器内。
 
 ```python
@@ -54,11 +54,11 @@ with image.imports():
 ```
 
 ## 下载纽约市的出租车数据
-纽约市公开提供出租车乘车数据。该市的【出租车和豪华轿车委员会（TLC）】（https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page）
+纽约市公开提供有关出租车乘坐的数据。该市的【出租车和豪华轿车委员会（TLC）】（https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page）
 以 Parquet 格式发布文件。文件按年和月组织。
 
 我们将下载所有可用文件并将它们存储在 S3 存储桶中。我们这样做是通过
-附加带有 S3 存储桶名称及其各自凭据的 `modal.CloudBucketMount`。
+附加 `modal.CloudBucketMount` 以及 S3 存储桶名称及其各自的凭据。
 存储桶中的文件将在 `MOUNT_PATH` 可用。
 
 正如我们将在下面看到的，通过在 Modal 上并行运行该操作可以大大加快速度。
@@ -80,7 +80,7 @@ def download_data(year: int, month: int) -> str:
             with requests.get(url, stream=True) as r:
                 r.raise_for_status()
                 print(f"downloading => {s3_path}")
-                # It looks like we writing locally, but this is actually writing to S3!
+                # It looks like we're writing locally, but this is actually writing to S3!
                 with open(s3_path, "wb") as file:
                     for chunk in r.iter_content(chunk_size=8192):
                         file.write(chunk)
@@ -183,7 +183,7 @@ Parquet 文件路径。然后，我们在该列表上调用 `aggregate_data()` �
 
 最后我们调用`plot`生成下图：
 
-![2018-2023 年工作日纽约市黄色出租车出行次数](./nyc_yellow_taxi_trips_s3_mount.png)
+![2018-2023 年工作日纽约市黄色出租车出行数量](./nyc_yellow_taxi_trips_s3_mount.png)
 
 该程序应在 30 秒内运行。
 

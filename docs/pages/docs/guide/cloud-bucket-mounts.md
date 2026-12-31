@@ -5,7 +5,7 @@ mutable volume that allows for both reading and writing files from a cloud
 bucket. It supports AWS S3, Cloudflare R2, and Google Cloud Storage buckets.
 
 Cloud bucket mounts are built on top of AWS'
-[`mountpoint`](https://github.com/awslabs/mountpoint-s3) technology and inherits
+[`mountpoint`](https://github.com/awslabs/mountpoint-s3) technology and inherit
 its limitations. See the [Limitations and troubleshooting](#limitations-and-troubleshooting) section for more details.
 
 ## Mounting Cloudflare R2 buckets
@@ -258,7 +258,7 @@ def append_to_log():
 
 ### Creating a file without a parent directory
 
-If you try to create a file in a directory that doesn't exist, you'll get a `Operation not permitted` error.
+If you try to create a file in a directory that doesn't exist, you'll get an `Operation not permitted` error.
 To fix this, create the parent directory first with `Path(dst).parent.mkdir(exist_ok=True, parents=True)`.
 
 ### Using `np.savez`

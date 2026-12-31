@@ -9,7 +9,7 @@ Chatterbox Turbo 是一种最先进的 TTS 模型，可以生成与专有模型�
 目标语音的简短（约 10 秒）音频提示。
 
 查看【Resemble AI 网站】(https://www.resemble.ai/) 或
-[Chatterbox Github](https://github.com/resemble-ai/chatterbox) 存储库了解更多详细信息。
+[Chatterbox GitHub](https://github.com/resemble-ai/chatterbox) 存储库了解更多详细信息。
 
 ＃＃ 设置导入`modal`，唯一需要的本地依赖项。
 
@@ -110,7 +110,7 @@ class Chatterbox:
         audio_bytes = self.generate.local(prompt)
 
         # Return the audio as a streaming response with appropriate MIME type.
-        # This allows for browsers to playback audio directly.
+        # This allows for browsers to play back audio directly.
         return StreamingResponse(
             io.BytesIO(audio_bytes),
             media_type="audio/wav",

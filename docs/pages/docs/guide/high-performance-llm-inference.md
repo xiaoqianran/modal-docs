@@ -3,19 +3,22 @@
 This high-level guide documents the key techniques used to achieve high performance
 when running LLM inference on Modal.
 
-Open weights models and open source inference engines have
-closed much of the gap with proprietary models and proprietary engines
-and continue to improve as they attract work from a broad community.
-It is now and will increasingly be economical to run many generative AI applications in-house,
-rather than relying on external providers.
+## Where to start
 
-Achieving competitive performance and cost is not instantaneous, however.
-It requires some thought and tuning.
-And LLM inference is in many ways quite different to the web serving and database workloads
-that engineers are used to deploying and optimizing.
+For most applications, start with [Model APIs](/docs/guide/model-apis).
+You pay per token and Modal manages capacity.
+If you need dedicated GPUs, control over scaling, or your own fine-tuned weights,
+try [Endpoints](/docs/guide/endpoints).
+Modal configures and optimizes the inference engine for you in both cases.
+
+If you want to customize the inference engine or serve a model outside the
+[Model Library](/library), you can run it on a [Modal Server](/docs/guide/servers).
+
+To jump right into the code, see how to [call a Model API](/docs/examples/llm_inference_quickstart),
+[create and benchmark an Endpoint](/docs/examples/llm_endpoint), or
+[deploy your own inference server](/docs/examples/llm_inference).
 
 This guide collects techniques we have seen work in production inference deployments.
-We include code samples so that you can try high-performance LLM inference for yourself.
 
 We split the guide by the key performance criterion that matters for the workload:
 
@@ -31,13 +34,6 @@ your own process of inference deployment and performance optimization.
 You can find [baseline benchmarks](/llm-almanac/advisor)
 and [benchmarking recommendations](/llm-almanac/how-to-benchmark)
 in our [LLM Engineer's Almanac](/llm-almanac/workloads).
-
-If you just want to get started running a basic LLM server on Modal, see
-[this example](https://modal.com/docs/examples/llm_inference).
-If you just want to dive into code, see
-[this example for high throughput](https://modal.com/docs/examples/vllm_throughput),
-[this example for low latency](https://modal.com/docs/examples/sglang_low_latency),
-and [this example for low cold start time](https://modal.com/docs/examples/sglang_snapshot).
 
 ## Achieving high throughput LLM inference (TPS)
 
@@ -108,26 +104,16 @@ This is particularly useful for
 [cronjob deployments on Modal](/docs/guide/cron).
 Results can then be placed back in that datastore.
 
-Modal provides primitives for building a
-[job queue](/docs/guide/job-queue)
-that can scale to millions of pending inputs
-and jobs that last up to a week.
-In this case, the underlying LLM inference is provided by a
-[Modal Cls](/docs/guide/lifecycle-functions)
-invoked via
-[`.spawn`](/docs/guide/job-queue).
-Each call gets a string
-[`modal.FunctionCall` identifier](/docs/sdk/py/latest/FunctionCall)
-that can be used to query the result for up to a week.
+For offline jobs like summarizing documents, prepare inputs in parallel with CPU Functions.
+Load the model once per GPU container with [`@modal.enter()`](/docs/guide/lifecycle-functions).
+As each batch is ready, [submit it with `.spawn()`](/docs/guide/job-queue)
+so the GPU can start processing while you prepare the next batch.
+Use the returned [`FunctionCall`](/docs/sdk/py/latest/FunctionCall) to retrieve the results.
 
-The primary scaling limit from Modal in this case is the rate at which these calls can be queued.
-If the inference system can complete more than 400 tasks per second,
-we recommend batching multiple tasks into a single Function input until peak throughput
-in tasks per second is serviced by 400 inputs per second.
-
-See [this code sample](https://modal.com/docs/examples/vllm_throughput)
-for a system that implements these recommendatons and
-achieves maximal per-replica throughput.
+Batching several documents into one Function call can help you stay within
+[input rate limits](/docs/guide/function-invocation-methods#scalability).
+Try different batch sizes on the same set of inputs. Measure both tokens per second
+per GPU and total job time, including model startup and input preparation.
 
 ## Minimizing LLM inference latency (TTFT/TPOT/TTLT)
 
@@ -208,12 +194,10 @@ communicating with clients across an ocean takes dozens of milliseconds,
 due to speed-of-light constraints.
 
 Modal offers ultra-low-latency, regionalized web server deployment with
-[Modal Servers](https://modal.com/docs/guide/servers#servers)
+[Modal Servers](/docs/guide/servers#request-routing)
 to reduce network overhead below 100ms.
 
-You can find an example demonstrating all the pieces of
-low latency LLM inference on Modal together
-[here](https://modal.com/docs/examples/sglang_low_latency).
+See how to [deploy a Server and measure streaming latency](/docs/examples/llm_inference).
 
 ## High performance LLM inference for bursty workloads (cold start time)
 
@@ -294,7 +278,7 @@ invoked via HTTP.
 Web Functions are better for integrating with a variety
 of producers and consumers.
 The tradeoff of lower overhead for increased complexity
-with [Modal Servers](https://modal.com/docs/guide/servers#servers) is generally not worth it.
+with [Modal Servers](/docs/guide/servers) is generally not worth it.
 
 The [`@modal.concurrent` decorator](/docs/guide/concurrent-inputs)
 supports setting both a limit (`max_inputs`)
@@ -309,6 +293,4 @@ require some code changes to be snapshot.
 For instance, both the vLLM and SGLang inference servers require
 manual offloading of weights/KV cache to CPU memory before snapshotting.
 
-For details, see our full sample code for running bursty workloads on Modal
-with vLLM [here](https://modal.com/docs/examples/vllm_snapshot)
-and with SGLang [here](https://modal.com/docs/examples/sglang_snapshot).
+See the [GPU Memory Snapshots guide](/docs/guide/memory-snapshots#gpu-memory-snapshots) for setup instructions and limitations.

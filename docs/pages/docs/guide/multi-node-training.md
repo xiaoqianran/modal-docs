@@ -6,7 +6,7 @@ This guide covers how to spin one up for frameworks based on [torchrun](https://
 which supports [RDMA](/docs/guide/multi-node-clusters#rdma). See [here](/docs/examples/swe_gym) for an example that does just that.
 
 <Callout variant="gated-feature">
-RDMA access is available by request. To request RDMA for your Workspace, contact your Modal representative or email <a href="mailto:support@modal.com">support@modal.com</a>.
+RDMA is available to <a href="/pricing">Enterprise</a> Workspaces by request. To request RDMA for your Workspace, contact your Modal representative or email <a href="mailto:support@modal.com">support@modal.com</a>.
 </Callout>
 
 ## torchrun

@@ -107,15 +107,15 @@ sb = modal.Sandbox.create(
     volumes={"/user_data": volume.with_mount_options(sub_path="/users/user_123")},
     app=app,
 )
-# /user_data inside of the contianer is now referencing /users/user_123 in the Volume
+# /user_data inside of the container is now referencing /users/user_123 in the Volume
 sb.exec("ls", "/user_data").wait()
 ```
 
 Sub-path mounting is especially useful when you want a single Volume to serve
-multiple end user sessions, but don't want a session to access or even see
+multiple end-user sessions, but don't want a session to access or even see
 files for other sessions in the Volume.
 
-**Note:** Sub-path is currently restricted to directories - you can not mount an individual file.
+**Note:** Sub-path is currently restricted to directories - you cannot mount an individual file.
 
 ## Downloading a file from a Volume
 
@@ -192,7 +192,7 @@ Unlike a normal filesystem, you need to explicitly reload the Volume to see
 changes made since it was first mounted. This reload is handled by invoking the
 [`.reload()`](/docs/sdk/py/latest/Volume#reload) method on a Volume object.
 Similarly, any Volume changes made within a container need to be committed for
-those the changes to become visible outside the current container. This is handled
+those changes to become visible outside the current container. This is handled
 periodically by [background commits](#background-commits) and directly by invoking
 the [`.commit()`](/docs/sdk/py/latest/Volume#commit)
 method on a `modal.Volume` object.
@@ -387,7 +387,7 @@ container where the reload was issued, other containers remain unaffected).
 
 ### Busy Volume errors
 
-You can only reload a Volume when there no open files on the Volume. If you have
+You can only reload a Volume when there are no open files on the Volume. If you have
 open files on the Volume the [`.reload()`](/docs/sdk/py/latest/Volume#reload)
 operation will fail with "volume busy". The following is a simple example of how
 a "volume busy" error can occur:
@@ -404,7 +404,7 @@ def reload_with_open_files():
 
 ### Can't find file on Volume errors
 
-When accessing files in your Volume, don't forget to pre-pend where your Volume
+When accessing files in your Volume, don't forget to prepend where your Volume
 is mounted in the container.
 
 In the example below, where the Volume has been mounted at `/data`, "hello" is
@@ -450,7 +450,7 @@ Volumes. Below is an outline of the key differences you should be aware of.
 
 If you delete the volume, the data is guaranteed to be lost according to HIPAA requirements.
 
-### Volumes v2 is more scaleable
+### Volumes v2 is more scalable
 
 Volumes v2 support more files, higher throughput, and more irregular access
 patterns. Commits and reloads are also faster.

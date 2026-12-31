@@ -40,7 +40,7 @@ Modal application will be more efficient overall, as it won't need to scale
 containers up and down as traffic ebbs and flows.
 
 Another use case is to leverage *continuous batching* on GPU-accelerated
-containers. Frameworks such as [vLLM](/docs/examples/llm_inference) can
+containers. Frameworks such as [SGLang](/docs/examples/llm_inference) can
 achieve the benefits of batching across multiple inputs even when those
 inputs do not arrive simultaneously (because new batches are formed for each
 forward pass of the model).

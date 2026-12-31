@@ -78,7 +78,7 @@ def connect_to_machine():
 ```
 
 使用 `modal run modal_tailscale.py` 运行此脚本。您将看到 Tailscale 日志
-当容器启动时表明您能够成功登录并且
+当容器启动时，表明您能够成功登录并且
 代理（SOCKS5 和 HTTP）已成功创建。你也会
 能够在 Tailscale 仪表板的“机器”选项卡中查看模态容器。
 每个推出的新容器都将显示为一台新的“机器”。容器是

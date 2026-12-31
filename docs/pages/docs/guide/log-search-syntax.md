@@ -57,22 +57,23 @@ search for a literal `*` by escaping it inside quotes, as in
 
 ## Examples
 
-| Query                         | Matches                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| `status:success`              | Items whose status is success.                                              |
-| `-status:success`             | Everything whose status is not success.                                     |
-| `status:(success OR failure)` | Items whose status is either one.                                           |
-| `status:success timeout`      | Items whose status is success AND that match the text `timeout`.            |
-| `name:"my app"`               | Items named exactly `my app`.                                               |
-| `timeout`                     | Items matching the text `timeout`.                                          |
-| `-timeout`                    | Items not matching the text `timeout`.                                      |
-| `-"connection timeout"`       | Items not matching the text `connection timeout`.                           |
-| `"-timeout"`                  | Items matching the text `-timeout`, which is not negated.                   |
-| `"status: success"`           | Items matching the text `status: success`, since quoting forces text.       |
-| `foo:bar`                     | Items matching the text `foo:bar`, highlighted because `foo` isn't a field. |
-| `"C:\dir"`                    | An error — `\d` doesn't escape anything.                                    |
-| `"C:\\dir"`                   | Items matching the text `C:\dir`.                                           |
-| `name:*`                      | Items with any name, where wildcards are supported.                         |
-| `-name:*`                     | Items with no name, where wildcards are supported.                          |
-| `name:"Model.\*"`             | Items named exactly `Model.*`.                                              |
-| `name:Model.*`                | An error — escape the `*` inside quotes to search for a literal `*`.        |
+| Query                               | Matches                                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| `status:success`                    | Items whose status is success.                                              |
+| `status:success ip_address:1.1.1.1` | Items whose status is success AND whose client IP address is `1.1.1.1`.     |
+| `-status:success`                   | Everything whose status is not success.                                     |
+| `status:(success OR failure)`       | Items whose status is either one.                                           |
+| `status:success timeout`            | Items whose status is success AND that match the text `timeout`.            |
+| `name:"my app"`                     | Items named exactly `my app`.                                               |
+| `timeout`                           | Items matching the text `timeout`.                                          |
+| `-timeout`                          | Items not matching the text `timeout`.                                      |
+| `-"connection timeout"`             | Items not matching the text `connection timeout`.                           |
+| `"-timeout"`                        | Items matching the text `-timeout`, which is not negated.                   |
+| `"status: success"`                 | Items matching the text `status: success`, since quoting forces text.       |
+| `foo:bar`                           | Items matching the text `foo:bar`, highlighted because `foo` isn't a field. |
+| `"C:\dir"`                          | An error — `\d` doesn't escape anything.                                    |
+| `"C:\\dir"`                         | Items matching the text `C:\dir`.                                           |
+| `name:*`                            | Items with any name, where wildcards are supported.                         |
+| `-name:*`                           | Items with no name, where wildcards are supported.                          |
+| `name:"Model.\*"`                   | Items named exactly `Model.*`.                                              |
+| `name:Model.*`                      | An error — escape the `*` inside quotes to search for a literal `*`.        |

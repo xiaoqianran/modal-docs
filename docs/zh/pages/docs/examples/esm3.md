@@ -189,7 +189,7 @@ modal deploy esm3.py
 我们的仪表板和推理后端之间的集成
 Modal SDK 使这一切变得简单：
 因为`Model`类的定义在同一个Python中可用
-context 作为 Web UI 的定义，
+上下文作为 Web UI 的定义，
 我们可以实例化一个实例并使用`.remote`调用它的方法。
 
 推理在包含所有 ESM3 的 GPU 加速容器中运行
@@ -226,7 +226,7 @@ Mol\*（发音为“molstar”）是一个开源工具包，用于
 也是链接到许多其他数据库的中心，例如 RCSB Protein
 数据库。
 
-为了提取序列数据，我们将使用 [Biotite](https://www.biotite-python.org/)
+要提取序列数据，我们将使用 [Biotite](https://www.biotite-python.org/)
 用于从中提取 [FASTA](https://en.wikipedia.org/wiki/FASTA_format) 文件的库
 UniProt 包含标记序列。
 

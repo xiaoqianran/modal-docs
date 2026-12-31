@@ -64,14 +64,14 @@ Modal 将 Python 代码转变为可扩展的云服务。
 
 ![Modal 上的 WebRTC](https://modal-cdn.com/cdnbot/webrtcdv9r193o_8efc6c14.webp) <small>Modal 上的 WebRTC 的干净架构</small>
 
-它使用以下方式处理客户端对等点和信令服务器之间的消息传递
+它使用以下方式处理客户端对等方和信令服务器之间的消息传递
 单个函数调用中的 HTTP (`POST /offer`)。
 （Modal 的 Web 层将 HTTP 映射到函数调用，详细信息[此处](https://modal.com/blog/serverless-http)）。
 我们[`.spawn`](https://modal.com/docs/reference/modal.Function#spawn)`/offer`端点内的云对等点
 并通过 [`modal.Dict`](https://modal.com/docs/reference/modal.Dict) 传递 SDP 报价。
 
 一旦 GPU 对等方发布 SDP *答案*，信令请求就会返回。
-当 P2P 连接已“关闭”时，我们将从调用返回到云对等点。
+当 P2P 连接“关闭”时，我们将从调用返回到云对等点。
 这样，我们的 WebRTC 应用程序就可以受益于 Modal 中内置的所有自动缩放和并发逻辑
 使用户能够交付高效的云应用程序。
 
@@ -312,7 +312,7 @@ class ObjDet:
 （`stun` 或 `turn`）与 SDP 优惠；服务器构建一次 ICE 服务器
 GPU 对等点并在 `GET /ice-servers` 上为浏览器公开相同的列表。
 我们还将安装一个前端，它使用 WebRTC JavaScript API 从浏览器传输对等方的网络摄像头。
-JavaScript 和 HTML 文件与此示例一起位于 [Github 存储库](https://github.com/modal-labs/modal-examples/tree/main/07_web/webrtc/frontend) 中。
+JavaScript 和 HTML 文件与此示例一起位于 [GitHub 存储库](https://github.com/modal-labs/modal-examples/tree/main/07_web/webrtc/frontend) 中。
 
 ```python
 this_directory = Path(__file__).parent.resolve()

@@ -30,7 +30,7 @@ OIDC 集成有两个组件：发现文档和生成的
 生成的令牌由 Modal 使用中描述的密钥进行签名 [JWT](https://jwt.io/)
 发现文档。这些令牌包含函数的完整身份
 在 `sub` 声明中，他们使用自定义声明来使此信息更加详细
-交通便利。请参阅我们的[发现文档](https://oidc.modal.com/.well-known/openid-configuration)
+交通方便。请参阅我们的[发现文档](https://oidc.modal.com/.well-known/openid-configuration)
 获取完整的索赔清单。
 
 生成的令牌会自动注入到您的函数的容器中。每个令牌的有效期为
@@ -69,7 +69,7 @@ OIDC 集成有两个组件：发现文档和生成的
 sb = modal.Sandbox.create(app=app, include_oidc_identity_token=True)
 ```
 
-然后，该代币可通过相同的 `MODAL_IDENTITY_TOKEN` 环境在沙箱或 Sidecar 中使用
+然后，该代币可通过相同的 `MODAL_IDENTITY_TOKEN` 环境在沙盒或 Sidecar 中使用
 变量。沙盒和 Sidecar 无法获得 `MODAL_IDENTITY_TOKEN_FILE`，因此请从以下位置读取令牌
 `MODAL_IDENTITY_TOKEN`。 Sidecar的身份令牌是为其容器颁发的，因此它的`container_id`
 声明与相应的沙盒不同。
@@ -140,7 +140,7 @@ $ modal run oidc-token-test.py
 
 ### 步骤 1：配置 AWS 以信任 Modal 的 OIDC 提供商
 我们需要让 AWS 接受 Modal 身份令牌。为此，我们需要添加
-Modal 的 OIDC 提供商作为我们 AWS 账户中的可信实体。
+Modal 的 OIDC 提供商作为我们的 AWS 账户中的可信实体。
 
 ```bash
 aws iam create-open-id-connect-provider \
@@ -171,7 +171,7 @@ aws iam create-open-id-connect-provider \
 
 ### 步骤 3：创建可由 Modal Functions 代入的 IAM 角色
 
-现在，我们可以创建一个使用此策略的 IAM 角色。访问 IAM 控制台
+现在，我们可以创建使用此策略的 IAM 角色。访问 IAM 控制台
 创建这个角色。如果您使用 CLI 添加此策略，请更新
 OIDC 提供商 ARN 与 [第 1 步](#step-1-configure-aws-to-trust-modals-oidc-provider) 中创建的 ARN 相匹配。
 请务必将工作区 ID 占位符替换为您自己的占位符。您可以找到您的工作区 ID
@@ -273,7 +273,7 @@ CMD ["python3"]
 构建镜像并将其推送到 ECR：
 
 ```bash
-# Login with the AWS CLI
+# Log in with the AWS CLI
 aws ecr get-login-password --region [ECR_REGION] | docker login --username AWS --password-stdin [ECR_REPO_ARN]
 
 # Build the Docker Image
@@ -310,4 +310,4 @@ def hello():
 OIDC 集成的用途不仅仅限于 AWS。用同样的图案，
 您可以配置自动访问[Vault](https://developer.hashicorp.com/vault/docs/auth/jwt)，
 [GCP](https://cloud.google.com/identity-platform/docs/web/oidc)、[Azure](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc) 等。
-目前，OIDC 验证的容器映像拉取仅支持 AWS ECR。
+目前，仅 AWS ECR 支持经过 OIDC 验证的容器映像拉取。

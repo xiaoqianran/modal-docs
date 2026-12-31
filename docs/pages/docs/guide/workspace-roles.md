@@ -25,6 +25,8 @@ The table lists the [built-in roles](#built-in-roles) that grant each permission
 | **Manage billing** — Change the plan and payment methods, buy credits, and set the Workspace budget and spend limits. Includes **View billing**.                                                                                                  | Manager, Owner                 |
 | **View audit logs** — Read the Workspace's [audit logs](/docs/guide/audit-logs).                                                                                                                                                                  | Manager, Owner                 |
 | **Manage own service users** — Create [service users](/docs/guide/service-users) and manage the ones you created, including their roles in Environments you can write to.                                                                         | Member, Manager, Owner         |
+| **Manage OAuth clients** — Register and manage [OAuth clients](/docs/guide/oauth-clients) in the Workspace.                                                                                                                                       | Manager, Owner                 |
+| **Manage OIDC trusts** — Manage [OIDC trusts](/docs/guide/oidc-trusts) and bind them to eligible existing Service Users in the Workspace.                                                                                                         | Manager, Owner                 |
 | **Manage own environments** — Create [Environments](/docs/guide/environments). For Environments you created, you can [restrict access](/docs/guide/rbac#setting-up-restricted-environments), change settings, budgets, and roles, or delete them. | Member, Manager, Owner         |
 | **Manage proxy auth tokens** — Create, update, and delete [proxy auth tokens](/docs/guide/webhook-proxy-auth) and choose which Environments they apply to.                                                                                        | Member, Manager, Owner         |
 | **Manage custom domains** — Add and remove [custom domains](/docs/guide/webhook-urls#custom-domains).                                                                                                                                             | Member, Manager, Owner         |
@@ -34,7 +36,8 @@ Some permissions, such as **Manage custom domains**, also depend on your plan.
 Service users can use permissions through the SDK or CLI, but can't sign in
 to the dashboard. For [billing reports](/docs/guide/billing#generating-billing-reports),
 grant **Billing viewer** or a custom role with **View billing**. **Manage
-billing** and **Manage custom domains** require dashboard access.
+billing**, **Manage custom domains**, **Manage OAuth clients**, and **Manage
+OIDC trusts** require dashboard access.
 
 ## Built-in roles
 

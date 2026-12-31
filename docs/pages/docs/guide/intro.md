@@ -2,7 +2,7 @@
 
 Modal is an AI infrastructure platform that lets you:
 
-* Run low latency [inference](/docs/examples/llm_inference) with sub-second cold starts, using open weights or custom models
+* Run [LLM inference with Model APIs](/docs/examples/llm_inference_quickstart)
 * Scale out [batch jobs](/docs/guide/batch-processing) to run massively in parallel
 * [Train or fine-tune](/docs/guide/training-quickstart) open weights or custom models on the latest GPUs
 * Spin up thousands of isolated and secure [Sandboxes](/docs/guide/sandboxes) to execute AI generated code
@@ -73,7 +73,8 @@ Developing with Modal is easy because you don't have to set up any infrastructur
 
 And when you're ready for something fancier, explore our [full library of examples](/docs/examples), like:
 
-* [Running your own LLM inference](/docs/examples/llm_inference)
+* [Running LLM inference on dedicated GPUs with Endpoints](/docs/examples/llm_endpoint)
+* [Deploying your own LLM inference server](/docs/examples/llm_inference)
 * [Transcribing speech in real time with Kyutai STT](/docs/examples/streaming_kyutai_stt)
 * [Fine-tuning a model to paint flowers](/docs/examples/paint_flowers)
 * [Running Claude Code in a Modal Sandbox](/docs/examples/sandbox_agent)

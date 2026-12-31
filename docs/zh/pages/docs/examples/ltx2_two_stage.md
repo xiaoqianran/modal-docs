@@ -75,7 +75,7 @@ image = (
 
 ## 卷
 
-模型权重缓存到 HuggingFace 默认缓存路径中的 Volume。
+模型权重缓存到 Hugging Face 的默认缓存路径中的体积中。
 生成的视频保存到单独的输出卷中。
 
 ```python

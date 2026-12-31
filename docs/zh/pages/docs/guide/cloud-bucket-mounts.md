@@ -7,7 +7,7 @@
 桶。它支持 AWS S3、Cloudflare R2 和 Google Cloud Storage 存储桶。
 
 云存储桶安装构建在 AWS 之上
-[`mountpoint`](https://github.com/awslabs/mountpoint-s3)技术并传承
+[`mountpoint`](https://github.com/awslabs/mountpoint-s3)技术与传承
 它的局限性。有关更多详细信息，请参阅[限制和故障排除](#limitations-and-troubleshooting) 部分。
 
 ## 安装 Cloudflare R2 存储桶
@@ -71,6 +71,7 @@ Amazon S3 存储桶与单个 AWS 区域关联。 [`Mountpoint`](https://github.c
 为了避免此问题，您可以通过向 Modal Secret 添加 `AWS_REGION` 键来指定 S3 存储桶的区域，如上面的代码示例所示。
 
 ### 使用AWS临时安全凭证
+
 `CloudBucketMount`s 还通过传递来支持 AWS 临时安全凭证
 附加环境变量`AWS_SESSION_TOKEN`。临时凭证
 将过期并且不会自动续订。您需要更新
@@ -117,7 +118,7 @@ def f():
 ```
 
 ### 在存储桶中安装路径
-要仅挂载特定子目录下的文件，可以使用`key_prefix`指定路径前缀。
+如果只挂载特定子目录下的文件，可以使用`key_prefix`指定路径前缀。
 由于此前缀指定一个目录，因此它必须以 `/` 结尾。
 当不提供前缀时，将安装整个存储桶。
 

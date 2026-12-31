@@ -144,9 +144,6 @@ This is particularly true for more complex inference engines,
 like those used to maximize [LLM inference performance](/docs/guide/high-performance-llm-inference).
 For instance, it is often better to discard the initial, unfilled KV cache before the snapshot is taken,
 then recreate it on restore, rather than writing and then reading the KV cache's meaningless pages in a snapshot.
-See [this example with vLLM](/docs/examples/vllm_snapshot)
-and [this example with SGLang](/docs/examples/sglang_snapshot)
-for sample code, patterns, and other guidance.
 
 #### GPU Memory Snapshots are generally incompatible with multi-GPU code
 

@@ -78,12 +78,10 @@ https://modal.com/docs/examples/safe_code_execution.md
 https://modal.com/docs/examples/sandbox_agent.md
 https://modal.com/docs/examples/sandbox_pool.md
 https://modal.com/docs/examples/sandbox_secret_injection.md
-https://modal.com/docs/examples/sglang_low_latency.md
 https://modal.com/docs/examples/streaming_kyutai_stt.md
 https://modal.com/docs/examples/streaming_parakeet.md
 https://modal.com/docs/examples/swe_gym.md
 https://modal.com/docs/examples/text_to_image.md
-https://modal.com/docs/examples/vllm_throughput.md
 https://modal.com/docs/examples/web_job_queue_wrapper.md
 https://modal.com/docs/examples/webrtc_yolo.md
 https://modal.com/docs/guide

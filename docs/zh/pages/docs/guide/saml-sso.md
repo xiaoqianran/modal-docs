@@ -36,7 +36,7 @@
 | ACS 网址 | `https://modal.com/api/okta/saml/sso/<workspace>` |
 |姓名 ID |用户的唯一、稳定的标识符 |
 |签名|签署断言，而不仅仅是响应 |
-|中继状态 |留空 |
+|中继状态 |留空|
 
 将 `<workspace>` 替换为您的模态工作区名称。如果你以后
 [重命名您的工作空间](/docs/guide/workspaces#renaming-a-workspace)，更新
@@ -48,7 +48,7 @@ ACS URL 包含每个 IdP 的 `okta`。
 
 您的 IdP 必须发送以下 SAML 属性：
 
-|属性|描述 || ---------| -------------------- |
+|属性|描述 || --------- | -------------------- |
 |电子邮件 |用户的电子邮件地址 |
 |名字 |用户的名字 |
 |姓氏 |用户的姓氏 |
@@ -94,7 +94,7 @@ SSO”，直到完成。
 启用“需要 SSO”注销所有成员，并且仅注销登录的成员
 然后可以通过您的 IdP 访问工作区。现有的 API 令牌继续有效
 直到您撤销它们为止
-[会员 API 令牌](/settings/tokens/member-tokens) 页面。
+[会员令牌](/settings/tokens/member-tokens) 页面。
 
 ## 登录网址
 
