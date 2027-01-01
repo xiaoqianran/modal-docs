@@ -492,9 +492,9 @@
       "bytes": 4690
     },
     "docs/guide/budgets.md": {
-      "hash": "4455ee2062f0dc44ecd28908a6a43d33bf1ed268",
-      "translatedAt": "2026-12-23T13:30:05.015Z",
-      "bytes": 3282
+      "hash": "24b342b840866e30711c62d3d1887828bb98c247",
+      "translatedAt": "2027-01-01T14:48:23.195Z",
+      "bytes": 3449
     },
     "docs/guide/billing.md": {
       "hash": "0c0b3787ad9e7a89befb26be169dc8583b61dad5",
@@ -532,9 +532,9 @@
       "bytes": 7610
     },
     "docs/guide/cuda.md": {
-      "hash": "8fd726ec51c8e31a29941cbe55789f1f862df7b6",
-      "translatedAt": "2026-12-18T12:25:58.746Z",
-      "bytes": 9572
+      "hash": "334607ceff48970ca7a989082224703cdf2879c2",
+      "translatedAt": "2027-01-01T14:48:24.606Z",
+      "bytes": 9733
     },
     "docs/guide/dataset-ingestion.md": {
       "hash": "761b5b70c3cbdcbda6b42abbfc9a3b76d3c38764",
@@ -2373,10 +2373,10 @@
       "error": "HTTP 429"
     }
   },
-  "updatedAt": "2026-12-31T14:15:50.928Z",
+  "updatedAt": "2027-01-01T14:48:24.606Z",
   "stats": {
-    "translated": 53,
-    "skipped": 410,
+    "translated": 2,
+    "skipped": 461,
     "failed": 0,
     "total": 463
   }

@@ -57,7 +57,10 @@ Linux 中所有不在内核中发生的操作都发生在 [用户空间](https:/
   您可以使用这些工具来检查系统 GPU 的状态。
 
 这些组件安装在所有可以访问 GPU 的 Modal 机器上。
-因为它们是用户级组件，所以您可以直接使用它们：
+您的图像不需要自己的 `libcuda.so.1` 并且不应将其放在 `LD_LIBRARY_PATH` 上，
+因为与驱动程序不匹配的版本可能会阻止 CUDA 启动。
+
+因为这些是用户级组件，所以您可以直接使用它们：
 
 ```python runner:ModalRunner
 import modal
@@ -81,7 +84,7 @@ def check_nvidia_smi():
 
 CUDA Runtime API 通常作为更大的 [NVIDIA CUDA Toolkit](https://docs.nvidia.com/cuda/index.html) 的一部分安装，
 其中包括 [NVIDIA CUDA 编译器驱动程序](/gpu-glossary/host-software/nvcc) (`nvcc`) 及其工具链
-以及许多用于编写和调试 CUDA 程序的 [有用的东西](/gpu-glossary/host-software/cuda-binary-utilities)（`cuobjdump`、`cudnn`、分析器等）。
+以及许多用于编写和调试 CUDA 程序的[有用的东西](/gpu-glossary/host-software/cuda-binary-utilities)（`cuobjdump`、`cudnn`、分析器等）。
 
 现代 GPU 加速的机器学习工作负载（例如 LLM 推理）经常使用 CUDA 工具包的许多组件，
 比如运行时编译库[`nvrtc`](https://docs.nvidia.com/cuda/archive/12.8.0/nvrtc/index.html)。
@@ -95,13 +98,13 @@ CUDA Runtime API 通常作为更大的 [NVIDIA CUDA Toolkit](https://docs.nvidia
 这两种模式都与 Modal 上提供的主机驱动程序兼容。
 
 ## 安装 GPU 加速的 `torch` 和 `transformers` 以及 `pip_install`
+
 CUDA工具包的组件可以通过`pip`安装，
-通过 PyPI 包，例如 [`nvidia-cuda-runtime-cu12`](https://pypi.org/project/nvidia-cuda-runtime-cu12/)
+通过 PyPI 包，如 [`nvidia-cuda-runtime-cu12`](https://pypi.org/project/nvidia-cuda-runtime-cu12/)
 和[`nvidia-cuda-nvrtc-cu12`](https://pypi.org/project/nvidia-cuda-nvrtc-cu12/)。
 这些组件被列为一些流行的 GPU 加速 Python 库的依赖项，例如 `torch`。
 
-因为Modal已经包含了CUDA堆栈的较低部分，所以您可以安装这些库
-使用 [`modal.Image` 的 `pip_install` 方法](/docs/guide/images#add-python-packages)，就像任何其他 Python 库一样：
+因为Modal已经包含了CUDA堆栈的较低部分，所以您可以安装这些库使用 [`modal.Image` 的 `pip_install` 方法](/docs/guide/images#add-python-packages)，就像任何其他 Python 库一样：
 
 ```python
 image = modal.Image.debian_slim().pip_install("torch")
@@ -115,7 +118,7 @@ def run_torch():
     return has_cuda
 ```
 
-许多用于运行开放权重模型的库，例如 `transformers` 和 `vllm`，
+许多用于运行开放权重模型的库，例如`transformers`和`vllm`，
 在引擎盖下使用`torch`，因此可以以相同的方式安装：
 
 ```python
@@ -138,6 +141,7 @@ def run_transformers():
 
 对于这些情况，我们建议您使用已将完整 CUDA 堆栈安装为系统包的映像
 并且所有环境变量设置正确，例如 [Docker Hub 上的`nvidia/cuda:*-devel-*` 镜像](https://hub.docker.com/r/nvidia/cuda)。
+
 [TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/overview.html) 是一种推理引擎，可加速和优化大型语言模型的性能。它需要完整的 CUDA 工具包才能安装。
 
 ```python

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T14:14:11.466Z",
+  "fetchedAt": "2027-01-01T14:48:20.766Z",
   "llmsUrl": "https://modal.com/llms.txt",
   "totalUrls": 415,
   "ok": 415,
@@ -230,16 +230,16 @@
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples",
-      "source": "https://modal.com/docs/examples",
+      "url": "https://modal.com/docs/examples.md",
+      "source": "https://modal.com/docs/examples.md",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 9314,
       "stub": false
     },
     {
-      "url": "https://modal.com/docs/examples.md",
-      "source": "https://modal.com/docs/examples.md",
+      "url": "https://modal.com/docs/examples",
+      "source": "https://modal.com/docs/examples",
       "finalUrl": "https://modal.com/docs/examples.md",
       "path": "docs/examples.md",
       "bytes": 9314,
@@ -754,7 +754,7 @@
       "source": "https://modal.com/docs/guide/budgets.md",
       "finalUrl": "https://modal.com/docs/guide/budgets.md",
       "path": "docs/guide/budgets.md",
-      "bytes": 3507,
+      "bytes": 3684,
       "stub": false
     },
     {
@@ -810,7 +810,7 @@
       "source": "https://modal.com/docs/guide/cuda.md",
       "finalUrl": "https://modal.com/docs/guide/cuda.md",
       "path": "docs/guide/cuda.md",
-      "bytes": 10014,
+      "bytes": 10188,
       "stub": false
     },
     {

@@ -46,6 +46,9 @@ When the spend limit is reached, Modal stops workloads that would incur
 additional out-of-pocket charges. Workloads that can still be covered by
 remaining applicable credits may continue until the usage limit is reached.
 
+[Volume](/docs/guide/volumes) storage charges continue to accrue even after the spend limit is reached. To avoid
+long-term storage costs, delete unused data from your Volumes.
+
 If you do not set a custom spend limit, Modal uses the cycle's usage limit
 minus credits. For example, if your usage limit is `$100` and you have `$30`
 in credits, the default spend limit is `$70`.

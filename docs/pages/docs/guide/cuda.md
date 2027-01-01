@@ -56,7 +56,10 @@ Most prominently, that includes:
   You can use these tools to check the status of the system's GPU(s).
 
 These components are installed on all Modal machines with access to GPUs.
-Because they are user-level components, you can use them directly:
+Your image doesn't need its own `libcuda.so.1` and shouldn't put one first on `LD_LIBRARY_PATH`,
+since a version that doesn't match the driver can keep CUDA from starting.
+
+Because these are user-level components, you can use them directly:
 
 ```python runner:ModalRunner
 import modal
