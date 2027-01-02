@@ -2373,10 +2373,10 @@
       "error": "HTTP 429"
     }
   },
-  "updatedAt": "2027-01-01T14:48:24.606Z",
+  "updatedAt": "2027-01-02T13:25:22.013Z",
   "stats": {
-    "translated": 2,
-    "skipped": 461,
+    "translated": 0,
+    "skipped": 463,
     "failed": 0,
     "total": 463
   }
